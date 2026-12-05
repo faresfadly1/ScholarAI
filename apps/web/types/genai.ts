@@ -89,6 +89,7 @@ export type Evidence = {
   is_current?: boolean;
   source_key?: string;
   provider?: string;
+  eligibility?: Eligibility;
 };
 export type Checks = {
   json_valid: boolean;

@@ -20,6 +20,6 @@ apps/api/knowledge/raw/
 
 # Generative-AI final project
 ml/.venv/
-ml/adapters/**/0*_adapters.safetensors
+ml/adapters/**/*.safetensors
 apps/api/eval/results/*.log
 apps/api/eval/results/logs/

@@ -237,6 +237,9 @@ type Opportunity = {
   cycle: string;
   provider: string;
   host_country: string;
+  degree_levels?: string[];
+  funding?: string | null;
+  eligibility?: string | null;
   official_url: string;
   evidence_url: string;
   evidence_title?: string | null;
@@ -278,13 +281,20 @@ function OpportunityWatch() {
               </strong>
               <StatusPill status={o.status} label={o.label} />
             </div>
-            <p>{o.label}</p>
+            <p className="muted">
+              {o.provider}
+              {o.degree_levels?.length
+                ? ` · ${o.degree_levels.map((level) => level.replaceAll("-", " ")).join(", ")}`
+                : ""}
+            </p>
             <p>
               <span>
                 <CalendarDays size={14} /> Opens: {o.opens ? formatDate(o.opens) : "not published"}{" "}
                 · Deadline: {o.deadline ? formatDate(o.deadline) : "not published"}
               </span>
             </p>
+            {o.funding && <p>{o.funding}</p>}
+            {o.eligibility && <p>{o.eligibility}</p>}
             {o.not_yet_published && <p className="muted">{o.not_yet_published}</p>}
             <blockquote>
               “{o.evidence_quote}” —{" "}
@@ -297,6 +307,11 @@ function OpportunityWatch() {
               Last verified {formatDate(o.last_verified)}
               {o.stale ? " — over 30 days ago; re-check the official site." : ""}
             </p>
+            {o.status !== "Closed" && (
+              <a className="text-link" href={o.official_url} target="_blank" rel="noreferrer">
+                View official application instructions <ExternalLink size={12} />
+              </a>
+            )}
           </li>
         ))}
       </ul>

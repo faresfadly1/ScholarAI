@@ -14,8 +14,18 @@ from urllib.parse import urlparse
 import yaml
 
 PATH = Path(__file__).resolve().parents[2] / "knowledge" / "opportunities.yaml"
-REQUIRED = ["id", "programme", "cycle", "provider", "host_country", "official_url", "evidence_url",
-            "evidence_quote", "declared_status", "last_verified"]
+REQUIRED = [
+    "id",
+    "programme",
+    "cycle",
+    "provider",
+    "host_country",
+    "official_url",
+    "evidence_url",
+    "evidence_quote",
+    "declared_status",
+    "last_verified",
+]
 DECLARABLE = {"Upcoming", "Closed", "Unknown"}  # "Open" may only be computed from verified dates
 STALE_AFTER_DAYS = 30
 
@@ -56,15 +66,20 @@ def status(o: dict, today: date | None = None) -> dict:
     if deadline and today > deadline:
         out = {"status": "Closed", "label": f"Closed — deadline was {deadline:%d %b %Y}"}
     elif opens and deadline and opens <= today:
-        out = {"status": "Open", "label": f"Open until {deadline:%d %b %Y}",
-               "days_left": (deadline - today).days}
+        out = {
+            "status": "Open",
+            "label": f"Open until {deadline:%d %b %Y}",
+            "days_left": (deadline - today).days,
+        }
     elif opens and today < opens:
         out = {"status": "Upcoming", "label": f"Opens {opens:%d %b %Y}"}
     else:
         declared = o["declared_status"]
-        label = {"Upcoming": "Officially announced — dates not yet published",
-                 "Closed": "Application stage closed",
-                 "Unknown": "Cycle not yet announced"}[declared]
+        label = {
+            "Upcoming": "Officially announced — dates not yet published",
+            "Closed": "Application stage closed",
+            "Unknown": "Cycle not yet announced",
+        }[declared]
         out = {"status": declared, "label": label}
     age = (today - o["last_verified"]).days
     out["verification_age_days"] = age

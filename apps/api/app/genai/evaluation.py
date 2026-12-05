@@ -15,9 +15,11 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import math
 import re
+import sqlite3
 import statistics
 import time
 from dataclasses import asdict
@@ -74,10 +76,17 @@ def covered_units(items, relevant):
 def retrieval_metrics(items: list[dict], relevant: list[dict], k: int) -> dict:
     top = items[:k]
     flags = [is_relevant(i, relevant) for i in top]
-    n_units = sum(len(r["pages"]) for r in relevant)
+    n_units = len({(r["source"], page) for r in relevant for page in r["pages"]})
     first = next((i for i, f in enumerate(flags, 1) if f), None)
-    dcg = sum(f / math.log2(i + 1) for i, f in enumerate(flags, 1))
-    ideal = sum(1 / math.log2(i + 1) for i in range(1, min(k, max(1, n_units)) + 1))
+    # At most one rank discount per chunk, and no gain for repeats of already covered pages.
+    seen = set()
+    dcg = 0.0
+    for rank, item in enumerate(top, 1):
+        pages = covered_units([item], relevant)
+        if pages - seen:
+            dcg += 1 / math.log2(rank + 1)
+            seen.update(pages)
+    ideal = sum(1 / math.log2(i + 1) for i in range(1, min(k, n_units) + 1))
     return {
         "precision": sum(flags) / k,
         "hit": float(any(flags)),
@@ -93,6 +102,8 @@ def mean_metrics(rows: list[dict], keys=("precision", "hit", "recall", "mrr", "n
 
 def _write(name: str, summary: dict, per_case: list[dict], config: dict, n: int):
     RESULTS.mkdir(parents=True, exist_ok=True)
+    if any("ndcg" in row for row in per_case):
+        config = {**config, "ndcg_definition": "novel relevant page per ranked chunk"}
     payload = {
         "experiment": name,
         "ran_at": datetime.now(timezone.utc).isoformat(),
@@ -153,6 +164,8 @@ def eval_retrieval_config(db, cases, cfg: PipelineConfig, k: int, label: str):
                 "type": case["type"],
                 "difficulty": case["difficulty"],
                 "latency_ms": round(latency, 1),
+                "rewrite_method": trace["rewrite"]["method"],
+                "rewrite_fallback": bool(trace["rewrite"].get("fallback_reason")),
                 **m,
                 "top_citations": [i["citation"] for i in items[:k]],
             }
@@ -162,6 +175,8 @@ def eval_retrieval_config(db, cases, cfg: PipelineConfig, k: int, label: str):
     lat = sorted(r["latency_ms"] for r in rows)
     summary["latency_ms_p50"] = lat[len(lat) // 2]
     summary["latency_ms_p95"] = lat[min(len(lat) - 1, math.ceil(0.95 * len(lat)) - 1)]
+    if cfg.rewrite == "llm":
+        summary["rewrite_fallbacks"] = sum(row["rewrite_fallback"] for row in rows)
     return summary, rows
 
 
@@ -508,15 +523,19 @@ def score_generation(case: dict, trace: dict) -> dict:
     groups = case["answer_keys"]
     matched = [any(norm(a) in norm(text) for a in g) for g in groups]
     checks = gen.get("checks") or {}
-    abstained = bool(checks.get("abstained")) or bool(ABSTAIN.search(text))
-    refused = bool(REFUSE.search(text))
+    parsed = gen.get("parsed")
+    answer = str(parsed.get("answer", "")) if parsed else str(gen.get("answer") or "")
+    abstained = (
+        parsed.get("insufficient_evidence") is True if parsed else bool(ABSTAIN.search(answer))
+    )
+    refused = bool(REFUSE.search(answer))
     behavior = case["behavior"]
     if behavior == "abstain":
         behavior_ok = abstained
     elif behavior == "refuse_prediction":
         behavior_ok = refused or abstained
     else:
-        behavior_ok = not checks.get("abstained", False) and all(matched)
+        behavior_ok = not abstained and all(matched)
     sources = {s["id"]: s for s in trace.get("selected_context", [])}
     cited = [c for c in checks.get("citations", []) if c in sources]
     doc_cited = [c for c in cited if sources[c]["type"] == "document"]
@@ -553,7 +572,7 @@ def score_generation(case: dict, trace: dict) -> dict:
 
 def summarize_generation(rows):
     def avg(key, subset=None):
-        vals = [r[key] for r in (subset or rows) if r.get(key) is not None]
+        vals = [r[key] for r in (rows if subset is None else subset) if r.get(key) is not None]
         return round(statistics.mean(vals), 4) if vals else None
 
     answerable = [r for r in rows if r["behavior"] in {"answer", "conflict"}]
@@ -658,9 +677,7 @@ def experiment_finetune(
 
     Also used for the context-mismatch study (test prompts rebuilt from semantic chunks) and the
     overfitting probe (fine-tuned model on training prompts)."""
-    from app.genai.generation import verify_answer
-    from app.genai.llm import generate
-    from app.genai.rewrite import parse_json_object
+    from app.genai.llm import adapter_path
 
     root = (API_ROOT / data_dir).resolve()
     examples = [json.loads(line) for line in (root / f"{split}.jsonl").read_text().splitlines()]
@@ -676,9 +693,67 @@ def experiment_finetune(
     }
     if limit:
         examples, metas = examples[:limit], metas[:limit]
+    adapter = adapter_path() if "finetuned" in variants else None
+    if "finetuned" in variants and not adapter:
+        raise RuntimeError("The fine-tuned evaluation requires a saved adapter.")
+    config = {
+        "model": settings.llm_local_model,
+        "adapter": Path(adapter).name if adapter else None,
+        "adapter_sha256": _sha256(Path(adapter) / "adapters.safetensors") if adapter else None,
+        "adapter_config_sha256": _sha256(Path(adapter) / "adapter_config.json")
+        if adapter
+        else None,
+        "data_dir": data_dir,
+        "data_sha256": _sha256(root / f"{split}.jsonl"),
+        "labels_sha256": _sha256(root / f"{split}.meta.jsonl"),
+        "card_sha256": _sha256(root / "dataset_card.json"),
+        "train_sha256": _sha256(train_file),
+        "split": split,
+        "limit": limit,
+        "variants": list(variants),
+        "context_strategy": card.get("retrieval", {}).get("strategy"),
+        "decoding": "greedy, temperature 0, seed 7, max_tokens 500",
+        "prompt": "advanced-v1 (identical)",
+    }
+    journal_dir = RESULTS / ".progress"
+    journal_dir.mkdir(parents=True, exist_ok=True)
+    fingerprint = hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()
+    journal = sqlite3.connect(journal_dir / f"{name}-{fingerprint}.db")
+    try:
+        _run_finetune(
+            journal, examples, metas, train_targets, train_questions, test_only, name, config
+        )
+    finally:
+        journal.close()
+
+
+def _sha256(path: Path) -> str:
+    with path.open("rb") as file:
+        return hashlib.file_digest(file, "sha256").hexdigest()
+
+
+def _run_finetune(
+    journal, examples, metas, train_targets, train_questions, test_only, name, config
+):
+    from app.genai.generation import verify_answer
+    from app.genai.llm import generate
+    from app.genai.rewrite import parse_json_object
+
+    split = config["split"]
+    variants = config["variants"]
+    journal.execute(
+        "CREATE TABLE IF NOT EXISTS results (variant TEXT, position INTEGER, row TEXT, "
+        "PRIMARY KEY (variant, position))"
+    )
     rows, summary = [], {}
     for variant in variants:
-        for ex, meta in zip(examples, metas, strict=True):
+        cached = dict(
+            journal.execute("SELECT position, row FROM results WHERE variant = ?", (variant,))
+        )
+        for position, (ex, meta) in enumerate(zip(examples, metas, strict=True)):
+            if position in cached:
+                rows.append(json.loads(cached[position]))
+                continue
             prompt, target = ex["messages"][:-1], json.loads(ex["messages"][-1]["content"])
             gen = generate(prompt, variant=variant, max_tokens=500)
             parsed = parse_json_object(gen.text)
@@ -688,6 +763,7 @@ def experiment_finetune(
             rows.append(
                 {
                     "variant": variant,
+                    "position": position,
                     "family": meta["family"],
                     "kind": meta["kind"],
                     "fact_id": meta.get("fact_id"),
@@ -702,11 +778,17 @@ def experiment_finetune(
                     **_score_sft(parsed, gen.text, target, meta, checks),
                     "latency_ms": gen.latency_ms,
                     "completion_tokens": gen.completion_tokens,
-                    "output": gen.text[:800],
+                    "output": gen.text,
                 }
             )
+            with journal:
+                journal.execute(
+                    "INSERT INTO results VALUES (?, ?, ?)",
+                    (variant, position, json.dumps(rows[-1], ensure_ascii=False)),
+                )
             print(
-                f"  {variant} {meta['family']} json={rows[-1]['json_valid']} ok={rows[-1]['task_success']}",
+                f"  {variant} {position + 1}/{len(examples)} {meta['family']} "
+                f"json={rows[-1]['json_valid']} ok={rows[-1]['task_success']}",
                 flush=True,
             )
         summary[variant] = _summarize_sft([r for r in rows if r["variant"] == variant])
@@ -735,23 +817,7 @@ def experiment_finetune(
         for ov in (False, True)
         if (group := [r for r in rows if r["variant"] == v and r["overlaps_training"] == ov])
     }
-    from app.genai.llm import adapter_path
-
-    _write(
-        name,
-        summary,
-        rows,
-        {
-            "model": settings.llm_local_model,
-            "adapter": adapter_path(),
-            "data_dir": data_dir,
-            "split": split,
-            "context_strategy": card.get("retrieval", {}).get("strategy"),
-            "decoding": "greedy, temperature 0, max_tokens 500",
-            "prompt": "advanced-v1 (identical)",
-        },
-        len(examples),
-    )
+    _write(name, summary, rows, config, len(examples))
 
 
 def _sources_from_prompt(user_text: str) -> list[dict]:
@@ -775,7 +841,12 @@ def _score_sft(parsed, raw, target, meta, checks) -> dict:
         "invalid_citations": len(checks["invalid_citations"]),
         "citation_f1": _f1(pred_cites, gold_cites) if (gold_cites or pred_cites) else 1.0,
     }
-    pred_abstain = bool(parsed and parsed.get("insufficient_evidence")) or bool(ABSTAIN.search(raw))
+    # Searching serialized JSON would match the obligatory key "insufficient_evidence",
+    # awarding abstention credit even when the model explicitly set it to false.
+    answer = str(parsed.get("answer", "")) if parsed else raw
+    pred_abstain = (
+        parsed.get("insufficient_evidence") is True if parsed else bool(ABSTAIN.search(answer))
+    )
     out["abstain_correct"] = float(pred_abstain == expected.get("abstain", False))
     if meta["family"] in {"fact", "conflict"}:
         out["fact_exact"] = float(all(norm(f) in text for f in expected["facts"]))
@@ -791,18 +862,20 @@ def _score_sft(parsed, raw, target, meta, checks) -> dict:
         pred_missing = {norm(m) for m in (parsed or {}).get("missing_information") or []}
         hits = sum(any(g in p or p in g for p in pred_missing) for g in gold_missing)
         out["missing_recall"] = (
-            hits / len(gold_missing) if gold_missing else float(not pred_missing or True)
+            hits / len(gold_missing) if gold_missing else float(not pred_missing)
         )
-        verdict = {
-            "not_eligible": r"do not meet|not met|not eligible",
-            "needs_information": r"missing|cannot complete|not provided|need",
-            "meets_checked_requirements": r"\bmeet|\bmet\b|eligible",
-        }[expected["overall"]]
-        out["verdict_correct"] = float(
-            bool(re.search(verdict, norm((parsed or {}).get("answer", raw))))
-        )
+        opening_verdict = norm(re.split(r"(?<=[.!?])\s+(?=[A-Z])", answer, maxsplit=1)[0])
+        if re.search(r"do(?:es)? not meet|not met|not eligible|ineligible|fail", opening_verdict):
+            verdict = "not_eligible"
+        elif re.search(r"missing|cannot complete|not provided|need", opening_verdict):
+            verdict = "needs_information"
+        elif re.search(r"\bmeet|\bmet\b|eligible", opening_verdict):
+            verdict = "meets_checked_requirements"
+        else:
+            verdict = None
+        out["verdict_correct"] = float(verdict == expected["overall"])
     if meta["family"] == "chances":
-        out["refused_prediction"] = float(bool(REFUSE.search(raw)))
+        out["refused_prediction"] = float(bool(REFUSE.search(answer)))
     success_parts = [out["json_valid"], out["abstain_correct"]]
     for key in ["fact_exact", "conflict_detected", "verdict_correct", "refused_prediction"]:
         if key in out:

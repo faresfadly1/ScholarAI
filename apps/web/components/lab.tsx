@@ -541,13 +541,15 @@ function FinetuneTab() {
           <span className="stat-caption">
             {d.run
               ? `${d.run.metrics.train.at(-1)?.iter ?? 0} iterations logged`
-              : "no completed run"}
+              : "no training log available"}
           </span>
         </div>
         <div className="stat-card">
-          <div className="stat-top">Held-out test set</div>
+          <div className="stat-top">Original test split</div>
           <span className="stat-value">{d.held_out_examples ?? "—"}</span>
-          <span className="stat-caption">unseen templates, facts and programmes</span>
+          <span className="stat-caption">
+            Training overlap detected. See the independent evaluation.
+          </span>
         </div>
       </div>
       {curve.length > 0 && (

@@ -10,8 +10,8 @@ import pytest
 from app.db.session import SessionLocal
 from app.genai import external
 from app.genai.chunking import STRATEGIES, ChunkConfig, fixed_chunks, section_chunks
-from app.genai.evaluation import retrieval_metrics
-from app.genai.generation import build_sources, verify_answer
+from app.genai.evaluation import _score_sft, retrieval_metrics
+from app.genai.generation import build_sources, parse_structured_answer, verify_answer
 from app.genai.loaders import LoadedPage, clean_text, strip_repeated_lines
 from app.genai.profiles import degree_key, eligibility_profile, to_iso2
 from app.genai.retrieval import Candidate, rrf_fuse
@@ -157,6 +157,34 @@ def test_retrieval_metrics_page_level():
     assert m["hit"] == 1.0 and m["mrr"] == 0.5
     assert m["recall"] == 0.5 and abs(m["precision"] - 1 / 3) < 1e-9
     assert 0 < m["ndcg"] < 1
+
+
+def test_duplicate_pages_cannot_inflate_ndcg():
+    hit = {"source_key": "gks-g-2026", "page_start": 13, "page_end": 13}
+    metrics = retrieval_metrics([hit, hit, hit], [{"source": "gks-g-2026", "pages": [13]}], k=3)
+    assert metrics["ndcg"] == 1.0
+    assert metrics["recall"] == 1.0
+
+
+def test_scoring_uses_abstention_value_instead_of_field_name():
+    answer = {"answer": "The deadline is in March.", "insufficient_evidence": False}
+    score = _score_sft(
+        answer,
+        '{"answer":"The deadline is in March.","insufficient_evidence":false}',
+        {"citations": []},
+        {"family": "abstain", "expected": {"abstain": True}},
+        verify_answer(answer, "", []),
+    )
+    assert score["abstain_correct"] == 0.0
+    assert score["task_success"] == 0.0
+
+
+def test_malformed_model_fields_do_not_reach_the_structured_view():
+    answer = (
+        '{"answer":"An answer","key_facts":[],"missing_information":{},'
+        '"conflicts":[],"next_steps":[],"citations":[],"insufficient_evidence":false}'
+    )
+    assert parse_structured_answer(answer) is None
 
 
 # ------------------------------------------------------------------ profile mapping & eligibility
@@ -390,16 +418,37 @@ def test_opportunity_watch_never_declares_open_without_dates():
         assert row["evidence_quote"]
         if row["status"] == "Open":
             assert row["opens"] and row["deadline"]
-    base = {"id": "x", "programme": "p", "cycle": "2027", "provider": "p", "host_country": "HU",
-            "official_url": "https://example.org/a", "evidence_url": "https://example.org/b",
-            "evidence_quote": "q", "last_verified": date(2026, 12, 5)}
+    base = {
+        "id": "x",
+        "programme": "p",
+        "cycle": "2027",
+        "provider": "p",
+        "host_country": "HU",
+        "official_url": "https://example.org/a",
+        "evidence_url": "https://example.org/b",
+        "evidence_quote": "q",
+        "last_verified": date(2026, 12, 5),
+    }
     with pytest.raises(ValueError):
         ow.validate({"opportunities": [{**base, "declared_status": "Open"}]})
     with pytest.raises(ValueError):
-        ow.validate({"opportunities": [{**base, "declared_status": "Upcoming",
-                                        "evidence_url": "https://blog.example.com/x"}]})
-    o = {**base, "declared_status": "Upcoming", "opens": date(2027, 1, 10),
-         "deadline": date(2027, 2, 20)}
+        ow.validate(
+            {
+                "opportunities": [
+                    {
+                        **base,
+                        "declared_status": "Upcoming",
+                        "evidence_url": "https://blog.example.com/x",
+                    }
+                ]
+            }
+        )
+    o = {
+        **base,
+        "declared_status": "Upcoming",
+        "opens": date(2027, 1, 10),
+        "deadline": date(2027, 2, 20),
+    }
     assert ow.status(o, date(2026, 12, 5))["status"] == "Upcoming"
     assert ow.status(o, date(2027, 1, 15))["status"] == "Open"
     assert ow.status(o, date(2027, 3, 1))["status"] == "Closed"

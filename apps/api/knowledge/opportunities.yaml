@@ -10,9 +10,43 @@
 #   * "Open" is never declared by hand — it is computed only from a verified opening date and
 #     deadline; without both, the status is the declared Upcoming / Closed / Unknown;
 #   * fields that the official source has not yet published for this cycle are null, not guessed.
-version: "2026-12-05.1"
+version: "2026-12-06.1"
 verified_by: "manual check of the official pages listed below"
 opportunities:
+  - id: euroculture-erasmus-mundus-2027-29
+    programme: "Euroculture Erasmus Mundus Joint Master"
+    cycle: "2027–2029"
+    provider: "Euroculture consortium, co-funded by the European Union"
+    host_country: NL
+    degree_levels: [master]
+    official_url: "https://www.euroculturemaster.eu/application-procedure/"
+    evidence_url: "https://www.euroculturemaster.eu/application-procedure/"
+    evidence_title: "Euroculture application procedure and scholarship deadlines"
+    evidence_quote: "Erasmus Mundus scholarship application deadline - 15 January 2027"
+    declared_status: Upcoming
+    opens: 2026-10-15
+    deadline: 2027-01-15
+    funding: "€1,400/month for 24 months, full tuition waiver and health insurance."
+    eligibility: "Applicants of most nationalities may apply. The consortium requires a relevant completed first degree by the scholarship deadline and proof of English or an accepted exemption. Consult the official page for the full terms."
+    last_verified: 2026-12-06
+
+  - id: relic-erasmus-mundus-2027-29
+    programme: "RELIC Erasmus Mundus Joint Master"
+    cycle: "2027–2029"
+    provider: "RELIC consortium, represented by the University of Groningen"
+    host_country: NL
+    degree_levels: [master]
+    official_url: "https://www.relic-ma.eu/copia-de-degree-policy"
+    evidence_url: "https://www.relic-ma.eu/copia-de-degree-policy"
+    evidence_title: "RELIC admissions, deadlines and funding"
+    evidence_quote: "Erasmus Mundus scholarship and self-funded application deadline: 28 February 2027"
+    declared_status: Upcoming
+    opens: 2027-01-15
+    deadline: 2027-02-28
+    funding: "€1,400/month for 24 months, programme participation costs and health insurance."
+    eligibility: "Scholarship applicants need a completed bachelor's degree and diploma at application. Check the official admissions page for academic and language requirements and prior Erasmus funding restrictions."
+    last_verified: 2026-12-06
+
   - id: stipendium-hungaricum-2027-28
     programme: "Stipendium Hungaricum"
     cycle: "2027/2028"

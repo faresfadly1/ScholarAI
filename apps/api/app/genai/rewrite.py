@@ -98,9 +98,16 @@ def llm_rewrite(question: str, variant: str = "base") -> dict:
         fallback = rule_rewrite(question)
         fallback["fallback_reason"] = str(exc)
         return fallback
-    data = parse_json_object(gen.text) or {}
-    rewritten = str(data.get("rewritten") or "").strip() or question
-    subs = [str(s).strip() for s in (data.get("sub_queries") or []) if str(s).strip()][:2]
+    data = parse_json_object(gen.text)
+    if not data or not isinstance(data.get("rewritten"), str) or not data["rewritten"].strip():
+        return {**rule_rewrite(question), "fallback_reason": "Invalid model rewrite"}
+    rewritten = data["rewritten"].strip()
+    candidates = data.get("sub_queries")
+    subs = (
+        [s.strip() for s in candidates if isinstance(s, str) and s.strip()][:2]
+        if isinstance(candidates, list)
+        else []
+    )
     return {
         "method": "llm",
         "rewritten": guard(question, rewritten),

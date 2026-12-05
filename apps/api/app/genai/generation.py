@@ -8,10 +8,38 @@ from functools import lru_cache
 from pathlib import Path
 
 import yaml
+from pydantic import BaseModel, ConfigDict, ValidationError
 
 from app.genai.llm import generate
 from app.genai.retrieval import Candidate
 from app.genai.rewrite import parse_json_object
+
+
+class KeyFact(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid")
+    fact: str
+    source: str
+
+
+class StructuredAnswer(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid")
+    answer: str
+    key_facts: list[KeyFact]
+    missing_information: list[str]
+    conflicts: list[str]
+    next_steps: list[str]
+    citations: list[str]
+    insufficient_evidence: bool
+
+
+def parse_structured_answer(raw: str) -> dict | None:
+    parsed = parse_json_object(raw)
+    if parsed is None:
+        return None
+    try:
+        return StructuredAnswer.model_validate(parsed).model_dump()
+    except ValidationError:
+        return None
 
 
 @lru_cache(maxsize=1)
@@ -131,7 +159,7 @@ def generate_answer(
 ) -> dict:
     messages, version = build_messages(prompt_config, question, sources, profile)
     gen = generate(messages, variant=variant, max_tokens=max_tokens)
-    parsed = parse_json_object(gen.text) if prompt_config == "advanced" else None
+    parsed = parse_structured_answer(gen.text) if prompt_config == "advanced" else None
     checks = verify_answer(parsed, gen.text, sources, question)
     return {
         "prompt_version": version,

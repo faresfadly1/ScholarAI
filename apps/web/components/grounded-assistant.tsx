@@ -84,8 +84,8 @@ export function CheckBadges({ checks }: { checks: AskResult["checks"] }) {
       </span>
       <span className={`badge ${checks.unsupported_numbers.length ? "badge-red" : "badge-green"}`}>
         {checks.unsupported_numbers.length
-          ? `Unsupported numbers: ${checks.unsupported_numbers.join(", ")}`
-          : "All numbers found in cited sources"}
+          ? `Numbers to verify: ${checks.unsupported_numbers.join(", ")}`
+          : "No unmatched numbers detected"}
       </span>
       {checks.abstained && (
         <span className="badge badge-amber">Abstained — insufficient evidence</span>
@@ -96,8 +96,24 @@ export function CheckBadges({ checks }: { checks: AskResult["checks"] }) {
 
 export function AnswerView({ r }: { r: AskResult }) {
   const s = r.structured;
+  const verdictLabels = {
+    not_eligible: "A mandatory requirement was not met",
+    needs_information: "More information is needed",
+    meets_checked_requirements: "The checked requirements are met",
+  };
   return (
     <div className="answer-card">
+      {r.evidence.map(({ eligibility, id }) =>
+        eligibility ? (
+          <section className="answer-block" key={id}>
+            <strong>Rule-based check · {eligibility.scholarship}</strong>
+            <p>
+              {verdictLabels[eligibility.overall]} <Cite id={id} />
+            </p>
+            <p className="field-hint">{eligibility.disclaimer}</p>
+          </section>
+        ) : null,
+      )}
       {r.error ? (
         <div className="state" role="alert">
           <AlertTriangle size={26} />
@@ -197,7 +213,7 @@ export function GroundedAssistant() {
       <PageHeader
         eyebrow="GROUNDED · CITED · LOCAL MODEL"
         title="Scholarship assistant"
-        description="Answers come only from official scholarship documents, the verified catalog and live public data — every claim is cited."
+        description="Ask about official scholarship documents, the verified catalog and public data. Check the cited evidence before acting on an answer."
       />
       <div className="dashboard-columns">
         <div className="dashboard-primary">
@@ -303,8 +319,8 @@ export function GroundedAssistant() {
             )}
           </section>
           <p className="disclaimer">
-            <Sparkles size={14} /> ScholarAI never predicts admission. Always confirm requirements
-            on the official programme website.
+            <Sparkles size={14} /> Confirm requirements on the official programme website.
+            Eligibility checks do not predict admission.
           </p>
         </div>
       </div>
