@@ -11,7 +11,8 @@ web_url="http://127.0.0.1:$web_port"
 api_url="http://127.0.0.1:$api_port"
 model_url="http://127.0.0.1:$model_port/v1"
 
-: "${LLM_FINETUNED_ADAPTER:?Set LLM_FINETUNED_ADAPTER to the absolute path of the selected checkpoint directory}"
+# Default: the selected checkpoint kept locally (weights are gitignored; see ml/README or the fine-tuning report).
+LLM_FINETUNED_ADAPTER="${LLM_FINETUNED_ADAPTER:-$root/ml/adapters/scholarai-qlora-checkpoint-500}"
 if [[ "$LLM_FINETUNED_ADAPTER" != /* || ! -s "$LLM_FINETUNED_ADAPTER/adapters.safetensors" || ! -s "$LLM_FINETUNED_ADAPTER/adapter_config.json" ]]; then
   echo "The adapter directory must contain the selected model weights and adapter_config.json." >&2
   exit 1
@@ -59,6 +60,13 @@ wait_for() {
   return 1
 }
 
+SECONDS=0
+stamp() { echo "[$(printf '%4d' "$SECONDS")s] $*"; }
+if ! pg_isready -q -h 127.0.0.1 2>/dev/null && command -v brew >/dev/null; then
+  stamp "Starting PostgreSQL (brew services)"
+  brew services start postgresql@18 >/dev/null
+  for _ in $(seq 1 30); do pg_isready -q -h 127.0.0.1 && break; sleep 1; done
+fi
 require_free_port "$api_port"
 require_free_port "$web_port"
 (
@@ -96,6 +104,7 @@ PY
     .venv/bin/python -m app.seed_demo_data
   fi
 )
+stamp "Database and knowledge base checked"
 echo "Logs: $log_dir"
 if curl --fail --silent --max-time 2 "$model_url/models" >/dev/null; then
   echo "Using the model server already running on port $model_port."
@@ -105,13 +114,15 @@ else
   pids+=("$!")
   wait_for model "$model_url/models" "$!"
 fi
+stamp "Model server ready"
 (cd "$api" && exec .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port "$api_port") >"$log_dir/api.log" 2>&1 &
 pids+=("$!")
 wait_for api "$api_url/ready" "$!"
+stamp "API ready"
 (cd "$web" && API_INTERNAL_URL="$api_url" exec "$root/node_modules/.bin/next" start --hostname 127.0.0.1 -p "$web_port") >"$log_dir/web.log" 2>&1 &
 pids+=("$!")
 wait_for web "$web_url/health" "$!"
-echo "ScholarAI ready at $web_url/login"
+stamp "ScholarAI ready at $web_url/login (adapter: $LLM_FINETUNED_ADAPTER)"
 while sleep 1; do
   for pid in "${pids[@]}"; do
     kill -0 "$pid" 2>/dev/null || { echo "A demo process exited. See $log_dir." >&2; exit 1; }
