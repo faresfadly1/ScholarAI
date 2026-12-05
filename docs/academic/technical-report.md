@@ -99,7 +99,13 @@ sigmoid into a 0–1 relevance used by the CRAG gate.
 | Corrective RAG | If the best rerank relevance is below the threshold, one broadened retry; if still weak and no structured record applies, abstain |
 | Answer verification (self-reflective check) | Every citation must exist; every number in the answer must occur in a cited source |
 
-Calibration of the CRAG threshold: TBD-RESULT (E3b).
+Calibration of the CRAG threshold (E3b): the gate compares the sigmoid of the best cross-encoder
+logit with a threshold chosen on the SFT validation split (42 in-scope, 8 out-of-scope questions),
+not on the evaluation set. The initial value 0.15 never fired; **0.95** abstained on all 8
+out-of-scope calibration questions with no false abstentions, and on the 56 evaluation cases caught
+4 of 6 out-of-scope questions while wrongly flagging 3 of 50 answerable ones (balanced accuracy
+0.803). The trade-off is explicit: a higher threshold refuses more unsupported questions but also
+more answerable ones (0.99: 24 % false abstentions).
 
 ## 4. Generation and prompt engineering (§3.2, §3.7)
 

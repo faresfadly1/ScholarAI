@@ -39,13 +39,22 @@ read-only and cannot save tracker items).
 
 | Time | Show | Say (key points) |
 |---|---|---|
-| 0–2 | Discover page | Problem: scholarship calls are 30–70-page PDFs, rules change yearly, students misread GPA/age rules and miss deadlines. ScholarAI turns official calls into verified, cited data and a grounded assistant that never predicts admission. |
+| 0–2 | Discover page (verified catalog + “Next application cycles” watch list) | Problem: scholarship calls are 30–70-page PDFs, rules change yearly, students misread GPA/age rules and miss deadlines. ScholarAI turns official calls into verified, cited data and a grounded assistant that never predicts admission. The watch list shows the next cycles only as the official sites state them (e.g. Stipendium Hungaricum 2027/28: announced, dates not yet published) and never marks a cycle Open without a published opening date and deadline. |
 | 2–5 | AI Lab → Document processing; open a chunk viewer on GKS p. 13 | 6 official documents (223 pages, 210 meaningful; 162 meaningful PDF pages), sha256-pinned. Cleaning, header removal, superseded 2025 version kept for conflict questions. Three chunking strategies side by side. |
 | 5–8 | AI Lab → RAG pipeline inspector, question “What is the minimum GPA for GKS graduate applicants?” | Walk through rewrite → metadata filter → dense vs BM25 vs hybrid RRF → cross-encoder rerank (before/after lists) → CRAG gate → context with S/D/A source ids. |
 | 8–11 | Discover → GKS detail → Check my profile; Funding table (live FX); Host university lookup (ROR + OpenAlex) | Structured PostgreSQL data + deterministic eligibility with page quotes; three external APIs, cached with stale fallback. |
 | 11–14 | Assistant: (1) stipend question, (2) “Am I eligible…” with profile toggle, (3) “Will I get Chevening?” | Cited answer + evidence panel + automatic checks (valid citations, numbers found in sources). Eligibility comes from rules, not the model. Out-of-scope / prediction questions are refused. |
 | 14–18 | AI Lab → Fine-tuning lab (loss curve, base vs fine-tuned chart, live comparison) and Evaluation tab | Dataset construction and leakage controls, QLoRA hyper-parameters, held-out results; then E1–E7 headline numbers including where the fine-tuned model did *not* improve. |
 | 18–20 | Tracker | Product value: track status, checklist and deadlines. Close with limitations and next steps. |
+
+## Where the demo runs
+
+The demo runs **locally** (the stack above). The public site `https://scholarai-indol.vercel.app` is
+the earlier version built from `main` and is deliberately left untouched; it does not contain the
+fine-tuned model. No zero-cost host that can run the full stack with the fine-tuned model was
+verified (see `deployment-investigation.md`), so the local laptop is the primary demo environment.
+Fallback if the laptop fails: the committed result files and charts in `apps/api/eval/results/`
+and a screen recording of the full script, which the student should record during the rehearsal.
 
 ## Questions to rehearse
 
