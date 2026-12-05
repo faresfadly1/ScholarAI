@@ -18,6 +18,45 @@ An evidence-based scholarship application workspace. Upload academic documents, 
 
 The free live architecture deploys the complete Next.js app to Vercel, FastAPI to Render, and durable data and private files to Supabase. See [Zero-Cost Live Deployment](docs/deployment/render.md) for setup and its limitations. A deployment is not considered live until the public checks in that guide pass.
 
+## Generative AI final project (SENG 378) — ScholarAI 2.0
+
+ScholarAI 2.0 adds a local, fully open-weight generative-AI layer on top of the workspace. Academic
+documentation lives in [`docs/academic/`](docs/academic/): requirements matrix, gap analysis,
+technical report, evaluation report, fine-tuning report, live-demo guide, study guide and the final
+submission checklist.
+
+| Capability | Implementation |
+|---|---|
+| Documents | 5 official scholarship PDFs + 1 superseded DOCX (223 pages, 210 meaningful), sha256-pinned in `apps/api/knowledge/sources.yaml` |
+| Structured data | PostgreSQL catalog of scholarships, requirements and funding — every row quotes its source page (`knowledge/catalog.yaml`) |
+| Vector store | pgvector `vector(384)` with HNSW cosine index |
+| External APIs | ROR (universities), OpenAlex (research output), Frankfurter/ECB (currency conversion) — cached, with stale fallback |
+| Embeddings | `BAAI/bge-small-en-v1.5` (default) and `intfloat/e5-small-v2` (comparison) |
+| Chunking | fixed-token, section-aware recursive with contextual headers, semantic breakpoints |
+| Retrieval | dense, BM25, hybrid RRF, query rewriting, multi-query, adaptive metadata filters, CRAG |
+| Reranking | `BAAI/bge-reranker-base` cross-encoder (top-30 → top-5) |
+| Generation | Qwen2.5-1.5B-Instruct (4-bit, MLX) with a QLoRA adapter trained in `ml/`; versioned prompts in `app/genai/prompts.yaml` |
+| UI | Discover, Tracker, grounded Assistant (evidence + checks), AI Research & Evaluation Lab |
+
+### Run the generative-AI stack locally (Apple Silicon)
+
+```bash
+cd apps/api && uv sync --group genai          # adds PyTorch / sentence-transformers (opt-in)
+```
+
+```bash
+cd apps/api && uv run alembic upgrade head && uv run python -m app.genai.ingest --fetch
+```
+
+```bash
+cd ml && uv sync && ./serve.sh                # local model server on 127.0.0.1:8088
+```
+
+Then start the API and web app as described below. Reproduce the experiments with
+`uv run python -m app.genai.evaluation all` (API folder) and the fine-tuning run with `ml/train.sh`.
+The generative-AI stack is local-only by design; see the technical report for the deployment
+discussion.
+
 ## Repository
 
 ```text
