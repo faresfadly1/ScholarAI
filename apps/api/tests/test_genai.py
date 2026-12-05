@@ -1,0 +1,355 @@
+"""Tests for the generative-AI modules. They run without PyTorch/model weights (CI-friendly):
+model-dependent pieces are exercised with deterministic fakes, everything else for real."""
+
+import re
+from datetime import date
+
+import httpx
+import pytest
+
+from app.db.session import SessionLocal
+from app.genai import external
+from app.genai.chunking import STRATEGIES, ChunkConfig, fixed_chunks, section_chunks
+from app.genai.evaluation import retrieval_metrics
+from app.genai.generation import build_sources, verify_answer
+from app.genai.loaders import LoadedPage, clean_text, strip_repeated_lines
+from app.genai.profiles import degree_key, eligibility_profile, to_iso2
+from app.genai.retrieval import Candidate, rrf_fuse
+from app.genai.rewrite import detect_programs, guard, parse_json_object, rule_rewrite, wants_history
+from app.genai.sparse import BM25Index, tokenize
+from app.models.knowledge import CatalogRequirement, CatalogScholarship
+
+
+class WordTokenizer:
+    """Whitespace tokenizer with the subset of the Hugging Face call signature we use."""
+
+    def __call__(self, text, add_special_tokens=False, return_offsets_mapping=False):
+        spans = [(m.start(), m.end()) for m in re.finditer(r"\S+", text)]
+        out = {"input_ids": list(range(len(spans)))}
+        if return_offsets_mapping:
+            out["offset_mapping"] = spans
+        return out
+
+
+def candidate(cid, source="gks-g-2026", page=1, current=True):
+    return Candidate(
+        chunk_id=cid,
+        text=f"text {cid}",
+        context_header="",
+        page_start=page,
+        page_end=page,
+        section="",
+        document_id="d",
+        source_key=source,
+        title="2026 GKS Guidelines",
+        institution="NIIED",
+        source_url="https://example.org",
+        version_label="2026",
+        paginated=True,
+        is_current=current,
+    )
+
+
+# ------------------------------------------------------------------ document processing
+def test_cleaning_removes_repeated_headers_and_dehyphenates():
+    pages = [f"GKS 2026 Guidelines\nPage body {i} about scholar-\nships\n{i}" for i in range(1, 6)]
+    stripped = strip_repeated_lines(pages)
+    assert all("GKS 2026 Guidelines" not in p for p in stripped)
+    assert "scholarships" in clean_text("scholar-\nships")
+
+
+def test_fixed_chunks_respect_window_overlap_and_pages():
+    pages = [
+        LoadedPage(page=1, text=" ".join(f"w{i}" for i in range(300))),
+        LoadedPage(page=2, text=" ".join(f"x{i}" for i in range(100))),
+    ]
+    cfg = ChunkConfig(strategy="fixed", max_tokens=100, overlap_tokens=20, min_tokens=10)
+    chunks = fixed_chunks(pages, WordTokenizer(), cfg)
+    assert all(c.token_count <= 100 for c in chunks)
+    assert chunks[0].text.split()[-20:] == chunks[1].text.split()[:20]  # overlap preserved
+    assert chunks[-1].page_end == 2
+    assert any(c.page_start == 1 and c.page_end == 2 for c in chunks)  # crosses the page boundary
+
+
+def test_section_chunks_keep_headings_and_contextual_header():
+    text = (
+        "2. Eligibility\n"
+        + "Applicants must hold a bachelor's degree. " * 10
+        + "\n\n3. Funding\n"
+        + "The monthly allowance is 1,000,000 KRW. " * 10
+    )
+    chunks = section_chunks(
+        [LoadedPage(page=4, text=text)], WordTokenizer(), STRATEGIES["section"], "GKS Guidelines"
+    )
+    sections = {c.section for c in chunks}
+    assert {"2. Eligibility", "3. Funding"} <= sections
+    assert all(c.context_header.startswith("GKS Guidelines") for c in chunks)
+    assert not any("allowance" in c.text and c.section == "2. Eligibility" for c in chunks)
+
+
+# ------------------------------------------------------------------ sparse retrieval and fusion
+def test_bm25_ranks_exact_term_matches_first():
+    index = BM25Index.build(
+        ["a", "b", "c"],
+        [
+            "The monthly stipend is 43,700 HUF",
+            "Applicants must be under 40",
+            "Language: TOPIK level",
+        ],
+    )
+    assert index.search("monthly stipend amount")[0][0] == "a"
+    assert index.search("TOPIK")[0][0] == "c"
+    assert "43700" in tokenize("43,700 HUF") and "requirement" in tokenize("requirements")
+
+
+def test_rrf_fusion_rewards_agreement_and_does_not_mutate_inputs():
+    dense = [candidate("x"), candidate("y"), candidate("z")]
+    sparse = [candidate("y"), candidate("w")]
+    fused = rrf_fuse({"dense": dense, "sparse": sparse}, k=4)
+    assert fused[0].chunk_id == "y"  # ranked by both lists
+    assert abs(fused[0].scores["rrf"] - (1 / 62 + 1 / 61)) < 1e-4
+    assert "rrf" not in dense[1].scores  # originals untouched
+
+
+# ------------------------------------------------------------------ query rewriting
+def test_rule_rewrite_expands_without_losing_protected_terms():
+    out = rule_rewrite("What is the GPA cutoff for GKS in 2026?")
+    assert "2026" in out["rewritten"] and "GKS" in out["rewritten"]
+    assert guard("Is the limit 40 years?", "age limit").endswith("40")
+    assert detect_programs("stipendium hungaricum PhD stipend") == [
+        "stipendium-hungaricum",
+        "stipendium-hungaricum-dissertation",
+    ]
+    assert wants_history("What changed compared with the 2025 guidelines?")
+    assert parse_json_object('noise {"a": 1} trailing') == {"a": 1}
+    assert parse_json_object("no json here") is None
+
+
+# ------------------------------------------------------------------ grounded generation checks
+def test_verify_answer_flags_invalid_citations_and_unsupported_numbers():
+    sources = [{"id": "S1", "text": "The monthly allowance is 1,000,000 KRW."}]
+    good = verify_answer(
+        {"answer": "The allowance is 1,000,000 KRW per month.", "citations": ["S1"]}, "", sources
+    )
+    assert good["grounded"] and not good["unsupported_numbers"]
+    bad = verify_answer(
+        {"answer": "The allowance is 1,500,000 KRW.", "citations": ["S1", "S9"]}, "", sources
+    )
+    assert bad["invalid_citations"] == ["S9"]
+    assert "1500000" in bad["unsupported_numbers"]
+    assert not bad["grounded"]
+
+
+def test_sources_mark_superseded_documents():
+    sources = build_sources([candidate("a"), candidate("b", source="gks-g-2025", current=False)])
+    assert [s["id"] for s in sources] == ["S1", "S2"]
+    assert "superseded" in sources[1]["label"] and sources[1]["source_key"] == "gks-g-2025"
+
+
+# ------------------------------------------------------------------ evaluation metrics
+def test_retrieval_metrics_page_level():
+    items = [
+        {"source_key": "gks-g-2026", "page_start": 9, "page_end": 9},
+        {"source_key": "gks-g-2026", "page_start": 13, "page_end": 14},
+        {"source_key": "sh-ba-ma-2026-27", "page_start": 6, "page_end": 6},
+    ]
+    m = retrieval_metrics(items, [{"source": "gks-g-2026", "pages": [13, 27]}], k=3)
+    assert m["hit"] == 1.0 and m["mrr"] == 0.5
+    assert m["recall"] == 0.5 and abs(m["precision"] - 1 / 3) < 1e-9
+    assert 0 < m["ndcg"] < 1
+
+
+# ------------------------------------------------------------------ profile mapping & eligibility
+def test_profile_mapping_only_uses_rule_fields():
+    mapped = eligibility_profile(
+        {
+            "full_name": "Private Name",
+            "nationality": "Türkiye",
+            "degree": "Bachelor of Science",
+            "gpa": 3.4,
+            "gpa_scale": 4,
+            "date_of_birth": "2001-02-03",
+            "english_test": "TOEFL",
+            "english_score": 95,
+        }
+    )
+    assert "full_name" not in mapped
+    assert mapped["nationality"] == "TR" and mapped["highest_degree"] == "bachelor"
+    assert mapped["languages"] == {"toefl": 95}
+    assert to_iso2("eg") == "EG" and to_iso2("Atlantis") is None
+    assert degree_key("PhD") == "doctoral" and degree_key("MSc") == "master"
+
+
+def seed_scholarship(db, slug="test-gks"):
+    s = CatalogScholarship(
+        slug=slug,
+        name="Test GKS",
+        provider="NIIED",
+        host_country="KR",
+        degree_levels=["master", "doctoral"],
+        cycle="2026",
+        application_deadline=date(2020, 3, 1),
+        official_url="https://example.org",
+        source_key="gks-g-2026",
+        summary="Test",
+        eligible_nationalities=["TR"],
+        last_verified_at=date(2026, 12, 5),
+    )
+    db.add(s)
+    db.flush()
+    rules = [
+        dict(kind="age", label="Under 40", operator=">", value_text="1986-09-01", source_page=13),
+        dict(
+            kind="gpa",
+            label="CGPA ≥ 2.64/4.0",
+            operator=">=",
+            value_num=2.64,
+            scale=4,
+            source_page=13,
+        ),
+        dict(kind="gpa", label="Top 20%", operator=">=", value_num=80, scale=100, source_page=13),
+        dict(
+            kind="degree",
+            label="Bachelor's for master's",
+            degree_level="master",
+            value_text="bachelor",
+            source_page=13,
+        ),
+        dict(kind="nationality", label="Partner countries", source_page=7),
+    ]
+    for r in rules:
+        db.add(CatalogRequirement(scholarship_id=s.id, source_quote="quoted text", **r))
+    db.commit()
+    return s
+
+
+def test_eligibility_is_deterministic_and_never_assumes_missing_data():
+    from app.genai.catalog import check_eligibility
+
+    with SessionLocal() as db:
+        s = seed_scholarship(db)
+        empty = check_eligibility(db, s, {}, "master")
+        assert empty["overall"] == "needs_information"
+        assert {"date of birth", "cumulative GPA and its scale"} <= set(
+            empty["missing_information"]
+        )
+        ok = check_eligibility(
+            db,
+            s,
+            {
+                "birth_date": "2000-01-01",
+                "gpa": 3.1,
+                "gpa_scale": 4,
+                "highest_degree": "bachelor",
+                "nationality": "TR",
+            },
+            "master",
+        )
+        assert ok["overall"] == "meets_checked_requirements"
+        low = check_eligibility(
+            db,
+            s,
+            {
+                "birth_date": "1980-01-01",
+                "gpa": 2.0,
+                "gpa_scale": 4,
+                "highest_degree": "bachelor",
+                "nationality": "TR",
+            },
+            "master",
+        )
+        assert low["overall"] == "not_eligible" and low["summary"]["not_met"] == 2
+        unlisted = check_eligibility(db, s, {"nationality": "BR"}, "master")
+        nat = next(r for r in unlisted["results"] if r["kind"] == "nationality")
+        assert nat["status"] == "unknown"  # partial list: absence is never "not met"
+        assert "guarantee" in ok["disclaimer"]
+
+
+# ------------------------------------------------------------------ external APIs (mocked HTTP)
+def test_external_api_cache_and_stale_fallback(monkeypatch):
+    calls = {"n": 0}
+
+    def fake_get(url, params=None, **kwargs):
+        calls["n"] += 1
+        request = httpx.Request("GET", url)
+        if calls["n"] == 1:
+            return httpx.Response(
+                200,
+                json={"base": "KRW", "date": "2026-12-04", "rates": {"TRY": 0.0386}},
+                request=request,
+            )
+        return httpx.Response(503, request=request)
+
+    monkeypatch.setattr(external.httpx, "get", fake_get)
+    monkeypatch.setattr(external.time, "sleep", lambda s: None)
+    with SessionLocal() as db:
+        first = external.convert(db, 1_000_000, "KRW", ["TRY"])
+        assert first["cache"] == "miss" and first["converted"]["TRY"] == 38600.0
+        assert external.fx_rates(db, "KRW", ["TRY"])["cache"] == "hit"
+        from app.models.knowledge import ExternalApiCache
+
+        row = db.query(ExternalApiCache).one()
+        row.expires_at = row.fetched_at  # force expiry
+        db.commit()
+        stale = external.fx_rates(db, "KRW", ["TRY"])
+        assert stale["stale"] is True and stale["data"]["rates"]["TRY"] == 0.0386
+        with pytest.raises(external.ExternalApiError):
+            external.fx_rates(db, "KRW", ["XYZ"])
+
+
+# ------------------------------------------------------------------ API routes
+def test_catalog_tracker_routes_and_user_isolation(signed_in, client):
+    with SessionLocal() as db:
+        seed_scholarship(db)
+    items = signed_in.get("/api/catalog/scholarships?nationality=BR").json()["items"]
+    assert items[0]["nationality_check"] == "check_official_list" and items[0]["status"] == "Closed"
+    detail = signed_in.get("/api/catalog/scholarships/test-gks").json()
+    assert detail["requirements"][0]["quote"] == "quoted text"
+    r = signed_in.put(
+        "/api/tracker/test-gks", json={"status": "Preparing", "checklist": {"CV": True}}
+    )
+    assert r.status_code == 200
+    assert [i["slug"] for i in signed_in.get("/api/tracker").json()["items"]] == ["test-gks"]
+    assert signed_in.put("/api/tracker/test-gks", json={"status": "Hacked"}).status_code == 422
+    elig = signed_in.post(
+        "/api/catalog/scholarships/test-gks/eligibility",
+        json={"use_profile": False, "level": "master", "overrides": {"gpa": 3.0, "gpa_scale": 4}},
+    )
+    assert elig.status_code == 200 and elig.json()["overall"] == "needs_information"
+
+    client.cookies.clear()
+    other = client.post(
+        "/api/auth/register",
+        json={"name": "Other", "email": "other@example.com", "password": "StrongPassword!2027"},
+    )
+    client.headers["x-csrf-token"] = other.json()["csrf_token"]
+    assert client.get("/api/tracker").json()["items"] == []
+
+
+def test_lab_requires_admin_and_assistant_persists_owned_traces(signed_in, monkeypatch):
+    assert signed_in.get("/api/lab/health").status_code == 403
+
+    def fake_run(db, question, cfg, profile):
+        return {
+            "question": question,
+            "config": {"prompt": cfg.prompt},
+            "timings_ms": {},
+            "selected_context": [
+                {"id": "S1", "type": "document", "label": "GKS, p. 13", "text": "age under 40"}
+            ],
+            "generation": {
+                "answer": "Applicants must be under 40 [S1].",
+                "parsed": None,
+                "checks": {"citations": ["S1"]},
+            },
+            "latency_ms": 12,
+        }
+
+    import app.api.genai as routes
+
+    monkeypatch.setattr(routes, "run", fake_run)
+    r = signed_in.post("/api/assistant/ask", json={"question": "What is the GKS age limit?"})
+    assert r.status_code == 200 and r.json()["evidence"][0]["id"] == "S1"
+    assert signed_in.get("/api/assistant/history").json()["items"][0]["question"].startswith("What")
+    too_long = signed_in.post("/api/assistant/ask", json={"question": "x" * 700})
+    assert too_long.status_code == 422

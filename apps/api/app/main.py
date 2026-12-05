@@ -8,7 +8,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 
-from app.api import analyses, auth, documents, profile, scholarships
+from app.api import analyses, auth, documents, genai, profile, scholarships
 from app.core.config import settings
 from app.db.session import engine
 
@@ -66,7 +66,14 @@ async def lifespan(app):
 
 
 app = FastAPI(title="ScholarAI API", version="0.1.0", lifespan=lifespan)
-for router in [auth.router, profile.router, documents.router, scholarships.router, analyses.router]:
+for router in [
+    auth.router,
+    profile.router,
+    documents.router,
+    scholarships.router,
+    analyses.router,
+    genai.router,
+]:
     app.include_router(router)
 
 
