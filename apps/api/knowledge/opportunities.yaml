@@ -1,0 +1,94 @@
+# Production opportunity watch — upcoming / current application cycles.
+#
+# Versioned SEPARATELY from the frozen academic corpus (sources.yaml), the verified catalog
+# (catalog.yaml) and the evaluation datasets: nothing here is ingested into the vector store or the
+# catalog tables, so every reported experiment stays reproducible.
+#
+# Rules (enforced by app/genai/opportunities.py and tests/test_genai.py):
+#   * every entry cites an official page (evidence_url on the programme's own domain) and quotes it;
+#   * dates are recorded only when that official page states them for this cycle;
+#   * "Open" is never declared by hand — it is computed only from a verified opening date and
+#     deadline; without both, the status is the declared Upcoming / Closed / Unknown;
+#   * fields that the official source has not yet published for this cycle are null, not guessed.
+version: "2026-12-05.1"
+verified_by: "manual check of the official pages listed below"
+opportunities:
+  - id: stipendium-hungaricum-2027-28
+    programme: "Stipendium Hungaricum"
+    cycle: "2027/2028"
+    provider: "Government of Hungary — Tempus Public Foundation"
+    host_country: HU
+    degree_levels: [bachelor, master, one-tier-master, doctoral, non-degree]
+    official_url: "https://stipendiumhungaricum.hu/apply/"
+    evidence_url: "https://stipendiumhungaricum.hu/news/stipendium-hungaricum-scholarship-applications-opening-soon/"
+    evidence_title: "Stipendium Hungaricum Scholarship Applications Opening Soon"
+    evidence_published: 2026-11-26
+    evidence_quote: "Applications for the 2027/2028 Stipendium Hungaricum Scholarship Programme will open soon."
+    declared_status: Upcoming
+    opens: null
+    deadline: null
+    funding: null
+    eligibility: null
+    not_yet_published: "Opening date, deadline, funding and eligibility for 2027/2028 are not yet published; the official Apply page still lists the 2026/2027 call documents (checked 2026-12-05)."
+    previous_cycle_slugs: [stipendium-hungaricum-2026-27, stipendium-hungaricum-phd-2026-27]
+    last_verified: 2026-12-05
+
+  - id: gks-graduate-2027
+    programme: "Global Korea Scholarship — Graduate Degrees (GKS-G)"
+    cycle: "2027"
+    provider: "NIIED — Ministry of Education, Republic of Korea"
+    host_country: KR
+    degree_levels: [master, doctoral, research]
+    official_url: "https://www.studyinkorea.go.kr/en/plan/scholarship.do?tab=gks-tab4"
+    evidence_url: "https://www.studyinkorea.go.kr/en/plan/scholarship.do?tab=gks-tab1"
+    evidence_title: "Study in Korea — GKS Scholarships (Apply button)"
+    evidence_published: null
+    evidence_quote: "It is not the application period."
+    declared_status: Unknown
+    opens: null
+    deadline: null
+    funding: null
+    eligibility: null
+    not_yet_published: "No 2027 GKS-G application guidelines appear on the official GKS Notice board (newest notices checked 2026-12-05). The 2026 cycle closed on 25 Feb 2026 and is kept in the verified catalog."
+    previous_cycle_slugs: [gks-graduate-2026]
+    last_verified: 2026-12-05
+
+  - id: gks-undergraduate-2027
+    programme: "Global Korea Scholarship — Undergraduate Degrees (GKS-U)"
+    cycle: "2027"
+    provider: "NIIED — Ministry of Education, Republic of Korea"
+    host_country: KR
+    degree_levels: [bachelor]
+    official_url: "https://www.studyinkorea.go.kr/en/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4522"
+    evidence_url: "https://www.studyinkorea.go.kr/en/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4546"
+    evidence_title: "[Embassy Track-2nd Round Result] 2027 GKS Undergraduate Degree Program"
+    evidence_published: 2026-12-02
+    evidence_quote: "We are pleased to announce the results of the 2nd round selection for the embassy track."
+    declared_status: Closed
+    opens: null
+    deadline: null
+    funding: null
+    eligibility: null
+    not_yet_published: "Application guidelines were published on 2026-09-09; the application stage is over and selection is under way. Exact deadlines are in the official guidelines PDF, which was not ingested, so no date is shown here."
+    previous_cycle_slugs: []
+    last_verified: 2026-12-05
+
+  - id: turkiye-scholarships-2027
+    programme: "Türkiye Scholarships (Türkiye Bursları)"
+    cycle: "2027"
+    provider: "Presidency for Turks Abroad and Related Communities (YTB), Republic of Türkiye"
+    host_country: TR
+    degree_levels: [bachelor, master, doctoral, research]
+    official_url: "https://www.turkiyeburslari.gov.tr/"
+    evidence_url: "https://www.turkiyeburslari.gov.tr/calendar"
+    evidence_title: "Türkiye Scholarships — Application Calendar"
+    evidence_published: null
+    evidence_quote: "General Application Period Application Period January 10 – February 20"
+    declared_status: Unknown
+    opens: null
+    deadline: null
+    funding: null
+    eligibility: null
+    not_yet_published: "The official calendar gives a recurring general application period (January 10 – February 20) without a year; no 2027 call announcement was found, so no cycle dates are asserted. Intended for non-Turkish citizens."
+    previous_cycle_slugs: []
+    last_verified: 2026-12-05

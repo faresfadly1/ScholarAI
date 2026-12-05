@@ -20,6 +20,7 @@ from app.core.limits import limit
 from app.db.session import get_db
 from app.genai import catalog as catalog_service
 from app.genai import external
+from app.genai import opportunities as opportunity_watch
 from app.genai.pipeline import PipelineConfig, run
 from app.genai.profiles import eligibility_profile, target_level
 from app.models.entities import Profile
@@ -85,6 +86,12 @@ def catalog_search(
 @router.get("/catalog/stats")
 def catalog_stats(user=Depends(current_user), db: Session = Depends(get_db)):
     return catalog_service.catalog_stats(db)
+
+
+@router.get("/opportunities")
+def opportunities(user=Depends(current_user)):
+    """Upcoming / current cycles from official sources; versioned apart from the frozen catalog."""
+    return opportunity_watch.list_opportunities()
 
 
 @router.get("/catalog/compare")

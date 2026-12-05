@@ -226,7 +226,81 @@ export function DiscoverPage() {
       ) : (
         <Empty title="No scholarships match" description="Try removing a filter." />
       )}
+      <OpportunityWatch />
     </>
+  );
+}
+
+type Opportunity = {
+  id: string;
+  programme: string;
+  cycle: string;
+  provider: string;
+  host_country: string;
+  official_url: string;
+  evidence_url: string;
+  evidence_title?: string | null;
+  evidence_published?: string | null;
+  evidence_quote: string;
+  opens: string | null;
+  deadline: string | null;
+  not_yet_published?: string | null;
+  last_verified: string;
+  status: string;
+  label: string;
+  stale: boolean;
+};
+
+function OpportunityWatch() {
+  const watch = useQuery({
+    queryKey: ["opportunities"],
+    queryFn: () => api<{ version: string; items: Opportunity[] }>("/opportunities"),
+  });
+  if (watch.isLoading) return <Loading text="Loading upcoming cycles…" />;
+  if (watch.error) return <ErrorState error={watch.error} retry={() => watch.refetch()} />;
+  if (!watch.data?.items.length) return null;
+  return (
+    <section className="panel padded opportunity-watch" aria-labelledby="watch-title">
+      <div className="split">
+        <h2 id="watch-title">Next application cycles — official announcements</h2>
+        <span className="muted">Watch list v{watch.data.version}</span>
+      </div>
+      <p className="muted">
+        Separate from the verified catalog above. A cycle is shown as Open only when the official
+        site publishes both its opening date and deadline; otherwise we say what is not yet known.
+      </p>
+      <ul className="opportunity-list">
+        {watch.data.items.map((o) => (
+          <li key={o.id}>
+            <div className="split">
+              <strong>
+                {o.programme} · {o.cycle}
+              </strong>
+              <StatusPill status={o.status} label={o.label} />
+            </div>
+            <p>{o.label}</p>
+            <p>
+              <span>
+                <CalendarDays size={14} /> Opens: {o.opens ? formatDate(o.opens) : "not published"}{" "}
+                · Deadline: {o.deadline ? formatDate(o.deadline) : "not published"}
+              </span>
+            </p>
+            {o.not_yet_published && <p className="muted">{o.not_yet_published}</p>}
+            <blockquote>
+              “{o.evidence_quote}” —{" "}
+              <a href={o.evidence_url} target="_blank" rel="noreferrer">
+                {o.evidence_title || "official source"} <ExternalLink size={12} />
+              </a>
+              {o.evidence_published ? `, published ${formatDate(o.evidence_published)}` : ""}
+            </blockquote>
+            <p className="muted">
+              Last verified {formatDate(o.last_verified)}
+              {o.stale ? " — over 30 days ago; re-check the official site." : ""}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

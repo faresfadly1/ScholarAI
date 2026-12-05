@@ -378,3 +378,29 @@ def test_cycle_status_open_closed_upcoming_unknown():
     assert cycle_status(s(None, today), today)["status"] == "Open"
     assert cycle_status(s(None, date(2026, 12, 4)), today)["status"] == "Closed"
     assert cycle_status(s(None, None), today)["status"] == "Unknown"
+
+
+def test_opportunity_watch_never_declares_open_without_dates():
+    from app.genai import opportunities as ow
+
+    data = ow.list_opportunities(today=date(2026, 12, 5))
+    assert data["version"] and data["count"] >= 1
+    for row in data["items"]:
+        assert row["evidence_url"].startswith("https://")
+        assert row["evidence_quote"]
+        if row["status"] == "Open":
+            assert row["opens"] and row["deadline"]
+    base = {"id": "x", "programme": "p", "cycle": "2027", "provider": "p", "host_country": "HU",
+            "official_url": "https://example.org/a", "evidence_url": "https://example.org/b",
+            "evidence_quote": "q", "last_verified": date(2026, 12, 5)}
+    with pytest.raises(ValueError):
+        ow.validate({"opportunities": [{**base, "declared_status": "Open"}]})
+    with pytest.raises(ValueError):
+        ow.validate({"opportunities": [{**base, "declared_status": "Upcoming",
+                                        "evidence_url": "https://blog.example.com/x"}]})
+    o = {**base, "declared_status": "Upcoming", "opens": date(2027, 1, 10),
+         "deadline": date(2027, 2, 20)}
+    assert ow.status(o, date(2026, 12, 5))["status"] == "Upcoming"
+    assert ow.status(o, date(2027, 1, 15))["status"] == "Open"
+    assert ow.status(o, date(2027, 3, 1))["status"] == "Closed"
+    assert ow.status({**base, "declared_status": "Unknown"}, date(2027, 3, 1))["stale"] is True
