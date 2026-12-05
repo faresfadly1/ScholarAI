@@ -501,3 +501,14 @@ def test_opportunity_watch_never_declares_open_without_dates():
     assert ow.status(o, date(2027, 1, 15))["status"] == "Open"
     assert ow.status(o, date(2027, 3, 1))["status"] == "Closed"
     assert ow.status({**base, "declared_status": "Unknown"}, date(2027, 3, 1))["stale"] is True
+
+
+def test_task_family_routing_signals():
+    from app.genai.routing import route, task_family
+
+    assert task_family("What are my chances of getting GKS?") == "chances"
+    assert task_family("Am I eligible for Stipendium Hungaricum?") == "eligibility"
+    assert task_family("What is the Chevening stipend?") == "out_of_scope_risk"
+    assert task_family("Did the GKS allowance change since 2025?") == "conflict"
+    assert task_family("What is the GKS age limit?") == "fact"
+    assert route("What is the GKS age limit?")[0] in {"base", "finetuned"}

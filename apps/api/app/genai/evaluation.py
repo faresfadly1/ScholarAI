@@ -996,6 +996,7 @@ def main():
             "finetune_semantic",
             "finetune_train_probe",
             "finetune_independent",
+            "routing_validation",
             "final",
             "retrieval",
             "all",
@@ -1040,6 +1041,12 @@ def main():
                 name="e7c_overfitting_train_probe",
                 split="train",
                 variants=("finetuned",),
+            ),
+        ),
+        (
+            "routing_validation",
+            lambda: experiment_finetune(
+                limit=args.limit, name="e8a_routing_validation_sft_valid", split="valid"
             ),
         ),
         ("final", experiment_final_retrieval),

@@ -15,11 +15,12 @@ from app.genai.llm import adapter_path, generate
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--variant", choices=["finetuned", "base"], default="finetuned")
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Output already exists. Choose a new file to preserve prior evidence.")
     adapter = adapter_path()
-    if not adapter:
+    if not adapter and args.variant == "finetuned":
         parser.error("Set LLM_FINETUNED_ADAPTER to the candidate adapter directory.")
     pack_path = Path(__file__).resolve().parents[3] / "ml/data_isolated_validation/cases.yaml"
     pack = yaml.safe_load(pack_path.read_text())
@@ -30,7 +31,7 @@ def main():
     rows = []
     for case in pack["cases"]:
         messages, prompt = build_messages("advanced", case["question"], sources, None)
-        gen = generate(messages, variant="finetuned", max_tokens=500)
+        gen = generate(messages, variant=args.variant, max_tokens=500)
         output = parse_structured_answer(gen.text)
         checks = verify_answer(output, gen.text, sources, case["question"])
         answer = norm((output or {}).get("answer", ""))
@@ -59,7 +60,10 @@ def main():
             {
                 "validation_version": pack["version"],
                 "validation_sha256": _sha256(pack_path),
-                "adapter_sha256": _sha256(Path(adapter) / "adapters.safetensors"),
+                "variant": args.variant,
+                "adapter_sha256": _sha256(Path(adapter) / "adapters.safetensors")
+                if args.variant == "finetuned"
+                else None,
                 "prompt": prompt,
                 "model": gen.model,
                 "temperature": 0,

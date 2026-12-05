@@ -213,8 +213,11 @@ def structured_records(db, question: str, profile: dict | None, cfg: PipelineCon
                         continue
                     meta = conv
                     vals = ", ".join(f"{v:,.0f} {k}" for k, v in conv["converted"].items())
+                    # Name the scholarship on every amount: two calls of one programme (e.g. SH
+                    # master's and PhD) otherwise yield indistinguishable "Monthly stipend" lines.
                     parts.append(
-                        f"{f['item']}: {f['amount']:,.0f} {f['currency']} per {f['period']} ≈ {vals}"
+                        f"{info['name']} ({info['cycle']}) — {f['item']}: "
+                        f"{f['amount']:,.0f} {f['currency']} per {f['period']} ≈ {vals}"
                     )
                 if parts and meta:
                     stale = " (STALE cached rate)" if meta["stale"] else ""
