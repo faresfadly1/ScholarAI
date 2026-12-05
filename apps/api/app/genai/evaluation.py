@@ -1,9 +1,10 @@
 """Reproducible evaluation of ScholarAI's retrieval and generation (final-project experiments).
 
-    uv run python -m app.genai.evaluation retrieval   # E1 chunking/embeddings, E2 reranking, E3 RAG techniques
+    uv run python -m app.genai.evaluation e1 indexing e2 e3   # retrieval: chunking, reranking, RAG
     uv run python -m app.genai.evaluation prompts     # E4 basic vs advanced prompt (needs model server)
     uv run python -m app.genai.evaluation rag         # E5 basic RAG vs advanced RAG, E6 end-to-end
     uv run python -m app.genai.evaluation finetune    # E7 base vs fine-tuned on held-out SFT test split
+    uv run python -m app.genai.evaluation all
 
 Results are written to ``eval/results/<experiment>.json`` and ``.csv`` and recorded in the
 ``eval_runs`` table. Metrics are objective (string/ID matching against manually verified ground
@@ -27,6 +28,10 @@ import yaml
 
 from app.core.config import settings
 from app.db.session import SessionLocal
+from app.genai import chunking as _chunking  # noqa: F401  (import eagerly: long runs)
+from app.genai import embeddings as _embeddings  # noqa: F401
+from app.genai import llm as _llm  # noqa: F401
+from app.genai import rerank as _rerank  # noqa: F401
 from app.genai.pipeline import PipelineConfig, retrieve, run
 from app.models.knowledge import EvalRun
 
@@ -203,28 +208,34 @@ def time_indexing(db, strategy, model):
     return round(time.perf_counter() - t, 1)
 
 
-def experiment_retrieval(k: int = 5):
+BGE, E5 = "BAAI/bge-small-en-v1.5", "intfloat/e5-small-v2"
+PLAIN = dict(
+    rewrite="none",
+    multi_query=False,
+    adaptive_filters=False,
+    crag=False,
+    model_variant="none",
+    structured_data=False,
+    external_data=False,
+)
+
+
+def _answerable():
     _, cases = load_cases()
-    answerable = [c for c in cases if c["relevant"]]
-    bge, e5 = "BAAI/bge-small-en-v1.5", "intfloat/e5-small-v2"
-    plain = dict(
-        rewrite="none",
-        multi_query=False,
-        adaptive_filters=False,
-        crag=False,
-        model_variant="none",
-        structured_data=False,
-        external_data=False,
-    )
+    return [c for c in cases if c["relevant"]]
+
+
+def experiment_e1(k: int = 5):
+    """E1: chunking strategies (and embedding models), dense-only and hybrid+rerank."""
+    answerable = _answerable()
+    e1, e1_rows = {}, []
     with SessionLocal() as db:
-        # E1: chunking strategies (and embedding models) under identical dense retrieval
-        e1, e1_rows = {}, []
         for strategy, model in [
-            ("fixed", bge),
-            ("section", bge),
-            ("semantic", bge),
-            ("fixed", e5),
-            ("section", e5),
+            ("fixed", BGE),
+            ("section", BGE),
+            ("semantic", BGE),
+            ("fixed", E5),
+            ("section", E5),
         ]:
             label = f"{strategy}|{model.split('/')[-1]}"
             for mode in ["dense", "hybrid_rerank"]:
@@ -234,88 +245,167 @@ def experiment_retrieval(k: int = 5):
                     retrieval="dense" if mode == "dense" else "hybrid",
                     rerank=mode != "dense",
                     context_k=k,
-                    **plain,
+                    **PLAIN,
                 )
                 summary, rows = eval_retrieval_config(db, answerable, cfg, k, f"{label}|{mode}")
                 summary.update(index_stats(db, strategy, model))
                 e1[f"{label}|{mode}"] = summary
                 e1_rows += rows
-        for strategy, model in [("fixed", bge), ("section", bge), ("semantic", bge)]:
-            e1[f"{strategy}|{model.split('/')[-1]}|dense"]["indexing_seconds"] = time_indexing(
-                db, strategy, model
-            )
-        _write(
-            "e1_chunking_embeddings",
-            e1,
-            e1_rows,
-            {"k": k, "metric_unit": "page-level relevance"},
-            len(answerable),
-        )
+    config = {"k": k, "metric_unit": "page-level relevance", "candidate_k": 30}
+    _write("e1_chunking_embeddings", e1, e1_rows, config, len(answerable))
 
-        # E2: before vs after cross-encoder reranking (same candidate pool of 30)
-        e2, e2_rows = {}, []
+
+def experiment_indexing():
+    """Indexing cost per chunking strategy (merged into the E1 result file)."""
+    path = RESULTS / "e1_chunking_embeddings.json"
+    data = json.loads(path.read_text())
+    with SessionLocal() as db:
+        for strategy in ["fixed", "section", "semantic"]:
+            key = f"{strategy}|bge-small-en-v1.5|dense"
+            data["summary"][key]["indexing_seconds"] = time_indexing(db, strategy, BGE)
+            print(key, data["summary"][key]["indexing_seconds"], "s")
+    path.write_text(json.dumps(data, indent=1, ensure_ascii=False, default=str))
+
+
+def experiment_e2(k: int = 5):
+    """E2: before vs after cross-encoder reranking (same candidate pool of 30)."""
+    answerable = _answerable()
+    e2, e2_rows = {}, []
+    with SessionLocal() as db:
         for retrieval in ["dense", "hybrid"]:
             for rerank in [False, True]:
                 cfg = PipelineConfig(
-                    retrieval=retrieval, rerank=rerank, candidate_k=30, context_k=k, **plain
+                    retrieval=retrieval, rerank=rerank, candidate_k=30, context_k=k, **PLAIN
                 )
                 label = f"{retrieval}|{'reranked' if rerank else 'no_rerank'}"
                 summary, rows = eval_retrieval_config(db, answerable, cfg, k, label)
                 e2[label] = summary
                 e2_rows += rows
-        _write(
-            "e2_reranking",
-            e2,
-            e2_rows,
-            {
-                "k": k,
-                "candidate_k": 30,
-                "reranker": settings.kb_reranker_model,
-                "strategy": settings.kb_default_strategy,
-            },
-            len(answerable),
-        )
+    config = {
+        "k": k,
+        "candidate_k": 30,
+        "reranker": settings.kb_reranker_model,
+        "strategy": settings.kb_default_strategy,
+    }
+    _write("e2_reranking", e2, e2_rows, config, len(answerable))
 
-        # E3: advanced RAG techniques — individually and combined, against the dense baseline
-        variants = {
-            "baseline_dense": dict(retrieval="dense", rerank=False),
-            "bm25_only": dict(retrieval="sparse", rerank=False),
-            "+hybrid_bm25_rrf": dict(retrieval="hybrid", rerank=False),
-            "+query_rewrite_rules": dict(retrieval="dense", rerank=False, rewrite="rules"),
-            "+query_rewrite_llm": dict(retrieval="dense", rerank=False, rewrite="llm"),
-            "+multi_query_llm_hybrid": dict(
-                retrieval="hybrid", rerank=False, rewrite="llm", multi_query=True
-            ),
-            "+adaptive_metadata_filters": dict(
-                retrieval="dense", rerank=False, adaptive_filters=True
-            ),
-            "+rerank": dict(retrieval="dense", rerank=True),
-            "full_advanced": dict(
-                retrieval="hybrid", rerank=True, rewrite="rules", adaptive_filters=True
-            ),
-            "full_advanced_llm_rewrite": dict(
-                retrieval="hybrid",
-                rerank=True,
-                rewrite="llm",
-                multi_query=True,
-                adaptive_filters=True,
-            ),
-        }
-        from app.genai.llm import model_status
 
-        llm_online = model_status()["server_online"]
-        e3, e3_rows = {}, []
-        for label, overrides in variants.items():
+E3_VARIANTS = {
+    "baseline_dense": dict(retrieval="dense", rerank=False),
+    "bm25_only": dict(retrieval="sparse", rerank=False),
+    "+hybrid_bm25_rrf": dict(retrieval="hybrid", rerank=False),
+    "+query_rewrite_rules": dict(retrieval="dense", rerank=False, rewrite="rules"),
+    "+query_rewrite_llm": dict(retrieval="dense", rerank=False, rewrite="llm"),
+    "+multi_query_llm_hybrid": dict(
+        retrieval="hybrid", rerank=False, rewrite="llm", multi_query=True
+    ),
+    "+adaptive_metadata_filters": dict(retrieval="dense", rerank=False, adaptive_filters=True),
+    "+rerank": dict(retrieval="dense", rerank=True),
+    "full_advanced": dict(retrieval="hybrid", rerank=True, rewrite="rules", adaptive_filters=True),
+    "full_advanced_llm_rewrite": dict(
+        retrieval="hybrid", rerank=True, rewrite="llm", multi_query=True, adaptive_filters=True
+    ),
+}
+
+
+def experiment_e3(k: int = 5):
+    """E3: advanced RAG techniques — individually and combined, against the dense baseline."""
+    from app.genai.llm import model_status
+
+    answerable = _answerable()
+    llm_online = model_status()["server_online"]
+    e3, e3_rows = {}, []
+    with SessionLocal() as db:
+        for label, overrides in E3_VARIANTS.items():
             if overrides.get("rewrite") == "llm" and not llm_online:
                 # never silently substitute the rule fallback for an LLM result
                 e3[label] = {"skipped": "local model server offline"}
                 continue
-            params = {**plain, **overrides}
-            cfg = PipelineConfig(context_k=k, candidate_k=30, **params)
+            cfg = PipelineConfig(context_k=k, candidate_k=30, **{**PLAIN, **overrides})
             summary, rows = eval_retrieval_config(db, answerable, cfg, k, label)
             e3[label] = summary
             e3_rows += rows
-        _write("e3_advanced_rag_retrieval", e3, e3_rows, {"k": k}, len(answerable))
+    _write("e3_advanced_rag_retrieval", e3, e3_rows, {"k": k, "candidate_k": 30}, len(answerable))
+
+
+def _top_relevance(db, cfg, question):
+    selected, _, _ = retrieve(db, question, cfg, {"timings_ms": {}})
+    return round(max((c.scores.get("rerank", 0.0) for c in selected), default=0.0), 4)
+
+
+def _sweep(rows, thresholds):
+    pos = [r for r in rows if r["answerable"]]
+    neg = [r for r in rows if not r["answerable"]]
+    out = {}
+    for t in thresholds:
+        tpr = sum(r["top_relevance"] < t for r in neg) / len(neg) if neg else 0.0
+        fpr = sum(r["top_relevance"] < t for r in pos) / len(pos) if pos else 0.0
+        out[str(t)] = {
+            "abstain_on_out_of_scope": round(tpr, 4),
+            "false_abstain_on_answerable": round(fpr, 4),
+            "balanced_accuracy": round((tpr + (1 - fpr)) / 2, 4),
+        }
+    return out
+
+
+def experiment_crag(k: int = 5, data_dir: str = "../../ml/data"):
+    """Calibrate the CRAG sufficiency threshold on the top cross-encoder relevance.
+
+    Calibration set: questions of the SFT *validation* split (disjoint from the evaluation set);
+    out-of-scope = the ``abstain`` family. The chosen threshold is then reported on the 56-case
+    evaluation set as a held-out check (out-of-scope = cases with no relevant pages)."""
+    thresholds = [0.005, 0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5]
+    root = (API_ROOT / data_dir).resolve()
+    valid = [json.loads(line) for line in (root / "valid.jsonl").read_text().splitlines()]
+    metas = [json.loads(line) for line in (root / "valid.meta.jsonl").read_text().splitlines()]
+    _, cases = load_cases()
+    cfg = PipelineConfig(context_k=k, candidate_k=30, **{**PLAIN, **E3_VARIANTS["full_advanced"]})
+    calib, held_out = [], []
+    with SessionLocal() as db:
+        _warm(db, cfg)
+        for ex, meta in zip(valid, metas, strict=True):
+            question = ex["messages"][-2]["content"].rsplit("QUESTION:", 1)[-1].strip()
+            calib.append(
+                {
+                    "set": "calibration",
+                    "family": meta["family"],
+                    "answerable": meta["family"] != "abstain",
+                    "top_relevance": _top_relevance(db, cfg, question),
+                }
+            )
+        for case in cases:
+            held_out.append(
+                {
+                    "set": "evaluation",
+                    "id": case["id"],
+                    "type": case["type"],
+                    "answerable": bool(case["relevant"]),
+                    "top_relevance": _top_relevance(db, cfg, case["question"]),
+                }
+            )
+    calib_sweep = _sweep(calib, thresholds)
+    best = max(thresholds, key=lambda t: (calib_sweep[str(t)]["balanced_accuracy"], -t))
+    summary = {
+        "calibration_sweep": calib_sweep,
+        "selected_threshold": best,
+        "evaluation_check": _sweep(held_out, thresholds),
+        "current_threshold": PipelineConfig().crag_threshold,
+        "calibration_n": {
+            "answerable": sum(r["answerable"] for r in calib),
+            "out_of_scope": sum(not r["answerable"] for r in calib),
+        },
+        "evaluation_n": {
+            "answerable": sum(r["answerable"] for r in held_out),
+            "out_of_scope": sum(not r["answerable"] for r in held_out),
+        },
+    }
+    _write(
+        "e3b_crag_calibration",
+        summary,
+        calib + held_out,
+        {"k": k, "retrieval": "full_advanced", "calibration": "SFT validation split"},
+        len(calib) + len(held_out),
+    )
 
 
 # ------------------------------------------------------------------ generation metrics
@@ -636,17 +726,42 @@ def _summarize_sft(rows):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("experiment", choices=["retrieval", "prompts", "rag", "finetune", "all"])
+    parser.add_argument(
+        "experiments",
+        nargs="+",
+        choices=[
+            "e1",
+            "indexing",
+            "e2",
+            "e3",
+            "crag",
+            "prompts",
+            "rag",
+            "finetune",
+            "retrieval",
+            "all",
+        ],
+    )
     parser.add_argument("--limit", type=int)
     args = parser.parse_args()
-    if args.experiment in {"retrieval", "all"}:
-        experiment_retrieval()
-    if args.experiment in {"prompts", "all"}:
-        experiment_prompts()
-    if args.experiment in {"rag", "all"}:
-        experiment_rag()
-    if args.experiment in {"finetune", "all"}:
-        experiment_finetune(limit=args.limit)
+    wanted = set(args.experiments)
+    if "retrieval" in wanted or "all" in wanted:
+        wanted |= {"e1", "e2", "e3", "crag"}
+    if "all" in wanted:
+        wanted |= {"indexing", "prompts", "rag", "finetune"}
+    steps = [
+        ("e1", experiment_e1),
+        ("indexing", experiment_indexing),
+        ("e2", experiment_e2),
+        ("e3", experiment_e3),
+        ("crag", experiment_crag),
+        ("prompts", experiment_prompts),
+        ("rag", experiment_rag),
+        ("finetune", lambda: experiment_finetune(limit=args.limit)),
+    ]
+    for name, fn in steps:
+        if name in wanted:
+            fn()
 
 
 if __name__ == "__main__":
