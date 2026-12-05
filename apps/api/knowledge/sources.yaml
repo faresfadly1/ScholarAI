@@ -1,0 +1,66 @@
+# Official, publicly published scholarship documentation used by ScholarAI's knowledge base.
+# Files are NOT committed (third-party copyright); run `uv run python -m app.genai.ingest --fetch`
+# to download them. SHA-256 checksums pin the exact versions used in the reported experiments.
+retrieved_at: 2026-12-05
+documents:
+  - key: gks-g-2026
+    title: "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees"
+    institution: "National Institute for International Education (NIIED), Republic of Korea"
+    program: gks-graduate
+    file: gks_g_2026_guidelines.pdf
+    url: "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf"
+    publication_date: "2026-02"
+    version: "2026 cycle"
+    sha256: 265bf19e864a51809937625ba23358945865ae10ddfc894646d4c1966be8ed1a
+    license_note: "Official NIIED guideline (English translation; the Korean version prevails), mirrored by the Italian Ministry of Foreign Affairs. Used for non-commercial academic retrieval with attribution."
+  - key: gks-g-2025
+    title: "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word)"
+    institution: "National Institute for International Education (NIIED), Republic of Korea"
+    program: gks-graduate
+    file: gks_g_2025_guidelines.docx
+    url: "https://www.esteri.it/wp-content/uploads/2025/02/2025-GKS-G-Application-Guidelines-English.docx"
+    publication_date: "2025-01"
+    version: "2025 cycle (superseded)"
+    superseded_by: gks-g-2026
+    sha256: 7c0dbea35649de3603cd9d097851941241e88e86407a44f579e8f2170dfd90ec
+    license_note: "Previous official cycle; kept to demonstrate document version management and conflicting-evidence handling."
+  - key: sh-ba-ma-2026-27
+    title: "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027"
+    institution: "Tempus Public Foundation, Hungary"
+    program: stipendium-hungaricum
+    file: sh_ba_ma_call_2026_27.pdf
+    url: "https://stipendiumhungaricum.hu/wp-content/uploads/2025/10/BA_MA_OTM_Call_for_Applications_2026_27.pdf"
+    publication_date: "2025-10"
+    version: "2026/2027 cycle"
+    sha256: 3e6c44716f3dfb0972f17e92e3d29cd16abf408ceab6ec139f98306b89d32649
+    license_note: "Official call for applications published by Tempus Public Foundation."
+  - key: sh-phd-2026-27
+    title: "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027"
+    institution: "Tempus Public Foundation, Hungary"
+    program: stipendium-hungaricum
+    file: sh_phd_call_2026_27.pdf
+    url: "https://stipendiumhungaricum.hu/wp-content/uploads/2025/10/PhD_Call_for_Applications_2026_27.pdf"
+    publication_date: "2025-10"
+    version: "2026/2027 cycle"
+    sha256: 67553e54b6a8e851b90d83f4fbb0b9877a4457021b378d3527b3bceecd9ba975
+    license_note: "Official call for applications published by Tempus Public Foundation."
+  - key: sh-guide-2026-27
+    title: "Application Guide for the Stipendium Hungaricum Programme 2026/2027"
+    institution: "Tempus Public Foundation, Hungary"
+    program: stipendium-hungaricum
+    file: sh_application_guide_2026_27.pdf
+    url: "https://stipendiumhungaricum.hu/wp-content/uploads/2025/11/Application_Guide_for_the_Stipendium_Hungaricum_Programme_2026_27_final.pdf"
+    publication_date: "2025-11"
+    version: "2026/2027 cycle"
+    sha256: fbd675af57594534299e45d864bed9db0436aea1e7ae046e91afd5c73feea61b
+    license_note: "Official application guide published by Tempus Public Foundation."
+  - key: sh-dissertation-2026
+    title: "Stipendium Hungaricum — Call for Application of the Dissertation Scholarship (spring 2025/2026)"
+    institution: "Tempus Public Foundation, Hungary"
+    program: stipendium-hungaricum-dissertation
+    file: sh_dissertation_call.pdf
+    url: "https://stipendiumhungaricum.hu/wp-content/uploads/2026/03/SH_Dissertation_Scholarship_Call_for_Applications.pdf"
+    publication_date: "2026-03"
+    version: "spring 2025/2026"
+    sha256: d0117a4f0d4d6c084ac63375966f2726b818c63d3cbeb8b903466b41be2a17c9
+    license_note: "Official call published by Tempus Public Foundation."
