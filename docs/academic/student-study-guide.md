@@ -87,7 +87,7 @@ Results and the final choice: see `evaluation-report.md` (E1).
 | Query rewriting | Rule-based expansion (synonyms, programme aliases) with a **guard** that re-inserts protected terms (numbers, years, test names); optional LLM rewriting with JSON output |
 | Multi-query retrieval | LLM sub-queries, each searched, all fused by RRF |
 | Contextual retrieval | Section-strategy chunks embedded with “document › section” headers |
-| Corrective RAG (CRAG) | If the best rerank relevance < 0.15, one broadened retry; if still weak and no structured record applies → **abstain** |
+| Corrective RAG (CRAG) | If the best rerank relevance < 0.95 (calibrated, E3b), one broadened retry; if still weak and no structured record applies → **abstain** |
 | Adaptive RAG | Metadata filters chosen from the query (programme detection; current version unless history is asked) |
 | Self-reflective checks | `verify_answer`: citations must exist, every number in the answer must appear in a cited source |
 
@@ -156,4 +156,6 @@ Results and the final choice: see `evaluation-report.md` (E1).
 8. How would you scale this to 500 scholarships? (Incremental ingestion, HNSW, catalog extraction
    with human verification, cached BM25 per strategy.)
 9. Where can the system still hallucinate, and how would you detect it?
-10. What does the CRAG threshold trade off, and how was 0.15 chosen?
+10. What does the CRAG threshold trade off, and how was 0.95 chosen? (Calibrated on 50 SFT-validation
+    questions, checked on the 56 evaluation cases; why can a sigmoid threshold of 0.95 be reasonable
+    for an MS MARCO cross-encoder?)

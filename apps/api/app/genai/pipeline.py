@@ -46,7 +46,7 @@ class PipelineConfig:
     context_k: int = field(default_factory=lambda: settings.kb_context_k)
     adaptive_filters: bool = True
     crag: bool = True
-    crag_threshold: float = 0.15
+    crag_threshold: float = 0.95  # calibrated in E3b (SFT validation split)
     prompt: str = "advanced"  # basic | advanced
     model_variant: str = "finetuned"  # base | finetuned | none (retrieval only)
     structured_data: bool = True

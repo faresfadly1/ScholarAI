@@ -369,7 +369,10 @@ def experiment_crag(k: int = 5, data_dir: str = "../../ml/data"):
     Calibration set: questions of the SFT *validation* split (disjoint from the evaluation set);
     out-of-scope = the ``abstain`` family. The chosen threshold is then reported on the 56-case
     evaluation set as a held-out check (out-of-scope = cases with no relevant pages)."""
-    thresholds = [0.005, 0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5]
+    thresholds = [
+        *(0.005, 0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5),
+        *(0.6, 0.7, 0.8, 0.9, 0.95, 0.98, 0.99, 0.995),
+    ]
     root = (API_ROOT / data_dir).resolve()
     valid = [json.loads(line) for line in (root / "valid.jsonl").read_text().splitlines()]
     metas = [json.loads(line) for line in (root / "valid.meta.jsonl").read_text().splitlines()]
