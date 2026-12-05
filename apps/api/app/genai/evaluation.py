@@ -305,6 +305,56 @@ def experiment_e2(k: int = 5):
     _write("e2_reranking", e2, e2_rows, config, len(answerable))
 
 
+def experiment_final_retrieval(k: int = 5):
+    """Held-out check of the *selected* retrieval configuration on eval/retrieval_test.yaml.
+
+    The test set was frozen and committed before this function was first run; the configurations
+    below were fixed in advance (selected default + two references) and must not be tuned on it."""
+    data = yaml.safe_load((EVAL_DIR / "retrieval_test.yaml").read_text())
+    cases = [{**c, "type": "factual", "difficulty": "held_out"} for c in data["cases"]]
+    configs = {
+        "selected_default": PipelineConfig(
+            model_variant="none", structured_data=False, external_data=False
+        ),
+        "reference_dense": PipelineConfig(retrieval="dense", rerank=False, **PLAIN),
+        "reference_hybrid_no_rerank": PipelineConfig(retrieval="hybrid", rerank=False, **PLAIN),
+    }
+    # Post-hoc secondary analysis (added after the first run, reported as such): for questions that
+    # do not name 2025, count only pages of current documents as relevant. The pipeline prefers the
+    # current version by design, so a missing *superseded duplicate* is not a user-facing miss.
+    current_cases = [
+        {
+            **c,
+            "relevant": [r for r in c["relevant"] if r["source"] != "gks-g-2025"]
+            if "2025" not in c["question"]
+            else c["relevant"],
+        }
+        for c in cases
+    ]
+    summary, rows = {}, []
+    with SessionLocal() as db:
+        for label, cfg in configs.items():
+            s, r = eval_retrieval_config(db, cases, cfg, k, label)
+            summary[label] = s
+            rows += r
+        for label, cfg in configs.items():
+            s, r = eval_retrieval_config(
+                db, current_cases, cfg, k, f"{label}|post_hoc_current_labels"
+            )
+            summary[f"{label}|post_hoc_current_labels"] = s
+            rows += r
+    default = PipelineConfig()
+    config = {
+        "k": k,
+        "test_set": "eval/retrieval_test.yaml (frozen 2026-12-05, commit 8070e5a)",
+        "strategy": default.strategy,
+        "embedding_model": default.embedding_model,
+        "reranker": settings.kb_reranker_model,
+        "selected_default": "hybrid + rules rewrite + adaptive filters + rerank + CRAG",
+    }
+    _write("final_retrieval_test", summary, rows, config, len(cases))
+
+
 E3_VARIANTS = {
     "baseline_dense": dict(retrieval="dense", rerank=False),
     "bm25_only": dict(retrieval="sparse", rerank=False),
@@ -756,6 +806,7 @@ def main():
             "prompts",
             "rag",
             "finetune",
+            "final",
             "retrieval",
             "all",
         ],
@@ -776,6 +827,7 @@ def main():
         ("prompts", experiment_prompts),
         ("rag", experiment_rag),
         ("finetune", lambda: experiment_finetune(limit=args.limit)),
+        ("final", experiment_final_retrieval),
     ]
     for name, fn in steps:
         if name in wanted:

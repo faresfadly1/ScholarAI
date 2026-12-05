@@ -20,6 +20,7 @@ COLUMNS = {
     "e2_reranking": ["precision", "recall", "hit", "mrr", "ndcg", "latency_ms_mean"],
     "e2_reranking_section_strategy": ["precision", "recall", "hit", "mrr", "ndcg",
                                       "latency_ms_mean"],
+    "final_retrieval_test": ["precision", "recall", "hit", "mrr", "ndcg", "latency_ms_mean"],
     "e3_advanced_rag_retrieval": ["precision", "recall", "hit", "mrr", "ndcg", "latency_ms_mean"],
     "e3b_crag_calibration": None,
     "e4_prompt_engineering": ["answer_correct", "answer_completeness", "behavior_accuracy",

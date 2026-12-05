@@ -1,0 +1,3497 @@
+{
+ "experiment": "final_retrieval_test",
+ "ran_at": "2026-12-05T20:21:50.573962+00:00",
+ "config": {
+  "k": 5,
+  "test_set": "eval/retrieval_test.yaml (frozen 2026-12-05, commit 8070e5a)",
+  "strategy": "semantic",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "selected_default": "hybrid + rules rewrite + adaptive filters + rerank + CRAG"
+ },
+ "n_cases": 30,
+ "summary": {
+  "selected_default": {
+   "precision": 0.3267,
+   "hit": 0.8333,
+   "recall": 0.6496,
+   "mrr": 0.6483,
+   "ndcg": 0.6598,
+   "latency_ms_mean": 556.0,
+   "latency_ms_p50": 547.8,
+   "latency_ms_p95": 713.1
+  },
+  "reference_dense": {
+   "precision": 0.3467,
+   "hit": 0.8,
+   "recall": 0.6718,
+   "mrr": 0.6189,
+   "ndcg": 0.6776,
+   "latency_ms_mean": 18.6,
+   "latency_ms_p50": 18.4,
+   "latency_ms_p95": 21.9
+  },
+  "reference_hybrid_no_rerank": {
+   "precision": 0.3467,
+   "hit": 0.8667,
+   "recall": 0.7274,
+   "mrr": 0.6444,
+   "ndcg": 0.6823,
+   "latency_ms_mean": 21.5,
+   "latency_ms_p50": 21.5,
+   "latency_ms_p95": 23.0
+  },
+  "selected_default|post_hoc_current_labels": {
+   "precision": 0.3267,
+   "hit": 0.8333,
+   "recall": 0.7524,
+   "mrr": 0.6483,
+   "ndcg": 0.7511,
+   "latency_ms_mean": 574.4,
+   "latency_ms_p50": 562.8,
+   "latency_ms_p95": 820.2
+  },
+  "reference_dense|post_hoc_current_labels": {
+   "precision": 0.3,
+   "hit": 0.7667,
+   "recall": 0.6802,
+   "mrr": 0.6078,
+   "ndcg": 0.6946,
+   "latency_ms_mean": 20.4,
+   "latency_ms_p50": 20.3,
+   "latency_ms_p95": 23.0
+  },
+  "reference_hybrid_no_rerank|post_hoc_current_labels": {
+   "precision": 0.3133,
+   "hit": 0.8667,
+   "recall": 0.7802,
+   "mrr": 0.6194,
+   "ndcg": 0.7058,
+   "latency_ms_mean": 22.2,
+   "latency_ms_p50": 21.9,
+   "latency_ms_p95": 23.7
+  }
+ },
+ "cases": [
+  {
+   "id": "t01",
+   "config": "selected_default",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 546.8,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.5,
+   "ndcg": 0.6309297535714575,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 7–8",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 8–9",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 12",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 5–6",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 12"
+   ]
+  },
+  {
+   "id": "t02",
+   "config": "selected_default",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 471.2,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.5,
+   "ndcg": 0.6309297535714575,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 7–8",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 12",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 8–9",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 14–15",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 3"
+   ]
+  },
+  {
+   "id": "t03",
+   "config": "selected_default",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 527.9,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg": 0.5,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 7–8",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 12",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 14–15",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 47",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 39"
+   ]
+  },
+  {
+   "id": "t04",
+   "config": "selected_default",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 713.1,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg": 0.5,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 19–20",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 18–19",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 26",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 58",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 25"
+   ]
+  },
+  {
+   "id": "t05",
+   "config": "selected_default",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 493.9,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg": 0.5,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 25",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 28–29",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 35–36",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 30",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 28–30"
+   ]
+  },
+  {
+   "id": "t06",
+   "config": "selected_default",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 547.8,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 0.5,
+   "mrr": 1.0,
+   "ndcg": 0.8772153153380493,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 32",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 14–15",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 14",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 31–32",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 69"
+   ]
+  },
+  {
+   "id": "t07",
+   "config": "selected_default",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 491.8,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 0.5,
+   "mrr": 1.0,
+   "ndcg": 0.6131471927654584,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 37",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 41–42",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 42",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 39"
+   ]
+  },
+  {
+   "id": "t08",
+   "config": "selected_default",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 518.9,
+   "precision": 0.0,
+   "hit": 0.0,
+   "recall": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 7–8",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 31–32",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 3",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 31",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29–30"
+   ]
+  },
+  {
+   "id": "t09",
+   "config": "selected_default",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 462.9,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 10",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 70",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 8–9",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 5"
+   ]
+  },
+  {
+   "id": "t10",
+   "config": "selected_default",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 575.8,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.5,
+   "ndcg": 0.6309297535714575,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 20",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 18–19",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 14–15",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 25",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 16"
+   ]
+  },
+  {
+   "id": "t11",
+   "config": "selected_default",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 655.7,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 19–20",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 18–19",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29–30",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 21",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 28–29"
+   ]
+  },
+  {
+   "id": "t12",
+   "config": "selected_default",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 861.8,
+   "precision": 0.0,
+   "hit": 0.0,
+   "recall": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 53",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29–30",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 63",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 21",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 11–12"
+   ]
+  },
+  {
+   "id": "t13",
+   "config": "selected_default",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 522.0,
+   "precision": 0.6,
+   "hit": 1.0,
+   "recall": 0.5,
+   "mrr": 1.0,
+   "ndcg": 1.1144130281073454,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 14",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 31–32",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 28–29",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29–30"
+   ]
+  },
+  {
+   "id": "t14",
+   "config": "selected_default",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 585.7,
+   "precision": 0.6,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.2371977127692964,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 35",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 36",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 2",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 13",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 35"
+   ]
+  },
+  {
+   "id": "t15",
+   "config": "selected_default",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 617.0,
+   "precision": 0.0,
+   "hit": 0.0,
+   "recall": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 7–8",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 13",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 8",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 35",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 8"
+   ]
+  },
+  {
+   "id": "t16",
+   "config": "selected_default",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 503.5,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 0.5,
+   "mrr": 0.2,
+   "ndcg": 0.23719771276929622,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 39",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 39",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 39–40",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 38"
+   ]
+  },
+  {
+   "id": "t17",
+   "config": "selected_default",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 499.4,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 0.5,
+   "mrr": 1.0,
+   "ndcg": 0.6131471927654584,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 40",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 69",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 41–42",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 49",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 48"
+   ]
+  },
+  {
+   "id": "t18",
+   "config": "selected_default",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 542.0,
+   "precision": 0.6,
+   "hit": 1.0,
+   "recall": 0.6666666666666666,
+   "mrr": 0.5,
+   "ndcg": 0.7328286204777911,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 3–4",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 51",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 48",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 48",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 50"
+   ]
+  },
+  {
+   "id": "t19",
+   "config": "selected_default",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 548.2,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 0.25,
+   "mrr": 1.0,
+   "ndcg": 0.5855700749881525,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 54–55",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 54",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 55",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 14",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29–30"
+   ]
+  },
+  {
+   "id": "t20",
+   "config": "selected_default",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 518.6,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 5",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 5",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 20",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 19",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 20"
+   ]
+  },
+  {
+   "id": "t21",
+   "config": "selected_default",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 506.3,
+   "precision": 0.0,
+   "hit": 0.0,
+   "recall": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 5",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 14",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 27",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 22",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 5"
+   ]
+  },
+  {
+   "id": "t22",
+   "config": "selected_default",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 623.3,
+   "precision": 0.0,
+   "hit": 0.0,
+   "recall": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "top_citations": [
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 30",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 13",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 14",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 24",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 30–31"
+   ]
+  },
+  {
+   "id": "t23",
+   "config": "selected_default",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 585.9,
+   "precision": 0.8,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 12",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 5–6",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 16",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 17",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 22"
+   ]
+  },
+  {
+   "id": "t24",
+   "config": "selected_default",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 575.2,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.6309297535714575,
+   "top_citations": [
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 15",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 15",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 4",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 11",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 4"
+   ]
+  },
+  {
+   "id": "t25",
+   "config": "selected_default",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 548.3,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 16–17",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 11",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 16",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 23",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 11"
+   ]
+  },
+  {
+   "id": "t26",
+   "config": "selected_default",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 685.6,
+   "precision": 0.6,
+   "hit": 1.0,
+   "recall": 0.75,
+   "mrr": 1.0,
+   "ndcg": 0.7365896932159578,
+   "top_citations": [
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 27",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 11",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 13",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 18",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 12"
+   ]
+  },
+  {
+   "id": "t27",
+   "config": "selected_default",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 398.6,
+   "precision": 1.0,
+   "hit": 1.0,
+   "recall": 0.5714285714285714,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 15",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 16",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 29",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 15",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 30"
+   ]
+  },
+  {
+   "id": "t28",
+   "config": "selected_default",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 579.9,
+   "precision": 0.8,
+   "hit": 1.0,
+   "recall": 0.5,
+   "mrr": 1.0,
+   "ndcg": 0.8539316501572937,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 23",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 5",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 22",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 10",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 23"
+   ]
+  },
+  {
+   "id": "t29",
+   "config": "selected_default",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 383.6,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 25",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 26",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 24",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 25",
+    "Stipendium Hungaricum — Call for Application of the Dissertation Scholarship (spring 2025/2026), p. 3"
+   ]
+  },
+  {
+   "id": "t30",
+   "config": "selected_default",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 589.3,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 0.25,
+   "mrr": 0.25,
+   "ndcg": 0.16812753627111746,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 16",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 17",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 22",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 27",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 21"
+   ]
+  },
+  {
+   "id": "t01",
+   "config": "reference_dense",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 22.4,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg": 0.5,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 7–8",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 12",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 8–9",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 8",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 6–7"
+   ]
+  },
+  {
+   "id": "t02",
+   "config": "reference_dense",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 21.9,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.5,
+   "ndcg": 0.6309297535714575,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 7–8",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 12",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 3",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 24",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 14–15"
+   ]
+  },
+  {
+   "id": "t03",
+   "config": "reference_dense",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 18.2,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 14–15",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 12",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 30",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 51",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 49"
+   ]
+  },
+  {
+   "id": "t04",
+   "config": "reference_dense",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 19.1,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.5,
+   "ndcg": 1.1309297535714575,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 24",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 26",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 26",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 30",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 25"
+   ]
+  },
+  {
+   "id": "t05",
+   "config": "reference_dense",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 20.0,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.2,
+   "ndcg": 0.38685280723454163,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 25",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 30",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 28–29",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 24",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 35–36"
+   ]
+  },
+  {
+   "id": "t06",
+   "config": "reference_dense",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 20.4,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 0.5,
+   "mrr": 0.3333333333333333,
+   "ndcg": 0.5706417189553201,
+   "top_citations": [
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 58",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 69",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 50",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 49–50",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 58"
+   ]
+  },
+  {
+   "id": "t07",
+   "config": "reference_dense",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 18.6,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 0.5,
+   "mrr": 1.0,
+   "ndcg": 0.6131471927654584,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 37",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 40",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 44",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 46",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 45"
+   ]
+  },
+  {
+   "id": "t08",
+   "config": "reference_dense",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 17.6,
+   "precision": 0.0,
+   "hit": 0.0,
+   "recall": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 51",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 49",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 31",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 71",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 50"
+   ]
+  },
+  {
+   "id": "t09",
+   "config": "reference_dense",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 19.1,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.5,
+   "ndcg": 0.6309297535714575,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 49",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 10",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 49",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 51",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 49"
+   ]
+  },
+  {
+   "id": "t10",
+   "config": "reference_dense",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 17.8,
+   "precision": 0.0,
+   "hit": 0.0,
+   "recall": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 24",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 67",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 60",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 24",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 20"
+   ]
+  },
+  {
+   "id": "t11",
+   "config": "reference_dense",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 16.8,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.2,
+   "ndcg": 0.23719771276929622,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29–30",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 24",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 58",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 26",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 19–20"
+   ]
+  },
+  {
+   "id": "t12",
+   "config": "reference_dense",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 19.5,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 19–20",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 22",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 53",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 66",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 15–16"
+   ]
+  },
+  {
+   "id": "t13",
+   "config": "reference_dense",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 19.6,
+   "precision": 0.6,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.3065735963827294,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 36–38",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 14",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 31–32"
+   ]
+  },
+  {
+   "id": "t14",
+   "config": "reference_dense",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 16.5,
+   "precision": 0.8,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.5,
+   "ndcg": 1.1946922389591579,
+   "top_citations": [
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 55",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 36",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 35",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 35",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 36"
+   ]
+  },
+  {
+   "id": "t15",
+   "config": "reference_dense",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 17.1,
+   "precision": 0.0,
+   "hit": 0.0,
+   "recall": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 35",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 6–7",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 8",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 8",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 35"
+   ]
+  },
+  {
+   "id": "t16",
+   "config": "reference_dense",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 18.9,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.5,
+   "ndcg": 0.6934264036172708,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 40",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 38",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 56",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 39–40",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 39"
+   ]
+  },
+  {
+   "id": "t17",
+   "config": "reference_dense",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 17.4,
+   "precision": 0.6,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.1144130281073454,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 40",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 41–42",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 39",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 56",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 40"
+   ]
+  },
+  {
+   "id": "t18",
+   "config": "reference_dense",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 19.5,
+   "precision": 0.8,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.0875672280720348,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 51",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 9",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 48",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 51",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 57"
+   ]
+  },
+  {
+   "id": "t19",
+   "config": "reference_dense",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 18.2,
+   "precision": 0.6,
+   "hit": 1.0,
+   "recall": 0.75,
+   "mrr": 1.0,
+   "ndcg": 0.787702056960637,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 54–55",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 58",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 63",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 21"
+   ]
+  },
+  {
+   "id": "t20",
+   "config": "reference_dense",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 20.0,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 5",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 5",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 16",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 17",
+    "Stipendium Hungaricum — Call for Application of the Dissertation Scholarship (spring 2025/2026), p. 4"
+   ]
+  },
+  {
+   "id": "t21",
+   "config": "reference_dense",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 18.2,
+   "precision": 0.0,
+   "hit": 0.0,
+   "recall": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 23",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 5",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 18",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 5",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 15"
+   ]
+  },
+  {
+   "id": "t22",
+   "config": "reference_dense",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 19.4,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 10–11",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 14",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 30",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 29",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 29"
+   ]
+  },
+  {
+   "id": "t23",
+   "config": "reference_dense",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 18.8,
+   "precision": 0.8,
+   "hit": 1.0,
+   "recall": 0.75,
+   "mrr": 1.0,
+   "ndcg": 0.9828920819566879,
+   "top_citations": [
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 12",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 17",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 16",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 7",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 17"
+   ]
+  },
+  {
+   "id": "t24",
+   "config": "reference_dense",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 17.7,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.6309297535714575,
+   "top_citations": [
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 15",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 15",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 11",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 11",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 11"
+   ]
+  },
+  {
+   "id": "t25",
+   "config": "reference_dense",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 18.1,
+   "precision": 0.0,
+   "hit": 0.0,
+   "recall": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 15",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 11",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 16",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 15",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 16"
+   ]
+  },
+  {
+   "id": "t26",
+   "config": "reference_dense",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 18.2,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 0.5,
+   "mrr": 1.0,
+   "ndcg": 0.5855700749881525,
+   "top_citations": [
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 27",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 11",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 12",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 18",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 15"
+   ]
+  },
+  {
+   "id": "t27",
+   "config": "reference_dense",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 17.1,
+   "precision": 1.0,
+   "hit": 1.0,
+   "recall": 0.5714285714285714,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 16",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 29",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 15",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 15",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 30"
+   ]
+  },
+  {
+   "id": "t28",
+   "config": "reference_dense",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 17.8,
+   "precision": 0.8,
+   "hit": 1.0,
+   "recall": 0.3333333333333333,
+   "mrr": 1.0,
+   "ndcg": 0.8539316501572937,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 22",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 23",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 22",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 16",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 23"
+   ]
+  },
+  {
+   "id": "t29",
+   "config": "reference_dense",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 18.4,
+   "precision": 0.0,
+   "hit": 0.0,
+   "recall": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 7",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 7",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 27",
+    "Stipendium Hungaricum — Call for Application of the Dissertation Scholarship (spring 2025/2026), p. 3",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 7"
+   ]
+  },
+  {
+   "id": "t30",
+   "config": "reference_dense",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 16.6,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 0.25,
+   "mrr": 1.0,
+   "ndcg": 0.3903800499921017,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 27",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 16",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 16",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 17",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 26"
+   ]
+  },
+  {
+   "id": "t01",
+   "config": "reference_hybrid_no_rerank",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 22.1,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.25,
+   "ndcg": 0.43067655807339306,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 7–8",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 12",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 10–12",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 8–9",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 5–6"
+   ]
+  },
+  {
+   "id": "t02",
+   "config": "reference_hybrid_no_rerank",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 21.4,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.25,
+   "ndcg": 0.43067655807339306,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 7–8",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 24",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 3",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 12",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 47"
+   ]
+  },
+  {
+   "id": "t03",
+   "config": "reference_hybrid_no_rerank",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 22.1,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg": 0.5,
+   "top_citations": [
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 12",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 30",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 14–15",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 47",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 31"
+   ]
+  },
+  {
+   "id": "t04",
+   "config": "reference_hybrid_no_rerank",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 22.7,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.6309297535714575,
+   "top_citations": [
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 26",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 26",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 24",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 58",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 30"
+   ]
+  },
+  {
+   "id": "t05",
+   "config": "reference_hybrid_no_rerank",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 21.8,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg": 0.5,
+   "top_citations": [
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 30",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 25",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 35–36",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 28–29",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 24"
+   ]
+  },
+  {
+   "id": "t06",
+   "config": "reference_hybrid_no_rerank",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 21.0,
+   "precision": 0.6,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.1144130281073454,
+   "top_citations": [
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 49–50",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 58",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 69",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 32",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 50"
+   ]
+  },
+  {
+   "id": "t07",
+   "config": "reference_hybrid_no_rerank",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 23.0,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 0.5,
+   "mrr": 1.0,
+   "ndcg": 0.6131471927654584,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 37",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 16",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 40",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 17",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 44"
+   ]
+  },
+  {
+   "id": "t08",
+   "config": "reference_hybrid_no_rerank",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 25.0,
+   "precision": 0.0,
+   "hit": 0.0,
+   "recall": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 31",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 51",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 49",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 47",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 16–17"
+   ]
+  },
+  {
+   "id": "t09",
+   "config": "reference_hybrid_no_rerank",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 20.7,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 10",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 49",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 58",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 70",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 49"
+   ]
+  },
+  {
+   "id": "t10",
+   "config": "reference_hybrid_no_rerank",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 21.3,
+   "precision": 0.0,
+   "hit": 0.0,
+   "recall": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 20",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 24",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 24",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 67",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 26–27"
+   ]
+  },
+  {
+   "id": "t11",
+   "config": "reference_hybrid_no_rerank",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 22.1,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.5,
+   "ndcg": 0.38685280723454163,
+   "top_citations": [
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 26",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 19–20",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29–30",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 24",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 58"
+   ]
+  },
+  {
+   "id": "t12",
+   "config": "reference_hybrid_no_rerank",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 20.6,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg": 0.5,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 66",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 53",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 19–20",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 22",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 58"
+   ]
+  },
+  {
+   "id": "t13",
+   "config": "reference_hybrid_no_rerank",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 21.5,
+   "precision": 0.6,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.3065735963827294,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 36–38",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 30",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 14"
+   ]
+  },
+  {
+   "id": "t14",
+   "config": "reference_hybrid_no_rerank",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 21.1,
+   "precision": 0.8,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.5,
+   "ndcg": 1.1946922389591579,
+   "top_citations": [
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 55",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 36",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 35",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 35",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 36"
+   ]
+  },
+  {
+   "id": "t15",
+   "config": "reference_hybrid_no_rerank",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 20.5,
+   "precision": 0.0,
+   "hit": 0.0,
+   "recall": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 35",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 6–7",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 2",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 8",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 13"
+   ]
+  },
+  {
+   "id": "t16",
+   "config": "reference_hybrid_no_rerank",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 21.3,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 0.8503449055347546,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 38",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 40",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 16",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 17",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 56"
+   ]
+  },
+  {
+   "id": "t17",
+   "config": "reference_hybrid_no_rerank",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 20.2,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 0.5,
+   "mrr": 1.0,
+   "ndcg": 0.6131471927654584,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 40",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 37",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 41–42",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 2",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 39"
+   ]
+  },
+  {
+   "id": "t18",
+   "config": "reference_hybrid_no_rerank",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 21.5,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 0.6666666666666666,
+   "mrr": 1.0,
+   "ndcg": 0.6508205185601091,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 51",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 37",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 9",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 50",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 48"
+   ]
+  },
+  {
+   "id": "t19",
+   "config": "reference_hybrid_no_rerank",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 20.5,
+   "precision": 0.6,
+   "hit": 1.0,
+   "recall": 0.75,
+   "mrr": 1.0,
+   "ndcg": 0.8048099750039491,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 54–55",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 58",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 63",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 21",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29"
+   ]
+  },
+  {
+   "id": "t20",
+   "config": "reference_hybrid_no_rerank",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 22.7,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 0.9197207891481876,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 5",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 17",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 5",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 19",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 16"
+   ]
+  },
+  {
+   "id": "t21",
+   "config": "reference_hybrid_no_rerank",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 22.8,
+   "precision": 0.0,
+   "hit": 0.0,
+   "recall": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 5",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 5",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 23",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 18",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 3"
+   ]
+  },
+  {
+   "id": "t22",
+   "config": "reference_hybrid_no_rerank",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 22.5,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg": 0.5,
+   "top_citations": [
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 30",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 14",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 10–11",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 24",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 13"
+   ]
+  },
+  {
+   "id": "t23",
+   "config": "reference_hybrid_no_rerank",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 21.7,
+   "precision": 0.8,
+   "hit": 1.0,
+   "recall": 0.75,
+   "mrr": 1.0,
+   "ndcg": 0.9047172294870751,
+   "top_citations": [
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 12",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 22",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 17",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 16",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 16"
+   ]
+  },
+  {
+   "id": "t24",
+   "config": "reference_hybrid_no_rerank",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 20.0,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.6309297535714575,
+   "top_citations": [
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 15",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 15",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 11",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 11",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 11"
+   ]
+  },
+  {
+   "id": "t25",
+   "config": "reference_hybrid_no_rerank",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 20.9,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.5,
+   "ndcg": 0.6309297535714575,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 15",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 16–17",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 11",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 11",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 16"
+   ]
+  },
+  {
+   "id": "t26",
+   "config": "reference_hybrid_no_rerank",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 23.0,
+   "precision": 0.6,
+   "hit": 1.0,
+   "recall": 0.5,
+   "mrr": 0.5,
+   "ndcg": 0.592512031964586,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 11",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 27",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 27",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 9",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 12"
+   ]
+  },
+  {
+   "id": "t27",
+   "config": "reference_hybrid_no_rerank",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 21.6,
+   "precision": 1.0,
+   "hit": 1.0,
+   "recall": 0.5714285714285714,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 16",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 15",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 30",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 29",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 15"
+   ]
+  },
+  {
+   "id": "t28",
+   "config": "reference_hybrid_no_rerank",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 20.1,
+   "precision": 0.6,
+   "hit": 1.0,
+   "recall": 0.3333333333333333,
+   "mrr": 1.0,
+   "ndcg": 0.7227265726449519,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 22",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 23",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 22",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 16",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 3"
+   ]
+  },
+  {
+   "id": "t29",
+   "config": "reference_hybrid_no_rerank",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 20.9,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.5,
+   "ndcg": 0.6509209298071326,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 7",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 25",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 7",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 26",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 27"
+   ]
+  },
+  {
+   "id": "t30",
+   "config": "reference_hybrid_no_rerank",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 19.0,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 0.25,
+   "mrr": 1.0,
+   "ndcg": 0.3903800499921017,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 27",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 16",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 17",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 16",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 16"
+   ]
+  },
+  {
+   "id": "t01",
+   "config": "selected_default|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 603.6,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.5,
+   "ndcg": 0.6309297535714575,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 7–8",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 8–9",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 12",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 5–6",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 12"
+   ]
+  },
+  {
+   "id": "t02",
+   "config": "selected_default|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 521.5,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.5,
+   "ndcg": 0.6309297535714575,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 7–8",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 12",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 8–9",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 14–15",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 3"
+   ]
+  },
+  {
+   "id": "t03",
+   "config": "selected_default|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 562.8,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg": 0.5,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 7–8",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 12",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 14–15",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 47",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 39"
+   ]
+  },
+  {
+   "id": "t04",
+   "config": "selected_default|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 820.2,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg": 0.5,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 19–20",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 18–19",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 26",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 58",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 25"
+   ]
+  },
+  {
+   "id": "t05",
+   "config": "selected_default|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 486.7,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg": 0.5,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 25",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 28–29",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 35–36",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 30",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 28–30"
+   ]
+  },
+  {
+   "id": "t06",
+   "config": "selected_default|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 523.1,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.4306765580733931,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 32",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 14–15",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 14",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 31–32",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 69"
+   ]
+  },
+  {
+   "id": "t07",
+   "config": "selected_default|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 486.5,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 37",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 41–42",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 42",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 39"
+   ]
+  },
+  {
+   "id": "t08",
+   "config": "selected_default|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 514.2,
+   "precision": 0.0,
+   "hit": 0.0,
+   "recall": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 7–8",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 31–32",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 3",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 31",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29–30"
+   ]
+  },
+  {
+   "id": "t09",
+   "config": "selected_default|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 466.0,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 10",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 70",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 8–9",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 5"
+   ]
+  },
+  {
+   "id": "t10",
+   "config": "selected_default|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 589.4,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.5,
+   "ndcg": 0.6309297535714575,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 20",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 18–19",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 14–15",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 25",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 16"
+   ]
+  },
+  {
+   "id": "t11",
+   "config": "selected_default|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 635.0,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 19–20",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 18–19",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29–30",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 21",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 28–29"
+   ]
+  },
+  {
+   "id": "t12",
+   "config": "selected_default|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 912.5,
+   "precision": 0.0,
+   "hit": 0.0,
+   "recall": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 53",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29–30",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 63",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 21",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 11–12"
+   ]
+  },
+  {
+   "id": "t13",
+   "config": "selected_default|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 559.2,
+   "precision": 0.6,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.8175293653079347,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 14",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 31–32",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 28–29",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29–30"
+   ]
+  },
+  {
+   "id": "t14",
+   "config": "selected_default|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 571.5,
+   "precision": 0.6,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.2371977127692964,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 35",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 36",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 2",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 13",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 35"
+   ]
+  },
+  {
+   "id": "t15",
+   "config": "selected_default|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 620.3,
+   "precision": 0.0,
+   "hit": 0.0,
+   "recall": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 7–8",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 13",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 8",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 35",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 8"
+   ]
+  },
+  {
+   "id": "t16",
+   "config": "selected_default|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 528.1,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.2,
+   "ndcg": 0.38685280723454163,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 39",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 39",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 39–40",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 38"
+   ]
+  },
+  {
+   "id": "t17",
+   "config": "selected_default|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 508.6,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 40",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 69",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 41–42",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 49",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 48"
+   ]
+  },
+  {
+   "id": "t18",
+   "config": "selected_default|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 551.9,
+   "precision": 0.6,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.5,
+   "ndcg": 0.9574945261898617,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 3–4",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 51",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 48",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 48",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 50"
+   ]
+  },
+  {
+   "id": "t19",
+   "config": "selected_default|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 567.3,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 0.5,
+   "mrr": 1.0,
+   "ndcg": 0.9197207891481876,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 54–55",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 54",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 55",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 14",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29–30"
+   ]
+  },
+  {
+   "id": "t20",
+   "config": "selected_default|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 536.4,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 5",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 5",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 20",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 19",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 20"
+   ]
+  },
+  {
+   "id": "t21",
+   "config": "selected_default|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 536.4,
+   "precision": 0.0,
+   "hit": 0.0,
+   "recall": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 5",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 14",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 27",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 22",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 5"
+   ]
+  },
+  {
+   "id": "t22",
+   "config": "selected_default|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 640.7,
+   "precision": 0.0,
+   "hit": 0.0,
+   "recall": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "top_citations": [
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 30",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 13",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 14",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 24",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 30–31"
+   ]
+  },
+  {
+   "id": "t23",
+   "config": "selected_default|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 594.7,
+   "precision": 0.8,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 12",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 5–6",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 16",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 17",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 22"
+   ]
+  },
+  {
+   "id": "t24",
+   "config": "selected_default|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 601.6,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.6309297535714575,
+   "top_citations": [
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 15",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 15",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 4",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 11",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 4"
+   ]
+  },
+  {
+   "id": "t25",
+   "config": "selected_default|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 559.1,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 16–17",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 11",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 16",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 23",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 11"
+   ]
+  },
+  {
+   "id": "t26",
+   "config": "selected_default|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 702.1,
+   "precision": 0.6,
+   "hit": 1.0,
+   "recall": 0.75,
+   "mrr": 1.0,
+   "ndcg": 0.7365896932159578,
+   "top_citations": [
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 27",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 11",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 13",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 18",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 12"
+   ]
+  },
+  {
+   "id": "t27",
+   "config": "selected_default|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 416.3,
+   "precision": 1.0,
+   "hit": 1.0,
+   "recall": 0.5714285714285714,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 15",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 16",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 29",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 15",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 30"
+   ]
+  },
+  {
+   "id": "t28",
+   "config": "selected_default|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 627.3,
+   "precision": 0.8,
+   "hit": 1.0,
+   "recall": 0.5,
+   "mrr": 1.0,
+   "ndcg": 0.8539316501572937,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 23",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 5",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 22",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 10",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 23"
+   ]
+  },
+  {
+   "id": "t29",
+   "config": "selected_default|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 407.2,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 25",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 26",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 24",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 25",
+    "Stipendium Hungaricum — Call for Application of the Dissertation Scholarship (spring 2025/2026), p. 3"
+   ]
+  },
+  {
+   "id": "t30",
+   "config": "selected_default|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 582.8,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 0.25,
+   "mrr": 0.25,
+   "ndcg": 0.16812753627111746,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 16",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 17",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 22",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 27",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 21"
+   ]
+  },
+  {
+   "id": "t01",
+   "config": "reference_dense|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 22.9,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg": 0.5,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 7–8",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 12",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 8–9",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 8",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 6–7"
+   ]
+  },
+  {
+   "id": "t02",
+   "config": "reference_dense|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 22.2,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.5,
+   "ndcg": 0.6309297535714575,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 7–8",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 12",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 3",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 24",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 14–15"
+   ]
+  },
+  {
+   "id": "t03",
+   "config": "reference_dense|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 21.9,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 14–15",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 12",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 30",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 51",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 49"
+   ]
+  },
+  {
+   "id": "t04",
+   "config": "reference_dense|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 23.3,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.5,
+   "ndcg": 1.1309297535714575,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 24",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 26",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 26",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 30",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 25"
+   ]
+  },
+  {
+   "id": "t05",
+   "config": "reference_dense|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 21.6,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.2,
+   "ndcg": 0.38685280723454163,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 25",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 30",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 28–29",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 24",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 35–36"
+   ]
+  },
+  {
+   "id": "t06",
+   "config": "reference_dense|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 23.0,
+   "precision": 0.0,
+   "hit": 0.0,
+   "recall": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "top_citations": [
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 58",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 69",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 50",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 49–50",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 58"
+   ]
+  },
+  {
+   "id": "t07",
+   "config": "reference_dense|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 21.7,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 37",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 40",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 44",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 46",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 45"
+   ]
+  },
+  {
+   "id": "t08",
+   "config": "reference_dense|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 20.4,
+   "precision": 0.0,
+   "hit": 0.0,
+   "recall": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 51",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 49",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 31",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 71",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 50"
+   ]
+  },
+  {
+   "id": "t09",
+   "config": "reference_dense|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 21.3,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.5,
+   "ndcg": 0.6309297535714575,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 49",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 10",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 49",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 51",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 49"
+   ]
+  },
+  {
+   "id": "t10",
+   "config": "reference_dense|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 21.8,
+   "precision": 0.0,
+   "hit": 0.0,
+   "recall": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 24",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 67",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 60",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 24",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 20"
+   ]
+  },
+  {
+   "id": "t11",
+   "config": "reference_dense|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 21.7,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.2,
+   "ndcg": 0.23719771276929622,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29–30",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 24",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 58",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 26",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 19–20"
+   ]
+  },
+  {
+   "id": "t12",
+   "config": "reference_dense|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 21.5,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 19–20",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 22",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 53",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 66",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 15–16"
+   ]
+  },
+  {
+   "id": "t13",
+   "config": "reference_dense|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 20.7,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.6309297535714575,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 36–38",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 14",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 31–32"
+   ]
+  },
+  {
+   "id": "t14",
+   "config": "reference_dense|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 19.5,
+   "precision": 0.8,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.5,
+   "ndcg": 1.1946922389591579,
+   "top_citations": [
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 55",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 36",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 35",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 35",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 36"
+   ]
+  },
+  {
+   "id": "t15",
+   "config": "reference_dense|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 19.0,
+   "precision": 0.0,
+   "hit": 0.0,
+   "recall": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 35",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 6–7",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 8",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 8",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 35"
+   ]
+  },
+  {
+   "id": "t16",
+   "config": "reference_dense|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 19.2,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.5,
+   "ndcg": 0.6309297535714575,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 40",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 38",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 56",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 39–40",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 39"
+   ]
+  },
+  {
+   "id": "t17",
+   "config": "reference_dense|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 19.9,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.3868528072345416,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 40",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 41–42",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 39",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 56",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 40"
+   ]
+  },
+  {
+   "id": "t18",
+   "config": "reference_dense|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 19.3,
+   "precision": 0.6,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.1837889117207785,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 51",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 9",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 48",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 51",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 57"
+   ]
+  },
+  {
+   "id": "t19",
+   "config": "reference_dense|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 20.3,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 0.8503449055347546,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 54–55",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 58",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 63",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 21"
+   ]
+  },
+  {
+   "id": "t20",
+   "config": "reference_dense|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 20.3,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 5",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 5",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 16",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 17",
+    "Stipendium Hungaricum — Call for Application of the Dissertation Scholarship (spring 2025/2026), p. 4"
+   ]
+  },
+  {
+   "id": "t21",
+   "config": "reference_dense|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 19.3,
+   "precision": 0.0,
+   "hit": 0.0,
+   "recall": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 23",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 5",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 18",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 5",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 15"
+   ]
+  },
+  {
+   "id": "t22",
+   "config": "reference_dense|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 20.4,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 10–11",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 14",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 30",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 29",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 29"
+   ]
+  },
+  {
+   "id": "t23",
+   "config": "reference_dense|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 19.1,
+   "precision": 0.8,
+   "hit": 1.0,
+   "recall": 0.75,
+   "mrr": 1.0,
+   "ndcg": 0.9828920819566879,
+   "top_citations": [
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 12",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 17",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 16",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 7",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 17"
+   ]
+  },
+  {
+   "id": "t24",
+   "config": "reference_dense|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 18.2,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.6309297535714575,
+   "top_citations": [
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 15",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 15",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 11",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 11",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 11"
+   ]
+  },
+  {
+   "id": "t25",
+   "config": "reference_dense|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 18.1,
+   "precision": 0.0,
+   "hit": 0.0,
+   "recall": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 15",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 11",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 16",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 15",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 16"
+   ]
+  },
+  {
+   "id": "t26",
+   "config": "reference_dense|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 19.9,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 0.5,
+   "mrr": 1.0,
+   "ndcg": 0.5855700749881525,
+   "top_citations": [
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 27",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 11",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 12",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 18",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 15"
+   ]
+  },
+  {
+   "id": "t27",
+   "config": "reference_dense|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 18.3,
+   "precision": 1.0,
+   "hit": 1.0,
+   "recall": 0.5714285714285714,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 16",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 29",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 15",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 15",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 30"
+   ]
+  },
+  {
+   "id": "t28",
+   "config": "reference_dense|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 20.2,
+   "precision": 0.8,
+   "hit": 1.0,
+   "recall": 0.3333333333333333,
+   "mrr": 1.0,
+   "ndcg": 0.8539316501572937,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 22",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 23",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 22",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 16",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 23"
+   ]
+  },
+  {
+   "id": "t29",
+   "config": "reference_dense|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 19.5,
+   "precision": 0.0,
+   "hit": 0.0,
+   "recall": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 7",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 7",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 27",
+    "Stipendium Hungaricum — Call for Application of the Dissertation Scholarship (spring 2025/2026), p. 3",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 7"
+   ]
+  },
+  {
+   "id": "t30",
+   "config": "reference_dense|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 18.1,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 0.25,
+   "mrr": 1.0,
+   "ndcg": 0.3903800499921017,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 27",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 16",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 16",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 17",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 26"
+   ]
+  },
+  {
+   "id": "t01",
+   "config": "reference_hybrid_no_rerank|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 31.4,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.25,
+   "ndcg": 0.43067655807339306,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 7–8",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 12",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 10–12",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 8–9",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 5–6"
+   ]
+  },
+  {
+   "id": "t02",
+   "config": "reference_hybrid_no_rerank|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 22.9,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.25,
+   "ndcg": 0.43067655807339306,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 7–8",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 24",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 3",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 12",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 47"
+   ]
+  },
+  {
+   "id": "t03",
+   "config": "reference_hybrid_no_rerank|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 20.8,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg": 0.5,
+   "top_citations": [
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 12",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 30",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 14–15",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 47",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 31"
+   ]
+  },
+  {
+   "id": "t04",
+   "config": "reference_hybrid_no_rerank|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 22.7,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.6309297535714575,
+   "top_citations": [
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 26",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 26",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 24",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 58",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 30"
+   ]
+  },
+  {
+   "id": "t05",
+   "config": "reference_hybrid_no_rerank|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 22.8,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg": 0.5,
+   "top_citations": [
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 30",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 25",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 35–36",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 28–29",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 24"
+   ]
+  },
+  {
+   "id": "t06",
+   "config": "reference_hybrid_no_rerank|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 21.4,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.25,
+   "ndcg": 0.43067655807339306,
+   "top_citations": [
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 49–50",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 58",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 69",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 32",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 50"
+   ]
+  },
+  {
+   "id": "t07",
+   "config": "reference_hybrid_no_rerank|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 21.6,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 37",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 16",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 40",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 17",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 44"
+   ]
+  },
+  {
+   "id": "t08",
+   "config": "reference_hybrid_no_rerank|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 21.5,
+   "precision": 0.0,
+   "hit": 0.0,
+   "recall": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 31",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 51",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 49",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 47",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 16–17"
+   ]
+  },
+  {
+   "id": "t09",
+   "config": "reference_hybrid_no_rerank|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 21.3,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 10",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 49",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 58",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 70",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 49"
+   ]
+  },
+  {
+   "id": "t10",
+   "config": "reference_hybrid_no_rerank|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 22.4,
+   "precision": 0.0,
+   "hit": 0.0,
+   "recall": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 20",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 24",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 24",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 67",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 26–27"
+   ]
+  },
+  {
+   "id": "t11",
+   "config": "reference_hybrid_no_rerank|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 22.9,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.5,
+   "ndcg": 0.38685280723454163,
+   "top_citations": [
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 26",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 19–20",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29–30",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 24",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 58"
+   ]
+  },
+  {
+   "id": "t12",
+   "config": "reference_hybrid_no_rerank|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 21.1,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg": 0.5,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 66",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 53",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 19–20",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 22",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 58"
+   ]
+  },
+  {
+   "id": "t13",
+   "config": "reference_hybrid_no_rerank|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 22.1,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.5,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 36–38",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 30",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 14"
+   ]
+  },
+  {
+   "id": "t14",
+   "config": "reference_hybrid_no_rerank|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 21.8,
+   "precision": 0.8,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.5,
+   "ndcg": 1.1946922389591579,
+   "top_citations": [
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 55",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 36",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 35",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 35",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 36"
+   ]
+  },
+  {
+   "id": "t15",
+   "config": "reference_hybrid_no_rerank|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 21.9,
+   "precision": 0.0,
+   "hit": 0.0,
+   "recall": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 35",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 6–7",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 2",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 8",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 13"
+   ]
+  },
+  {
+   "id": "t16",
+   "config": "reference_hybrid_no_rerank|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 21.8,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 38",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 40",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 16",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 17",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 56"
+   ]
+  },
+  {
+   "id": "t17",
+   "config": "reference_hybrid_no_rerank|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 21.3,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 40",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 37",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 41–42",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 2",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 39"
+   ]
+  },
+  {
+   "id": "t18",
+   "config": "reference_hybrid_no_rerank|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 20.5,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 0.8503449055347546,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 51",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 37",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 9",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 50",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 48"
+   ]
+  },
+  {
+   "id": "t19",
+   "config": "reference_hybrid_no_rerank|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 20.8,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 0.8772153153380493,
+   "top_citations": [
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 54–55",
+    "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 58",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 63",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 21",
+    "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29"
+   ]
+  },
+  {
+   "id": "t20",
+   "config": "reference_hybrid_no_rerank|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 21.3,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 0.9197207891481876,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 5",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 17",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 5",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 19",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 16"
+   ]
+  },
+  {
+   "id": "t21",
+   "config": "reference_hybrid_no_rerank|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 22.7,
+   "precision": 0.0,
+   "hit": 0.0,
+   "recall": 0.0,
+   "mrr": 0.0,
+   "ndcg": 0.0,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 5",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 5",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 23",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 18",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 3"
+   ]
+  },
+  {
+   "id": "t22",
+   "config": "reference_hybrid_no_rerank|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 23.5,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg": 0.5,
+   "top_citations": [
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 30",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 14",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 10–11",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 24",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 13"
+   ]
+  },
+  {
+   "id": "t23",
+   "config": "reference_hybrid_no_rerank|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 21.7,
+   "precision": 0.8,
+   "hit": 1.0,
+   "recall": 0.75,
+   "mrr": 1.0,
+   "ndcg": 0.9047172294870751,
+   "top_citations": [
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 12",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 22",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 17",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 16",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 16"
+   ]
+  },
+  {
+   "id": "t24",
+   "config": "reference_hybrid_no_rerank|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 20.1,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 1.0,
+   "ndcg": 1.6309297535714575,
+   "top_citations": [
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 15",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 15",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 11",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 11",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 11"
+   ]
+  },
+  {
+   "id": "t25",
+   "config": "reference_hybrid_no_rerank|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 22.1,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.5,
+   "ndcg": 0.6309297535714575,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 15",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 16–17",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 11",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 11",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 16"
+   ]
+  },
+  {
+   "id": "t26",
+   "config": "reference_hybrid_no_rerank|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 21.2,
+   "precision": 0.6,
+   "hit": 1.0,
+   "recall": 0.5,
+   "mrr": 0.5,
+   "ndcg": 0.592512031964586,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 11",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 27",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 27",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 9",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 12"
+   ]
+  },
+  {
+   "id": "t27",
+   "config": "reference_hybrid_no_rerank|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 22.8,
+   "precision": 1.0,
+   "hit": 1.0,
+   "recall": 0.5714285714285714,
+   "mrr": 1.0,
+   "ndcg": 1.0,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 16",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 15",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 30",
+    "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 29",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 15"
+   ]
+  },
+  {
+   "id": "t28",
+   "config": "reference_hybrid_no_rerank|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 23.7,
+   "precision": 0.6,
+   "hit": 1.0,
+   "recall": 0.3333333333333333,
+   "mrr": 1.0,
+   "ndcg": 0.7227265726449519,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 22",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 23",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 22",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 16",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 3"
+   ]
+  },
+  {
+   "id": "t29",
+   "config": "reference_hybrid_no_rerank|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 22.3,
+   "precision": 0.4,
+   "hit": 1.0,
+   "recall": 1.0,
+   "mrr": 0.5,
+   "ndcg": 0.6509209298071326,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 7",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 25",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 7",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 26",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 27"
+   ]
+  },
+  {
+   "id": "t30",
+   "config": "reference_hybrid_no_rerank|post_hoc_current_labels",
+   "type": "factual",
+   "difficulty": "held_out",
+   "latency_ms": 22.1,
+   "precision": 0.2,
+   "hit": 1.0,
+   "recall": 0.25,
+   "mrr": 1.0,
+   "ndcg": 0.3903800499921017,
+   "top_citations": [
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 27",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 16",
+    "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 17",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 16",
+    "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 16"
+   ]
+  }
+ ]
+}
