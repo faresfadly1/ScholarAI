@@ -1,0 +1,392 @@
+# Independent final retrieval test set — FROZEN.
+#
+# Purpose: evaluate the retrieval configuration selected on eval/questions.yaml (E1/E2/E3b) on
+# questions that played no part in that selection. Do not tune any setting on this file.
+#
+# Sampling (eval/sample_retrieval_test.py logic, seed 20261205): from the 138 meaningful pages that
+# have >= 600 characters, are mostly Latin script and are NOT labelled in eval/questions.yaml, 32
+# pages were drawn uniformly at random. Two table-of-contents pages (gks-g-2026 p.2,
+# sh-ba-ma-2026-27 p.2) contain no answerable fact and were dropped -> 30 questions, one per page.
+#
+# Labelling: each question was written from the text of its seed page only (no retrieval was run on
+# these questions before this file was committed). Relevance = every page, in any document, whose
+# text states the answer. Candidate pages were found by an exhaustive case-insensitive search of all
+# 223 ingested pages for the answer phrase, and each hit was read and accepted or rejected by hand
+# (e.g. a "15 March 2026" hit about recommendation letters was rejected for the supervisor-statement
+# question). Version-specific questions (2025 or 2026 named) are labelled with that version's pages
+# only. Labels were produced by the AI coding assistant and should be spot-checked by the student.
+version: 1
+frozen: '2026-12-05'
+cases:
+- id: t01
+  question: In the 2025 GKS graduate guidelines, how many countries or regions does the General quota of 669 scholars
+    cover?
+  relevant:
+  - source: gks-g-2025
+    pages:
+    - 9
+  answer_keys:
+  - - '146'
+  seed_page: gks-g-2025 p.9
+- id: t02
+  question: How many R-GKS scholars were in the 2025 GKS university-track quota?
+  relevant:
+  - source: gks-g-2025
+    pages:
+    - 12
+  answer_keys:
+  - - '465'
+  seed_page: gks-g-2025 p.12
+- id: t03
+  question: How many scholars did the 2025 GKS R&D programme select?
+  relevant:
+  - source: gks-g-2025
+    pages:
+    - 14
+  answer_keys:
+  - - '300'
+  seed_page: gks-g-2025 p.14
+- id: t04
+  question: Under the 2025 GKS guidelines, how many sets of documents must embassy-track applicants submit to NIIED
+    for the second round?
+  relevant:
+  - source: gks-g-2025
+    pages:
+    - 26
+  answer_keys:
+  - - ONE set of original
+    - one set of original
+  - - THREE sets
+    - three sets
+  seed_page: gks-g-2025 p.26
+- id: t05
+  question: By what date did 2025 GKS embassy-track candidates who passed the third round have to notify NIIED of
+    their final university choice?
+  relevant:
+  - source: gks-g-2025
+    pages:
+    - 36
+  answer_keys:
+  - - June 13, 2025
+    - 13 June 2025
+  seed_page: gks-g-2025 p.36
+- id: t06
+  question: Will GKS tell applicants why they passed or failed a screening stage?
+  relevant:
+  - source: gks-g-2026
+    pages:
+    - 32
+  - source: gks-g-2025
+    pages:
+    - 50
+  answer_keys:
+  - - not be disclosed
+    - will not be disclosed
+  seed_page: gks-g-2025 p.50
+- id: t07
+  question: What is the e-mail address of the Korean Embassy in Argentina for GKS applicants?
+  relevant:
+  - source: gks-g-2026
+    pages:
+    - 37
+  - source: gks-g-2025
+    pages:
+    - 56
+  answer_keys:
+  - - argentina@mofa.go.kr
+  seed_page: gks-g-2025 p.56
+- id: t08
+  question: How many scholars does the 2026 GKS R&D programme select?
+  relevant:
+  - source: gks-g-2026
+    pages:
+    - 9
+  answer_keys:
+  - - '403'
+  seed_page: gks-g-2026 p.9
+- id: t09
+  question: Which Sogang University department takes 2026 GKS R&D scholars?
+  relevant:
+  - source: gks-g-2026
+    pages:
+    - 10
+  answer_keys:
+  - - Computer Science and Engineering
+  seed_page: gks-g-2026 p.10
+- id: t10
+  question: How do 2026 GKS embassy-track applicants submit their recommendation letter in the first round?
+  relevant:
+  - source: gks-g-2026
+    pages:
+    - 18
+  answer_keys:
+  - - Form 5
+  - - scanned
+  seed_page: gks-g-2026 p.18
+- id: t11
+  question: Under the 2026 GKS guidelines, how many sets of apostilled or consular-confirmed certificates must applicants
+    send to NIIED for the second round of selection?
+  relevant:
+  - source: gks-g-2026
+    pages:
+    - 19
+    - 20
+  answer_keys:
+  - - ONE set
+    - one set
+  seed_page: gks-g-2026 p.19
+- id: t12
+  question: What can GKS applicants recommended by UNHCR submit as proof of citizenship?
+  relevant:
+  - source: gks-g-2026
+    pages:
+    - 20
+  answer_keys:
+  - - Refugee Card
+    - Refugee Certificate
+  seed_page: gks-g-2026 p.20
+- id: t13
+  question: If a final GKS candidate renounces the scholarship before enrolment, how long are they barred from reapplying?
+  relevant:
+  - source: gks-g-2026
+    pages:
+    - 29
+  - source: gks-g-2025
+    pages:
+    - 38
+  answer_keys:
+  - - three years
+    - 3 years
+  seed_page: gks-g-2026 p.29
+- id: t14
+  question: In the DAC list of ODA recipients reproduced in the GKS 2026 guidelines, what per-capita GNI range defines
+    lower-middle-income countries?
+  relevant:
+  - source: gks-g-2026
+    pages:
+    - 35
+    - 36
+  answer_keys:
+  - - 1,136
+  - - 4,465
+  seed_page: gks-g-2026 p.35
+- id: t15
+  question: How many countries are on the DAC list of ODA recipients included in the GKS 2026 guidelines?
+  relevant:
+  - source: gks-g-2026
+    pages:
+    - 36
+  answer_keys:
+  - - '140'
+  seed_page: gks-g-2026 p.36
+- id: t16
+  question: What is the e-mail address of the Korean Embassy in Brazil listed for GKS applicants?
+  relevant:
+  - source: gks-g-2026
+    pages:
+    - 38
+  - source: gks-g-2025
+    pages:
+    - 56
+  answer_keys:
+  - - emb-br@mofa.go.kr
+  seed_page: gks-g-2026 p.38
+- id: t17
+  question: Which Korean diplomatic office is the GKS contact for applicants from Germany?
+  relevant:
+  - source: gks-g-2026
+    pages:
+    - 40
+  - source: gks-g-2025
+    pages:
+    - 56
+  answer_keys:
+  - - Frankfurt
+  seed_page: gks-g-2026 p.40
+- id: t18
+  question: What is KAIST's contact e-mail for GKS R&D applicants?
+  relevant:
+  - source: gks-g-2026
+    pages:
+    - 48
+    - 51
+  - source: gks-g-2025
+    pages:
+    - 57
+  answer_keys:
+  - - advanced.adm@kaist.ac.kr
+  seed_page: gks-g-2026 p.51
+- id: t19
+  question: Can I apply for GKS with a provisional graduation certificate?
+  relevant:
+  - source: gks-g-2026
+    pages:
+    - 21
+    - 55
+  - source: gks-g-2025
+    pages:
+    - 28
+    - 58
+  answer_keys:
+  - - not accepted
+    - 'No'
+  seed_page: gks-g-2026 p.55
+- id: t20
+  question: How many applications did Stipendium Hungaricum receive in 2025, and how many scholarships were awarded?
+  relevant:
+  - source: sh-ba-ma-2026-27
+    pages:
+    - 5
+  - source: sh-phd-2026-27
+    pages:
+    - 5
+  answer_keys:
+  - - 80,000
+    - 80 000
+  - - 4,500
+    - 4 500
+  seed_page: sh-ba-ma-2026-27 p.5
+- id: t21
+  question: Where can I find the Stipendium Hungaricum call for applications for doctoral programmes?
+  relevant:
+  - source: sh-guide-2026-27
+    pages:
+    - 4
+  answer_keys:
+  - - PhD_Call_for_Applications_2026_27
+    - stipendiumhungaricum.hu
+  seed_page: sh-guide-2026-27 p.4
+- id: t22
+  question: Which identification document should I select in the Stipendium Hungaricum application if I do not yet
+    have a valid passport?
+  relevant:
+  - source: sh-guide-2026-27
+    pages:
+    - 11
+  answer_keys:
+  - - ID-card
+    - ID card
+  seed_page: sh-guide-2026-27 p.11
+- id: t23
+  question: Which e-mail providers does the Stipendium Hungaricum application guide ask applicants to avoid?
+  relevant:
+  - source: sh-guide-2026-27
+    pages:
+    - 5
+    - 12
+  - source: sh-ba-ma-2026-27
+    pages:
+    - 17
+  - source: sh-phd-2026-27
+    pages:
+    - 16
+  answer_keys:
+  - - Hotmail
+  - - Yahoo
+  seed_page: sh-guide-2026-27 p.12
+- id: t24
+  question: How many digits does a Hungarian Educational ID number have, and what digit does it start with?
+  relevant:
+  - source: sh-guide-2026-27
+    pages:
+    - 15
+  answer_keys:
+  - - 11 digits
+    - '11'
+  - - '7'
+  seed_page: sh-guide-2026-27 p.15
+- id: t25
+  question: Which languages must be included in the languages section of the Stipendium Hungaricum application?
+  relevant:
+  - source: sh-guide-2026-27
+    pages:
+    - 17
+  answer_keys:
+  - - native language
+  - - English
+  seed_page: sh-guide-2026-27 p.17
+- id: t26
+  question: What is the latest date to attach the supervisor's statement of acceptance for a Stipendium Hungaricum
+    doctoral application?
+  relevant:
+  - source: sh-guide-2026-27
+    pages:
+    - 23
+    - 27
+  - source: sh-phd-2026-27
+    pages:
+    - 12
+    - 13
+  answer_keys:
+  - - 15 March 2026
+    - March 15, 2026
+  seed_page: sh-guide-2026-27 p.27
+- id: t27
+  question: By when must missing documents be uploaded for a 2026/27 Stipendium Hungaricum application?
+  relevant:
+  - source: sh-ba-ma-2026-27
+    pages:
+    - 16
+    - 23
+  - source: sh-guide-2026-27
+    pages:
+    - 29
+    - 30
+  - source: sh-phd-2026-27
+    pages:
+    - 15
+    - 21
+    - 22
+  answer_keys:
+  - - 1 August 2026
+    - August 1, 2026
+  seed_page: sh-guide-2026-27 p.30
+- id: t28
+  question: Who can apply to the Students at Risk Subprogramme of Stipendium Hungaricum?
+  relevant:
+  - source: sh-ba-ma-2026-27
+    pages:
+    - 4
+    - 23
+    - 24
+  - source: sh-phd-2026-27
+    pages:
+    - 4
+    - 22
+  - source: sh-guide-2026-27
+    pages:
+    - 5
+  answer_keys:
+  - - Ukrainian
+  seed_page: sh-phd-2026-27 p.22
+- id: t29
+  question: Does the Stipendium Hungaricum scholarship provide an allowance for accompanying family members?
+  relevant:
+  - source: sh-ba-ma-2026-27
+    pages:
+    - 26
+  - source: sh-phd-2026-27
+    pages:
+    - 25
+  answer_keys:
+  - - not provided
+    - 'no'
+  seed_page: sh-phd-2026-27 p.25
+- id: t30
+  question: What is the e-mail address of the Tempus Public Foundation for Stipendium Hungaricum questions?
+  relevant:
+  - source: sh-ba-ma-2026-27
+    pages:
+    - 28
+  - source: sh-phd-2026-27
+    pages:
+    - 27
+  - source: sh-guide-2026-27
+    pages:
+    - 32
+  - source: sh-dissertation-2026
+    pages:
+    - 4
+  answer_keys:
+  - - stipendiumhungaricum@tpf.hu
+  seed_page: sh-phd-2026-27 p.27
