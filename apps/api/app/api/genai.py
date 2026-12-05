@@ -70,10 +70,14 @@ def catalog_search(
     degree: str | None = Query(None, max_length=20),
     status: str | None = Query(None, max_length=20),
     nationality: str | None = Query(None, max_length=2),
+    funding: Literal["tuition", "stipend", "housing"] | None = None,
+    verified_nationality: bool = False,
     user=Depends(current_user),
     db: Session = Depends(get_db),
 ):
-    items = catalog_service.search_catalog(db, q, country, degree, status, nationality)
+    items = catalog_service.search_catalog(db, q, country, degree, status, nationality, funding)
+    if verified_nationality:
+        items = [item for item in items if item.get("nationality_check") == "listed"]
     saved = {
         r.scholarship_id: r.status
         for r in db.scalars(select(SavedScholarship).where(SavedScholarship.user_id == user.id))

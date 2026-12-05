@@ -17,7 +17,7 @@ from app.genai.profiles import degree_key, eligibility_profile, to_iso2
 from app.genai.retrieval import Candidate, rrf_fuse
 from app.genai.rewrite import detect_programs, guard, parse_json_object, rule_rewrite, wants_history
 from app.genai.sparse import BM25Index, tokenize
-from app.models.knowledge import CatalogRequirement, CatalogScholarship
+from app.models.knowledge import CatalogFunding, CatalogRequirement, CatalogScholarship
 
 
 class WordTokenizer:
@@ -334,6 +334,46 @@ def test_external_api_cache_and_stale_fallback(monkeypatch):
 
 
 # ------------------------------------------------------------------ API routes
+def test_catalog_filters_use_recorded_funding_and_nationality(signed_in):
+    with SessionLocal() as db:
+        scholarship = seed_scholarship(db)
+        db.add(
+            CatalogFunding(
+                scholarship_id=scholarship.id,
+                item="Monthly allowance",
+                degree_level="master",
+                period="month",
+                source_page=31,
+                source_quote="official allowance",
+            )
+        )
+        db.commit()
+
+    search = "/api/catalog/scholarships"
+    found = signed_in.get(
+        search,
+        params={
+            "funding": "stipend",
+            "degree": "master",
+            "nationality": "TR",
+            "verified_nationality": "true",
+        },
+    )
+    assert [item["slug"] for item in found.json()["items"]] == ["test-gks"]
+    assert signed_in.get(search, params={"funding": "housing"}).json()["count"] == 0
+    assert (
+        signed_in.get(
+            search,
+            params={
+                "nationality": "BR",
+                "verified_nationality": "true",
+            },
+        ).json()["count"]
+        == 0
+    )
+    assert signed_in.get(search, params={"nationality": "BR"}).json()["count"] == 1
+
+
 def test_catalog_tracker_routes_and_user_isolation(signed_in, client):
     with SessionLocal() as db:
         seed_scholarship(db)

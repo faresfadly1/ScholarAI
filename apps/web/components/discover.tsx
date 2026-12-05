@@ -26,7 +26,12 @@ import type { CatalogScholarship, Eligibility, ExternalEnvelope, Tracking } from
 import { Button } from "./ui/button";
 import { Empty, ErrorState, Loading, PageHeader } from "./ui/common";
 
-const COUNTRY = { KR: "South Korea", HU: "Hungary" } as Record<string, string>;
+const COUNTRY = {
+  KR: "South Korea",
+  HU: "Hungary",
+  NL: "Netherlands",
+  TR: "Türkiye",
+} as Record<string, string>;
 const LEVELS = {
   bachelor: "Bachelor's",
   master: "Master's",
@@ -59,10 +64,21 @@ export function DiscoverPage() {
   const [country, setCountry] = useState("");
   const [degree, setDegree] = useState("");
   const [status, setStatus] = useState("");
+  const [funding, setFunding] = useState("");
   const [nationality, setNationality] = useState("");
+  const [verifiedNationality, setVerifiedNationality] = useState(false);
   const [compare, setCompare] = useState<string[]>([]);
+  const useNationalityFilter = verifiedNationality && /^[A-Z]{2}$/.test(nationality);
   const query = new URLSearchParams(
-    Object.entries({ q, country, degree, status, nationality }).filter(([, v]) => v),
+    Object.entries({
+      q,
+      country,
+      degree,
+      status,
+      funding,
+      nationality: nationality.length === 2 ? nationality : "",
+      verified_nationality: useNationalityFilter ? "true" : "",
+    }).filter(([, v]) => v),
   ).toString();
   const list = useQuery({
     queryKey: ["catalog", query],
@@ -84,7 +100,7 @@ export function DiscoverPage() {
       <PageHeader
         eyebrow="VERIFIED FROM OFFICIAL DOCUMENTS"
         title="Discover scholarships"
-        description="Every requirement and funding figure below links to the page of the official call it came from."
+        description="Find current application windows and compare requirements from official scholarship calls."
       >
         {compare.length >= 2 && (
           <Button asChild>
@@ -126,8 +142,11 @@ export function DiscoverPage() {
           onChange={(e) => setCountry(e.target.value)}
         >
           <option value="">All countries</option>
-          <option value="KR">South Korea</option>
-          <option value="HU">Hungary</option>
+          {Object.entries(COUNTRY).map(([code, name]) => (
+            <option key={code} value={code}>
+              {name}
+            </option>
+          ))}
         </select>
         <select
           aria-label="Degree level"
@@ -150,15 +169,33 @@ export function DiscoverPage() {
           <option>Open</option>
           <option>Upcoming</option>
           <option>Closed</option>
+          <option>Unknown</option>
+        </select>
+        <select aria-label="Funding" value={funding} onChange={(e) => setFunding(e.target.value)}>
+          <option value="">Any funding</option>
+          <option value="tuition">Tuition support</option>
+          <option value="stipend">Living stipend</option>
+          <option value="housing">Housing support</option>
         </select>
         <input
           aria-label="Your nationality (ISO code)"
           placeholder="Nationality, e.g. TR"
           maxLength={2}
           value={nationality}
-          onChange={(e) => setNationality(e.target.value.toUpperCase())}
+          onChange={(e) => setNationality(e.target.value.toUpperCase().replace(/[^A-Z]/g, ""))}
         />
+        <label className="compare-toggle">
+          <input
+            type="checkbox"
+            disabled={nationality.length !== 2}
+            checked={useNationalityFilter}
+            onChange={(e) => setVerifiedNationality(e.target.checked)}
+          />
+          Only published matches for my nationality
+        </label>
       </div>
+      <OpportunityWatch filters={{ q, country, degree, status, funding, useNationalityFilter }} />
+      <h2>Verified scholarship calls</h2>
       {list.isLoading ? (
         <Loading text="Loading verified scholarships…" />
       ) : list.error ? (
@@ -226,7 +263,6 @@ export function DiscoverPage() {
       ) : (
         <Empty title="No scholarships match" description="Try removing a filter." />
       )}
-      <OpportunityWatch />
     </>
   );
 }
@@ -239,6 +275,9 @@ type Opportunity = {
   host_country: string;
   degree_levels?: string[];
   funding?: string | null;
+  funding_types?: string[];
+  study_fields?: string[];
+  study_fields_url?: string;
   eligibility?: string | null;
   official_url: string;
   evidence_url: string;
@@ -254,7 +293,19 @@ type Opportunity = {
   stale: boolean;
 };
 
-function OpportunityWatch() {
+function OpportunityWatch({
+  filters,
+}: {
+  filters: {
+    q: string;
+    country: string;
+    degree: string;
+    status: string;
+    funding: string;
+    useNationalityFilter: boolean;
+  };
+}) {
+  const [field, setField] = useState("");
   const watch = useQuery({
     queryKey: ["opportunities"],
     queryFn: () => api<{ version: string; items: Opportunity[] }>("/opportunities"),
@@ -262,6 +313,24 @@ function OpportunityWatch() {
   if (watch.isLoading) return <Loading text="Loading upcoming cycles…" />;
   if (watch.error) return <ErrorState error={watch.error} retry={() => watch.refetch()} />;
   if (!watch.data?.items.length) return null;
+  const { country, degree, funding, q, status, useNationalityFilter } = filters;
+  const terms = q.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const fields = [...new Set(watch.data.items.flatMap((item) => item.study_fields || []))].sort();
+  const matches = watch.data.items.filter(
+    (item) =>
+      !useNationalityFilter &&
+      (!country || item.host_country === country) &&
+      (!degree || item.degree_levels?.includes(degree)) &&
+      (!status || item.status === status) &&
+      (!funding || item.funding_types?.includes(funding)) &&
+      (!field || item.study_fields?.includes(field)) &&
+      terms.every((term) =>
+        [item.programme, item.provider, ...(item.study_fields || [])]
+          .join(" ")
+          .toLowerCase()
+          .includes(term),
+      ),
+  );
   return (
     <section className="panel padded opportunity-watch" aria-labelledby="watch-title">
       <div className="split">
@@ -269,11 +338,28 @@ function OpportunityWatch() {
         <span className="muted">Watch list v{watch.data.version}</span>
       </div>
       <p className="muted">
-        Separate from the verified catalog above. A cycle is shown as Open only when the official
-        site publishes both its opening date and deadline; otherwise we say what is not yet known.
+        Opening dates and deadlines come from official announcements. For joint masters, the country
+        filter uses the location of the consortium coordinator.
       </p>
+      <select
+        aria-label="Study field for current opportunities"
+        value={field}
+        onChange={(e) => setField(e.target.value)}
+      >
+        <option value="">Any published field</option>
+        {fields.map((name) => (
+          <option key={name}>{name}</option>
+        ))}
+      </select>
+      {matches.length === 0 && (
+        <p className="muted">
+          {useNationalityFilter
+            ? "The current watch has no verified nationality lists. Clear the nationality match filter to review the official eligibility links."
+            : "No watch entries match these filters."}
+        </p>
+      )}
       <ul className="opportunity-list">
-        {watch.data.items.map((o) => (
+        {matches.map((o) => (
           <li key={o.id}>
             <div className="split">
               <strong>
@@ -294,6 +380,13 @@ function OpportunityWatch() {
               </span>
             </p>
             {o.funding && <p>{o.funding}</p>}
+            {o.study_fields?.length && o.study_fields_url && (
+              <p>
+                <a href={o.study_fields_url} target="_blank" rel="noreferrer">
+                  {o.study_fields.join(", ")}
+                </a>
+              </p>
+            )}
             {o.eligibility && <p>{o.eligibility}</p>}
             {o.not_yet_published && <p className="muted">{o.not_yet_published}</p>}
             <blockquote>

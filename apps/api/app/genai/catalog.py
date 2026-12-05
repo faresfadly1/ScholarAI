@@ -211,7 +211,9 @@ def serialize_scholarship(db, s: CatalogScholarship, detail: bool = False) -> di
     return out
 
 
-def search_catalog(db, q=None, country=None, degree=None, status=None, nationality=None):
+def search_catalog(
+    db, q=None, country=None, degree=None, status=None, nationality=None, funding=None
+):
     query = select(CatalogScholarship).order_by(CatalogScholarship.name)
     if country:
         query = query.where(CatalogScholarship.host_country == country.upper())
@@ -223,6 +225,22 @@ def search_catalog(db, q=None, country=None, degree=None, status=None, nationali
         ]
     if degree:
         rows = [r for r in rows if degree in r.degree_levels]
+    if funding:
+        fund_rows = db.scalars(
+            select(CatalogFunding).where(CatalogFunding.scholarship_id.in_([r.id for r in rows]))
+        )
+        terms = {
+            "tuition": ("tuition",),
+            "stipend": ("stipend", "allowance"),
+            "housing": ("accommodation", "housing"),
+        }[funding]
+        matching = {
+            row.scholarship_id
+            for row in fund_rows
+            if any(term in row.item.casefold() for term in terms)
+            and (not degree or not row.degree_level or degree == row.degree_level)
+        }
+        rows = [r for r in rows if r.id in matching]
     out = [serialize_scholarship(db, r) for r in rows]
     if nationality:
         # Verified nationality lists are PARTIAL: absence means "check the official list", never
