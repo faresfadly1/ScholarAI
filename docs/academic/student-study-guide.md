@@ -108,8 +108,8 @@ Results and the final choice: see `evaluation-report.md` (E1).
   test split; separate seeds; cross-split de-duplication. Targets are built by code, so labels are
   exact.
 * **Method:** QLoRA (LoRA on a 4-bit base): rank 16, scale 10, dropout 0.05, on q/k/v/o/gate/up/down
-  of the last 16 layers → 10.55 M trainable parameters (0.68 %); lr 1e-4 cosine with 30 warm-up
-  steps, 900 iterations, batch 1 × gradient accumulation 8, prompt tokens masked from the loss,
+  of the last 16 layers → 10.55 M trainable parameters (0.68 %); Adam, lr 1e-4 after a 30-update warm-up (the configured cosine decay barely engages because mlx-lm counts schedule steps per optimizer update, 112 in total),
+  900 iterations, batch 1 × gradient accumulation 8, prompt tokens masked from the loss,
   gradient checkpointing, max length 3 072, seed 13.
 * **Evidence:** `ml/runs/<id>/` holds the exact config, data hashes, environment and log;
   `metrics.json` the loss curves. E7 compares base vs fine-tuned on the 101 held-out examples with
