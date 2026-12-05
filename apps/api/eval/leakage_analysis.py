@@ -49,8 +49,9 @@ def main():
     for name, path in [
         ("test", ROOT / "data"),
         ("independent_e7d", ROOT / "data_independent_test"),
+        ("valid", ROOT / "data"),
     ]:
-        ex, me = load(path, "test")
+        ex, me = load(path, "valid" if name == "valid" else "test")
         vecs = np.array(emb.embed_passages([question(e) for e in ex]))
         sims = vecs @ train_vecs.T
         rows = []

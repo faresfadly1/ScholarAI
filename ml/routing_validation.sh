@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Validation-only data for the routing study: base model on the isolated pack, then base and the
-# selected fine-tuned checkpoint on the SFT validation split. Never touches E7d or the held-out sets.
+# Uncontaminated validation data for the routing study: the base model on the isolated pack.
+# (The SFT validation split was audited as 0/50 clean — see leakage_analysis.json — so it is not
+# used for selection.) Never touches E7d or the held-out sets.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$ROOT/apps/api/eval/results/checkpoint_validation"
@@ -16,5 +17,4 @@ if ! curl -fsS --max-time 2 "$LLM_LOCAL_URL/models" >/dev/null; then
 fi
 cd "$ROOT/apps/api"
 [[ -f "$OUT/base.json" ]] || .venv/bin/python -m eval.validate_checkpoint "$OUT/base.json" --variant base >"$LOGS/validate-base.log" 2>&1 && echo "done base pack"
-[[ -f eval/results/e8a_routing_validation_sft_valid.json ]] || .venv/bin/python -u -m app.genai.evaluation routing_validation >"$LOGS/routing_validation.log" 2>&1 && echo "done routing_validation"
 [[ -n "$SERVER" ]] && kill "$SERVER" 2>/dev/null; wait 2>/dev/null || true
