@@ -134,7 +134,10 @@ def catalog_eligibility(
     level = body.level or target_level(data)
     if level and s.degree_levels and level not in s.degree_levels:
         level = None
-    result = catalog_service.check_eligibility(db, s, profile, level)
+    try:
+        result = catalog_service.check_eligibility(db, s, profile, level)
+    except (TypeError, ValueError) as exc:
+        raise HTTPException(422, "Invalid profile value (dates must be YYYY-MM-DD)") from exc
     result["profile_used"] = profile
     return result
 
@@ -459,7 +462,10 @@ def lab_inspect(
     body: InspectInput, request: Request, user=Depends(lab_user), db: Session = Depends(get_db)
 ):
     limit(request, "lab", 30, user.id)
-    trace = run(db, body.question, _cfg(body), body.profile)
+    try:
+        trace = run(db, body.question, _cfg(body), body.profile)
+    except (TypeError, ValueError) as exc:
+        raise HTTPException(422, "Invalid profile value (dates must be YYYY-MM-DD)") from exc
     return json.loads(json.dumps(trace, default=str))
 
 

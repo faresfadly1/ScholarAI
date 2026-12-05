@@ -316,6 +316,11 @@ def test_catalog_tracker_routes_and_user_isolation(signed_in, client):
         json={"use_profile": False, "level": "master", "overrides": {"gpa": 3.0, "gpa_scale": 4}},
     )
     assert elig.status_code == 200 and elig.json()["overall"] == "needs_information"
+    bad = signed_in.post(
+        "/api/catalog/scholarships/test-gks/eligibility",
+        json={"use_profile": False, "overrides": {"birth_date": "not-a-date"}},
+    )
+    assert bad.status_code == 422
 
     client.cookies.clear()
     other = client.post(
