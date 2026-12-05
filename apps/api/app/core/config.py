@@ -36,6 +36,25 @@ class Settings(BaseSettings):
     free_deployment_mode: bool = False
     gemini_api_key: str = ""
     resend_api_key: str = ""
+    # --- Generative AI final project: knowledge base, local models, external data ---
+    kb_raw_dir: str = "knowledge/raw"
+    kb_manifest: str = "knowledge/sources.yaml"
+    kb_catalog: str = "knowledge/catalog.yaml"
+    kb_embedding_model: str = "BAAI/bge-small-en-v1.5"
+    kb_reranker_model: str = "BAAI/bge-reranker-base"
+    kb_default_strategy: str = "section"
+    kb_candidate_k: int = 30
+    kb_context_k: int = 5
+    kb_device: str = "cpu"
+    llm_local_url: str = "http://127.0.0.1:8088/v1"
+    llm_local_model: str = "mlx-community/Qwen2.5-1.5B-Instruct-4bit"
+    llm_finetuned_adapter: str = ""
+    llm_timeout_seconds: float = 120
+    openalex_api_key: str = ""
+    external_api_timeout_seconds: float = 10
+    external_cache_hours: int = 24
+    lab_open_to_all: bool = False
+    hf_hub_offline: bool = False
 
     @field_validator("database_url", mode="before")
     @classmethod
