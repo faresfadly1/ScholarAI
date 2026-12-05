@@ -177,11 +177,11 @@ labelling procedure in the file header). Relevance labels list every page in any
 states the answer, found by exhaustive phrase search and accepted or rejected by hand. The file was
 frozen before any retrieval was run on it, and nothing was tuned on it afterwards.
 
-| Configuration (k = 5, n = 30) | Precision | Recall | Hit | MRR | nDCG | Latency mean / p95 (ms) |
+| Configuration (k = 5, n = 30) | Precision | Recall | Hit | MRR | nDCG (re-scored) | Latency mean / p95 (ms) |
 |---|---|---|---|---|---|---|
-| **Selected default** (semantic, hybrid, rules rewrite, adaptive filters, MiniLM rerank) | 0.327 | 0.650 | 0.833 | 0.648 | 0.660 | 556 / 713 |
-| Reference: dense only | 0.347 | 0.672 | 0.800 | 0.619 | 0.678 | 19 / 22 |
-| Reference: hybrid, no rerank, no filters | 0.347 | **0.727** | **0.867** | 0.644 | **0.682** | 22 / 23 |
+| **Selected default** (semantic, hybrid, rules rewrite, adaptive filters, MiniLM rerank) | 0.327 | 0.650 | 0.833 | 0.648 | 0.570 | 556 / 713 |
+| Reference: dense only | 0.347 | 0.672 | 0.800 | 0.619 | 0.567 | 19 / 22 |
+| Reference: hybrid, no rerank, no filters | 0.347 | **0.727** | **0.867** | 0.644 | **0.584** | 22 / 23 |
 
 **The selected pipeline did not beat the simpler hybrid baseline on the held-out questions.** It has
 the best MRR, but lower recall, Hit and nDCG at 25× the latency. We report this as a regression of
@@ -194,8 +194,8 @@ the selection, not hide it. `eval/retrieval_analysis.py` (output:
   removes 2025 evidence unless the question asks about history (2025 share of top-5 citations: 1/120
   vs 15/120 for the baseline). Cases t06, t13, t16 and t19 lose only that superseded page. Re-scoring
   with *current-version* labels (2025 pages dropped unless "2025" is in the question) — a post-hoc
-  analysis, not a selection — gives recall 0.752 / nDCG 0.751 for the selected default against
-  0.780 / 0.706 for the baseline: the default then ranks better (nDCG) but still retrieves slightly
+  analysis, not a selection — gives recall 0.752 / nDCG 0.639 for the selected default against
+  0.780 / 0.609 for the baseline: the default then ranks better (nDCG) but still retrieves slightly
   fewer relevant pages.
 * **Reranker removals.** In two held-out cases the reranker pushed the only relevant page out of the
   top 5: t12 (UNHCR proof of citizenship, GKS) and t22 (identity document choice in the SH
@@ -208,14 +208,30 @@ the selection, not hide it. `eval/retrieval_analysis.py` (output:
   (bge-reranker-base ≈ 2.6 s); dense and hybrid retrieval cost ≈ 20 ms.
 
 Decision: the reranker stays in the pipeline — it is a required stage (§3.5) and improves
-dev-set nDCG from 0.562 to 0.676 — but the held-out result shows that its benefit does not
+dev-set MRR from 0.456 to 0.511 — but the held-out result shows that its benefit does not
 generalise to these 30 questions, and the limitation is stated in the technical report. Any future
 change would be selected on the dev set (or a new validation split), never on this test file.
 
 ### E3 — advanced RAG techniques (ablation)
 
-TBD-RESULT
+E3 ablation runs require the local Qwen server for the query-rewriting arms. Complete comparisons
+will be reported from `e3_advanced_rag_retrieval.json` after all arms finish.
 
 ### E4–E7
 
-TBD-RESULT
+The frozen 37-question comparison is available in
+[`e7d_independent_test_rescored.json`](../../apps/api/eval/results/e7d_independent_test_rescored.json).
+JSON validity and citation alignment improved, but novel factual key-term coverage dropped from
+0.80 to 0.40. See the [fine-tuning report](fine-tuning-report.md) for results, failure cases and
+corrections to the scoring method. E4 prompt comparison and E5/E6 full-stack model comparisons
+require complete paired outputs before a result is reported.
+
+
+### Corrected ranking metric
+
+The original E1/E2 result files are retained. Their legacy nDCG values can exceed 1 when
+several overlapping chunks match the same page. Do not cite that column as standard nDCG.
+`python -m eval.rescore_ndcg` reconstructs the ranked pages from the preserved citations
+and computes one discounted gain for a result that contributes a previously unseen relevant
+page. `rescored_ndcg.json` contains the original and corrected per-case values. Other metrics,
+selected model and reported retrieval regression are unchanged.

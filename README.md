@@ -40,22 +40,26 @@ submission checklist.
 
 ### Run the generative-AI stack locally (Apple Silicon)
 
-```bash
-cd apps/api && uv sync --group genai          # adds PyTorch / sentence-transformers (opt-in)
-```
+Follow the [live demo guide](docs/academic/live-demo-guide.md) for dependencies, a dedicated loopback
+PostgreSQL database, pinned corpus ingestion, model caching, and selected adapter setup. Once built
+and indexed, set `LLM_FINETUNED_ADAPTER` to your extracted `checkpoint-500` directory and run
+`./scripts/academic-demo.sh`. The launcher checks migrations and starts ScholarAI at
+`http://127.0.0.1:3300`.
 
-```bash
-cd apps/api && uv run alembic upgrade head && uv run python -m app.genai.ingest --fetch
-```
+Use the [fine-tuning report](docs/academic/fine-tuning-report.md) for the preserved training run and
+the checkpoint rationale. The [evaluation report](docs/academic/evaluation-report.md) links raw
+results and reproduction commands. Continue held-out and generation experiments one at a time
+with `ml/run_evals_after_training.sh`, using the selected checkpoint. The selected adapter is a
+separate submission archive. Verify its checksum before loading it.
 
-```bash
-cd ml && uv sync && ./serve.sh                # local model server on 127.0.0.1:8088
-```
+Academic documents: [requirements matrix](docs/academic/requirements-matrix.md),
+[technical report](docs/academic/technical-report.md),
+[study guide](docs/academic/student-study-guide.md), and
+[submission checklist](docs/academic/final-submission-checklist.md).
 
-Then start the API and web app as described below. Reproduce the experiments with
-`uv run python -m app.genai.evaluation all` (API folder) and the fine-tuning run with `ml/train.sh`.
-The generative-AI stack is local-only by design; see the technical report for the deployment
-discussion.
+The tested 2.0 demonstration runs locally. See the
+[deployment investigation](docs/academic/deployment-investigation.md) for cloud limits and staging
+acceptance. The existing public URL hosts the earlier release.
 
 ## Repository
 

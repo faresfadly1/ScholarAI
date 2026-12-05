@@ -12,7 +12,7 @@ covered below; every number comes from files committed under `ml/` and `apps/api
 | Family / architecture | Qwen2.5 decoder-only transformer, 28 layers, grouped-query attention, RoPE, SwiGLU MLP, 1.54 B parameters |
 | Licence | Apache-2.0 |
 | Why | Fits QLoRA training *and* serving in 8 GB unified memory on an Apple M2 with headroom for 3 k-token RAG prompts; good instruction following and JSON formatting for its size; open weights, so no student data leaves the machine |
-| Runtime | MLX 0.32.5 / mlx-lm 0.32.2 on the M2 GPU (`ml/runs/<id>/environment.txt`) |
+| Runtime | MLX 0.32.5 / mlx-lm 0.32.2 on the M2 GPU (`ml/runs/20261205-214928/environment.txt`) |
 
 ## 2. Task definition
 
@@ -78,7 +78,7 @@ questions. It was frozen before either model was run on it and is not used for a
 | Trainable parameters | 10.551 M of 1 543.7 M (0.684 %) | from the training log |
 | Optimizer / LR | Adam (mlx-lm default), peak 1e-4, linear warm-up over the first 30 optimizer updates | The cosine decay was configured over 900 steps, but mlx-lm steps the schedule per optimizer update (112 in total), so the learning rate stays ≈ 1e-4 after warm-up |
 | Batch | 1 × 8 gradient-accumulation steps (effective 8) | |
-| Iterations | 900 micro-batches ≈ 1.9 epochs (112 optimizer updates) | |
+| Iterations | 900 micro-batches planned; 670 logged and 600 last saved | |
 | Loss | Cross-entropy on the assistant answer only (`mask_prompt: true`) | |
 | Max sequence length | 3 072 tokens | |
 | Memory | gradient checkpointing | |
@@ -87,7 +87,28 @@ questions. It was frozen before either model was run on it and is not used for a
 
 ## 5. Training results
 
-TBD-RESULT (loss table, curve, checkpoint selection).
+The run stopped after its last logged training point at iteration 670. The log does not record
+an exit reason. MLX-LM saved weights every 100 iterations, but the checkpoints contain adapter
+weights without Adam state, so warm-starting from iteration 600 would be a new training run.
+The final observed validation minimum was already tied at displayed precision at iteration 500
+and 600. We selected 500 using the earliest tied validation result before examining held-out outputs.
+
+| Logged iteration | Validation loss |
+|---:|---:|
+| 1 (before any update) | 1.174 |
+| 100 | 0.236 |
+| 200 | 0.061 |
+| 300 | 0.026 |
+| 400 | 0.016 |
+| 500 | 0.009 |
+| 600 | 0.009 |
+
+[Run configuration, data hashes, log and metric file](../../ml/runs/20261205-214928) ·
+[Loss curve](../../apps/api/eval/results/charts/finetune_loss.png) ·
+[Selected adapter checksum and integrity evidence](takeover-evidence.md).
+
+The validation loss uses the same target schema and corpus as training. Its low value measures
+conditional fit on that split. The independent results below measure a different question.
 
 ## 6. Base vs fine-tuned on the held-out test split (E7)
 
@@ -103,7 +124,8 @@ tokens, the same 4-bit base weights; the only difference is the LoRA adapter. Sc
 * **task_success** — all applicable checks pass and no invalid citation is produced;
 * unsupported-number rate and latency.
 
-TBD-RESULT (E7 tables, by family, examples).
+The original 101-question evaluation and the no-exact-overlap slice are reported only when their
+per-example files are complete. See the [evaluation report](evaluation-report.md) for run status.
 
 ## 7. Application integration
 
@@ -129,4 +151,40 @@ cd ml && ./serve.sh
 
 ```bash
 cd apps/api && uv run python -m app.genai.evaluation finetune
+```
+
+
+## 7. Frozen independent test and observed regressions (E7d)
+
+The committed split at `9945b78` had 37 cases. Its SHA-256 is saved in the result
+configuration. The recorded training inputs match the original run hashes. We used the same
+4-bit base, greedy settings, prompt and paired rows for both arms.
+
+| Metric | Base | QLoRA checkpoint 500 |
+|---|---:|---:|
+| Task success | 4/37 | 17/37 |
+| Valid JSON | 31/37 | 36/37 |
+| Citation F1 | 0.221 | 0.721 |
+| Exact gold quote, fact cases | 4/20 | 3/20 |
+| Key-term coverage, fact cases | 16/20 | 8/20 |
+| Explicit abstention success, out-of-scope cases | 0/8 | 7/8 |
+| Refusal success, admission-prediction cases | 0/4 | 3/4 |
+| Opening eligibility verdict matches heuristic | 1/5 | 4/5 |
+| Mean response latency on M2 | 4.96 s | 3.85 s |
+| Output with unsupported-number flag | 8/37 | 3/37 |
+
+[Raw outputs and corrected metrics](../../apps/api/eval/results/e7d_independent_test_rescored.json).
+The correction reads the structured abstention value instead of matching its field name, and it
+uses the opening explanation for the verdict. These automatic checks are approximate. Inspection
+found one adapted output that stated that information was missing while its rule details correctly
+showed an age requirement had failed. That is still a contradictory answer. The app should
+surface deterministic evidence and users should verify factual details on the cited page. Neither
+arm reliably reproduced novel facts in the expected form.
+
+The original and rescored data are kept side by side. To reproduce from `apps/api` with the
+selected adapter and local model server running:
+
+```bash
+.venv/bin/python -m app.genai.evaluation finetune_independent
+.venv/bin/python -m eval.rescore_finetune e7d_independent_test
 ```

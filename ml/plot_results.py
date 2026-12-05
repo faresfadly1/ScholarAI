@@ -33,8 +33,14 @@ def grouped_bars(title, rows: dict, metrics: list[str], filename: str, horizonta
     fig, ax = plt.subplots(figsize=(8, 0.45 * len(labels) * len(metrics) / 2 + 1.8))
     height = 0.8 / len(metrics)
     for i, metric in enumerate(metrics):
-        values = [rows[label].get(metric) or 0 for label in labels]
-        positions = [j + i * height for j in range(len(labels))]
+        observed = [
+            (j + i * height, rows[label][metric])
+            for j, label in enumerate(labels)
+            if rows[label].get(metric) is not None
+        ]
+        if not observed:
+            continue
+        positions, values = zip(*observed, strict=True)
         bars = ax.barh(positions, values, height=height, color=COLORS[i % len(COLORS)], label=metric)
         for bar, value in zip(bars, values, strict=True):
             ax.text(value + 0.005, bar.get_y() + bar.get_height() / 2, f"{value:.2f}", va="center",
@@ -76,10 +82,10 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     if e1 := load("e1_chunking_embeddings"):
         grouped_bars("E1 — chunking strategy × embedding model (k = 5)", e1["summary"],
-                     ["recall", "mrr", "ndcg"], "e1_chunking.png")
+                     ["recall", "mrr"], "e1_chunking.png")
     if e2 := load("e2_reranking"):
         grouped_bars("E2 — before vs after cross-encoder reranking (k = 5)", e2["summary"],
-                     ["precision", "recall", "mrr", "ndcg"], "e2_reranking.png")
+                     ["precision", "recall", "mrr"], "e2_reranking.png")
     if e3 := load("e3_advanced_rag_retrieval"):
         grouped_bars("E3 — advanced RAG techniques, retrieval quality (k = 5)", e3["summary"],
                      ["recall", "mrr", "ndcg"], "e3_advanced_rag.png")
@@ -91,11 +97,16 @@ def main():
         grouped_bars("E5/E6 — basic vs advanced RAG, end to end", e56["summary"],
                      ["answer_correct", "behavior_accuracy", "citation_precision",
                       "abstention_accuracy_unanswerable"], "e5_e6_end_to_end.png")
-    if e7 := load("e7_base_vs_finetuned"):
+    if e7 := load("e7_base_vs_finetuned_rescored"):
         rows = {k: v for k, v in e7["summary"].items() if k in {"base", "finetuned"}}
         grouped_bars("E7 — base vs fine-tuned on 101 held-out examples", rows,
                      ["task_success", "json_valid", "schema_valid", "citation_f1",
                       "abstain_correct", "fact_exact"], "e7_finetune.png")
+    if e7d := load("e7d_independent_test_rescored"):
+        rows = {k: e7d["summary"][k] for k in ("base", "finetuned")}
+        grouped_bars("E7d - independent test (37 cases per model)", rows,
+                     ["task_success", "json_valid", "citation_f1", "key_terms_hit"],
+                     "e7d_independent.png")
     loss_curve()
 
 

@@ -14,10 +14,9 @@ cannot cite a page.
 
 ScholarAI 2.0 turns official calls into (i) a verified, queryable catalog in which every rule and
 amount carries its page and verbatim quote, (ii) a deterministic eligibility check against the
-student's profile, and (iii) a grounded assistant whose answers cite document pages (S#), database
-records (D#) and live public data (A#), refuses to predict admission, and abstains when the
-documents do not cover a question. The value over a search box is synthesis across sources with
-verifiable evidence; the value over a chatbot is that every claim can be checked.
+student's profile, and (iii) a grounded assistant that draws on document pages (S#), database records (D#), and dated public data (A#). It is designed
+to refuse admission predictions and abstain when evidence is insufficient. The value over a search box is synthesis across sources with
+verifiable evidence; the value over a chatbot is that students can inspect the source behind a cited claim.
 
 ## 2. Architecture
 
@@ -46,8 +45,7 @@ flowchart LR
 
 **Stack.** Next.js 16/React 19 front end (existing design system reused); FastAPI + SQLAlchemy +
 Alembic; PostgreSQL 18 with pgvector 0.8.7; sentence-transformers for embeddings and the
-cross-encoder; MLX / mlx-lm for QLoRA training and local serving on Apple Silicon. Everything runs
-on one 8 GB M2 laptop; no paid service is used.
+cross-encoder; MLX / mlx-lm for QLoRA training and local serving on Apple Silicon. The local demonstration runs on an 8 GiB Apple M2. The academic deployment has no new hosting costs.
 
 **Data sources (§3.1).**
 
@@ -97,7 +95,7 @@ sigmoid into a 0–1 relevance used by the CRAG gate.
 | Contextual retrieval | Many pages contain generic phrases (“Applicants must…”); the section header disambiguates which programme/section |
 | Adaptive metadata filters | Programme detected from the question; current documents only unless the question asks about changes |
 | Corrective RAG | If the best rerank relevance is below the threshold, one broadened retry; if still weak and no structured record applies, abstain |
-| Answer verification (self-reflective check) | Every citation must exist; every number in the answer must occur in a cited source |
+| Answer verification (self-reflective check) | Checks citation IDs and flags numbers absent from supporting text |
 
 Calibration of the CRAG threshold (E3b): the gate compares the sigmoid of the best cross-encoder
 logit with a threshold chosen on the SFT validation split (42 in-scope, 8 out-of-scope questions),
@@ -129,8 +127,7 @@ and the checks are shown in the UI.
 Details and full results: `fine-tuning-report.md`.
 
 * **Base model:** Qwen2.5-1.5B-Instruct (decoder-only transformer, 28 layers, grouped-query
-  attention, Apache-2.0), 4-bit MLX weights. Chosen because it is the strongest instruction model
-  that we could train (QLoRA) and serve on 8 GB unified memory with comfortable headroom for
+  attention, Apache-2.0), 4-bit MLX weights. Chosen because it is an instruction model we could train (QLoRA) and serve on 8 GB unified memory with comfortable headroom for
   3 k-token prompts, and it already follows JSON-format instructions. A 3 B model was not attempted:
   its 4-bit weights plus training activations would leave little memory for the OS, the database
   and the encoders during the live demo.
@@ -139,14 +136,16 @@ Details and full results: `fine-tuning-report.md`.
   admission, conflict reporting between 2025 and 2026 documents, and missing-information lists for
   eligibility questions.
 * **Data:** 619 examples (468 train / 50 validation / 101 test) generated programmatically from the
-  verified catalog and real retrieved chunks; targets are constructed by code, so labels are exact.
+  verified catalog and real retrieved chunks; target records can be traced to the evidence.
   Leakage controls: test-only question templates, 20 % test-only facts, 4 test-only out-of-scope
   programmes, independent seeds, cross-split de-duplication.
 * **Method:** QLoRA — LoRA rank 16, scale 10, dropout 0.05 on all attention and MLP projections of
   the top 16 layers (10.55 M trainable parameters, 0.68 %); Adam, learning rate 1e-4 with 30-update
-  warm-up; batch 1 with 8-step gradient accumulation; 900 iterations (≈ 1.9 epochs, 112 optimizer
-  updates); prompt tokens masked; gradient checkpointing; seed 13.
-* **Results:** TBD-RESULT (training/validation loss and E7).
+  warm-up; batch 1 with 8-step gradient accumulation; 900 planned iterations; prompt tokens masked; gradient checkpointing; seed 13.
+* **Results:** the run stopped after iteration 670. Validation loss fell from 1.174
+  before the first update to 0.009 at 500 and 600 (reported precision).
+  Checkpoint 500 was selected on validation evidence before held-out inference. The remaining
+  optimizer state was not saved, and the original run remains preserved.
 * **Integration:** `mlx_lm.server` loads the base model once and applies the adapter per request;
   the Assistant's model selector and the AI Lab comparison use it.
 
@@ -157,11 +156,23 @@ Full tables, per-case files and examples: `evaluation-report.md`; raw results in
 conflict, multi-document, multi-source, eligibility, missing information, unanswerable; three
 difficulty levels), each with page-level relevance labels, answer keys and the expected behaviour.
 
-TBD-RESULT (headline table E1–E7).
+| Experiment | Observed result |
+|---|---|
+| E1, 50 cases | BGE dense recall@5: fixed 0.267, section 0.512, semantic 0.543. Semantic hybrid with MiniLM reranking reached 0.641. |
+| E2, 50 cases | Semantic hybrid recall@5 0.597 → 0.641 and MRR 0.456 → 0.511 with MiniLM. Mean latency 21 → 541 ms. |
+| Independent retrieval, 30 cases | Selected recall@5 0.650 versus hybrid 0.727. MRR 0.648 vs 0.644. Re-scored nDCG 0.570 vs 0.584. |
+| E3b, 56 cases | At threshold 0.95, 4/6 out-of-scope cases were rejected and 3/50 answerable cases were incorrectly rejected. |
+| E4, E5/E6 | The two prompt arms and end-to-end comparisons are defined, and metrics require completed paired result files. |
+| E7d, 37 cases | Corrected task success 4/37 base vs 17/37 adapted. Citation F1 0.221 vs 0.721. Exact gold-quote hit rate 4/20 vs 3/20, and key-term coverage dropped 16/20 to 8/20. |
+
+The preserved historical ranking files use a duplicate-sensitive nDCG calculation whose
+per-case values can exceed 1. Re-scoring awards gain for new relevant pages only. It preserves
+the recorded retrieval order and metrics such as recall and MRR.
 
 ## 7. Responsible AI, privacy and security
 
-* No admission prediction anywhere (prompt rule, fine-tuning family, evaluation behaviour, UI).
+* The prompt and UI prohibit admission predictions, but a small language model can violate
+  the instruction. The adapted model correctly refused 3 of 4 independent prediction cases.
 * Eligibility is rule-based and cited; uncertainty is explicit (`unknown` instead of a guess;
   partial nationality lists are never treated as exclusions).
 * Profile use is opt-in per question; only rule-relevant fields are mapped; generation is local, so
@@ -169,8 +180,8 @@ TBD-RESULT (headline table E1–E7).
   and currency codes.
 * Existing controls retained: session cookies + CSRF + origin checks, strict request schemas, rate
   limits on the assistant/lab/external endpoints, owner-scoped tracker rows (tested), the shared
-  demo account cannot persist data, AI Lab restricted to administrators unless explicitly opened for
-  the demo.
+  demo account cannot persist data, AI Lab operator controls are restricted to administrators in production. The loopback
+  launcher opens the lab for academic review.
 * Reproducibility: pinned document hashes, committed configs, seeds, data hashes per training run,
   and scripts that regenerate every number in this report.
 
@@ -178,11 +189,43 @@ TBD-RESULT (headline table E1–E7).
 
 The generative stack is local by design: an 8 GB laptop runs the 4-bit 1.5 B model (≈ 1 GB), two
 small encoders and the cross-encoder. PyTorch is an opt-in dependency group so CI and the existing
-free web deployment (Vercel + Render + Supabase) stay unchanged; hosting the models publicly would
-need a paid GPU or larger instance, which was not activated (no paid service without approval).
+free web deployment (Vercel + Render + Supabase) stay unchanged; the full 2.0 stack needs a larger
+inference environment. An Oracle ARM candidate exists on paper; CPU portability, measured
+capacity and staging are unverified. No new provider resources were activated.
 Demo topology: browser → Next.js → FastAPI → PostgreSQL/pgvector + mlx_lm.server, all on
 127.0.0.1.
 
 ## 9. Limitations and future work
 
-TBD-RESULT (to be written from the observed failure cases).
+The original test split overlaps training targets (32 of 101), and 5 questions appear in
+both splits. Some duplicated targets are fixed refusal templates. The separate 37-case
+test was frozen and reserved for assessment. The model improved response structure and
+citation alignment, while exact quotation and key-term coverage on novel factual cases
+declined. One adapted response had a contradictory eligibility summary even though it
+listed the correct rule statuses. The supported-number check also marked a cited page
+number in a correctly sourced answer. These checks are proxies for faithfulness.
+
+The semantic live context differs from the section-aware training context. The paired
+context study is needed to quantify the effect. The frozen independent retrieval test
+showed a real recall and latency cost from reranking and version selection. Current
+application dates are kept in a separately maintained opportunity watch so updates do
+not change the evaluation corpus.
+
+## 10. Conclusion and references
+
+ScholarAI combines searchable evidence with rule-based checks and local generative synthesis.
+The 2.0 assistant and tracker were exercised through the browser, and the independent
+comparison establishes both benefits and regressions. Broader generation results and
+staging acceptance must be evaluated from completed runs.
+
+- OSTİM Technical University, *Generative AI — Final Project*, 12-page specification, pp. 1–12.
+- [Qwen2.5-1.5B-Instruct model card](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct)
+  and [Apple MLX-LM](https://github.com/ml-explore/mlx-lm).
+- [BGE small English v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5),
+  [E5 small v2](https://huggingface.co/intfloat/e5-small-v2),
+  and [MS MARCO MiniLM reranker](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2).
+- [pgvector](https://github.com/pgvector/pgvector); [GKS graduate guidelines, 2026](https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf);
+  [Stipendium Hungaricum official call and application guide](https://stipendiumhungaricum.hu/apply/).
+- [ROR](https://ror.org), [OpenAlex](https://openalex.org), [Frankfurter](https://frankfurter.dev).
+- Project evidence: corpus manifest, evaluation JSON/CSV, validated loss log, and the
+  [takeover evidence ledger](takeover-evidence.md).

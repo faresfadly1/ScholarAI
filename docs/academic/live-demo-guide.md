@@ -5,35 +5,56 @@ demonstration → fine-tuning and evaluation → questions. Everything below run
 presenter's laptop (no internet needed except for the three external APIs, which fall back to cached
 responses if the network fails).
 
-## T-60 min: start the stack
+## One-time setup on Apple Silicon
+
+Use Python 3.12, Node.js 24, uv, PostgreSQL 18 with pgvector, and the local checkpoint
+archive. Start PostgreSQL with `brew services start postgresql@18`. Create a dedicated
+local database (for example `createdb scholarai_academic`). Set `DATABASE_URL` in
+`apps/api/.env` to a loopback PostgreSQL connection for that database. Use a separate
+database from production.
+
+From the repository root:
 
 ```bash
-brew services start postgresql@18          # PostgreSQL 18 + pgvector 0.8.7
+npm ci
+npm run build
+(cd ml && uv sync --frozen)
+(cd apps/api && uv sync --frozen --group genai)
+(cd apps/api && uv run alembic upgrade head)
+(cd apps/api && uv run python -m app.genai.ingest --fetch)
 ```
+
+The ingestion command pins official files by SHA-256, builds the default semantic BGE index
+and loads the verified catalog. For the full comparison indexes use the commands and model
+identifiers in the evaluation report. Run the model server and send one Assistant request while
+online during rehearsal to cache Qwen, BGE and MiniLM. The checked-in benchmark targets are synthetic
+or drawn from the labelled public corpus. Never use a student's private application in the demo.
+
+Extract the supplied checkpoint ZIP into a local folder. Set `LLM_FINETUNED_ADAPTER` to the
+absolute `checkpoint-500` directory containing `adapter_config.json` and `adapters.safetensors`.
+The expected adapter SHA-256 is listed in the [takeover evidence](takeover-evidence.md).
+Keep the original training checkpoints separately.
+
+## T-60 min: run the local rehearsal
 
 ```bash
-cd ~/dev/ScholarAI/ml && ./serve.sh        # Qwen2.5-1.5B-Instruct-4bit on :8088 (base + QLoRA adapter)
+export LLM_FINETUNED_ADAPTER="/absolute/path/to/checkpoint-500"
+./scripts/academic-demo.sh
 ```
 
-```bash
-cd ~/dev/ScholarAI/apps/api && APP_URL=http://127.0.0.1:3300 LAB_OPEN_TO_ALL=true uv run uvicorn app.main:app --host 127.0.0.1 --port 8300
-```
+The launcher verifies loopback PostgreSQL, runs pending migrations, checks the expected vector
+index and catalog, and starts the cached model, API and production web build on 8088, 8300 and
+3300 respectively. Override ports with `MODEL_PORT`, `API_PORT` and `WEB_PORT`. It prints the
+log directory and stops the services it started on Ctrl-C. The desktop is never exposed publicly.
+Provide a local `DEMO_PASSWORD` when starting the launcher if the database needs the shared
+synthetic seed. Sign in at [localhost](http://127.0.0.1:3300/login) with a synthetic personal
+account to demonstrate saving tracker items. The shared demo account is read-only.
 
-```bash
-cd ~/dev/ScholarAI/apps/web && API_INTERNAL_URL=http://127.0.0.1:8300 npx next dev --webpack --hostname 127.0.0.1 -p 3300
-```
-
-Warm-up (loads embedder, reranker, BM25 indexes and the model, so the first live question is fast):
-
-```bash
-cd ~/dev/ScholarAI/apps/api && uv run python -c "from app.db.session import SessionLocal; from app.genai.pipeline import run; db=SessionLocal(); print(run(db,'What is the GKS age limit?')['latency_ms'])"
-```
-
-Pre-flight checks: open **AI Lab → System health**. All four indicators must be green (PostgreSQL,
-pgvector, local LLM server, QLoRA adapter). Close other heavy apps — the laptop has 8 GB RAM.
-
-Sign in at `http://127.0.0.1:3300/login` with a personal account (the shared demo account is
-read-only and cannot save tracker items).
+Open AI Lab → System health and verify PostgreSQL, pgvector, the model server and the adapter.
+Warm up with “What is the minimum GPA for GKS graduate applicants?” Verify the answer shows
+the 2026 guide and page 13. Rehearse a funding question and an out-of-scope question as well.
+Local inference uses cached weights. External API results retain their provider timestamp and
+display a stale label after a provider failure.
 
 ## Minute-by-minute script
 

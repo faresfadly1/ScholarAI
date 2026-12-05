@@ -1,0 +1,49 @@
+{
+  "test": {
+    "examples": 101,
+    "families": {
+      "eligibility": 23,
+      "fact": 56,
+      "conflict": 4,
+      "chances": 6,
+      "abstain": 12
+    }
+  },
+  "valid": {
+    "examples": 50,
+    "families": {
+      "eligibility": 6,
+      "fact": 30,
+      "chances": 3,
+      "abstain": 8,
+      "conflict": 3
+    }
+  },
+  "train": {
+    "examples": 468,
+    "families": {
+      "conflict": 21,
+      "fact": 240,
+      "abstain": 76,
+      "eligibility": 104,
+      "chances": 27
+    }
+  },
+  "built_at": "2026-12-05",
+  "seed": 13,
+  "retrieval": {
+    "strategy": "section",
+    "model": "BAAI/bge-small-en-v1.5"
+  },
+  "test_only_facts": [
+    "gks-graduate-2026:funding:e61b2cf5",
+    "gks-graduate-2026:gpa:8ca253be",
+    "gks-graduate-2026:health:669c7674",
+    "gks-graduate-2026:nationality:24ab6720",
+    "sh-dissertation-2026:deadline:0916d3e4",
+    "stipendium-hungaricum-phd-2026-27:funding:27789737",
+    "stipendium-hungaricum-phd-2026-27:funding:47a94d74"
+  ],
+  "prompt_version": "advanced-v1",
+  "embedding_model": "BAAI/bge-small-en-v1.5"
+}
