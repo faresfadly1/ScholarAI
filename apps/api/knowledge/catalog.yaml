@@ -48,8 +48,8 @@ scholarships:
       - {item: "Tuition", amount: 5000000, currency: KRW, period: semester, note: "Up to 5 million KRW; admission fee covered by the university", page: 31, quote: "Up to 5 million KRW"}
       - {item: "Korean language training fees", amount: 5200000, currency: KRW, period: year, note: "5.2 million KRW (four quarters)", page: 31, quote: "5.2 million KRW"}
       - {item: "Monthly allowance — Korean language programme", amount: 14400000, currency: KRW, period: year, page: 31, quote: "14,400,000 KRW per year"}
-      - {item: "Monthly allowance — degree programme", degree_level: master, amount: 16560000, currency: KRW, period: year, page: 31, quote: "16,560,000 KRW per year"}
-      - {item: "Monthly allowance — research programme", degree_level: research, amount: 20880000, currency: KRW, period: year, page: 31, quote: "20,880,000 KRW per year"}
+      - {item: "Monthly allowance — degree programme", note: "Master's and doctoral degree programmes; the official table lists the annual total", amount: 16560000, currency: KRW, period: year, page: 31, quote: "16,560,000 KRW per year"}
+      - {item: "Monthly allowance — research programme", degree_level: research, note: "Research programme; annual total", amount: 20880000, currency: KRW, period: year, page: 31, quote: "20,880,000 KRW per year"}
   - slug: stipendium-hungaricum-2026-27
     name: "Stipendium Hungaricum (bachelor's, master's, one-tier master's, non-degree)"
     provider: "Government of Hungary — Tempus Public Foundation"

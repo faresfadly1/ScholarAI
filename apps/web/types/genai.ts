@@ -117,7 +117,7 @@ export type ModelInfo = {
   completion_tokens?: number;
 } | null;
 export type AskResult = {
-  trace_id: string;
+  trace_id: string | null;
   question: string;
   answer: string | null;
   structured: StructuredAnswer | null;

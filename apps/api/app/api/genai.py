@@ -39,6 +39,7 @@ router = APIRouter(prefix="/api", tags=["Generative AI"])
 API_ROOT = Path(__file__).resolve().parents[2]
 ML_ROOT = (API_ROOT / "../../ml").resolve()
 RESULTS = API_ROOT / "eval" / "results"
+DEMO_EMAIL = "alex@scholarai.demo"
 TRACK_STATUSES = ["Interested", "Preparing", "Submitted", "Interview", "Result", "Not applying"]
 
 
@@ -292,6 +293,8 @@ def ask(
     profile = eligibility_profile(_profile(db, user)) if body.use_profile else None
     cfg = PipelineConfig(model_variant=body.model_variant)
     trace = run(db, body.question, cfg, profile)
+    if user.email == DEMO_EMAIL:  # shared synthetic account: never persist visitors' questions
+        return {"trace_id": None, **_public_trace(trace)}
     row = RagTrace(
         user_id=user.id,
         question=body.question,

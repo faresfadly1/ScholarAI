@@ -135,7 +135,7 @@ function DocumentsTab() {
           ["Documents", t.documents, "official PDF / DOCX calls"],
           ["Pages / sections", t.pages, `${t.meaningful_pages} meaningful`],
           ["Meaningful PDF pages", t.meaningful_pdf_pages, "≥ 200 characters after cleaning"],
-          ["Indexed chunks", t.chunks, "3 strategies × 2 embedding models"],
+          ["Indexed chunks", t.chunks, "5 indexes · 3 strategies · 2 embedding models"],
         ].map(([l, v, c]) => (
           <div className="stat-card" key={l as string}>
             <div className="stat-top">{l}</div>

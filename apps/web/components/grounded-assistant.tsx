@@ -103,8 +103,8 @@ export function AnswerView({ r }: { r: AskResult }) {
           <AlertTriangle size={26} />
           <h3>The local language model is offline</h3>
           <p>
-            Retrieval worked ({r.evidence.length} evidence items below), but no answer could be
-            generated. Start the model server with <code>ml/serve.sh</code>.
+            Retrieval worked ({r.evidence.length} evidence items are listed under Evidence), but no
+            answer could be generated. Start the model server with <code>ml/serve.sh</code>.
           </p>
         </div>
       ) : (
@@ -270,7 +270,7 @@ export function GroundedAssistant() {
             )}
             {ask.error && <p className="error-message">{ask.error.message}</p>}
             {history.map((r) => (
-              <div className="chat-pair" key={r.trace_id}>
+              <div className="chat-pair" key={r.trace_id || r.question + r.latency_ms}>
                 <div className="chat-user">{r.question}</div>
                 <div className="chat-answer">
                   <Sparkles size={18} />

@@ -27,10 +27,14 @@ import { Button } from "./ui/button";
 import { Empty, ErrorState, Loading, PageHeader } from "./ui/common";
 
 const COUNTRY = { KR: "South Korea", HU: "Hungary" } as Record<string, string>;
-const LEVELS = { bachelor: "Bachelor's", master: "Master's", doctoral: "Doctoral" } as Record<
-  string,
-  string
->;
+const LEVELS = {
+  bachelor: "Bachelor's",
+  master: "Master's",
+  doctoral: "Doctoral",
+  research: "Research programme",
+  "one-tier-master": "One-tier master's",
+  "non-degree": "Non-degree",
+} as Record<string, string>;
 export const TRACK_STATUSES = [
   "Interested",
   "Preparing",
