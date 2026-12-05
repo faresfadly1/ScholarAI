@@ -1,0 +1,60 @@
+{
+    "adapter_path": "adapters/qwen2.5-1.5b-scholarai-lora",
+    "batch_size": 1,
+    "clear_cache_threshold": 0,
+    "config": "config/qlora_qwen2.5_1.5b.yaml",
+    "data": "data",
+    "fine_tune_type": "lora",
+    "grad_accumulation_steps": 8,
+    "grad_checkpoint": true,
+    "iters": 900,
+    "learning_rate": 0.0001,
+    "lora_parameters": {
+        "keys": [
+            "self_attn.q_proj",
+            "self_attn.k_proj",
+            "self_attn.v_proj",
+            "self_attn.o_proj",
+            "mlp.gate_proj",
+            "mlp.up_proj",
+            "mlp.down_proj"
+        ],
+        "rank": 16,
+        "scale": 10.0,
+        "dropout": 0.05
+    },
+    "lr_schedule": {
+        "name": "cosine_decay",
+        "warmup": 30,
+        "warmup_init": 1e-06,
+        "arguments": [
+            0.0001,
+            900,
+            1e-06
+        ]
+    },
+    "mask_prompt": true,
+    "max_seq_length": 3072,
+    "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "num_layers": 16,
+    "optimizer": "adam",
+    "optimizer_config": {
+        "adam": {},
+        "adamw": {},
+        "muon": {},
+        "sgd": {},
+        "adafactor": {}
+    },
+    "project_name": null,
+    "report_to": null,
+    "resume_adapter_file": null,
+    "save_every": 100,
+    "seed": 13,
+    "steps_per_eval": 100,
+    "steps_per_report": 10,
+    "test": false,
+    "test_batches": 500,
+    "train": true,
+    "trust_remote_code": false,
+    "val_batches": -1
+}

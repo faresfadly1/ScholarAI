@@ -729,7 +729,16 @@ def experiment_rag():
 
 def _three_model_arms(cases, prefix, cases_file="questions.yaml"):
     summary, all_rows, provenance = {}, [], {}
-    for variant in ("base", "finetuned", "routed"):
+    rules_path = Path(__file__).with_name("routing_rules.json")
+    if not rules_path.exists():
+        raise SystemExit("routing_rules.json missing: run eval/routing_study.py and freeze it first")
+    variants = ["base", "finetuned"]
+    if not json.loads(rules_path.read_text()).get("routed_equals_base"):
+        variants.append("routed")
+    else:
+        # Pre-registered rule 3: routed == base, so no separate routed arm is run or claimed.
+        provenance[f"{prefix}|routed"] = {"skipped": "routed_equals_base (routing_study rule 3)"}
+    for variant in variants:
         label = f"{prefix}|{variant}"
         cfg = PipelineConfig(model_variant=variant)
         summary[label], rows, provenance[label] = run_generation_config(

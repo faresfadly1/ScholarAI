@@ -1,0 +1,19 @@
+{
+ "source": "eval/routing_study.py \u2014 uncontaminated isolated validation pack only",
+ "selected_checkpoint": "scholarai-qlora-checkpoint-500",
+ "routing": {
+  "chances": "base",
+  "eligibility": "base",
+  "out_of_scope_risk": "finetuned",
+  "conflict": "base",
+  "fact": "base"
+ },
+ "routed_equals_base": false,
+ "evidence": {
+  "chances": "no uncontaminated validation evidence",
+  "eligibility": "no uncontaminated validation evidence",
+  "out_of_scope_risk": "pack abstain: base 0/4, fine-tuned 3/4",
+  "conflict": "pack compare: base 3/4, fine-tuned 0/4",
+  "fact": "pack fact: base 7/12, fine-tuned 7/12"
+ }
+}

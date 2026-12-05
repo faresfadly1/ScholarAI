@@ -344,6 +344,39 @@ identical questions and targets (64 cases) 9/64 → 48/64. The SFT split reuses 
 and behaviour learning; the independent comparison is the honest estimate. See the
 [fine-tuning report](fine-tuning-report.md) for failure cases and scoring corrections.
 
+### E7b — context mismatch: semantic-chunk contexts (`e7b_context_mismatch_semantic_rescored.json`)
+
+The adapter was trained on prompts built from *section-aware* chunks, while the live pipeline uses
+*semantic* chunks. E7b regenerates the SFT test families with semantic-chunk contexts
+(`ml/data_semantic_study`, 92 cases, same generator and seed) and compares base vs checkpoint 500.
+
+| Metric (n = 92) | Base | Fine-tuned |
+|---|---:|---:|
+| Task success | 0.185 | **0.707** |
+| Valid JSON | 0.772 | **0.957** |
+| Citation F1 | 0.327 | **0.824** |
+| Abstention correct | 0.804 | **0.957** |
+| Exact fact (fact/conflict cases) | 0.393 | **0.679** |
+| Refused prediction (chances) | 0.00 | **1.00** |
+| Unsupported-number rate | 0.435 | **0.087** |
+| Mean latency (ms) | 4 692 | 3 515 |
+
+Paired: 50 cases only the fine-tuned model succeeds, 2 only base (exact McNemar p < 10⁻¹²). On the
+23 cases whose fact never appears in training: 11 → 15 successes. Task success fell only from 0.75
+(section contexts, E7) to 0.71 (semantic contexts), so **chunking mismatch alone does not explain
+the end-to-end regression**; the live contexts differ more in their *mix* of record types (D#, A#)
+and in the number of similar neighbouring records (see the diagnosis above). The study split shares
+templates with training (37/92 exact-overlap rows), so it is not independent evidence.
+
+### E7c — over-fitting probe on training examples (`e7c_overfitting_train_probe_rescored.json`)
+
+60 training examples scored with the same checks: fine-tuned task success **0.883** (JSON 1.00,
+citation F1 0.978, exact fact 0.882). Together with E7 and E7d this gives a clear generalisation
+gradient — **0.88 on training examples → 0.75 on the overlapping SFT test split → 0.46 on the
+independent test** — consistent with memorisation of templates and facts on top of genuinely learned
+format and behaviour (JSON, abstention and refusal stay high on the independent test while
+key-term coverage of novel facts drops).
+
 <!-- E7b/E7c/E8 inserted below when complete -->
 
 ### Corrected ranking metric
