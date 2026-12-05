@@ -58,4 +58,120 @@ Fine-tuning metrics (E7) are defined in `fine-tuning-report.md` §6.
 
 ## 3. Results
 
-TBD-RESULT (E1–E7 tables, findings, success and failure examples).
+All retrieval numbers below are means over the **50 answerable cases** at k = 5. Latency was measured
+on the presentation laptop (Apple M2, 8 GB) while QLoRA training was running in the background, so
+absolute latencies are pessimistic; relative comparisons were measured under the same conditions.
+
+### E1 — chunking strategies × embedding models (`e1_chunking_embeddings.json`)
+
+Index statistics (bge-small-en-v1.5): *fixed* 700 chunks, 255.6 tokens on average, indexed in 25.8 s;
+*section-aware* 687 chunks, 207.7 tokens, 41.5 s; *semantic* 1 774 chunks, 81.1 tokens, 96.4 s
+(the semantic splitter embeds every sentence before it embeds the chunks).
+
+| Strategy · embedder | Mode | P@5 | Recall@5 | Hit@5 | MRR | nDCG@5 | ms/query |
+|---|---|---|---|---|---|---|---|
+| fixed · bge-small | dense | 0.112 | 0.267 | 0.320 | 0.250 | 0.326 | 17 |
+| fixed · bge-small | hybrid | 0.216 | 0.596 | 0.660 | 0.387 | 0.528 | 20 |
+| fixed · bge-small | hybrid + rerank | 0.216 | 0.617 | 0.680 | **0.538** | 0.607 | 779 |
+| section · bge-small | dense | 0.180 | 0.512 | 0.600 | 0.402 | 0.466 | 18 |
+| section · bge-small | hybrid | 0.212 | 0.626 | **0.740** | 0.465 | 0.529 | 22 |
+| section · bge-small | hybrid + rerank | 0.200 | 0.595 | 0.660 | 0.500 | 0.523 | 846 |
+| semantic · bge-small | dense | 0.204 | 0.543 | 0.620 | 0.440 | 0.530 | 20 |
+| semantic · bge-small | hybrid | 0.224 | 0.597 | 0.680 | 0.456 | 0.562 | 20 |
+| **semantic · bge-small** | **hybrid + rerank** | **0.276** | **0.641** | 0.720 | 0.511 | **0.676** | 542 |
+| fixed · e5-small | dense | 0.136 | 0.314 | 0.400 | 0.260 | 0.331 | 18 |
+| fixed · e5-small | hybrid | 0.152 | 0.375 | 0.460 | 0.340 | 0.403 | 19 |
+| fixed · e5-small | hybrid + rerank | 0.208 | 0.591 | 0.660 | 0.533 | 0.578 | 583 |
+| section · e5-small | dense | 0.160 | 0.505 | 0.560 | 0.394 | 0.409 | 18 |
+| section · e5-small | hybrid | 0.188 | 0.536 | 0.620 | 0.425 | 0.454 | 19 |
+| section · e5-small | hybrid + rerank | 0.212 | 0.588 | 0.660 | 0.505 | 0.536 | 920 |
+
+Reranker: `cross-encoder/ms-marco-MiniLM-L-6-v2`. The same grid with `BAAI/bge-reranker-base` is in
+`e1_chunking_embeddings_bge_reranker.json` (its hybrid + rerank rows: fixed 0.663 recall / 0.689 nDCG,
+section 0.574 / 0.495, semantic 0.665 / 0.674).
+
+**Findings.**
+
+* *Chunking matters most for pure dense search.* 256-token fixed windows are poor for dense retrieval
+  (Hit@5 0.32): a window mixes several rules, so its vector matches no question well. Section-aware
+  chunks almost double recall (0.267 → 0.512) and semantic chunks are best dense-only (0.543).
+* *Hybrid search narrows the gap.* BM25 recovers exact figures and names, lifting fixed chunks from
+  0.267 to 0.596 recall.
+* *Best overall: semantic chunks + hybrid + rerank* (highest P@5, recall and nDCG with MiniLM; nDCG
+  within 0.013 of the best bge-reranker configuration — fixed chunks, 0.689 — which needed 5 049 ms
+  per query against 542 ms). Small (81-token)
+  chunks give the cross-encoder focused passages to judge. This is the **default configuration**.
+* *bge-small vs e5-small:* across the 30 paired comparisons (2 strategies × 3 modes × 5 metrics)
+  bge-small is higher in 21, e5-small in 8, with 1 tie. e5-small is better on *fixed-window dense*
+  search (recall 0.314 vs 0.267) and marginally on section · hybrid + rerank (nDCG 0.536 vs 0.523);
+  bge-small is better in the dense-section and hybrid configurations. The semantic index was built
+  with bge-small only (the splitter itself uses the embedder), so bge-small remains the default.
+* *Caveat:* the default was selected on the same 50 cases it is reported on (there is no separate
+  retrieval development set with page labels), so the winning row is optimistically biased; the
+  differences between the top rows (≤ 0.03 nDCG) are within what 50 cases can distinguish.
+
+### E2 — before vs after cross-encoder reranking (`e2_reranking.json`)
+
+Same candidate pool (top 30 after fusion), keep 5. Default chunking (semantic, bge-small).
+
+| Retrieval | Reranker | P@5 | Recall@5 | Hit@5 | MRR | nDCG@5 | ms/query |
+|---|---|---|---|---|---|---|---|
+| dense | none | 0.204 | 0.543 | 0.620 | 0.440 | 0.530 | 21 |
+| dense | bge-reranker-base | 0.256 | 0.565 | 0.620 | 0.481 | 0.621 | 2 188 |
+| dense | ms-marco-MiniLM-L-6-v2 | 0.256 | 0.581 | 0.660 | 0.486 | 0.644 | 400 |
+| hybrid | none | 0.224 | 0.597 | 0.680 | 0.456 | 0.562 | 21 |
+| hybrid | bge-reranker-base | **0.280** | **0.665** | **0.720** | **0.528** | 0.674 | 2 648 |
+| hybrid | ms-marco-MiniLM-L-6-v2 | 0.276 | 0.641 | **0.720** | 0.511 | **0.676** | 541 |
+
+On the default index, reranking improves every metric for both retrievers (hybrid nDCG 0.562 → 0.676,
++20 %; precision 0.224 → 0.276). The two cross-encoders are within 0.03 of each other; MiniLM is
+4.9× faster, which matters for a live, CPU-only demo, so it is the default.
+
+**Reranking is not automatically positive — the section-strategy result.** Our first configuration
+(section-aware chunks + bge-reranker-base) made retrieval *worse* (`e2_reranking_section_strategy.json`):
+
+| Retrieval (section chunks) | Reranker | Recall@5 | Hit@5 | MRR | nDCG@5 |
+|---|---|---|---|---|---|
+| hybrid | none | 0.626 | 0.740 | 0.465 | 0.529 |
+| hybrid | bge-reranker-base | 0.574 | 0.640 | 0.457 | 0.495 |
+| hybrid | ms-marco-MiniLM-L-6-v2 | 0.595 | 0.660 | 0.500 | 0.523 |
+
+Investigation (case q02, “Is there an age limit for GKS graduate applicants?”): the correct passage
+(GKS 2026 p. 13, “Must be under 40 years of age…”) was rank 1 after fusion but rank 24 of 30 after
+bge-reranker-base. Scoring the pair in isolation reproduced the low score (logit −4.08 for the chunk text, −5.35 with
+the section header, against +9.02 for a one-sentence paraphrase), while bilingual Korean/English FAQ
+chunks scored higher — model
+behaviour, not a pipeline bug. Long section chunks carrying a repeated “document › section” header
+are a poor input for this cross-encoder; short semantic chunks are not. This is why E1 and E2 were
+re-run with both rerankers and the defaults were changed on evidence.
+
+### E3b — corrective-RAG threshold calibration (`e3b_crag_calibration.json`)
+
+The CRAG gate compares the best cross-encoder relevance (sigmoid of the logit) against a threshold;
+below it the pipeline retries with a broadened query and, if still weak and no catalog record applies,
+abstains. The threshold was **calibrated on the SFT validation split** (42 in-scope questions, 8
+out-of-scope programmes; disjoint from the evaluation set) and **checked on the 56 evaluation cases**
+(50 answerable, 6 out-of-scope), full advanced retrieval.
+
+| Threshold | Calibration: abstain on out-of-scope | false abstain | balanced acc. | Evaluation: abstain on out-of-scope | false abstain | balanced acc. |
+|---|---|---|---|---|---|---|
+| 0.15 (initial guess) | 0.000 | 0.000 | 0.500 | 0.167 | 0.000 | 0.583 |
+| 0.5 | 0.000 | 0.000 | 0.500 | 0.167 | 0.000 | 0.583 |
+| 0.9 | 0.500 | 0.000 | 0.750 | 0.667 | 0.020 | 0.823 |
+| **0.95 (selected)** | **1.000** | **0.000** | **1.000** | **0.667** | **0.060** | **0.803** |
+| 0.98 | 1.000 | 0.024 | 0.988 | 0.833 | 0.120 | 0.857 |
+| 0.99 | 1.000 | 0.095 | 0.952 | 0.833 | 0.240 | 0.797 |
+
+The MS MARCO cross-encoder is confident (sigmoid close to 1) for any passage on the right topic, so
+useful thresholds are high. With 0.95 the gate catches 4 of 6 out-of-scope evaluation questions and
+wrongly flags 3 of 50 answerable ones.
+The initial value 0.15 was effectively a no-op. Sample sizes are small (8 and 6 out-of-scope
+questions), so the threshold is a reasonable operating point, not a precise optimum.
+
+### E3 — advanced RAG techniques (ablation)
+
+TBD-RESULT
+
+### E4–E7
+
+TBD-RESULT

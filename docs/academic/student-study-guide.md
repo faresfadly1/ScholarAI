@@ -73,7 +73,7 @@ Results and the final choice: see `evaluation-report.md` (E1).
   (22 M params, English, trained on MS MARCO); compared against **BAAI/bge-reranker-base** in E2.
 * Finding worth telling the examiner about: the first choice, bge-reranker-base, made retrieval
   *worse* (hybrid Hit@5 0.74 → 0.64). Investigation showed it is not a code bug — scored in isolation
-  it gives the GKS age-limit passage (p. 13) a logit of −1.45 and ranks bilingual Korean FAQ chunks
+  it gives the GKS age-limit passage (p. 13) a logit of −4.08 (−5.35 with the section header) and ranks bilingual Korean FAQ chunks
   above it. The English MiniLM cross-encoder was evaluated as an alternative and chosen on E2 evidence.
 * Bug worth telling the examiner about: scores were all ≈ 0.73 because sentence-transformers already
   applied a sigmoid and we applied another; fixed by requesting raw logits (`activation_fn=Identity`).

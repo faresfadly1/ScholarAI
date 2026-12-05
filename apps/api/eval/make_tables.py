@@ -14,7 +14,7 @@ RESULTS = Path(__file__).resolve().parent / "results"
 
 COLUMNS = {
     "e1_chunking_embeddings": ["precision", "recall", "hit", "mrr", "ndcg", "latency_ms_mean",
-                               "indexing_seconds", "chunks", "mean_tokens"],
+                               "indexing_seconds", "chunks", "avg_tokens"],
     "e1_chunking_embeddings_bge_reranker": ["precision", "recall", "hit", "mrr", "ndcg",
                                             "latency_ms_mean", "chunks"],
     "e2_reranking": ["precision", "recall", "hit", "mrr", "ndcg", "latency_ms_mean"],
