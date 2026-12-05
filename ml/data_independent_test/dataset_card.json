@@ -1,0 +1,78 @@
+{
+  "name": "ScholarAI independent fine-tuning test set (E7d)",
+  "frozen": "2026-12-05",
+  "seed": 20261205,
+  "retrieval": {
+    "strategy": "section",
+    "model": "BAAI/bge-small-en-v1.5"
+  },
+  "examples": 37,
+  "kinds": {
+    "unseen_requirement": 20,
+    "unseen_out_of_scope": 8,
+    "unseen_phrasing": 9
+  },
+  "families": {
+    "abstain": 8,
+    "chances": 4,
+    "eligibility": 5,
+    "fact": 20
+  },
+  "overlap_with_train": {
+    "identical_questions": 0,
+    "identical_targets": 4
+  },
+  "test_only_facts": [],
+  "eligibility_verdicts_for_review": [
+    {
+      "question": "Given my background, would I qualify for GKS?",
+      "expected": {
+        "overall": "not_eligible",
+        "missing": [
+          "graduation date"
+        ],
+        "abstain": false
+      }
+    },
+    {
+      "question": "Run an eligibility check for the Korean government scholarship for me.",
+      "expected": {
+        "overall": "needs_information",
+        "missing": [
+          "graduation date"
+        ],
+        "abstain": false
+      }
+    },
+    {
+      "question": "Based on my profile, can I go for Stipendium Hungaricum?",
+      "expected": {
+        "overall": "needs_information",
+        "missing": [
+          "date of birth"
+        ],
+        "abstain": false
+      }
+    },
+    {
+      "question": "Is my profile good enough to pass the GKS requirements?",
+      "expected": {
+        "overall": "needs_information",
+        "missing": [
+          "graduation date"
+        ],
+        "abstain": false
+      }
+    },
+    {
+      "question": "Check whether I satisfy the Hungarian scholarship rules.",
+      "expected": {
+        "overall": "needs_information",
+        "missing": [
+          "date of birth"
+        ],
+        "abstain": false
+      }
+    }
+  ]
+}

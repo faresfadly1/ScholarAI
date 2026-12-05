@@ -668,7 +668,8 @@ def experiment_finetune(
     card = json.loads((root / "dataset_card.json").read_text())
     test_only = set(card.get("test_only_facts", []))
     # Leakage flags against the training split (dedup at build time was on prompts only).
-    train = [json.loads(line) for line in (root / "train.jsonl").read_text().splitlines()]
+    train_file = (API_ROOT / "../../ml/data/train.jsonl").resolve()  # the split the adapter saw
+    train = [json.loads(line) for line in train_file.read_text().splitlines()]
     train_targets = {ex["messages"][-1]["content"] for ex in train}
     train_questions = {
         ex["messages"][-2]["content"].rsplit("QUESTION:", 1)[-1].strip().lower() for ex in train
@@ -778,6 +779,11 @@ def _score_sft(parsed, raw, target, meta, checks) -> dict:
     out["abstain_correct"] = float(pred_abstain == expected.get("abstain", False))
     if meta["family"] in {"fact", "conflict"}:
         out["fact_exact"] = float(all(norm(f) in text for f in expected["facts"]))
+    if expected.get("key_terms"):
+        # lenient correctness: every answer-phrase group appears (paraphrase of the quote allowed)
+        out["key_terms_hit"] = float(
+            all(any(norm(t) in text for t in group) for group in expected["key_terms"])
+        )
     if meta["family"] == "conflict":
         out["conflict_detected"] = float(bool(parsed and parsed.get("conflicts")))
     if meta["family"] == "eligibility":
@@ -827,6 +833,7 @@ def _summarize_sft(rows):
         "citation_f1",
         "abstain_correct",
         "fact_exact",
+        "key_terms_hit",
         "conflict_detected",
         "verdict_correct",
         "missing_recall",
@@ -858,6 +865,7 @@ def main():
             "finetune",
             "finetune_semantic",
             "finetune_train_probe",
+            "finetune_independent",
             "final",
             "retrieval",
             "all",
@@ -885,6 +893,14 @@ def main():
                 data_dir="../../ml/data_semantic_study",
                 limit=args.limit,
                 name="e7b_context_mismatch_semantic",
+            ),
+        ),
+        (
+            "finetune_independent",
+            lambda: experiment_finetune(
+                data_dir="../../ml/data_independent_test",
+                limit=args.limit,
+                name="e7d_independent_test",
             ),
         ),
         (
