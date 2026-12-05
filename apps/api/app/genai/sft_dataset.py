@@ -713,10 +713,19 @@ def build(out: Path, seed: int = 13, per_fact: int = 9):
 
 
 def main():
+    global STRATEGY
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default="../../ml/data")
     parser.add_argument("--seed", type=int, default=13)
+    parser.add_argument(
+        "--strategy",
+        default=STRATEGY,
+        choices=["fixed", "section", "semantic"],
+        help="chunking strategy for gold/distractor contexts (training data used 'section'; "
+        "'semantic' builds the context-mismatch study set)",
+    )
     args = parser.parse_args()
+    STRATEGY = args.strategy
     print(json.dumps(build(Path(args.out), args.seed), indent=2))
 
 

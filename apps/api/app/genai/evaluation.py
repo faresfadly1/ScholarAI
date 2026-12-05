@@ -647,30 +647,46 @@ def experiment_rag():
 
 
 # ------------------------------------------------------------------ E7: base vs fine-tuned (held-out)
-def experiment_finetune(data_dir: str = "../../ml/data", limit: int | None = None):
+def experiment_finetune(
+    data_dir: str = "../../ml/data",
+    limit: int | None = None,
+    name: str = "e7_base_vs_finetuned",
+    split: str = "test",
+    variants: tuple[str, ...] = ("base", "finetuned"),
+):
+    """E7: base vs fine-tuned on identical prompts from an SFT split (default: held-out test).
+
+    Also used for the context-mismatch study (test prompts rebuilt from semantic chunks) and the
+    overfitting probe (fine-tuned model on training prompts)."""
     from app.genai.generation import verify_answer
     from app.genai.llm import generate
     from app.genai.rewrite import parse_json_object
 
     root = (API_ROOT / data_dir).resolve()
-    examples = [json.loads(line) for line in (root / "test.jsonl").read_text().splitlines()]
-    metas = [json.loads(line) for line in (root / "test.meta.jsonl").read_text().splitlines()]
+    examples = [json.loads(line) for line in (root / f"{split}.jsonl").read_text().splitlines()]
+    metas = [json.loads(line) for line in (root / f"{split}.meta.jsonl").read_text().splitlines()]
+    card = json.loads((root / "dataset_card.json").read_text())
+    test_only = set(card.get("test_only_facts", []))
     if limit:
         examples, metas = examples[:limit], metas[:limit]
     rows, summary = [], {}
-    for variant in ["base", "finetuned"]:
+    for variant in variants:
         for ex, meta in zip(examples, metas, strict=True):
             prompt, target = ex["messages"][:-1], json.loads(ex["messages"][-1]["content"])
             gen = generate(prompt, variant=variant, max_tokens=500)
             parsed = parse_json_object(gen.text)
             sources = _sources_from_prompt(prompt[-1]["content"])
             checks = verify_answer(parsed, gen.text, sources)
+            question = prompt[-1]["content"].rsplit("QUESTION:", 1)[-1].strip()
             rows.append(
                 {
                     "variant": variant,
                     "family": meta["family"],
                     "kind": meta["kind"],
-                    "fact_id": meta["fact_id"],
+                    "fact_id": meta.get("fact_id"),
+                    "fact_seen_in_training": bool(meta.get("fact_id"))
+                    and meta.get("fact_id") not in test_only,
+                    "question": question[:300],
                     **_score_sft(parsed, gen.text, target, meta, checks),
                     "latency_ms": gen.latency_ms,
                     "completion_tokens": gen.completion_tokens,
@@ -678,24 +694,41 @@ def experiment_finetune(data_dir: str = "../../ml/data", limit: int | None = Non
                 }
             )
             print(
-                f"  {variant} {meta['family']} json={rows[-1]['json_valid']} ok={rows[-1]['task_success']}"
+                f"  {variant} {meta['family']} json={rows[-1]['json_valid']} ok={rows[-1]['task_success']}",
+                flush=True,
             )
         summary[variant] = _summarize_sft([r for r in rows if r["variant"] == variant])
     summary["by_family"] = {
         f"{v}|{fam}": _summarize_sft([r for r in rows if r["variant"] == v and r["family"] == fam])
-        for v in ["base", "finetuned"]
+        for v in variants
         for fam in sorted({m["family"] for m in metas})
+    }
+    summary["by_fact_novelty"] = {
+        f"{v}|{'seen_fact' if seen else 'test_only_fact'}": _summarize_sft(group)
+        for v in variants
+        for seen in (True, False)
+        if (
+            group := [
+                r
+                for r in rows
+                if r["variant"] == v
+                and r["family"] in {"fact", "conflict"}
+                and r["fact_seen_in_training"] == seen
+            ]
+        )
     }
     from app.genai.llm import adapter_path
 
     _write(
-        "e7_base_vs_finetuned",
+        name,
         summary,
         rows,
         {
             "model": settings.llm_local_model,
             "adapter": adapter_path(),
-            "split": "test (held-out)",
+            "data_dir": data_dir,
+            "split": split,
+            "context_strategy": card.get("retrieval", {}).get("strategy"),
             "decoding": "greedy, temperature 0, max_tokens 500",
             "prompt": "advanced-v1 (identical)",
         },
@@ -806,6 +839,8 @@ def main():
             "prompts",
             "rag",
             "finetune",
+            "finetune_semantic",
+            "finetune_train_probe",
             "final",
             "retrieval",
             "all",
@@ -827,6 +862,23 @@ def main():
         ("prompts", experiment_prompts),
         ("rag", experiment_rag),
         ("finetune", lambda: experiment_finetune(limit=args.limit)),
+        (
+            "finetune_semantic",
+            lambda: experiment_finetune(
+                data_dir="../../ml/data_semantic_study",
+                limit=args.limit,
+                name="e7b_context_mismatch_semantic",
+            ),
+        ),
+        (
+            "finetune_train_probe",
+            lambda: experiment_finetune(
+                limit=args.limit or 60,
+                name="e7c_overfitting_train_probe",
+                split="train",
+                variants=("finetuned",),
+            ),
+        ),
         ("final", experiment_final_retrieval),
     ]
     for name, fn in steps:

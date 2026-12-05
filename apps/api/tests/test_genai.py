@@ -358,3 +358,23 @@ def test_lab_requires_admin_and_assistant_persists_owned_traces(signed_in, monke
     assert signed_in.get("/api/assistant/history").json()["items"][0]["question"].startswith("What")
     too_long = signed_in.post("/api/assistant/ask", json={"question": "x" * 700})
     assert too_long.status_code == 422
+
+
+def test_cycle_status_open_closed_upcoming_unknown():
+    from datetime import date
+    from types import SimpleNamespace
+
+    from app.genai.catalog import cycle_status
+
+    def s(opens, deadline):
+        return SimpleNamespace(application_opens=opens, application_deadline=deadline, cycle="2026")
+
+    today = date(2026, 12, 5)
+    assert cycle_status(s(None, date(2026, 1, 15)), today)["status"] == "Closed"
+    assert cycle_status(s(date(2027, 2, 1), date(2027, 2, 20)), today)["status"] == "Upcoming"
+    open_ = cycle_status(s(date(2026, 12, 1), date(2026, 12, 15)), today)
+    assert open_["status"] == "Open" and open_["days_left"] == 10
+    # The deadline day itself is still open; the day after is closed.
+    assert cycle_status(s(None, today), today)["status"] == "Open"
+    assert cycle_status(s(None, date(2026, 12, 4)), today)["status"] == "Closed"
+    assert cycle_status(s(None, None), today)["status"] == "Unknown"
