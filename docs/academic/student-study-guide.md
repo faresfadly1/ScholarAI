@@ -68,8 +68,13 @@ Results and the final choice: see `evaluation-report.md` (E1).
 
 ## 4. Reranking (§3.5) — `rerank.py`
 
-* **BAAI/bge-reranker-base** cross-encoder reads (query, passage) *together* — slower but more precise
-  than the bi-encoder. We rerank the top 30 fused candidates and keep 5.
+* A cross-encoder reads (query, passage) *together* — slower but more precise than the bi-encoder.
+  We rerank the top 30 fused candidates and keep 5. Default: **cross-encoder/ms-marco-MiniLM-L-6-v2**
+  (22 M params, English, trained on MS MARCO); compared against **BAAI/bge-reranker-base** in E2.
+* Finding worth telling the examiner about: the first choice, bge-reranker-base, made retrieval
+  *worse* (hybrid Hit@5 0.74 → 0.64). Investigation showed it is not a code bug — scored in isolation
+  it gives the GKS age-limit passage (p. 13) a logit of −1.45 and ranks bilingual Korean FAQ chunks
+  above it. The English MiniLM cross-encoder was evaluated as an alternative and chosen on E2 evidence.
 * Bug worth telling the examiner about: scores were all ≈ 0.73 because sentence-transformers already
   applied a sigmoid and we applied another; fixed by requesting raw logits (`activation_fn=Identity`).
 * Before/after rankings are visible live in **AI Lab → RAG pipeline inspector**; E2 quantifies it.

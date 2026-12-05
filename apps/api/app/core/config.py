@@ -41,8 +41,8 @@ class Settings(BaseSettings):
     kb_manifest: str = "knowledge/sources.yaml"
     kb_catalog: str = "knowledge/catalog.yaml"
     kb_embedding_model: str = "BAAI/bge-small-en-v1.5"
-    kb_reranker_model: str = "BAAI/bge-reranker-base"
-    kb_default_strategy: str = "section"
+    kb_reranker_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    kb_default_strategy: str = "semantic"
     kb_candidate_k: int = 30
     kb_context_k: int = 5
     kb_device: str = "cpu"

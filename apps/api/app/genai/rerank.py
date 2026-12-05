@@ -1,4 +1,5 @@
-"""Cross-encoder reranking (default ``BAAI/bge-reranker-base``, MIT licence).
+"""Cross-encoder reranking (default ``cross-encoder/ms-marco-MiniLM-L-6-v2``, Apache-2.0;
+``BAAI/bge-reranker-base`` is the comparison model in experiment E2).
 
 A bi-encoder embeds query and passage independently; a cross-encoder reads them *together* and
 outputs a relevance logit, which is slower but much more precise. We therefore rerank only the
@@ -49,8 +50,12 @@ class Reranker:
         return ordered[:top_k]
 
 
-@lru_cache(maxsize=2)
 def get_reranker(model_name: str | None = None) -> Reranker:
     from app.core.config import settings
 
-    return Reranker(model_name or settings.kb_reranker_model, device=settings.kb_device)
+    return _load_reranker(model_name or settings.kb_reranker_model, settings.kb_device)
+
+
+@lru_cache(maxsize=2)
+def _load_reranker(model_name: str, device: str) -> Reranker:
+    return Reranker(model_name, device=device)

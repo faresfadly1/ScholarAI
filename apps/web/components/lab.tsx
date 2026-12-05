@@ -301,7 +301,7 @@ function RankTable({
 function RagTab() {
   const [cfg, setCfg] = useState({
     question: "What is the minimum GPA for GKS graduate applicants?",
-    strategy: "section",
+    strategy: "semantic",
     embedding_model: "BAAI/bge-small-en-v1.5",
     retrieval: "hybrid",
     rewrite: "rules",

@@ -30,7 +30,7 @@ file.
 | 3.2 | Generative model performing a meaningful task; fine-tunable model used | Qwen2.5-1.5B-Instruct 4-bit via `mlx_lm.server` (`ml/serve.sh`, `app/genai/llm.py`) | E4–E7 generations | STATUS:3.2 |
 | 3.3 | Real embedding model; stored, indexed vectors; query embedding; similarity search | `embeddings.py` (bge-small-en-v1.5, e5-small-v2), `retrieval.py` | E1 | STATUS:3.3 |
 | 3.4 | ≥ 2 chunking strategies, configurations explained and compared | `chunking.py`: fixed, section-aware (contextual header), semantic | E1 (`e1_chunking_embeddings.json`) | STATUS:3.4 |
-| 3.5 | Reranking as a real pipeline stage with before/after evidence | `rerank.py` (bge-reranker-base), `pipeline.py` | E2; Lab → RAG inspector before/after tables | STATUS:3.5 |
+| 3.5 | Reranking as a real pipeline stage with before/after evidence | `rerank.py` (ms-marco-MiniLM-L-6-v2; bge-reranker-base compared), `pipeline.py` | E2; Lab → RAG inspector before/after tables | STATUS:3.5 |
 | 3.6 | Full RAG pipeline | `pipeline.py`, `generation.py` | Assistant, E5/E6 | STATUS:3.6 |
 | 3.6 | ≥ 2 advanced techniques, explained; ≥ 1 evaluated against a baseline | Hybrid BM25+dense (RRF), query rewriting (rules/LLM), multi-query, contextual retrieval, adaptive metadata filters, corrective RAG, answer verification | E3 ablation, E3b CRAG calibration | STATUS:3.6A |
 | 3.7 | Prompt engineering; ≥ 2 configurations compared on representative examples | `prompts.yaml` (basic-v1, advanced-v1), Lab → Prompts | E4 | STATUS:3.7 |

@@ -41,6 +41,7 @@ class PipelineConfig:
     rewrite: str = "rules"  # none | rules | llm
     multi_query: bool = False
     rerank: bool = True
+    reranker_model: str | None = None  # None → settings.kb_reranker_model
     candidate_k: int = field(default_factory=lambda: settings.kb_candidate_k)
     context_k: int = field(default_factory=lambda: settings.kb_context_k)
     adaptive_filters: bool = True
@@ -116,7 +117,9 @@ def retrieve(db, question: str, cfg: PipelineConfig, trace: dict):
         from app.genai.rerank import get_reranker
 
         with _timed(trace, "rerank"):
-            selected = get_reranker().rerank(rw["rewritten"], candidates, cfg.context_k)
+            selected = get_reranker(cfg.reranker_model).rerank(
+                rw["rewritten"], candidates, cfg.context_k
+            )
         trace["after_rerank"] = [c.as_dict(300) for c in selected]
     else:
         selected = candidates[: cfg.context_k]

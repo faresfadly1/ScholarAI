@@ -81,8 +81,10 @@ pgvector `vector(384)` column with an HNSW cosine index; query embeddings are LR
 percentages; dense and BM25 lists (and every query variant) are fused with Reciprocal Rank Fusion
 (k = 60), which needs no score calibration between heterogeneous retrievers.
 
-**Reranking (§3.5).** `BAAI/bge-reranker-base` cross-encoder scores (question, passage) pairs
-jointly for the top 30 fused candidates and keeps 5. Raw logits are kept and mapped through one
+**Reranking (§3.5).** A cross-encoder scores (question, passage) pairs jointly for the top 30 fused
+candidates and keeps 5. Two were compared in E2: `BAAI/bge-reranker-base` (278 M parameters,
+multilingual) and `cross-encoder/ms-marco-MiniLM-L-6-v2` (22 M, English); the latter is the default
+(see §6 for why). Raw logits are kept and mapped through one
 sigmoid into a 0–1 relevance used by the CRAG gate.
 
 **Advanced RAG (§3.6).**

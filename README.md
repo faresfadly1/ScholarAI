@@ -34,7 +34,7 @@ submission checklist.
 | Embeddings | `BAAI/bge-small-en-v1.5` (default) and `intfloat/e5-small-v2` (comparison) |
 | Chunking | fixed-token, section-aware recursive with contextual headers, semantic breakpoints |
 | Retrieval | dense, BM25, hybrid RRF, query rewriting, multi-query, adaptive metadata filters, CRAG |
-| Reranking | `BAAI/bge-reranker-base` cross-encoder (top-30 → top-5) |
+| Reranking | `cross-encoder/ms-marco-MiniLM-L-6-v2` cross-encoder (top-30 → top-5); `BAAI/bge-reranker-base` compared in E2 |
 | Generation | Qwen2.5-1.5B-Instruct (4-bit, MLX) with a QLoRA adapter trained in `ml/`; versioned prompts in `app/genai/prompts.yaml` |
 | UI | Discover, Tracker, grounded Assistant (evidence + checks), AI Research & Evaluation Lab |
 

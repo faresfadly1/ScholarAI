@@ -226,7 +226,7 @@ def _answerable():
 
 
 def experiment_e1(k: int = 5):
-    """E1: chunking strategies (and embedding models), dense-only and hybrid+rerank."""
+    """E1: chunking strategies (and embedding models): dense, hybrid (BM25+dense RRF), hybrid+rerank."""
     answerable = _answerable()
     e1, e1_rows = {}, []
     with SessionLocal() as db:
@@ -238,12 +238,12 @@ def experiment_e1(k: int = 5):
             ("section", E5),
         ]:
             label = f"{strategy}|{model.split('/')[-1]}"
-            for mode in ["dense", "hybrid_rerank"]:
+            for mode in ["dense", "hybrid", "hybrid_rerank"]:
                 cfg = PipelineConfig(
                     strategy=strategy,
                     embedding_model=model,
                     retrieval="dense" if mode == "dense" else "hybrid",
-                    rerank=mode != "dense",
+                    rerank=mode == "hybrid_rerank",
                     context_k=k,
                     **PLAIN,
                 )
@@ -251,7 +251,12 @@ def experiment_e1(k: int = 5):
                 summary.update(index_stats(db, strategy, model))
                 e1[f"{label}|{mode}"] = summary
                 e1_rows += rows
-    config = {"k": k, "metric_unit": "page-level relevance", "candidate_k": 30}
+    config = {
+        "k": k,
+        "metric_unit": "page-level relevance",
+        "candidate_k": 30,
+        "reranker": settings.kb_reranker_model,
+    }
     _write("e1_chunking_embeddings", e1, e1_rows, config, len(answerable))
 
 
@@ -267,24 +272,34 @@ def experiment_indexing():
     path.write_text(json.dumps(data, indent=1, ensure_ascii=False, default=str))
 
 
+RERANKERS = ["BAAI/bge-reranker-base", "cross-encoder/ms-marco-MiniLM-L-6-v2"]
+
+
 def experiment_e2(k: int = 5):
-    """E2: before vs after cross-encoder reranking (same candidate pool of 30)."""
+    """E2: before vs after cross-encoder reranking (same candidate pool of 30), two rerankers."""
     answerable = _answerable()
     e2, e2_rows = {}, []
     with SessionLocal() as db:
         for retrieval in ["dense", "hybrid"]:
-            for rerank in [False, True]:
+            for reranker in [None, *RERANKERS]:
                 cfg = PipelineConfig(
-                    retrieval=retrieval, rerank=rerank, candidate_k=30, context_k=k, **PLAIN
+                    retrieval=retrieval,
+                    rerank=reranker is not None,
+                    reranker_model=reranker,
+                    candidate_k=30,
+                    context_k=k,
+                    **PLAIN,
                 )
-                label = f"{retrieval}|{'reranked' if rerank else 'no_rerank'}"
+                name = reranker.split("/")[-1] if reranker else "no_rerank"
+                label = f"{retrieval}|{name}"
                 summary, rows = eval_retrieval_config(db, answerable, cfg, k, label)
                 e2[label] = summary
                 e2_rows += rows
     config = {
         "k": k,
         "candidate_k": 30,
-        "reranker": settings.kb_reranker_model,
+        "rerankers": RERANKERS,
+        "default_reranker": settings.kb_reranker_model,
         "strategy": settings.kb_default_strategy,
     }
     _write("e2_reranking", e2, e2_rows, config, len(answerable))
