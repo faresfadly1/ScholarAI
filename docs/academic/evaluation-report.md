@@ -68,27 +68,33 @@ Index statistics (bge-small-en-v1.5): *fixed* 700 chunks, 255.6 tokens on averag
 *section-aware* 687 chunks, 207.7 tokens, 41.5 s; *semantic* 1 774 chunks, 81.1 tokens, 96.4 s
 (the semantic splitter embeds every sentence before it embeds the chunks).
 
-| Strategy · embedder | Mode | P@5 | Recall@5 | Hit@5 | MRR | nDCG@5 | ms/query |
+| Strategy · embedder | Mode | P@5 | Recall@5 | Hit@5 | MRR | nDCG@5 (corrected) | ms/query |
 |---|---|---|---|---|---|---|---|
-| fixed · bge-small | dense | 0.112 | 0.267 | 0.320 | 0.250 | 0.326 | 17 |
-| fixed · bge-small | hybrid | 0.216 | 0.596 | 0.660 | 0.387 | 0.528 | 20 |
-| fixed · bge-small | hybrid + rerank | 0.216 | 0.617 | 0.680 | **0.538** | 0.607 | 779 |
-| section · bge-small | dense | 0.180 | 0.512 | 0.600 | 0.402 | 0.466 | 18 |
-| section · bge-small | hybrid | 0.212 | 0.626 | **0.740** | 0.465 | 0.529 | 22 |
-| section · bge-small | hybrid + rerank | 0.200 | 0.595 | 0.660 | 0.500 | 0.523 | 846 |
-| semantic · bge-small | dense | 0.204 | 0.543 | 0.620 | 0.440 | 0.530 | 20 |
-| semantic · bge-small | hybrid | 0.224 | 0.597 | 0.680 | 0.456 | 0.562 | 20 |
-| **semantic · bge-small** | **hybrid + rerank** | **0.276** | **0.641** | 0.720 | 0.511 | **0.676** | 542 |
-| fixed · e5-small | dense | 0.136 | 0.314 | 0.400 | 0.260 | 0.331 | 18 |
-| fixed · e5-small | hybrid | 0.152 | 0.375 | 0.460 | 0.340 | 0.403 | 19 |
-| fixed · e5-small | hybrid + rerank | 0.208 | 0.591 | 0.660 | 0.533 | 0.578 | 583 |
-| section · e5-small | dense | 0.160 | 0.505 | 0.560 | 0.394 | 0.409 | 18 |
-| section · e5-small | hybrid | 0.188 | 0.536 | 0.620 | 0.425 | 0.454 | 19 |
-| section · e5-small | hybrid + rerank | 0.212 | 0.588 | 0.660 | 0.505 | 0.536 | 920 |
+| fixed · bge-small | dense | 0.112 | 0.267 | 0.320 | 0.250 | 0.233 | 17 |
+| fixed · bge-small | hybrid | 0.216 | 0.596 | 0.660 | 0.387 | 0.421 | 20 |
+| fixed · bge-small | hybrid + rerank | 0.216 | 0.617 | 0.680 | **0.538** | 0.516 | 779 |
+| section · bge-small | dense | 0.180 | 0.512 | 0.600 | 0.402 | 0.401 | 18 |
+| section · bge-small | hybrid | 0.212 | 0.626 | **0.740** | 0.465 | 0.475 | 22 |
+| section · bge-small | hybrid + rerank | 0.200 | 0.595 | 0.660 | 0.500 | 0.498 | 846 |
+| semantic · bge-small | dense | 0.204 | 0.543 | 0.620 | 0.440 | 0.435 | 20 |
+| semantic · bge-small | hybrid | 0.224 | 0.597 | 0.680 | 0.456 | 0.465 | 20 |
+| **semantic · bge-small** | **hybrid + rerank** | **0.276** | **0.641** | 0.720 | 0.511 | 0.516 | 542 |
+| fixed · e5-small | dense | 0.136 | 0.314 | 0.400 | 0.260 | 0.239 | 18 |
+| fixed · e5-small | hybrid | 0.152 | 0.375 | 0.460 | 0.340 | 0.309 | 19 |
+| fixed · e5-small | hybrid + rerank | 0.208 | 0.591 | 0.660 | 0.533 | 0.497 | 583 |
+| section · e5-small | dense | 0.160 | 0.505 | 0.560 | 0.394 | 0.396 | 18 |
+| section · e5-small | hybrid | 0.188 | 0.536 | 0.620 | 0.425 | 0.426 | 19 |
+| section · e5-small | hybrid + rerank | 0.212 | 0.588 | 0.660 | 0.505 | 0.502 | 920 |
 
 Reranker: `cross-encoder/ms-marco-MiniLM-L-6-v2`. The same grid with `BAAI/bge-reranker-base` is in
-`e1_chunking_embeddings_bge_reranker.json` (its hybrid + rerank rows: fixed 0.663 recall / 0.689 nDCG,
-section 0.574 / 0.495, semantic 0.665 / 0.674).
+`e1_chunking_embeddings_bge_reranker.json` (its hybrid + rerank rows: fixed 0.663 recall / 0.514 corrected nDCG,
+section 0.574 / 0.470, semantic 0.665 / 0.538).
+
+**nDCG correction.** The first scorer credited every retrieved chunk from a relevant page, so five
+chunks of one page could score a perfect nDCG. The corrected scorer (`eval/rescore_ndcg.py`,
+`rescored_ndcg.json`) gives gain only when a chunk adds a *new* relevant page and uses an ideal of
+min(k, distinct relevant pages). All nDCG values in this report are the corrected ones; P, recall,
+hit and MRR were unaffected.
 
 **Findings.**
 
@@ -97,13 +103,14 @@ section 0.574 / 0.495, semantic 0.665 / 0.674).
   chunks almost double recall (0.267 → 0.512) and semantic chunks are best dense-only (0.543).
 * *Hybrid search narrows the gap.* BM25 recovers exact figures and names, lifting fixed chunks from
   0.267 to 0.596 recall.
-* *Best overall: semantic chunks + hybrid + rerank* (highest P@5, recall and nDCG with MiniLM; nDCG
-  within 0.013 of the best bge-reranker configuration — fixed chunks, 0.689 — which needed 5 049 ms
-  per query against 542 ms). Small (81-token)
-  chunks give the cross-encoder focused passages to judge. This is the **default configuration**.
+* *Best overall: semantic chunks + hybrid + rerank* (highest P@5 and recall with MiniLM; corrected
+  nDCG 0.516, tied with fixed chunks + rerank at 0.516 and below bge-reranker-base on the same
+  semantic index, 0.538, which costs 2.6 s per query against 0.54 s). Small (81-token) chunks give
+  the cross-encoder focused passages to judge. This is the **default configuration**; the full
+  pipeline adds the rules rewrite and adaptive filters (E3).
 * *bge-small vs e5-small:* across the 30 paired comparisons (2 strategies × 3 modes × 5 metrics)
   bge-small is higher in 21, e5-small in 8, with 1 tie. e5-small is better on *fixed-window dense*
-  search (recall 0.314 vs 0.267) and marginally on section · hybrid + rerank (nDCG 0.536 vs 0.523);
+  search (recall 0.314 vs 0.267) and marginally on section · hybrid + rerank (corrected nDCG 0.502 vs 0.498);
   bge-small is better in the dense-section and hybrid configurations. The semantic index was built
   with bge-small only (the splitter itself uses the embedder), so bge-small remains the default.
 * *Caveat:* the default was selected on the same 50 cases it is reported on (there is no separate
@@ -114,27 +121,30 @@ section 0.574 / 0.495, semantic 0.665 / 0.674).
 
 Same candidate pool (top 30 after fusion), keep 5. Default chunking (semantic, bge-small).
 
-| Retrieval | Reranker | P@5 | Recall@5 | Hit@5 | MRR | nDCG@5 | ms/query |
+| Retrieval | Reranker | P@5 | Recall@5 | Hit@5 | MRR | nDCG@5 (corrected) | ms/query |
 |---|---|---|---|---|---|---|---|
-| dense | none | 0.204 | 0.543 | 0.620 | 0.440 | 0.530 | 21 |
-| dense | bge-reranker-base | 0.256 | 0.565 | 0.620 | 0.481 | 0.621 | 2 188 |
-| dense | ms-marco-MiniLM-L-6-v2 | 0.256 | 0.581 | 0.660 | 0.486 | 0.644 | 400 |
-| hybrid | none | 0.224 | 0.597 | 0.680 | 0.456 | 0.562 | 21 |
-| hybrid | bge-reranker-base | **0.280** | **0.665** | **0.720** | **0.528** | 0.674 | 2 648 |
-| hybrid | ms-marco-MiniLM-L-6-v2 | 0.276 | 0.641 | **0.720** | 0.511 | **0.676** | 541 |
+| dense | none | 0.204 | 0.543 | 0.620 | 0.440 | 0.435 | 21 |
+| dense | bge-reranker-base | 0.256 | 0.565 | 0.620 | 0.481 | 0.468 | 2 188 |
+| dense | ms-marco-MiniLM-L-6-v2 | 0.256 | 0.581 | 0.660 | 0.486 | 0.485 | 400 |
+| hybrid | none | 0.224 | 0.597 | 0.680 | 0.456 | 0.465 | 21 |
+| hybrid | bge-reranker-base | **0.280** | **0.665** | **0.720** | **0.528** | 0.538 | 2 648 |
+| hybrid | ms-marco-MiniLM-L-6-v2 | 0.276 | 0.641 | **0.720** | 0.511 | 0.516 | 541 |
 
-On the default index, reranking improves every metric for both retrievers (hybrid nDCG 0.562 → 0.676,
-+20 %; precision 0.224 → 0.276). The two cross-encoders are within 0.03 of each other; MiniLM is
-4.9× faster, which matters for a live, CPU-only demo, so it is the default.
+On the default index, reranking improves every metric for both retrievers (hybrid corrected nDCG
+0.465 → 0.516 with MiniLM, 0.538 with bge-reranker-base; precision 0.224 → 0.276). Under the
+corrected nDCG, **bge-reranker-base is slightly better** on the semantic hybrid index (0.538 vs 0.516;
+recall 0.665 vs 0.641), but it is 4.9× slower (2 648 vs 541 ms/query on CPU). The gap is small
+against that latency cost for a live, CPU-only demo, so MiniLM remains the default; this is a
+latency trade-off, not a quality win.
 
 **Reranking is not automatically positive — the section-strategy result.** Our first configuration
 (section-aware chunks + bge-reranker-base) made retrieval *worse* (`e2_reranking_section_strategy.json`):
 
-| Retrieval (section chunks) | Reranker | Recall@5 | Hit@5 | MRR | nDCG@5 |
+| Retrieval (section chunks) | Reranker | Recall@5 | Hit@5 | MRR | nDCG@5 (corrected) |
 |---|---|---|---|---|---|
-| hybrid | none | 0.626 | 0.740 | 0.465 | 0.529 |
-| hybrid | bge-reranker-base | 0.574 | 0.640 | 0.457 | 0.495 |
-| hybrid | ms-marco-MiniLM-L-6-v2 | 0.595 | 0.660 | 0.500 | 0.523 |
+| hybrid | none | 0.626 | 0.740 | 0.465 | 0.475 |
+| hybrid | bge-reranker-base | 0.574 | 0.640 | 0.457 | 0.470 |
+| hybrid | ms-marco-MiniLM-L-6-v2 | 0.595 | 0.660 | 0.500 | 0.498 |
 
 Investigation (case q02, “Is there an age limit for GKS graduate applicants?”): the correct passage
 (GKS 2026 p. 13, “Must be under 40 years of age…”) was rank 1 after fusion but rank 24 of 30 after
@@ -212,10 +222,34 @@ dev-set MRR from 0.456 to 0.511 — but the held-out result shows that its benef
 generalise to these 30 questions, and the limitation is stated in the technical report. Any future
 change would be selected on the dev set (or a new validation split), never on this test file.
 
-### E3 — advanced RAG techniques (ablation)
+### E3 — advanced RAG techniques (ablation) (`e3_advanced_rag_retrieval.json`)
 
-E3 ablation runs require the local Qwen server for the query-rewriting arms. Complete comparisons
-will be reported from `e3_advanced_rag_retrieval.json` after all arms finish.
+Each arm adds or isolates one technique on the semantic bge-small index (k = 5, 50 answerable dev
+cases, corrected nDCG). LLM rewrites use the local Qwen2.5-1.5B base model (temperature 0).
+
+| Configuration | P@5 | Recall@5 | Hit@5 | MRR | nDCG@5 | Mean latency (ms) |
+|---|---|---|---|---|---|---|
+| Baseline: dense only | 0.204 | 0.543 | 0.62 | 0.440 | 0.435 | 16 |
+| BM25 only | 0.228 | 0.613 | 0.68 | 0.461 | 0.472 | 2 |
+| + hybrid (BM25 + dense, RRF) | 0.224 | 0.597 | 0.68 | 0.456 | 0.465 | 17 |
+| + rules query rewrite (dense) | 0.220 | 0.559 | 0.66 | 0.461 | 0.458 | 14 |
+| + LLM query rewrite (dense) | 0.188 | 0.516 | 0.62 | 0.430 | 0.412 | 688 |
+| + LLM multi-query (hybrid) | 0.216 | 0.583 | 0.68 | 0.471 | 0.453 | 761 |
+| + adaptive metadata filters (dense) | 0.220 | 0.553 | 0.62 | 0.461 | 0.457 | 20 |
+| + MiniLM rerank (dense) | 0.256 | 0.581 | 0.66 | 0.486 | 0.485 | 325 |
+| **Full advanced** (hybrid + rules rewrite + filters + rerank) | **0.324** | **0.718** | **0.82** | **0.627** | **0.621** | 525 |
+| Full advanced with LLM rewrite instead of rules | 0.292 | 0.691 | 0.76 | 0.565 | 0.579 | 1 199 |
+
+**Findings.** No single technique is decisive on its own; the combination is. Every isolated arm
+stays within ±0.07 recall of the dense baseline, while the full pipeline gains +0.175 recall, +0.20
+Hit and +0.19 nDCG. The techniques are complementary: the rules rewrite expands programme names and
+acronyms that BM25 then matches, the filters remove superseded or wrong-programme candidates, and
+the reranker reorders the cleaner pool. **The LLM rewrite hurts** (recall 0.543 → 0.516 alone;
+0.718 → 0.691 inside the full pipeline) at +0.7 s per query: the 1.5B model paraphrases away exact
+names and figures (one rewrite fell back to the original query). The deterministic rules rewrite is
+therefore the default. These are dev-set numbers and are optimistic for the selected arm; the
+independent 30-question test above is the unbiased check, where the full pipeline did not beat
+plain hybrid retrieval.
 
 ### E4 — prompt comparison on 56 paired cases
 
@@ -243,19 +277,74 @@ interpreted as a human judgment. The source-marker and numeric checks are format
 Raw responses, per-case hashes and scores are in
 [`e4_prompt_engineering.json`](../../apps/api/eval/results/e4_prompt_engineering.json).
 
-### E5–E7
+### E5/E6 — basic RAG vs advanced RAG, end to end (`e5_e6_basic_vs_advanced_rag_end_to_end.json`)
 
-The frozen 37-question comparison is available in
-[`e7d_independent_test_rescored.json`](../../apps/api/eval/results/e7d_independent_test_rescored.json).
-JSON validity and citation alignment improved, but novel factual key-term coverage dropped from
-0.80 to 0.40. See the [fine-tuning report](fine-tuning-report.md) for results, failure cases and
-corrections to the scoring method. The [original E7 comparison](../../apps/api/eval/results/e7_base_vs_finetuned_rescored.json)
-is complete. It improved from 16/101 to 76/101. The no-identical-target subset improved
-from 10/69 to 48/69. Excluding both exact questions and exact targets leaves 64 cases
-and gives 9/64 vs 48/64. The original split reuses contexts and topics, so its scores
-should be interpreted with the independent comparison. E5/E6 require complete paired outputs
-before an aggregate result is reported.
+56 paired development cases (50 answerable, 6 refusal/abstention). Basic RAG = dense top-5 + basic
+prompt; advanced RAG = the full E3 pipeline + advanced JSON prompt + CRAG gate + answer verifier,
+with either the base model or the QLoRA adapter (checkpoint 500). Same base weights, greedy decoding.
 
+| Metric | Basic RAG | Advanced RAG, base | Advanced RAG, fine-tuned |
+|---|---:|---:|---:|
+| Answer-key correctness (50 answerable) | 0.40 | **0.60** | 0.42 |
+| Answer-key completeness | 0.47 | **0.70** | 0.50 |
+| Expected behaviour (all 56) | 0.357 | **0.554** | 0.464 |
+| Answers with a citation | 0.04 | 0.98 | **1.00** |
+| Citation precision vs labelled pages | 0.50 | 0.402 | **0.551** |
+| Abstention on unanswerable | 0.167 | 0.50 | **1.00** |
+| Hallucination on unanswerable | 0.80 | 0.40 | **0.00** |
+| False abstention on answerable | 0.08 | 0.08 | **0.02** |
+| Unsupported-number rate | **0.161** | 0.536 | 0.286 |
+| Valid JSON | 0 | 0.857 | **0.964** |
+| Mean latency (ms) | **1 670** | 5 927 | 5 089 |
+
+**Significance (exact McNemar on paired correctness, `eval/e5_e6_paired.py`).** Advanced RAG with
+the base model beats basic RAG: 16 cases only advanced is right vs 4 only basic, p = 0.012
+(behaviour: 16 vs 5, p = 0.027). The fine-tuned arm against the base arm is **not significant**:
+14 cases only base is right vs 8 only fine-tuned, p = 0.29; fine-tuned vs basic, 18 vs 12, p = 0.36.
+The basic arm's low unsupported-number rate reflects that it rarely states figures at all, not
+better grounding.
+
+**Reading.** The advanced pipeline is the main source of quality. The fine-tuned model is the
+safest arm — it abstains on every unanswerable question, never hallucinates there, cites in every
+answer with the best citation precision, and emits valid JSON — but it answers fewer factual
+questions correctly than the base model (0.42 vs 0.60, not significant at n = 50).
+
+### Diagnosis of the fine-tuned factual regression (`eval/regression_diagnosis.py`)
+
+* **Memorised template / over-fitting.** 240 of 468 training targets use one pattern
+  ("<label>. The official guideline states (S#, p. N): "…""). The fine-tuned model used it in 37 of
+  46 answerable cases (the base model in 0); only 16/37 templated answers were correct. 11 of its
+  14 losses against the base arm are templated answers that quote a *neighbouring* record — e.g. q03
+  asks for the master's stipend and receives the PhD figure (HUF 140,000); q24 quotes the wrong
+  GKS deadline.
+* **Context mismatch.** Training prompts contained document sources (S#) in all 468 examples,
+  catalog records (D#) only in 104 eligibility examples and external-API records (A#) in none,
+  while live contexts average 5.0 S, 1.3 D and 1.2 A records. The model attributed quotes to
+  A# records as if they were pages ("A1, p. 11").
+* **A pipeline provenance bug** amplified this: converted FX amounts (A#) did not say which
+  programme, cycle or level they belonged to, so the SH master's and PhD stipends looked alike.
+  Each converted amount now carries "programme (cycle) — item: amount per period"
+  (`app/genai/pipeline.py`). The E5/E6 numbers above were measured **before** this fix.
+* **Decoding** is not the cause: both arms use greedy decoding with the same token budget, and the
+  fine-tuned outputs are shorter (572 vs 992 characters) and better formed.
+
+Remedies that would need new training (more A#/D# contexts, paraphrased targets instead of one
+template, early stopping on an uncontaminated validation set) are listed as future work; training
+was not restarted.
+
+### E7 — base vs fine-tuned on the SFT test split and the independent test
+
+The frozen 37-question comparison is in
+[`e7d_independent_test_rescored.json`](../../apps/api/eval/results/e7d_independent_test_rescored.json):
+task success 4/37 → 17/37, citation F1 0.221 → 0.721, valid JSON 31/37 → 36/37, but novel factual
+key-term coverage dropped from 0.80 to 0.40. The [original E7 comparison](../../apps/api/eval/results/e7_base_vs_finetuned_rescored.json)
+improved from 16/101 to 76/101; the no-identical-target subset from 10/69 to 48/69; excluding both
+identical questions and targets (64 cases) 9/64 → 48/64. The SFT split reuses contexts and topics
+(leakage audit: 32/101 test rows near-duplicate or share a fact), so its gains mostly measure format
+and behaviour learning; the independent comparison is the honest estimate. See the
+[fine-tuning report](fine-tuning-report.md) for failure cases and scoring corrections.
+
+<!-- E7b/E7c/E8 inserted below when complete -->
 
 ### Corrected ranking metric
 
