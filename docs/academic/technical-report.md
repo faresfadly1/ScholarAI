@@ -159,11 +159,12 @@ difficulty levels), each with page-level relevance labels, answer keys and the e
 | Experiment | Observed result |
 |---|---|
 | E1, 50 cases | BGE dense recall@5: fixed 0.267, section 0.512, semantic 0.543. Semantic hybrid with MiniLM reranking reached 0.641. |
-| E2, 50 cases | Semantic hybrid recall@5 0.597 → 0.641 and MRR 0.456 → 0.511 with MiniLM. Mean latency 21 → 541 ms. |
+| E2, 50 cases | Semantic hybrid recall@5 0.597 → 0.641, MRR 0.456 → 0.511, corrected nDCG 0.465 → 0.516 with MiniLM (bge-reranker-base 0.538 at 4.9× the latency). Mean latency 21 → 541 ms. |
+| E3, 50 cases | Each technique alone moved recall@5 by at most ±0.07 from dense 0.543; the full pipeline (hybrid + rules rewrite + filters + rerank) reached 0.718 recall, 0.82 hit, 0.621 nDCG at 525 ms. LLM rewriting lowered recall (0.718 → 0.691 in the full pipeline). |
 | Independent retrieval, 30 cases | Selected recall@5 0.650 versus hybrid 0.727. MRR 0.648 vs 0.644. Re-scored nDCG 0.570 vs 0.584. |
 | E3b, 56 cases | At threshold 0.95, 4/6 out-of-scope cases were rejected and 3/50 answerable cases were incorrectly rejected. |
 | E4, 56 cases | Basic vs advanced prompt, identical context: 62% vs 64% answer correctness (50 answerable), 0/56 vs 50/56 valid JSON. Manual abstention/refusal review: 4/6 vs 1/6 in the answer text. |
-| E5/E6 | End-to-end comparison metrics require all three paired result arms. |
+| E5/E6, 56 cases | Correctness: basic RAG 0.40, advanced + base 0.60, advanced + fine-tuned 0.42. Advanced vs basic McNemar p = 0.012; fine-tuned vs base p = 0.29 (n.s.). Fine-tuned: abstention 6/6, hallucination 0/6, JSON 0.96, citation precision 0.55 (base 3/6, 0.40). |
 | E7, 101 cases | Task success 16/101 → 76/101. Removing identical targets: 10/69 → 48/69. The split still shares facts and templates with training. |
 | E7d, 37 cases | Corrected task success 4/37 base vs 17/37 adapted. Citation F1 0.221 vs 0.721. Exact gold-quote hit rate 4/20 vs 3/20, and key-term coverage dropped 16/20 to 8/20. |
 
