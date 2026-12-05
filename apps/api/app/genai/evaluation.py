@@ -604,12 +604,14 @@ def summarize_generation(rows):
     }
 
 
-def run_generation_config(cases, cfg: PipelineConfig, label: str):
+def run_generation_config(
+    cases, cfg: PipelineConfig, label: str, cases_file: str = "questions.yaml"
+):
     from app.genai.llm import adapter_path
 
-    adapter = adapter_path() if cfg.model_variant == "finetuned" else None
+    adapter = adapter_path() if cfg.model_variant in ("finetuned", "routed") else None
     provenance = {
-        "cases": _sha256(EVAL_DIR / "questions.yaml"),
+        "cases": _sha256(EVAL_DIR / cases_file),
         "corpus": _sha256(API_ROOT / settings.kb_manifest),
         "catalog": _sha256(API_ROOT / settings.kb_catalog),
         "prompts": _sha256(Path(__file__).with_name("prompts.yaml")),
@@ -618,6 +620,8 @@ def run_generation_config(cases, cfg: PipelineConfig, label: str):
         "pipeline": asdict(cfg),
         "scoring_version": "2026-12-06",
     }
+    if cfg.model_variant == "routed":
+        provenance["routing_rules"] = _sha256(Path(__file__).with_name("routing_rules.json"))
     fingerprint = hashlib.sha256(
         json.dumps([label, provenance], sort_keys=True).encode()
     ).hexdigest()
@@ -662,6 +666,7 @@ def _run_generation_cases(journal, cases, cfg, label, provenance):
                     ],
                     "raw_output": generation.get("raw", ""),
                     "gate": generation.get("gate"),
+                    "routing": trace.get("routing"),
                     **score,
                 }
             )
@@ -718,6 +723,52 @@ def experiment_rag():
         summary,
         all_rows,
         {"dataset_version": dataset_version, "arms": provenance},
+        len(cases),
+    )
+
+
+def _three_model_arms(cases, prefix, cases_file="questions.yaml"):
+    summary, all_rows, provenance = {}, [], {}
+    for variant in ("base", "finetuned", "routed"):
+        label = f"{prefix}|{variant}"
+        cfg = PipelineConfig(model_variant=variant)
+        summary[label], rows, provenance[label] = run_generation_config(
+            cases, cfg, label, cases_file
+        )
+        all_rows += rows
+    return summary, all_rows, provenance
+
+
+def experiment_model_configs_dev():
+    """E8b: base vs fine-tuned vs routed, full advanced RAG, on the 56 development cases.
+
+    Run after the A# provenance fix and the validation-only routing rules. Not independent: the
+    E5/E6 error analysis on these cases motivated the fix."""
+    dataset_version, cases = load_cases()
+    summary, rows, provenance = _three_model_arms(cases, "advanced_rag")
+    _write(
+        "e8b_model_configs_dev",
+        summary,
+        rows,
+        {"dataset_version": dataset_version, "arms": provenance, "independent": False},
+        len(cases),
+    )
+
+
+def experiment_model_configs_heldout():
+    """E8c: the same three configurations on the 30 frozen held-out questions (answer keys from
+    eval/retrieval_test.yaml). Assessment only — nothing is selected on this file."""
+    data = yaml.safe_load((EVAL_DIR / "retrieval_test.yaml").read_text())
+    cases = [
+        {**c, "type": c.get("type", "held_out"), "behavior": "answer", "difficulty": "held_out"}
+        for c in data["cases"]
+    ]
+    summary, rows, provenance = _three_model_arms(cases, "heldout", "retrieval_test.yaml")
+    _write(
+        "e8c_model_configs_heldout",
+        summary,
+        rows,
+        {"dataset": "retrieval_test.yaml (frozen)", "arms": provenance, "independent": True},
         len(cases),
     )
 
@@ -997,6 +1048,8 @@ def main():
             "finetune_train_probe",
             "finetune_independent",
             "routing_validation",
+            "model_configs_dev",
+            "model_configs_heldout",
             "final",
             "retrieval",
             "all",
@@ -1049,6 +1102,8 @@ def main():
                 limit=args.limit, name="e8a_routing_validation_sft_valid", split="valid"
             ),
         ),
+        ("model_configs_dev", experiment_model_configs_dev),
+        ("model_configs_heldout", experiment_model_configs_heldout),
         ("final", experiment_final_retrieval),
     ]
     for name, fn in steps:
