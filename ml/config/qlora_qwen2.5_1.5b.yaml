@@ -1,0 +1,29 @@
+# ScholarAI grounded-answer SFT — QLoRA on Qwen2.5-1.5B-Instruct (4-bit MLX weights).
+model: "mlx-community/Qwen2.5-1.5B-Instruct-4bit"
+train: true
+fine_tune_type: lora
+data: "data"
+seed: 13
+num_layers: 16            # adapt the top 16 of 28 transformer blocks
+batch_size: 1
+grad_accumulation_steps: 8 # effective batch size 8
+iters: 900                 # ≈ 1.9 epochs over 468 training examples
+val_batches: -1            # full validation set
+learning_rate: 1.0e-4
+steps_per_report: 10
+steps_per_eval: 100
+save_every: 100
+max_seq_length: 3072
+grad_checkpoint: true
+mask_prompt: true          # loss only on the assistant JSON answer
+adapter_path: "adapters/qwen2.5-1.5b-scholarai-lora"
+lora_parameters:
+  keys: ["self_attn.q_proj", "self_attn.k_proj", "self_attn.v_proj", "self_attn.o_proj", "mlp.gate_proj", "mlp.up_proj", "mlp.down_proj"]
+  rank: 16
+  scale: 10.0
+  dropout: 0.05
+lr_schedule:
+  name: cosine_decay
+  warmup: 30
+  warmup_init: 1.0e-6
+  arguments: [1.0e-4, 900, 1.0e-6]
