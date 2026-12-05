@@ -1,0 +1,121 @@
+# Verified structured scholarship catalog. Every requirement and funding row cites the official
+# document page it came from. `quote` must appear verbatim (whitespace-normalised) on that page;
+# the seeder refuses to load rows whose quote cannot be found. Verified by hand on 2026-12-05.
+last_verified_at: 2026-12-05
+universities:
+  - {name: "Seoul National University", country_code: KR, city: Seoul}
+  - {name: "Korea Advanced Institute of Science and Technology", country_code: KR, city: Daejeon}
+  - {name: "Yonsei University", country_code: KR, city: Seoul}
+  - {name: "University of Debrecen", country_code: HU, city: Debrecen}
+  - {name: "Eötvös Loránd University", country_code: HU, city: Budapest}
+  - {name: "Budapest University of Technology and Economics", country_code: HU, city: Budapest}
+  - {name: "University of Szeged", country_code: HU, city: Szeged}
+  - {name: "OSTIM Technical University", country_code: TR, city: Ankara}
+scholarships:
+  - slug: gks-graduate-2026
+    name: "Global Korea Scholarship (GKS) for Graduate Degrees"
+    provider: "NIIED — Ministry of Education, Republic of Korea"
+    host_country: KR
+    degree_levels: [master, doctoral, research]
+    cycle: "2026"
+    application_opens: 2026-02-12
+    application_deadline: 2026-02-25
+    deadline_note: "Embassy track online submission 11am Thu 12 Feb – 6pm Wed 25 Feb 2026 (KST); university-track deadlines are set by each university."
+    official_url: "https://www.studyinkorea.go.kr"
+    source_key: gks-g-2026
+    summary: "Fully funded Korean government scholarship for master's, doctoral and research programmes, normally including one year of Korean language training."
+    eligible_nationalities: []
+    nationality_rule: "Citizens of NIIED-designated countries; applicants or parents holding Korean (dual) citizenship are not eligible."
+    requirements:
+      - {kind: nationality, label: "Citizenship of an NIIED designated country", page: 12, quote: "All applicants must hold citizenship of NIIED designated countries that are invited to take part in the GKS program"}
+      - {kind: nationality, label: "No Korean or dual Korean citizenship (applicant or parent)", page: 12, quote: "If applicants or their parent hold dual citizenship (one who has both Korean citizenship and citizenship of another country), such applicant is NOT eligible to apply"}
+      - {kind: degree, label: "Master's programme requires a bachelor's degree", degree_level: master, value_text: bachelor, page: 12, quote: "All applicants must have obtained the required degree (as specified below) or must be expected to graduate by July 31, 2026"}
+      - {kind: degree, label: "Doctoral programme requires a master's degree", degree_level: doctoral, value_text: master, page: 12, quote: "All applicants must have obtained the required degree (as specified below) or must be expected to graduate by July 31, 2026"}
+      - {kind: graduation, label: "Degree obtained or expected by 31 July 2026", value_text: "2026-07-31", operator: "<=", page: 12, quote: "must be expected to graduate by July 31, 2026"}
+      - {kind: gpa, label: "CGPA at least 2.64 on a 4.0 scale", operator: ">=", value_num: 2.64, scale: 4.0, page: 13, quote: "CGPA must be equal to or above 2.64/4.0, 2.80/4.3, 2.91/4.5 or 3.23/5.0"}
+      - {kind: gpa, label: "CGPA at least 2.80 on a 4.3 scale", operator: ">=", value_num: 2.80, scale: 4.3, page: 13, quote: "CGPA must be equal to or above 2.64/4.0, 2.80/4.3, 2.91/4.5 or 3.23/5.0"}
+      - {kind: gpa, label: "CGPA at least 2.91 on a 4.5 scale", operator: ">=", value_num: 2.91, scale: 4.5, page: 13, quote: "CGPA must be equal to or above 2.64/4.0, 2.80/4.3, 2.91/4.5 or 3.23/5.0"}
+      - {kind: gpa, label: "CGPA at least 3.23 on a 5.0 scale", operator: ">=", value_num: 3.23, scale: 5.0, page: 13, quote: "CGPA must be equal to or above 2.64/4.0, 2.80/4.3, 2.91/4.5 or 3.23/5.0"}
+      - {kind: gpa, label: "Or score percentile of at least 80% (100-point scale) / top 20% of class", operator: ">=", value_num: 80, scale: 100, page: 13, quote: "Score percentile should be 80% or above on a 100-point scale or be ranked in the top 20% of one’s class"}
+      - {kind: age, label: "Under 40 years of age (born after 1 September 1986)", operator: ">", value_text: "1986-09-01", page: 13, quote: "Must be under 40 years of age (born after September 1, 1986)"}
+      - {kind: language, label: "TOPIK not required to apply; TOPIK/TOEFL/IELTS scores earn extra points", mandatory: false, page: 13, quote: "Applicants who have not yet obtained a valid TOPIK certificate at the time of application may still apply."}
+      - {kind: document, label: "Academic transcript with CGPA or ranking information", page: 13, quote: "Applicants must submit an academic transcript with CGPA or ranking information"}
+      - {kind: document, label: "Recommendation letter dated within one year of the deadline", page: 22, quote: "The recommendation letter should be dated within one year of the application deadline."}
+      - {kind: deadline, label: "Embassy track application window (KST)", mandatory: true, page: 25, quote: "Embassy track: 11am, Thu, February 12 ~ 6pm, Wed, February 25"}
+      - {kind: health, label: "Good mental and physical health", page: 13, quote: "All applicants must be in good health, both mentally and physically"}
+    funding:
+      - {item: "Round-trip airfare", period: once, note: "Economy class flight ticket (actual expense)", page: 31, quote: "Economy class flight ticket"}
+      - {item: "Tuition", amount: 5000000, currency: KRW, period: semester, note: "Up to 5 million KRW; admission fee covered by the university", page: 31, quote: "Up to 5 million KRW"}
+      - {item: "Korean language training fees", amount: 5200000, currency: KRW, period: year, note: "5.2 million KRW (four quarters)", page: 31, quote: "5.2 million KRW"}
+      - {item: "Monthly allowance — Korean language programme", amount: 14400000, currency: KRW, period: year, page: 31, quote: "14,400,000 KRW per year"}
+      - {item: "Monthly allowance — degree programme", degree_level: master, amount: 16560000, currency: KRW, period: year, page: 31, quote: "16,560,000 KRW per year"}
+      - {item: "Monthly allowance — research programme", degree_level: research, amount: 20880000, currency: KRW, period: year, page: 31, quote: "20,880,000 KRW per year"}
+  - slug: stipendium-hungaricum-2026-27
+    name: "Stipendium Hungaricum (bachelor's, master's, one-tier master's, non-degree)"
+    provider: "Government of Hungary — Tempus Public Foundation"
+    host_country: HU
+    degree_levels: [bachelor, master, one-tier-master, non-degree]
+    cycle: "2026/2027"
+    application_opens: null
+    application_deadline: 2026-01-15
+    deadline_note: "Complete online application by 15 January 2026, 2 p.m. (CET); Sending Partners may set different deadlines."
+    official_url: "https://stipendiumhungaricum.hu/apply/"
+    source_key: sh-ba-ma-2026-27
+    summary: "Hungarian government scholarship covering tuition, a monthly stipend, accommodation contribution and medical insurance; applicants must be nominated by their country's Sending Partner."
+    eligible_nationalities: [TR, EG, AR, BZ, VE, BA, BN, PK, JP, BH, KH, MA, PH, SD, TJ, JO, TN, TM, UA]  # partial list verified on pp. 7-8; absence means 'check official list', never 'ineligible'
+    nationality_rule: "Applicants must be citizens of the Sending Partner country they apply through and be nominated by that partner (Türkiye is a Sending Partner)."
+    requirements:
+      - {kind: nationality, label: "Citizen of the Sending Partner country (e.g. Türkiye)", page: 7, quote: "Republic of Türkiye"}
+      - {kind: nomination, label: "Must be nominated by the Sending Partner", page: 7, quote: "Applications will be considered eligible only if the responsible authorities of the Sending Partner nominate the applicant."}
+      - {kind: age, label: "At least 18 years old by 31 August 2026 (except Dance programmes)", operator: "<=", value_text: "2008-08-31", page: 9, quote: "Applicants born after 31 August 2008 (= applicants under 18 years old as of 31 August 2026"}
+      - {kind: language, label: "Meet the minimum language criteria of the chosen host institution", page: 11, quote: "Applicants are eligible to apply only if they meet the minimum language criteria set by the chosen Host Institution."}
+      - {kind: document, label: "Motivation letter (minimum 1 page)", page: 13, quote: "minimum 1 page, typed in Times New Roman 12-point letters"}
+      - {kind: deadline, label: "Online application deadline", page: 17, quote: "15 January 2026, 2 p.m. (Central European Time)"}
+      - {kind: document, label: "Proof of language proficiency", page: 13, quote: "scanned copy of the original proof of language proficiency"}
+    funding:
+      - {item: "Tuition-free education", period: duration, note: "Exemption from the payment of tuition fee", page: 6, quote: "exemption from the payment of tuition fee"}
+      - {item: "Monthly stipend (bachelor's/master's/non-degree)", degree_level: master, amount: 43700, currency: HUF, period: month, note: "12 months a year until completion of studies", page: 6, quote: "HUF 43,700"}
+      - {item: "Accommodation contribution", amount: 40000, currency: HUF, period: month, note: "Free dormitory place or HUF 40,000/month contribution", page: 6, quote: "HUF 40,000/month"}
+      - {item: "Supplementary medical insurance", amount: 65000, currency: HUF, period: year, page: 7, quote: "supplementary medical insurance for up to HUF 65,000"}
+  - slug: stipendium-hungaricum-phd-2026-27
+    name: "Stipendium Hungaricum (doctoral programmes)"
+    provider: "Government of Hungary — Tempus Public Foundation"
+    host_country: HU
+    degree_levels: [doctoral]
+    cycle: "2026/2027"
+    application_opens: null
+    application_deadline: 2026-01-15
+    deadline_note: "Complete online application by 15 January 2026, 2 p.m. (CET)."
+    official_url: "https://stipendiumhungaricum.hu/apply/"
+    source_key: sh-phd-2026-27
+    summary: "Doctoral strand of Stipendium Hungaricum with a higher monthly stipend in two phases of four semesters each."
+    eligible_nationalities: [TR, EG, AR, BZ, VE, BA, PK, JP, BH, MA, PH, TJ, MH, JO, TN, TM]  # partial list verified on p. 7
+    nationality_rule: "Citizens of Sending Partner countries, nominated by the Sending Partner (Türkiye is a Sending Partner)."
+    requirements:
+      - {kind: nationality, label: "Citizen of the Sending Partner country (e.g. Türkiye)", page: 7, quote: "Republic of Türkiye"}
+      - {kind: deadline, label: "Online application deadline", page: 12, quote: "by all applicants by 15 January 2026, 2 p.m."}
+    funding:
+      - {item: "Monthly stipend — first phase (4 semesters)", degree_level: doctoral, amount: 140000, currency: HUF, period: month, page: 6, quote: "HUF 140,000"}
+      - {item: "Monthly stipend — second phase (4 semesters)", degree_level: doctoral, amount: 180000, currency: HUF, period: month, page: 6, quote: "HUF 180,000"}
+      - {item: "Accommodation contribution", amount: 40000, currency: HUF, period: month, page: 6, quote: "HUF 40,000/month"}
+  - slug: sh-dissertation-2026
+    name: "Stipendium Hungaricum Dissertation Scholarship"
+    provider: "Government of Hungary — Tempus Public Foundation"
+    host_country: HU
+    degree_levels: [doctoral]
+    cycle: "spring 2025/2026"
+    application_opens: null
+    application_deadline: 2026-04-30
+    deadline_note: "Application deadline 30 April 2026, 14:00 CET; only current SH doctoral scholarship holders may apply."
+    official_url: "https://stipendiumhungaricum.hu/"
+    source_key: sh-dissertation-2026
+    summary: "Short scholarship for Stipendium Hungaricum doctoral students finishing their dissertation."
+    eligible_nationalities: []
+    nationality_rule: "Only existing Stipendium Hungaricum / Hungarian Diaspora doctoral scholarship holders."
+    requirements:
+      - {kind: deadline, label: "Application deadline", page: 4, quote: "The application deadline is 30 April 2026, 14:00 CET."}
+      - {kind: other, label: "Only current scholarship holders are eligible", page: 2, quote: "Only those scholarship holders are eligible to apply"}
+    funding:
+      - {item: "Monthly stipend", degree_level: doctoral, amount: 43700, currency: HUF, period: month, page: 3, quote: "HUF 43,700 per month during the scholarship period"}
+      - {item: "Accommodation contribution", period: none, note: "No accommodation contribution", page: 3, quote: "there is no contribution to the accommodation within this scholarship"}
+      - {item: "Medical insurance", amount: 32500, currency: HUF, period: duration, page: 3, quote: "medical insurance for up to HUF 32,500"}
