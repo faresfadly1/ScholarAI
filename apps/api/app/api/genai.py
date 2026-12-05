@@ -546,9 +546,14 @@ def lab_finetune(user=Depends(lab_user)):
         env = latest / "environment.txt"
         if env.exists():
             out["run"]["environment"] = env.read_text()[:3000]
-    e7 = RESULTS / "e7_base_vs_finetuned.json"
-    if e7.exists():
-        out["evaluation"] = json.loads(e7.read_text())["summary"]
+    for result_name in ("e7_base_vs_finetuned_rescored", "e7d_independent_test_rescored"):
+        path = RESULTS / f"{result_name}.json"
+        if path.exists():
+            evaluation = json.loads(path.read_text())
+            out["evaluation"] = evaluation["summary"]
+            out["evaluation_experiment"] = result_name
+            out["evaluation_cases"] = evaluation["n_cases"]
+            break
     samples = ML_ROOT / "data" / "test.jsonl"
     if samples.exists():
         out["held_out_examples"] = sum(1 for _ in samples.open())
@@ -558,8 +563,17 @@ def lab_finetune(user=Depends(lab_user)):
 @router.get("/lab/eval")
 def lab_eval(user=Depends(lab_user)):
     items = []
+    rescored = RESULTS / "rescored_ndcg.json"
+    corrected_ndcg = json.loads(rescored.read_text())["summary"] if rescored.is_file() else {}
     for path in sorted(RESULTS.glob("e*.json")):
+        if (RESULTS / f"{path.stem}_rescored.json").exists():
+            continue  # Original artifacts remain available by experiment ID.
         data = json.loads(path.read_text())
+        corrections = corrected_ndcg.get(path.stem, {})
+        if corrections:
+            data["config"]["ndcg_definition"] = "novel relevant page per ranked chunk"
+            for arm, value in corrections.items():
+                data["summary"][arm]["ndcg"] = value
         items.append(
             {
                 "experiment": data["experiment"],
@@ -584,7 +598,25 @@ def lab_eval_detail(experiment: str, user=Depends(lab_user)):
     path = RESULTS / f"{experiment}.json"
     if not path.exists():
         raise HTTPException(404, "Unknown experiment")
-    return json.loads(path.read_text())
+    data = json.loads(path.read_text())
+    rescored = RESULTS / "rescored_ndcg.json"
+    if rescored.is_file():
+        corrections = json.loads(rescored.read_text())
+        if experiment in corrections["summary"]:
+            data["config"]["ndcg_definition"] = corrections["definition"]
+            scores = {
+                (r["config"], r["id"]): r["ndcg"]
+                for r in corrections["cases"]
+                if r["experiment"] == experiment
+            }
+            for row in data["cases"]:
+                corrected = scores.get((row["config"], row["id"]))
+                if corrected is not None:
+                    row["legacy_ndcg"], row["ndcg"] = row["ndcg"], corrected
+            for arm, value in corrections["summary"][experiment].items():
+                data["summary"][arm]["legacy_ndcg"] = data["summary"][arm]["ndcg"]
+                data["summary"][arm]["ndcg"] = value
+    return data
 
 
 @router.get("/lab/eval-chart/{name}")

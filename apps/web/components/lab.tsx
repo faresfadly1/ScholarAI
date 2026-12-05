@@ -495,6 +495,8 @@ type FinetuneInfo = {
     environment?: string;
   } | null;
   evaluation?: Record<string, Record<string, number | null>>;
+  evaluation_experiment?: string;
+  evaluation_cases?: number;
   held_out_examples?: number;
 };
 
@@ -585,7 +587,13 @@ function FinetuneTab() {
       )}
       {ev?.base && ev?.finetuned && (
         <section className="panel padded">
-          <h2>Base vs fine-tuned on the held-out test split</h2>
+          <h2>
+            Base vs fine-tuned ·{" "}
+            {d.evaluation_experiment?.startsWith("e7d")
+              ? "independent test"
+              : "original test split"}
+          </h2>
+          <p className="field-hint">{d.evaluation_cases} cases per model · corrected scoring</p>
           <div className="chart-box">
             <ResponsiveContainer width="100%" height={300}>
               <BarChart
@@ -723,7 +731,9 @@ const TITLES: Record<string, string> = {
   e3_advanced_rag_retrieval: "E3 · Advanced RAG techniques (retrieval)",
   e4_prompt_engineering: "E4 · Basic vs advanced prompt",
   e5_e6_basic_vs_advanced_rag_end_to_end: "E5/E6 · Basic vs advanced RAG, end to end",
-  e7_base_vs_finetuned: "E7 · Base vs fine-tuned model (held-out)",
+  e7_base_vs_finetuned: "E7 · Original test split (initial scorer)",
+  e7_base_vs_finetuned_rescored: "E7 · Original test split (corrected)",
+  e7d_independent_test_rescored: "E7d · Independent test (corrected)",
 };
 const CHART_METRIC: Record<string, string[]> = {
   e1_chunking_embeddings: ["recall", "mrr", "ndcg"],
@@ -741,7 +751,8 @@ const CHART_METRIC: Record<string, string[]> = {
     "citation_precision",
     "abstention_accuracy_unanswerable",
   ],
-  e7_base_vs_finetuned: ["task_success", "json_valid", "citation_f1", "abstain_correct"],
+  e7_base_vs_finetuned_rescored: ["task_success", "json_valid", "citation_f1", "abstain_correct"],
+  e7d_independent_test_rescored: ["task_success", "json_valid", "citation_f1", "key_terms_hit"],
 };
 
 function EvalTab() {
@@ -761,7 +772,7 @@ function EvalTab() {
     <div className="stack">
       {q.data.items.map((item) => {
         const rows = Object.entries(item.summary).filter(
-          ([k, v]) => k !== "by_family" && typeof v === "object" && v && !("skipped" in v),
+          ([k, v]) => !k.startsWith("by_") && typeof v === "object" && v && !("skipped" in v),
         ) as [string, Record<string, number | null>][];
         const skipped = Object.entries(item.summary).filter(
           ([, v]) => typeof v === "object" && v && "skipped" in v,
@@ -780,6 +791,13 @@ function EvalTab() {
                 n = {item.n_cases} · {new Date(item.ran_at).toLocaleString()}
               </span>
             </div>
+            <a
+              className="text-link"
+              download={`${item.experiment}.json`}
+              href={`/api/lab/eval/${encodeURIComponent(item.experiment)}`}
+            >
+              Download experiment results (JSON)
+            </a>
             {metrics.length > 0 && (
               <div className="chart-box">
                 <ResponsiveContainer width="100%" height={Math.max(220, rows.length * 34)}>

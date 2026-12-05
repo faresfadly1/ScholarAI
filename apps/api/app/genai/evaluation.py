@@ -112,17 +112,21 @@ def _write(name: str, summary: dict, per_case: list[dict], config: dict, n: int)
         "summary": summary,
         "cases": per_case,
     }
-    (RESULTS / f"{name}.json").write_text(
-        json.dumps(payload, indent=1, ensure_ascii=False, default=str)
-    )
+    result_path = RESULTS / f"{name}.json"
     if per_case:
         keys = sorted(
             {k for row in per_case for k, v in row.items() if not isinstance(v, (dict, list))}
         )
-        with (RESULTS / f"{name}.csv").open("w", newline="") as fh:
-            writer = csv.DictWriter(fh, fieldnames=keys, extrasaction="ignore")
+        csv_path = RESULTS / f"{name}.csv"
+        pending_csv = csv_path.with_suffix(".csv.tmp")
+        with pending_csv.open("w", newline="") as fh:
+            writer = csv.DictWriter(fh, fieldnames=keys, extrasaction="ignore", lineterminator="\n")
             writer.writeheader()
             writer.writerows(per_case)
+        pending_csv.replace(csv_path)
+    pending_result = result_path.with_suffix(".json.tmp")
+    pending_result.write_text(json.dumps(payload, indent=1, ensure_ascii=False, default=str))
+    pending_result.replace(result_path)
     with SessionLocal() as db:
         db.add(
             EvalRun(
@@ -601,11 +605,47 @@ def summarize_generation(rows):
 
 
 def run_generation_config(cases, cfg: PipelineConfig, label: str):
+    from app.genai.llm import adapter_path
+
+    adapter = adapter_path() if cfg.model_variant == "finetuned" else None
+    provenance = {
+        "cases": _sha256(EVAL_DIR / "questions.yaml"),
+        "corpus": _sha256(API_ROOT / settings.kb_manifest),
+        "catalog": _sha256(API_ROOT / settings.kb_catalog),
+        "prompts": _sha256(Path(__file__).with_name("prompts.yaml")),
+        "adapter_sha256": _sha256(Path(adapter) / "adapters.safetensors") if adapter else None,
+        "model": settings.llm_local_model,
+        "pipeline": asdict(cfg),
+        "scoring_version": "2026-12-06",
+    }
+    fingerprint = hashlib.sha256(
+        json.dumps([label, provenance], sort_keys=True).encode()
+    ).hexdigest()
+    journal_dir = RESULTS / ".progress"
+    journal_dir.mkdir(parents=True, exist_ok=True)
+    journal = sqlite3.connect(journal_dir / f"generation-{fingerprint}.db")
+    try:
+        return _run_generation_cases(journal, cases, cfg, label, provenance)
+    finally:
+        journal.close()
+
+
+def _run_generation_cases(journal, cases, cfg, label, provenance):
+    journal.execute("CREATE TABLE IF NOT EXISTS results (id TEXT PRIMARY KEY, row TEXT)")
+    saved = dict(journal.execute("SELECT id, row FROM results"))
     rows = []
     with SessionLocal() as db:
         for case in cases:
+            if case["id"] in saved:
+                rows.append(json.loads(saved[case["id"]]))
+                continue
             trace = run(db, case["question"], cfg, case.get("profile"))
             score = score_generation(case, trace)
+            generation = trace.get("generation") or {}
+            # A connectivity failure is retryable. Do not report it as a model-quality result.
+            if score.get("error"):
+                raise RuntimeError(f"{label} {case['id']}: {score['error']}")
+            context = trace.get("selected_context", [])
             rows.append(
                 {
                     "id": case["id"],
@@ -613,54 +653,71 @@ def run_generation_config(cases, cfg: PipelineConfig, label: str):
                     "type": case["type"],
                     "behavior": case["behavior"],
                     "difficulty": case["difficulty"],
+                    "context_sha256": hashlib.sha256(
+                        json.dumps(context, sort_keys=True, default=str).encode()
+                    ).hexdigest(),
+                    "sources": [
+                        {key: item[key] for key in ("id", "type", "label") if key in item}
+                        for item in context
+                    ],
+                    "raw_output": generation.get("raw", ""),
+                    "gate": generation.get("gate"),
                     **score,
                 }
             )
+            with journal:
+                journal.execute(
+                    "INSERT INTO results VALUES (?, ?)",
+                    (case["id"], json.dumps(rows[-1], ensure_ascii=False)),
+                )
             print(
                 f"  {label} {case['id']} correct={score.get('correct')} behavior={score.get('behavior_ok')}"
             )
-    return summarize_generation(rows), rows
+    return summarize_generation(rows), rows, provenance
 
 
 def experiment_prompts():
-    _, cases = load_cases()
-    summary, all_rows = {}, []
+    dataset_version, cases = load_cases()
+    summary, all_rows, provenance = {}, [], {}
     for prompt in ["basic", "advanced"]:
-        cfg = PipelineConfig(prompt=prompt, model_variant="base", crag=False)
-        s, rows = run_generation_config(cases, cfg, f"{prompt}_prompt|base_model")
-        summary[f"{prompt}_prompt|base_model"] = s
+        cfg = PipelineConfig(prompt=prompt, model_variant="base", crag=False, external_data=False)
+        label = f"{prompt}_prompt|base_model"
+        summary[label], rows, provenance[label] = run_generation_config(cases, cfg, label)
         all_rows += rows
+    contexts = {}
+    for row in all_rows:
+        contexts.setdefault(row["id"], set()).add(row["context_sha256"])
+    if any(len(versions) != 1 for versions in contexts.values()):
+        raise RuntimeError("Prompt experiment contexts changed between arms.")
     _write(
         "e4_prompt_engineering",
         summary,
         all_rows,
         {
-            "retrieval": "full advanced (hybrid+rules rewrite+rerank+filters)",
-            "model": settings.llm_local_model,
-            "crag": False,
-            "note": "identical retrieved context for both prompts",
+            "dataset_version": dataset_version,
+            "arms": provenance,
+            "note": "Identical retrieved context verified by hash. Live FX disabled for this comparison.",
         },
         len(cases),
     )
 
 
 def experiment_rag():
-    _, cases = load_cases()
+    dataset_version, cases = load_cases()
     configs = {
         "basic_rag": PipelineConfig.baseline(),
         "advanced_rag|base_model": PipelineConfig(model_variant="base"),
         "advanced_rag|finetuned_model": PipelineConfig(model_variant="finetuned"),
     }
-    summary, all_rows = {}, []
+    summary, all_rows, provenance = {}, [], {}
     for label, cfg in configs.items():
-        s, rows = run_generation_config(cases, cfg, label)
-        summary[label] = s
+        summary[label], rows, provenance[label] = run_generation_config(cases, cfg, label)
         all_rows += rows
     _write(
         "e5_e6_basic_vs_advanced_rag_end_to_end",
         summary,
         all_rows,
-        {label: asdict(cfg) for label, cfg in configs.items()},
+        {"dataset_version": dataset_version, "arms": provenance},
         len(cases),
     )
 

@@ -187,6 +187,14 @@ def test_malformed_model_fields_do_not_reach_the_structured_view():
     assert parse_structured_answer(answer) is None
 
 
+def test_page_reference_does_not_exempt_an_unsupported_claim_number():
+    evidence = [{"id": "S1", "text": "CGPA 2.64", "page_start": 13, "page_end": 14}]
+    answer = {"answer": "The GPA is 2.64 (S1, p. 13).", "citations": ["S1"]}
+    assert verify_answer(answer, "", evidence)["unsupported_numbers"] == []
+    answer["answer"] += " There are 13 awards."
+    assert verify_answer(answer, "", evidence)["unsupported_numbers"] == ["13"]
+
+
 # ------------------------------------------------------------------ profile mapping & eligibility
 def test_profile_mapping_only_uses_rule_fields():
     mapped = eligibility_profile(

@@ -105,10 +105,26 @@ def build_messages(config: str, question: str, sources: list[dict], profile: dic
 
 
 NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
+PAGE_REFERENCE = re.compile(r"\b(S\d+)\s*,\s*p\.\s*(\d+)\b")
 
 
 def _numbers(text: str) -> set[str]:
     return {n.replace(",", "").rstrip(".") for n in NUMBER.findall(text or "")}
+
+
+def _strip_verified_page_markers(text: str, sources: dict) -> str:
+    def replace(match):
+        source = sources.get(match[1], {})
+        page = int(match[2])
+        first = source.get("page_start")
+        last = source.get("page_end")
+        return (
+            match[1]
+            if first is not None and last is not None and first <= page <= last
+            else match[0]
+        )
+
+    return PAGE_REFERENCE.sub(replace, text)
 
 
 def verify_answer(parsed: dict | None, raw: str, sources: list[dict], question: str = "") -> dict:
@@ -135,7 +151,7 @@ def verify_answer(parsed: dict | None, raw: str, sources: list[dict], question: 
     allowed_numbers = _numbers(support_text) | _numbers(question)
     unsupported = sorted(
         n
-        for n in _numbers(body) - allowed_numbers
+        for n in _numbers(_strip_verified_page_markers(body, by_id)) - allowed_numbers
         if len(n) > 1 and not re.fullmatch(r"[SDA]?\d", n)
     )
     return {
