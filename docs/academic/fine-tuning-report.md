@@ -46,6 +46,28 @@ reproducible. Each example has a `*.meta.jsonl` record with its family, kind and
 which the evaluation uses for scoring. Dataset card: `ml/data/dataset_card.json`; file hashes per run
 in `ml/runs/<id>/data.sha256`.
 
+**Post-hoc leakage audit (`eval/leakage_analysis.py` → `eval/results/leakage_analysis.json`).** The
+controls above de-duplicated *prompts* only. Comparing every test example with the training split
+showed that they did not make the test split independent:
+
+* 32 of 101 test targets are byte-identical to a training target (25 fact, 6 chances, 1 conflict)
+  and 5 test questions are identical to a training question; 62 test examples concern a fact that
+  also occurs in training.
+* Each test question was embedded (bge-small) and assigned one category (first match wins):
+  **near-duplicate** (identical question, or cosine ≥ 0.92 to a training question about the same
+  fact) **52**; **shared fact** (same fact and answer string, different wording) **12**;
+  **shared template** (identical target only because the answer is a fixed refusal) **5**;
+  **clean** **32**. All 23 eligibility examples are near-duplicates (the eligibility family has only
+  four scholarships, so the same verdict structure recurs); all 12 abstain examples are clean.
+
+So E7 on the 101-example split largely measures *template and fact recall*, not generalisation.
+Two further test sets were therefore built (§6): the 69 examples without exact overlap, reported by
+leakage category, and a **frozen independent test set** (`app/genai/sft_independent.py` →
+`ml/data_independent_test/`, 37 examples, seed 20261205) built from 20 facts never used in any split
+(each quote verified on its page), 8 new out-of-scope programmes, 4 reworded prediction questions and
+5 eligibility checks. Its audit: 31 clean, 4 shared template (refusals), 2 near-duplicate, 0 identical
+questions. It was frozen before either model was run on it and is not used for any selection.
+
 ## 4. Training method (`ml/config/qlora_qwen2.5_1.5b.yaml`, `ml/train.sh`)
 
 | Hyper-parameter | Value | Note |
