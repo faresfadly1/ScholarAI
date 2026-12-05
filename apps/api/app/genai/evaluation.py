@@ -667,6 +667,12 @@ def experiment_finetune(
     metas = [json.loads(line) for line in (root / f"{split}.meta.jsonl").read_text().splitlines()]
     card = json.loads((root / "dataset_card.json").read_text())
     test_only = set(card.get("test_only_facts", []))
+    # Leakage flags against the training split (dedup at build time was on prompts only).
+    train = [json.loads(line) for line in (root / "train.jsonl").read_text().splitlines()]
+    train_targets = {ex["messages"][-1]["content"] for ex in train}
+    train_questions = {
+        ex["messages"][-2]["content"].rsplit("QUESTION:", 1)[-1].strip().lower() for ex in train
+    }
     if limit:
         examples, metas = examples[:limit], metas[:limit]
     rows, summary = [], {}
@@ -687,6 +693,11 @@ def experiment_finetune(
                     "fact_seen_in_training": bool(meta.get("fact_id"))
                     and meta.get("fact_id") not in test_only,
                     "question": question[:300],
+                    "overlaps_training": split != "train"
+                    and (
+                        ex["messages"][-1]["content"] in train_targets
+                        or question.lower() in train_questions
+                    ),
                     **_score_sft(parsed, gen.text, target, meta, checks),
                     "latency_ms": gen.latency_ms,
                     "completion_tokens": gen.completion_tokens,
@@ -716,6 +727,12 @@ def experiment_finetune(
                 and r["fact_seen_in_training"] == seen
             ]
         )
+    }
+    summary["by_training_overlap"] = {
+        f"{v}|{'overlapping' if ov else 'clean'}": _summarize_sft(group)
+        for v in variants
+        for ov in (False, True)
+        if (group := [r for r in rows if r["variant"] == v and r["overlaps_training"] == ov])
     }
     from app.genai.llm import adapter_path
 
