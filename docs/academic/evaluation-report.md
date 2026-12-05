@@ -168,6 +168,50 @@ wrongly flags 3 of 50 answerable ones.
 The initial value 0.15 was effectively a no-op. Sample sizes are small (8 and 6 out-of-scope
 questions), so the threshold is a reasonable operating point, not a precise optimum.
 
+### Final retrieval test on independent held-out questions (`final_retrieval_test.json`)
+
+E1, E2 and E3b all *selected* settings on `questions.yaml`, so their numbers are optimistic for the
+chosen configuration. To measure it honestly, `eval/retrieval_test.yaml` holds **30 new questions**
+written from 30 randomly sampled pages that no evaluation case labels (seed 20261205; sampling and
+labelling procedure in the file header). Relevance labels list every page in any document that
+states the answer, found by exhaustive phrase search and accepted or rejected by hand. The file was
+frozen before any retrieval was run on it, and nothing was tuned on it afterwards.
+
+| Configuration (k = 5, n = 30) | Precision | Recall | Hit | MRR | nDCG | Latency mean / p95 (ms) |
+|---|---|---|---|---|---|---|
+| **Selected default** (semantic, hybrid, rules rewrite, adaptive filters, MiniLM rerank) | 0.327 | 0.650 | 0.833 | 0.648 | 0.660 | 556 / 713 |
+| Reference: dense only | 0.347 | 0.672 | 0.800 | 0.619 | 0.678 | 19 / 22 |
+| Reference: hybrid, no rerank, no filters | 0.347 | **0.727** | **0.867** | 0.644 | **0.682** | 22 / 23 |
+
+**The selected pipeline did not beat the simpler hybrid baseline on the held-out questions.** It has
+the best MRR, but lower recall, Hit and nDCG at 25× the latency. We report this as a regression of
+the selection, not hide it. `eval/retrieval_analysis.py` (output:
+`eval/results/retrieval_analysis.md`) explains where it comes from, using only the committed results.
+
+* **Superseded duplicates and the version filter.** The held-out labels follow the rule "every page
+  that states the answer", so for questions that do not name a year the identical passage in the
+  superseded GKS 2025 document is also labelled relevant. The selected pipeline's adaptive filter
+  removes 2025 evidence unless the question asks about history (2025 share of top-5 citations: 1/120
+  vs 15/120 for the baseline). Cases t06, t13, t16 and t19 lose only that superseded page. Re-scoring
+  with *current-version* labels (2025 pages dropped unless "2025" is in the question) — a post-hoc
+  analysis, not a selection — gives recall 0.752 / nDCG 0.751 for the selected default against
+  0.780 / 0.706 for the baseline: the default then ranks better (nDCG) but still retrieves slightly
+  fewer relevant pages.
+* **Reranker removals.** In two held-out cases the reranker pushed the only relevant page out of the
+  top 5: t12 (UNHCR proof of citizenship, GKS) and t22 (identity document choice in the SH
+  application system). It added relevant pages in t10, t23, t26 and t28. On the dev set the MiniLM
+  reranker lost relevant pages in 4 cases (q35, q29, q37, q24) and gained in 9.
+* **Recall vs ranking.** Reranking reorders a 30-candidate pool, so it can only raise ranking metrics
+  (MRR, nDCG) if the pool already contains the page; it lowers recall@5 whenever it prefers a
+  topical but non-answering passage. On these 30 questions the net recall effect was negative.
+* **Latency.** Reranking 30 candidates with MiniLM costs ≈ 0.5 s per query on the M2 CPU
+  (bge-reranker-base ≈ 2.6 s); dense and hybrid retrieval cost ≈ 20 ms.
+
+Decision: the reranker stays in the pipeline — it is a required stage (§3.5) and improves
+dev-set nDCG from 0.562 to 0.676 — but the held-out result shows that its benefit does not
+generalise to these 30 questions, and the limitation is stated in the technical report. Any future
+change would be selected on the dev set (or a new validation split), never on this test file.
+
 ### E3 — advanced RAG techniques (ablation)
 
 TBD-RESULT
