@@ -162,7 +162,8 @@ difficulty levels), each with page-level relevance labels, answer keys and the e
 | E2, 50 cases | Semantic hybrid recall@5 0.597 → 0.641 and MRR 0.456 → 0.511 with MiniLM. Mean latency 21 → 541 ms. |
 | Independent retrieval, 30 cases | Selected recall@5 0.650 versus hybrid 0.727. MRR 0.648 vs 0.644. Re-scored nDCG 0.570 vs 0.584. |
 | E3b, 56 cases | At threshold 0.95, 4/6 out-of-scope cases were rejected and 3/50 answerable cases were incorrectly rejected. |
-| E4, E5/E6 | The two prompt arms and end-to-end comparisons are defined, and metrics require completed paired result files. |
+| E4, 56 cases | Basic vs advanced prompt, identical context: 62% vs 64% answer correctness (50 answerable), 0/56 vs 50/56 valid JSON. Manual abstention/refusal review: 4/6 vs 1/6 in the answer text. |
+| E5/E6 | End-to-end comparison metrics require all three paired result arms. |
 | E7, 101 cases | Task success 16/101 → 76/101. Removing identical targets: 10/69 → 48/69. The split still shares facts and templates with training. |
 | E7d, 37 cases | Corrected task success 4/37 base vs 17/37 adapted. Citation F1 0.221 vs 0.721. Exact gold-quote hit rate 4/20 vs 3/20, and key-term coverage dropped 16/20 to 8/20. |
 

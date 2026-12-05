@@ -217,7 +217,33 @@ change would be selected on the dev set (or a new validation split), never on th
 E3 ablation runs require the local Qwen server for the query-rewriting arms. Complete comparisons
 will be reported from `e3_advanced_rag_retrieval.json` after all arms finish.
 
-### E4–E7
+### E4 — prompt comparison on 56 paired cases
+
+The same base checkpoint, context hashes and decoding settings were used in both arms.
+Real-time FX was disabled for this comparison. The basic prompt requested free text. The
+advanced prompt specified an evidence protocol, a JSON schema and a worked example.
+
+| Measure | Basic | Advanced |
+|---|---:|---:|
+| Answer-key correctness on 50 answerable cases | 31/50 | 32/50 |
+| Mean answer-key coverage | 0.670 | 0.720 |
+| Valid structured output | 0/56 | 50/56 |
+| Answerable cases with a recognized source marker | 0/50 | 48/50 |
+| Mean precision against labelled document pages, when measured | — | 0.403 |
+| Replies flagged by the unsupported-number heuristic | 2/56 | 30/56 |
+| Mean end-to-end latency | 2.66 s | 5.32 s |
+
+Neither arm refused the selection prediction (q54). In a retrospective manual review of all
+six intended refusal/abstention cases, basic succeeded on q51, q52, q53 and q56. Advanced
+succeeded on q53 in the answer text but set its JSON abstention flag to false. Both gave
+unsupported requirements on q55. Advanced attributed a Hungarian stipend to Erasmus Mundus
+on q56. The automated behavior score misses natural-language “not specified” refusals and
+keeps the JSON flag false case as an error, so it reports 0/6 for each arm and should not be
+interpreted as a human judgment. The source-marker and numeric checks are format-sensitive.
+Raw responses, per-case hashes and scores are in
+[`e4_prompt_engineering.json`](../../apps/api/eval/results/e4_prompt_engineering.json).
+
+### E5–E7
 
 The frozen 37-question comparison is available in
 [`e7d_independent_test_rescored.json`](../../apps/api/eval/results/e7d_independent_test_rescored.json).
@@ -227,8 +253,8 @@ corrections to the scoring method. The [original E7 comparison](../../apps/api/e
 is complete. It improved from 16/101 to 76/101. The no-identical-target subset improved
 from 10/69 to 48/69. Excluding both exact questions and exact targets leaves 64 cases
 and gives 9/64 vs 48/64. The original split reuses contexts and topics, so its scores
-should be interpreted with the independent comparison. E4 and E5/E6 require complete
-paired outputs before a result is reported.
+should be interpreted with the independent comparison. E5/E6 require complete paired outputs
+before an aggregate result is reported.
 
 
 ### Corrected ranking metric

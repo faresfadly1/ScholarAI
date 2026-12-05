@@ -17,7 +17,14 @@ demonstration can run locally.
 | Independent retrieval | Original recall@5 was 0.650 selected, 0.672 dense, 0.727 hybrid. MRR was 0.648, 0.619 and 0.644 respectively. Duplicate-aware nDCG re-scoring was 0.570, 0.567 and 0.584. See `rescored_ndcg.json`; no model or retrieval parameters were selected using these test scores. |
 | Independent generation | E7d compared both models on 37 frozen questions, using identical prompts and decoding. Corrected automated task success was 4/37 base and 17/37 adapted. Citation F1 0.221 → 0.721, valid JSON 31/37 → 36/37, exact fact quotation 4/20 → 3/20 and key-term coverage 16/20 → 8/20. These are automatic proxies, with visible regressions. |
 | CI at `70c72f1` | All five jobs passed. API, web, E2E, Compose configuration, and Docker images. Local tests returned 72 backend, 13 web unit and 2 Playwright workflow passes. |
-| Current public site | Vercel `/api/ready` returned 200 on 6 December. The public deployment is the earlier version. No new cloud resources were provisioned. |
+| Current public site | Vercel homepage returned 200. Its `/api/ready` returned 504 on one request and then 200 after direct Render `/health` and `/ready` each returned 200 in 9.4 s. Warm Vercel readiness took 0.56 s. This was the earlier release. No cloud resources were provisioned or reconfigured. |
+
+An additional live check matched all 27 eligibility quotes and all 16 funding quotes against
+their extracted source pages. With real PostgreSQL and separate synthetic accounts, the owner
+uploaded and downloaded a PDF (exact bytes and `Cache-Control: no-store`). A second user received
+404 on read, download and delete, a signed-out user received 401 on download, and invalid PDF
+content was rejected at upload with 415. The synthetic file was deleted after the check. All five
+GitHub jobs passed on `393b552`; the current local backend suite had 73 passes.
 
 The initial E7d scorer searched the raw JSON for the word “insufficient”, inadvertently matching the
 required key `insufficient_evidence` even when false. `e7d_independent_test_rescored.json` uses the
