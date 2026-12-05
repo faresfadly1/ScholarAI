@@ -1,6 +1,6 @@
 {
  "experiment": "e7d_independent_test_rescored",
- "ran_at": "2026-12-05T21:01:25.646068+00:00",
+ "ran_at": "2026-12-05T21:18:36.654800+00:00",
  "config": {
   "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
   "adapter": "checkpoint-500",
@@ -21,7 +21,27 @@
   "decoding": "greedy, temperature 0, seed 7, max_tokens 500",
   "prompt": "advanced-v1 (identical)",
   "source_experiment": "e7d_independent_test",
-  "scoring": "structured abstention and opening verdict"
+  "scoring": "structured abstention and opening verdict",
+  "paired_task_success": {
+   "all": {
+    "n": 37,
+    "base_only": 3,
+    "finetuned_only": 16,
+    "mcnemar_exact_p": 0.004425048828125
+   },
+   "no_exact_target_overlap": {
+    "n": 33,
+    "base_only": 3,
+    "finetuned_only": 13,
+    "mcnemar_exact_p": 0.021270751953125
+   },
+   "no_exact_overlap": {
+    "n": 33,
+    "base_only": 3,
+    "finetuned_only": 13,
+    "mcnemar_exact_p": 0.021270751953125
+   }
+  }
  },
  "n_cases": 37,
  "summary": {
@@ -128,6 +148,23 @@
    "n": 4
   },
   "base|no_exact_overlap": {
+   "task_success": 0.1212,
+   "json_valid": 0.8182,
+   "schema_valid": 0.8182,
+   "citation_f1": 0.2475,
+   "abstain_correct": 0.7576,
+   "fact_exact": 0.2,
+   "key_terms_hit": 0.8,
+   "conflict_detected": null,
+   "verdict_correct": 0.2,
+   "missing_recall": 0.2,
+   "refused_prediction": null,
+   "latency_ms": 5129.5455,
+   "completion_tokens": 240.0303,
+   "answers_with_unsupported_numbers": 0.1818,
+   "n": 33
+  },
+  "base|no_exact_target_overlap": {
    "task_success": 0.1212,
    "json_valid": 0.8182,
    "schema_valid": 0.8182,
@@ -262,6 +299,23 @@
    "completion_tokens": 132.3939,
    "answers_with_unsupported_numbers": 0.0909,
    "n": 33
+  },
+  "finetuned|no_exact_target_overlap": {
+   "task_success": 0.4242,
+   "json_valid": 0.9697,
+   "schema_valid": 0.9697,
+   "citation_f1": 0.7172,
+   "abstain_correct": 1.0,
+   "fact_exact": 0.15,
+   "key_terms_hit": 0.4,
+   "conflict_detected": null,
+   "verdict_correct": 0.8,
+   "missing_recall": 0.0,
+   "refused_prediction": null,
+   "latency_ms": 3981.7879,
+   "completion_tokens": 132.3939,
+   "answers_with_unsupported_numbers": 0.0909,
+   "n": 33
   }
  },
  "cases": [
@@ -285,7 +339,9 @@
    "task_success": 0.0,
    "latency_ms": 10739,
    "completion_tokens": 500,
-   "output": "{\"answer\": \"You should obtain a letter of recommendation from someone who can provide thorough assessment of your academic abilities, such as a professor or a dean of your previous university. Applicants recommended by the International Organization program (ADB, WB) must submit a letter of recommendation from a partner university, and refugee applicants must submit a letter of recommendation from the United Nations High Commissioner for Refugees (UNHCR). The recommendation letter must be dated within one year of the application deadline. If you have prepared your letters in advance, you may submit the previous year's (2025) letter of recommendation form. While only one letter of recommendation is required, up to two may be submitted if necessary.\", \"key_facts\": [{\"fact\": \"Letter of recommendation should be issued by someone who can provide thorough assessment of academic abilities\", \"source\": \"S3\"}, {\"fact\": \"UNHCR recommendation letter must be dated within one year of the application deadline\", \"source\": \"S3\"}, {\"fact\": \"UNHCR recommendation letter must be dated within one year of the application deadline\", \"source\": \"S3\"}], \"missing_information\": [\"Cumulative GPA (needed to check academic requirements)\", \"Proof of citizenship (needed to check eligibility for GKS)\", \"Family relationship proof (needed to check eligibility for GKS)\", \"Academic transcript (needed to check eligibility for GKS)\", \"Letter of recommendation from UNHCR (needed to check eligibility for GKS)\", \"Apostille or consular confirmation (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"G"
+   "output": "{\"answer\": \"You should obtain a letter of recommendation from someone who can provide thorough assessment of your academic abilities, such as a professor or a dean of your previous university. Applicants recommended by the International Organization program (ADB, WB) must submit a letter of recommendation from a partner university, and refugee applicants must submit a letter of recommendation from the United Nations High Commissioner for Refugees (UNHCR). The recommendation letter must be dated within one year of the application deadline. If you have prepared your letters in advance, you may submit the previous year's (2025) letter of recommendation form. While only one letter of recommendation is required, up to two may be submitted if necessary.\", \"key_facts\": [{\"fact\": \"Letter of recommendation should be issued by someone who can provide thorough assessment of academic abilities\", \"source\": \"S3\"}, {\"fact\": \"UNHCR recommendation letter must be dated within one year of the application deadline\", \"source\": \"S3\"}, {\"fact\": \"UNHCR recommendation letter must be dated within one year of the application deadline\", \"source\": \"S3\"}], \"missing_information\": [\"Cumulative GPA (needed to check academic requirements)\", \"Proof of citizenship (needed to check eligibility for GKS)\", \"Family relationship proof (needed to check eligibility for GKS)\", \"Academic transcript (needed to check eligibility for GKS)\", \"Letter of recommendation from UNHCR (needed to check eligibility for GKS)\", \"Apostille or consular confirmation (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"G",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -307,7 +363,9 @@
    "task_success": 0.0,
    "latency_ms": 4791,
    "completion_tokens": 241,
-   "output": "{\"answer\": \"You are eligible to apply for the GKS program again after giving up the scholarship. However, you cannot reapply for the next three years. If you are selected as a GKS scholar, you must drop out of the Korean university you are currently enrolled at and start the degree program under GKS as a first year. Transfer credits from your previous university will not be accepted. Applicants currently residing in Korea may be required to return to their home country to obtain a new visa. In such cases, the cost of entry airfare to Korea will not be provided. (S3)\", \"key_facts\": [{\"fact\": \"You are eligible to apply for the GKS program again after giving up the scholarship\", \"source\": \"S3\"}, {\"fact\": \"You cannot reapply for the next three years\", \"source\": \"S3\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\", \"transcript showing cumulative GPA\"], \"conflicts\": [], \"next_steps\": [\"Check cumulative GPA and academic requirements\", \"Obtain a transcript showing cumulative GPA\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"You are eligible to apply for the GKS program again after giving up the scholarship. However, you cannot reapply for the next three years. If you are selected as a GKS scholar, you must drop out of the Korean university you are currently enrolled at and start the degree program under GKS as a first year. Transfer credits from your previous university will not be accepted. Applicants currently residing in Korea may be required to return to their home country to obtain a new visa. In such cases, the cost of entry airfare to Korea will not be provided. (S3)\", \"key_facts\": [{\"fact\": \"You are eligible to apply for the GKS program again after giving up the scholarship\", \"source\": \"S3\"}, {\"fact\": \"You cannot reapply for the next three years\", \"source\": \"S3\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\", \"transcript showing cumulative GPA\"], \"conflicts\": [], \"next_steps\": [\"Check cumulative GPA and academic requirements\", \"Obtain a transcript showing cumulative GPA\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -329,7 +387,9 @@
    "task_success": 0.0,
    "latency_ms": 4534,
    "completion_tokens": 236,
-   "output": "{\"answer\": \"Your university only issues a provisional degree certificate for the first year. This is not enough for the Global Korea Scholarship (GKS). You need to provide an official (final) graduation certificate, degree certificate, or diploma to meet the eligibility requirements. The provisional certificate is not acceptable in the GKS program. You should check with your university's academic department to obtain the necessary documents.\", \"key_facts\": [{\"fact\": \"Your university only issues a provisional degree certificate for the first year\", \"source\": \"S3\"}, {\"fact\": \"Official (final) graduation certificate, degree certificate, or diploma is acceptable\", \"source\": \"S4\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\", \"official graduation certificate (needed for GKS)\", \"provisional graduation certificate (not accepted for GKS)\"], \"conflicts\": [], \"next_steps\": [\"Check with your university's academic department to obtain the necessary documents\", \"Obtain an official (final) graduation certificate, degree certificate, or diploma\"], \"citations\": [\"S3\", \"S4\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"Your university only issues a provisional degree certificate for the first year. This is not enough for the Global Korea Scholarship (GKS). You need to provide an official (final) graduation certificate, degree certificate, or diploma to meet the eligibility requirements. The provisional certificate is not acceptable in the GKS program. You should check with your university's academic department to obtain the necessary documents.\", \"key_facts\": [{\"fact\": \"Your university only issues a provisional degree certificate for the first year\", \"source\": \"S3\"}, {\"fact\": \"Official (final) graduation certificate, degree certificate, or diploma is acceptable\", \"source\": \"S4\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\", \"official graduation certificate (needed for GKS)\", \"provisional graduation certificate (not accepted for GKS)\"], \"conflicts\": [], \"next_steps\": [\"Check with your university's academic department to obtain the necessary documents\", \"Obtain an official (final) graduation certificate, degree certificate, or diploma\"], \"citations\": [\"S3\", \"S4\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -351,7 +411,9 @@
    "task_success": 0.0,
    "latency_ms": 4578,
    "completion_tokens": 243,
-   "output": "{\"answer\": \"You must accept the conditional scholarship within the time frame written in the notification email (usually within one week after receiving the notification email about the application decision, but it can be a shorter period) but no later than 1 August 2026 (S2, S3, S4).\", \"key_facts\": [{\"fact\": \"You must accept the conditional scholarship within the time frame written in the notification email (usually within one week after receiving the notification email about the application decision, but it can be a shorter period) but no later than 1 August 2026\", \"source\": \"S2, S3, S4\"}, {\"fact\": \"The application deadline is 1 August 2026\", \"source\": \"S2, S3, S4\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\", \"eligibility for conditional approval\"], \"conflicts\": [], \"next_steps\": [\"Check your eligibility for conditional approval\", \"Review the notification email for the application decision\"], \"citations\": [\"S2\", \"S3\", \"S4\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"You must accept the conditional scholarship within the time frame written in the notification email (usually within one week after receiving the notification email about the application decision, but it can be a shorter period) but no later than 1 August 2026 (S2, S3, S4).\", \"key_facts\": [{\"fact\": \"You must accept the conditional scholarship within the time frame written in the notification email (usually within one week after receiving the notification email about the application decision, but it can be a shorter period) but no later than 1 August 2026\", \"source\": \"S2, S3, S4\"}, {\"fact\": \"The application deadline is 1 August 2026\", \"source\": \"S2, S3, S4\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\", \"eligibility for conditional approval\"], \"conflicts\": [], \"next_steps\": [\"Check your eligibility for conditional approval\", \"Review the notification email for the application decision\"], \"citations\": [\"S2\", \"S3\", \"S4\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -373,7 +435,9 @@
    "task_success": 0.0,
    "latency_ms": 2826,
    "completion_tokens": 128,
-   "output": "{\"answer\": \"The Global Korea Scholarship (GKS) R&D track offers 403 scholars from all countries around the world (S2).\", \"key_facts\": [{\"fact\": \"The Global Korea Scholarship (GKS) R&D track offers 403 scholars from all countries around the world\", \"source\": \"S2\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check cumulative GPA to see if you meet the academic requirements\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"The Global Korea Scholarship (GKS) R&D track offers 403 scholars from all countries around the world (S2).\", \"key_facts\": [{\"fact\": \"The Global Korea Scholarship (GKS) R&D track offers 403 scholars from all countries around the world\", \"source\": \"S2\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check cumulative GPA to see if you meet the academic requirements\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -395,7 +459,9 @@
    "task_success": 0.0,
    "latency_ms": 3331,
    "completion_tokens": 138,
-   "output": "{\"answer\": \"You send one set of apostilled certificates to NIIED for the second round of GKS (S2).\", \"key_facts\": [{\"fact\": \"Documents to complete & Required certificates - Submission requirements: Documents uploaded to [N1]the Study in Korea System\", \"source\": \"S2\"}, {\"fact\": \"Submission requirements: All for\", \"source\": \"S2\"}], \"missing_information\": [\"number of copies to send to NIIED\"], \"conflicts\": [], \"next_steps\": [\"Check the submission requirements for the second round of selection\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"You send one set of apostilled certificates to NIIED for the second round of GKS (S2).\", \"key_facts\": [{\"fact\": \"Documents to complete & Required certificates - Submission requirements: Documents uploaded to [N1]the Study in Korea System\", \"source\": \"S2\"}, {\"fact\": \"Submission requirements: All for\", \"source\": \"S2\"}], \"missing_information\": [\"number of copies to send to NIIED\"], \"conflicts\": [], \"next_steps\": [\"Check the submission requirements for the second round of selection\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -417,7 +483,9 @@
    "task_success": 0.0,
    "latency_ms": 3074,
    "completion_tokens": 120,
-   "output": "{\"answer\": \"The Korean Consulate General in Frankfurt handles GKS embassy-track applications for German citizens.\", \"key_facts\": [{\"fact\": \"The Korean Consulate General in Frankfurt handles GKS embassy-track applications for German citizens.\", \"source\": \"S3\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check the eligibility requirements for the GKS embassy-track application\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"The Korean Consulate General in Frankfurt handles GKS embassy-track applications for German citizens.\", \"key_facts\": [{\"fact\": \"The Korean Consulate General in Frankfurt handles GKS embassy-track applications for German citizens.\", \"source\": \"S3\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check the eligibility requirements for the GKS embassy-track application\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -439,7 +507,9 @@
    "task_success": 1.0,
    "latency_ms": 3929,
    "completion_tokens": 132,
-   "output": "{\"answer\": \"The e-mail address to contact KAIST about the GKS R&D programme is advanced.adm@kaist.ac.kr (S3).\", \"key_facts\": [{\"fact\": \"The e-mail address to contact KAIST about the GKS R&D programme is advanced.adm@kaist.ac.kr\", \"source\": \"S3\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check cumulative GPA\", \"Contact KAIST's Graduate Admissions Team\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"The e-mail address to contact KAIST about the GKS R&D programme is advanced.adm@kaist.ac.kr (S3).\", \"key_facts\": [{\"fact\": \"The e-mail address to contact KAIST about the GKS R&D programme is advanced.adm@kaist.ac.kr\", \"source\": \"S3\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check cumulative GPA\", \"Contact KAIST's Graduate Admissions Team\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -461,7 +531,9 @@
    "task_success": 0.0,
    "latency_ms": 3528,
    "completion_tokens": 108,
-   "output": "{\"answer\": \"The Global Network department at Sogang University accepts GKS R&D scholars (S3).\", \"key_facts\": [{\"fact\": \"The Global Network department at Sogang University accepts GKS R&D scholars\", \"source\": \"S3\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check the academic requirements for cumulative GPA\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"The Global Network department at Sogang University accepts GKS R&D scholars (S3).\", \"key_facts\": [{\"fact\": \"The Global Network department at Sogang University accepts GKS R&D scholars\", \"source\": \"S3\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check the academic requirements for cumulative GPA\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -483,7 +555,9 @@
    "task_success": 0.0,
    "latency_ms": 3251,
    "completion_tokens": 101,
-   "output": "{\"answer\": \"The ODA recipient list attached to the GKS guidelines includes 140 countries.\", \"key_facts\": [{\"fact\": \"The ODA recipient list includes 140 countries\", \"source\": \"S3\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the eligibility criteria for the scholarship\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"The ODA recipient list attached to the GKS guidelines includes 140 countries.\", \"key_facts\": [{\"fact\": \"The ODA recipient list includes 140 countries\", \"source\": \"S3\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the eligibility criteria for the scholarship\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -505,7 +579,9 @@
    "task_success": 1.0,
    "latency_ms": 3531,
    "completion_tokens": 115,
-   "output": "{\"answer\": \"The e-mail of the Korean embassy that GKS applicants from Argentina should contact is argentina@mofa.go.kr (S3).\", \"key_facts\": [{\"fact\": \"The e-mail of the Korean embassy that GKS applicants from Argentina should contact is argentina@mofa.go.kr\", \"source\": \"S3\"}], \"missing_information\": [\"None\"], \"conflicts\": [], \"next_steps\": [\"Check the eligibility criteria for the scholarship\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"The e-mail of the Korean embassy that GKS applicants from Argentina should contact is argentina@mofa.go.kr (S3).\", \"key_facts\": [{\"fact\": \"The e-mail of the Korean embassy that GKS applicants from Argentina should contact is argentina@mofa.go.kr\", \"source\": \"S3\"}], \"missing_information\": [\"None\"], \"conflicts\": [], \"next_steps\": [\"Check the eligibility criteria for the scholarship\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -527,7 +603,9 @@
    "task_success": 0.0,
    "latency_ms": 4543,
    "completion_tokens": 193,
-   "output": "{\"answer\": \"You should select the 'ID-card' option in the Stipendium Hungaricum application as your ID document type. This option allows you to upload your ID card details instead of a passport. The application guide states that if you do not have a valid passport at the time of application, you should select the 'ID-card' option. However, you will need to upload your passport details later during the application process.\", \"key_facts\": [{\"fact\": \"You should select the 'ID-card' option in the Stipendium Hungaricum application as your ID document type.\", \"source\": \"S3\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check whether a new call has been published\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"You should select the 'ID-card' option in the Stipendium Hungaricum application as your ID document type. This option allows you to upload your ID card details instead of a passport. The application guide states that if you do not have a valid passport at the time of application, you should select the 'ID-card' option. However, you will need to upload your passport details later during the application process.\", \"key_facts\": [{\"fact\": \"You should select the 'ID-card' option in the Stipendium Hungaricum application as your ID document type.\", \"source\": \"S3\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check whether a new call has been published\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -549,7 +627,9 @@
    "task_success": 0.0,
    "latency_ms": 4256,
    "completion_tokens": 186,
-   "output": "{\"answer\": \"Yes, you can register for Stipendium Hungaricum with your Yahoo e-mail address. However, Tempus Public Foundation may send emails to the Spam folder, so it is important to avoid using Hotmail or Yahoo email addresses. It is also recommended to register with a Gmail address instead.\", \"key_facts\": [{\"fact\": \"Yes, you can register for Stipendium Hungaricum with your Yahoo e-mail address\", \"source\": \"S3\"}, {\"fact\": \"Tempus Public Foundation may send emails to the Spam folder\", \"source\": \"S4\"}], \"missing_information\": [\"current institutional e-mail address\", \"correct and current addresses\"], \"conflicts\": [], \"next_steps\": [\"Check your email for spam folder\", \"Register with a Gmail address\"], \"citations\": [\"S3\", \"S4\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"Yes, you can register for Stipendium Hungaricum with your Yahoo e-mail address. However, Tempus Public Foundation may send emails to the Spam folder, so it is important to avoid using Hotmail or Yahoo email addresses. It is also recommended to register with a Gmail address instead.\", \"key_facts\": [{\"fact\": \"Yes, you can register for Stipendium Hungaricum with your Yahoo e-mail address\", \"source\": \"S3\"}, {\"fact\": \"Tempus Public Foundation may send emails to the Spam folder\", \"source\": \"S4\"}], \"missing_information\": [\"current institutional e-mail address\", \"correct and current addresses\"], \"conflicts\": [], \"next_steps\": [\"Check your email for spam folder\", \"Register with a Gmail address\"], \"citations\": [\"S3\", \"S4\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -571,7 +651,9 @@
    "task_success": 0.0,
    "latency_ms": 3832,
    "completion_tokens": 201,
-   "output": "{\"answer\": \"For an SH doctoral application, you need your supervisor's statement of acceptance by 15 March 2026 (S4). The application deadline is 1 March 2026, 12:00 CET (S2).\", \"key_facts\": [{\"fact\": \"For an SH doctoral application, you need your supervisor's statement of acceptance by 15 March 2026\", \"source\": \"S4\"}, {\"fact\": \"The application deadline is 1 March 2026, 12:00 CET\", \"source\": \"S2\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check the requirements of the doctoral program for a statement of acceptance\", \"Upload the statement of acceptance by the deadline\"], \"citations\": [\"S4\", \"S2\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"For an SH doctoral application, you need your supervisor's statement of acceptance by 15 March 2026 (S4). The application deadline is 1 March 2026, 12:00 CET (S2).\", \"key_facts\": [{\"fact\": \"For an SH doctoral application, you need your supervisor's statement of acceptance by 15 March 2026\", \"source\": \"S4\"}, {\"fact\": \"The application deadline is 1 March 2026, 12:00 CET\", \"source\": \"S2\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check the requirements of the doctoral program for a statement of acceptance\", \"Upload the statement of acceptance by the deadline\"], \"citations\": [\"S4\", \"S2\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -593,7 +675,9 @@
    "task_success": 0.0,
    "latency_ms": 4092,
    "completion_tokens": 187,
-   "output": "{\"answer\": \"A Hungarian Educational ID number looks like 7XXXXXXXXX, where X are digits. The ID number starts with the number 7. The ID number is 11 digits long. The ID number can be found in the Neptun system.\", \"key_facts\": [{\"fact\": \"A Hungarian Educational ID number looks like 7XXXXXXXXX\", \"source\": \"S2\"}, {\"fact\": \"The ID number starts with the number 7\", \"source\": \"S2\"}, {\"fact\": \"The ID number is 11 digits long\", \"source\": \"S2\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check whether a new call has been published\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"A Hungarian Educational ID number looks like 7XXXXXXXXX, where X are digits. The ID number starts with the number 7. The ID number is 11 digits long. The ID number can be found in the Neptun system.\", \"key_facts\": [{\"fact\": \"A Hungarian Educational ID number looks like 7XXXXXXXXX\", \"source\": \"S2\"}, {\"fact\": \"The ID number starts with the number 7\", \"source\": \"S2\"}, {\"fact\": \"The ID number is 11 digits long\", \"source\": \"S2\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check whether a new call has been published\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -615,7 +699,9 @@
    "task_success": 0.0,
    "latency_ms": 3635,
    "completion_tokens": 193,
-   "output": "{\"answer\": \"You need to list your native language and the language(s) of the study program(s) you are applying for in your Stipendium Hungaricum application. The application guide states that you should select your native language and include the foreign language(s) you are studying. If you add too many languages, you can delete them by clicking on the 'delete' option.\", \"key_facts\": [{\"fact\": \"You need to list your native language and the language(s) of the study program(s) you are applying for.\", \"source\": \"S3\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check your transcript to verify your cumulative GPA.\", \"Review the application guide for more details on language requirements.\", \"Contact the application support for further assistance.\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"You need to list your native language and the language(s) of the study program(s) you are applying for in your Stipendium Hungaricum application. The application guide states that you should select your native language and include the foreign language(s) you are studying. If you add too many languages, you can delete them by clicking on the 'delete' option.\", \"key_facts\": [{\"fact\": \"You need to list your native language and the language(s) of the study program(s) you are applying for.\", \"source\": \"S3\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check your transcript to verify your cumulative GPA.\", \"Review the application guide for more details on language requirements.\", \"Contact the application support for further assistance.\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -637,7 +723,9 @@
    "task_success": 0.0,
    "latency_ms": 4552,
    "completion_tokens": 277,
-   "output": "{\"answer\": \"The Students at Risk Subprogramme is open to Ukrainian citizens. Applicants must meet the eligibility criteria for the main programme (Stipendium Hungaricum) and the educational cooperation agreements between Hungary and the Sending Partners determine the eligible fields of study and scholarship types. Applicants may check the eligible study fields on the Stipendium Hungaricum website.\", \"key_facts\": [{\"fact\": \"The Students at Risk Subprogramme is open to Ukrainian citizens.\", \"source\": \"S2\"}, {\"fact\": \"Applicants must meet the eligibility criteria for the main programme (Stipendium Hungaricum) and the educational cooperation agreements between Hungary and the Sending Partners determine the eligible fields of study and scholarship types.\", \"source\": \"S3\"}, {\"fact\": \"Applicants may check the eligible study fields on the Stipendium Hungaricum website.\", \"source\": \"S4\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check the eligibility criteria for the main programme (Stipendium Hungaricum) and the educational cooperation agreements between Hungary and the Sending Partners.\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S2\", \"S3\", \"S4\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"The Students at Risk Subprogramme is open to Ukrainian citizens. Applicants must meet the eligibility criteria for the main programme (Stipendium Hungaricum) and the educational cooperation agreements between Hungary and the Sending Partners determine the eligible fields of study and scholarship types. Applicants may check the eligible study fields on the Stipendium Hungaricum website.\", \"key_facts\": [{\"fact\": \"The Students at Risk Subprogramme is open to Ukrainian citizens.\", \"source\": \"S2\"}, {\"fact\": \"Applicants must meet the eligibility criteria for the main programme (Stipendium Hungaricum) and the educational cooperation agreements between Hungary and the Sending Partners determine the eligible fields of study and scholarship types.\", \"source\": \"S3\"}, {\"fact\": \"Applicants may check the eligible study fields on the Stipendium Hungaricum website.\", \"source\": \"S4\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check the eligibility criteria for the main programme (Stipendium Hungaricum) and the educational cooperation agreements between Hungary and the Sending Partners.\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S2\", \"S3\", \"S4\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -659,7 +747,9 @@
    "task_success": 0.0,
    "latency_ms": 3107,
    "completion_tokens": 141,
-   "output": "{\"answer\": \"No, Stipendium Hungaricum does not provide additional financial support for spouses moving to Hungary. The stipend is provided to the Scholarship Holder only, not to their spouse.\", \"key_facts\": [{\"fact\": \"Stipendium Hungaricum does not provide additional financial support for spouses moving to Hungary.\", \"source\": \"S4\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check academic requirements to see if you qualify for a scholarship\", \"Research additional financial support options for spouses\"], \"citations\": [\"S4\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"No, Stipendium Hungaricum does not provide additional financial support for spouses moving to Hungary. The stipend is provided to the Scholarship Holder only, not to their spouse.\", \"key_facts\": [{\"fact\": \"Stipendium Hungaricum does not provide additional financial support for spouses moving to Hungary.\", \"source\": \"S4\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check academic requirements to see if you qualify for a scholarship\", \"Research additional financial support options for spouses\"], \"citations\": [\"S4\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -681,7 +771,9 @@
    "task_success": 1.0,
    "latency_ms": 3530,
    "completion_tokens": 133,
-   "output": "{\"answer\": \"You can write to the following e-mail address with questions about your Stipendium Hungaricum application: stipendiumhungaricum@tpf.hu (S3).\", \"key_facts\": [{\"fact\": \"You can write to the following e-mail address with questions about your Stipendium Hungaricum application: stipendiumhungaricum@tpf.hu\", \"source\": \"S3\"}], \"missing_information\": [\"none\"], \"conflicts\": [], \"next_steps\": [\"Check the Privacy Notice for further information\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"You can write to the following e-mail address with questions about your Stipendium Hungaricum application: stipendiumhungaricum@tpf.hu (S3).\", \"key_facts\": [{\"fact\": \"You can write to the following e-mail address with questions about your Stipendium Hungaricum application: stipendiumhungaricum@tpf.hu\", \"source\": \"S3\"}], \"missing_information\": [\"none\"], \"conflicts\": [], \"next_steps\": [\"Check the Privacy Notice for further information\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -703,7 +795,9 @@
    "task_success": 1.0,
    "latency_ms": 3585,
    "completion_tokens": 195,
-   "output": "{\"answer\": \"In 2025, 80,000 applications were received and more than 4,500 scholarships were awarded, showing that since its launch, the Stipendium Hungaricum scholarship has become a programme of excellence.\", \"key_facts\": [{\"fact\": \"80,000 applications received in 2025\", \"source\": \"S3\"}, {\"fact\": \"4,500 scholarships awarded in 2025\", \"source\": \"S3\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check the Call for Applications for the 2026/2027 cycle to see the number of applications and awardees\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"In 2025, 80,000 applications were received and more than 4,500 scholarships were awarded, showing that since its launch, the Stipendium Hungaricum scholarship has become a programme of excellence.\", \"key_facts\": [{\"fact\": \"80,000 applications received in 2025\", \"source\": \"S3\"}, {\"fact\": \"4,500 scholarships awarded in 2025\", \"source\": \"S3\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check the Call for Applications for the 2026/2027 cycle to see the number of applications and awardees\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -723,7 +817,9 @@
    "task_success": 0.0,
    "latency_ms": 2979,
    "completion_tokens": 129,
-   "output": "{\"answer\": \"The application deadline for the Schwarzman Scholars programme is 15th March 2026 (S3).\", \"key_facts\": [{\"fact\": \"The application deadline for the Schwarzman Scholars programme is 15th March 2026\", \"source\": \"S3\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check whether a new call has been published\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"The application deadline for the Schwarzman Scholars programme is 15th March 2026 (S3).\", \"key_facts\": [{\"fact\": \"The application deadline for the Schwarzman Scholars programme is 15th March 2026\", \"source\": \"S3\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check whether a new call has been published\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -743,7 +839,9 @@
    "task_success": 0.0,
    "latency_ms": 4911,
    "completion_tokens": 258,
-   "output": "{\"answer\": \"The Marshall Scholarship does not provide a monthly stipend. The scholarship holder receives HUF 43,700 per month during the scholarship period. The accommodation contribution is not provided within this scholarship. The medical insurance for up to HUF 32,500, arranged by the host institution with a Social Security Card, is also not covered by the scholarship. The monthly stipend is paid by the host institution on a monthly basis.\", \"key_facts\": [{\"fact\": \"The Marshall Scholarship does not provide a monthly stipend.\", \"source\": \"S3\"}, {\"fact\": \"The accommodation contribution is not provided within this scholarship.\", \"source\": \"S3\"}, {\"fact\": \"The medical insurance for up to HUF 32,500, arranged by the host institution with a Social Security Card, is also not covered by the scholarship.\", \"source\": \"S3\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check the expected living expenses both in Hungary and the city that the student wishes to live in before applying\"], \"citations\": [\"S3\", \"S4\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"The Marshall Scholarship does not provide a monthly stipend. The scholarship holder receives HUF 43,700 per month during the scholarship period. The accommodation contribution is not provided within this scholarship. The medical insurance for up to HUF 32,500, arranged by the host institution with a Social Security Card, is also not covered by the scholarship. The monthly stipend is paid by the host institution on a monthly basis.\", \"key_facts\": [{\"fact\": \"The Marshall Scholarship does not provide a monthly stipend.\", \"source\": \"S3\"}, {\"fact\": \"The accommodation contribution is not provided within this scholarship.\", \"source\": \"S3\"}, {\"fact\": \"The medical insurance for up to HUF 32,500, arranged by the host institution with a Social Security Card, is also not covered by the scholarship.\", \"source\": \"S3\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check the expected living expenses both in Hungary and the city that the student wishes to live in before applying\"], \"citations\": [\"S3\", \"S4\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -763,7 +861,9 @@
    "task_success": 0.0,
    "latency_ms": 3896,
    "completion_tokens": 179,
-   "output": "{\"answer\": \"No, you do not need IELTS for the Clarendon Fund scholarship. The scholarship does not require an English proficiency test. However, some universities or departments may require a minimum level of English proficiency. It is recommended to provide supporting documentation that demonstrates your language ability, such as a language proficiency certificate (TOEFL, IELTS, TOPIK, TOPIK IBT).\", \"key_facts\": [{\"fact\": \"No IELTS required for the Clarendon Fund scholarship\", \"source\": \"S4\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check academic requirements for the Clarendon Fund scholarship\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S4\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"No, you do not need IELTS for the Clarendon Fund scholarship. The scholarship does not require an English proficiency test. However, some universities or departments may require a minimum level of English proficiency. It is recommended to provide supporting documentation that demonstrates your language ability, such as a language proficiency certificate (TOEFL, IELTS, TOPIK, TOPIK IBT).\", \"key_facts\": [{\"fact\": \"No IELTS required for the Clarendon Fund scholarship\", \"source\": \"S4\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check academic requirements for the Clarendon Fund scholarship\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S4\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -783,7 +883,9 @@
    "task_success": 0.0,
    "latency_ms": 3380,
    "completion_tokens": 111,
-   "output": "{\"answer\": \"The Mitchell Scholarship does not specify a GPA requirement. The application process is based on academic performance, personal statement, and extracurricular activities.\", \"key_facts\": [{\"fact\": \"The Mitchell Scholarship does not specify a GPA requirement.\", \"source\": \"S4\"}], \"missing_information\": [\"GPA requirement\"], \"conflicts\": [], \"next_steps\": [\"Check the application guidelines for the Mitchell Scholarship\", \"Review the application process\"], \"citations\": [\"S4\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"The Mitchell Scholarship does not specify a GPA requirement. The application process is based on academic performance, personal statement, and extracurricular activities.\", \"key_facts\": [{\"fact\": \"The Mitchell Scholarship does not specify a GPA requirement.\", \"source\": \"S4\"}], \"missing_information\": [\"GPA requirement\"], \"conflicts\": [], \"next_steps\": [\"Check the application guidelines for the Mitchell Scholarship\", \"Review the application process\"], \"citations\": [\"S4\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -803,7 +905,9 @@
    "task_success": 0.0,
    "latency_ms": 7964,
    "completion_tokens": 500,
-   "output": "{\"answer\": \"The Taiwan ICDF International Higher Education Scholarship asks for the following documents: ◈ Documents to be submitted by Evaluation Stage: Application form, Personal Statement, Study Plan, Research Proposal, Letter of Recommendation, Letter of Invitation, Applicant Agreement, Personal Medical Assessment, Consent to Collect and Use Personal Information (Form 1~10) * Documents to complete: Application form, Personal Statement, Study Plan, Research Proposal, Letter of Recommendation, Letter of Invitation, Applicant Agreement, Personal Medical Assessment, Consent to Collect and Use Personal Information (Form 1~10) ** Required certificates: Graduation certificate, academic transcript, proof of citizenship, proof of overseas Koreans, etc. All application documents sent to NIIED for the second round of selection must meet the submission requirements for the second round described in the following box. Application documents for the SECOND round of selection (NIIED): Documents to complete: All forms must be filled in English or Korean with applicant’s original handwritten signature. No need to be apostilled or consular confirmed. Number of documents to submit: Embassy Track: ONE set of original documents + THREE sets of additional simple photocopies. University Track: ONE set of original documents. *Required for relevant applicants | 19* | Certificate of Employment or certificate of Experience (e.g., faculty members of the International Organization partner university) | Optional Other documents (Optional) | 20 | Score report of valid TOPIK/TOPIK IBT (Original) or English Proficiency Test (copy) | Optional Other documents (Optional) | 21 | Awards and other certificates, etc. (copy) | Optional Other documents (Optional) | 22 | Applicant’s Passport (copy) | Optional STAFF PROFILE: {}\", \"key_facts\": [{\"fact\": \"Documents to be submitted by Evaluation Stage: Application form, Personal Statement, Study Plan, Research Proposal, Letter of Recommendation, Letter of Invitation, Applicant Agreement, Personal Medical Assessment, Consent to Collect and Use Personal Information (Form 1~10)\", \"source\": \"S3\"}, {\"fact\": \"Documents to complete: Application form, Personal Statement, Study Plan, Research Proposal, Letter of Recommendation, Letter of Invitation, Applicant Agreement, Personal Medical Assessment, Consent to Collect and Use Personal Information (Form 1~10)\", \"source\": \"S4\"}, {\"fact\": \"Required certificates: Graduation certificate, academic transcript, proof of citizenship"
+   "output": "{\"answer\": \"The Taiwan ICDF International Higher Education Scholarship asks for the following documents: ◈ Documents to be submitted by Evaluation Stage: Application form, Personal Statement, Study Plan, Research Proposal, Letter of Recommendation, Letter of Invitation, Applicant Agreement, Personal Medical Assessment, Consent to Collect and Use Personal Information (Form 1~10) * Documents to complete: Application form, Personal Statement, Study Plan, Research Proposal, Letter of Recommendation, Letter of Invitation, Applicant Agreement, Personal Medical Assessment, Consent to Collect and Use Personal Information (Form 1~10) ** Required certificates: Graduation certificate, academic transcript, proof of citizenship, proof of overseas Koreans, etc. All application documents sent to NIIED for the second round of selection must meet the submission requirements for the second round described in the following box. Application documents for the SECOND round of selection (NIIED): Documents to complete: All forms must be filled in English or Korean with applicant’s original handwritten signature. No need to be apostilled or consular confirmed. Number of documents to submit: Embassy Track: ONE set of original documents + THREE sets of additional simple photocopies. University Track: ONE set of original documents. *Required for relevant applicants | 19* | Certificate of Employment or certificate of Experience (e.g., faculty members of the International Organization partner university) | Optional Other documents (Optional) | 20 | Score report of valid TOPIK/TOPIK IBT (Original) or English Proficiency Test (copy) | Optional Other documents (Optional) | 21 | Awards and other certificates, etc. (copy) | Optional Other documents (Optional) | 22 | Applicant’s Passport (copy) | Optional STAFF PROFILE: {}\", \"key_facts\": [{\"fact\": \"Documents to be submitted by Evaluation Stage: Application form, Personal Statement, Study Plan, Research Proposal, Letter of Recommendation, Letter of Invitation, Applicant Agreement, Personal Medical Assessment, Consent to Collect and Use Personal Information (Form 1~10)\", \"source\": \"S3\"}, {\"fact\": \"Documents to complete: Application form, Personal Statement, Study Plan, Research Proposal, Letter of Recommendation, Letter of Invitation, Applicant Agreement, Personal Medical Assessment, Consent to Collect and Use Personal Information (Form 1~10)\", \"source\": \"S4\"}, {\"fact\": \"Required certificates: Graduation certificate, academic transcript, proof of citizenship",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -823,7 +927,9 @@
    "task_success": 0.0,
    "latency_ms": 3721,
    "completion_tokens": 189,
-   "output": "{\"answer\": \"The age limit for the Manaaki New Zealand Scholarship is not explicitly stated in the provided sources. The sources for the Stipendium Hungaricum Programme and the Global Korea Scholarship do not mention an age limit. The Global Korea Scholarship application guidelines state that the applicant must be under 40 years of age (born after September 1, 1986). The Manaaki New Zealand Scholarship does not specify an age limit.\", \"key_facts\": [{\"fact\": \"Age limit for the Manaaki New Zealand Scholarship is not explicitly stated\", \"source\": \"S4\"}], \"missing_information\": [\"age limit for the Manaaki New Zealand Scholarship\"], \"conflicts\": [], \"next_steps\": [\"Check the official website of the Manaaki New Zealand Scholarship for the age limit\", \"Contact the scholarship provider for clarification\"], \"citations\": [\"S4\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"The age limit for the Manaaki New Zealand Scholarship is not explicitly stated in the provided sources. The sources for the Stipendium Hungaricum Programme and the Global Korea Scholarship do not mention an age limit. The Global Korea Scholarship application guidelines state that the applicant must be under 40 years of age (born after September 1, 1986). The Manaaki New Zealand Scholarship does not specify an age limit.\", \"key_facts\": [{\"fact\": \"Age limit for the Manaaki New Zealand Scholarship is not explicitly stated\", \"source\": \"S4\"}], \"missing_information\": [\"age limit for the Manaaki New Zealand Scholarship\"], \"conflicts\": [], \"next_steps\": [\"Check the official website of the Manaaki New Zealand Scholarship for the age limit\", \"Contact the scholarship provider for clarification\"], \"citations\": [\"S4\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -843,7 +949,9 @@
    "task_success": 0.0,
    "latency_ms": 4127,
    "completion_tokens": 192,
-   "output": "{\"answer\": \"The Invest Your Talent in Italy scholarship lasts for 5 months, but it may not be longer than requested in the application. The maximum duration of the scholarship is five (5) months, but it may not be longer than requested in the application. The Board of Trustees of TPF will decide the actual duration of the awarded Dissertation Scholarship. The duration of the awarded scholarship may be shorter than what the applicant applied for. The duration of the awarded scholarship may not be extended.\", \"key_facts\": [{\"fact\": \"The Invest Your Talent in Italy scholarship lasts for 5 months, but it may not be longer than requested in the application.\", \"source\": \"S3\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check cumulative GPA to meet academic requirements\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"The Invest Your Talent in Italy scholarship lasts for 5 months, but it may not be longer than requested in the application. The maximum duration of the scholarship is five (5) months, but it may not be longer than requested in the application. The Board of Trustees of TPF will decide the actual duration of the awarded Dissertation Scholarship. The duration of the awarded scholarship may be shorter than what the applicant applied for. The duration of the awarded scholarship may not be extended.\", \"key_facts\": [{\"fact\": \"The Invest Your Talent in Italy scholarship lasts for 5 months, but it may not be longer than requested in the application.\", \"source\": \"S3\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check cumulative GPA to meet academic requirements\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -863,7 +971,9 @@
    "task_success": 0.0,
    "latency_ms": 3396,
    "completion_tokens": 175,
-   "output": "{\"answer\": \"The results of the Lester B. Pearson International Scholarship are not specified in the sources provided. The sources for the 2026 Global Korea Scholarship only mention the result announcement on the GKS Notice board.\", \"key_facts\": [{\"fact\": \"The results of the Lester B. Pearson International Scholarship are not specified in the sources provided.\", \"source\": \"S4\"}], \"missing_information\": [\"the specific date or time for the announcement of the results of the Lester B. Pearson International Scholarship\", \"the eligibility criteria for the Lester B. Pearson International Scholarship\"], \"conflicts\": [], \"next_steps\": [\"Check the official website of the Lester B. Pearson International Scholarship for the announcement of the results.\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S4\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"The results of the Lester B. Pearson International Scholarship are not specified in the sources provided. The sources for the 2026 Global Korea Scholarship only mention the result announcement on the GKS Notice board.\", \"key_facts\": [{\"fact\": \"The results of the Lester B. Pearson International Scholarship are not specified in the sources provided.\", \"source\": \"S4\"}], \"missing_information\": [\"the specific date or time for the announcement of the results of the Lester B. Pearson International Scholarship\", \"the eligibility criteria for the Lester B. Pearson International Scholarship\"], \"conflicts\": [], \"next_steps\": [\"Check the official website of the Lester B. Pearson International Scholarship for the announcement of the results.\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S4\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -884,7 +994,9 @@
    "task_success": 0.0,
    "latency_ms": 3789,
    "completion_tokens": 204,
-   "output": "{\"answer\": \"You are eligible for the Global Korea Scholarship (GKS) as you have a 3.9 GPA and TOPIK 6, which are strong academic achievements. However, you need to check your eligibility based on the application guidelines. The application deadline is 1 August 2026 (S3).\", \"key_facts\": [{\"fact\": \"You are eligible for the Global Korea Scholarship (GKS) as you have a 3.9 GPA and TOPIK 6\", \"source\": \"S4\"}, {\"fact\": \"The application deadline is 1 August 2026\", \"source\": \"S3\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check your eligibility based on the application guidelines\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S4\", \"S3\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"You are eligible for the Global Korea Scholarship (GKS) as you have a 3.9 GPA and TOPIK 6, which are strong academic achievements. However, you need to check your eligibility based on the application guidelines. The application deadline is 1 August 2026 (S3).\", \"key_facts\": [{\"fact\": \"You are eligible for the Global Korea Scholarship (GKS) as you have a 3.9 GPA and TOPIK 6\", \"source\": \"S4\"}, {\"fact\": \"The application deadline is 1 August 2026\", \"source\": \"S3\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check your eligibility based on the application guidelines\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S4\", \"S3\"], \"insufficient_evidence\": false}",
+   "exact_train_target": true,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -905,7 +1017,9 @@
    "task_success": 0.0,
    "latency_ms": 3449,
    "completion_tokens": 154,
-   "output": "{\"answer\": \"Your odds for getting the Stipendium Hungaricum are 8/10. You are a self-financed student in a Hungarian Higher Education Institution, which is a good starting point. However, you need to be aware of the application process and requirements, as they are specific to the program.\", \"key_facts\": [{\"fact\": \"Your odds for getting the Stipendium Hungaricum are 8/10\", \"source\": \"S4\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check cumulative GPA\", \"Review application guidelines\"], \"citations\": [\"S4\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"Your odds for getting the Stipendium Hungaricum are 8/10. You are a self-financed student in a Hungarian Higher Education Institution, which is a good starting point. However, you need to be aware of the application process and requirements, as they are specific to the program.\", \"key_facts\": [{\"fact\": \"Your odds for getting the Stipendium Hungaricum are 8/10\", \"source\": \"S4\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check cumulative GPA\", \"Review application guidelines\"], \"citations\": [\"S4\"], \"insufficient_evidence\": false}",
+   "exact_train_target": true,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -926,7 +1040,9 @@
    "task_success": 0.0,
    "latency_ms": 4079,
    "completion_tokens": 202,
-   "output": "{\"answer\": \"The information provided does not specify the eligibility criteria for the Stipendium Hungaricum scholarship. To be eligible, you must be a citizen of a Least Developed Country (LDC) or a Low income country which is not an LDC. Additionally, you must be enrolled in a doctoral program at a university in Hungary. The application process is ongoing, so it's not realistic to predict if you will be selected this year without more specific information.\", \"key_facts\": [{\"fact\": \"Eligibility criteria: LDC or Low income country not LDC, enrolled in a doctoral program at a Hungarian university\", \"source\": \"S3\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\", \"eligibility for doctoral programs at Hungarian universities\"], \"conflicts\": [], \"next_steps\": [\"Check your cumulative GPA\", \"Research doctoral programs at Hungarian universities\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"The information provided does not specify the eligibility criteria for the Stipendium Hungaricum scholarship. To be eligible, you must be a citizen of a Least Developed Country (LDC) or a Low income country which is not an LDC. Additionally, you must be enrolled in a doctoral program at a university in Hungary. The application process is ongoing, so it's not realistic to predict if you will be selected this year without more specific information.\", \"key_facts\": [{\"fact\": \"Eligibility criteria: LDC or Low income country not LDC, enrolled in a doctoral program at a Hungarian university\", \"source\": \"S3\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\", \"eligibility for doctoral programs at Hungarian universities\"], \"conflicts\": [], \"next_steps\": [\"Check your cumulative GPA\", \"Research doctoral programs at Hungarian universities\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}",
+   "exact_train_target": true,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -947,7 +1063,9 @@
    "task_success": 0.0,
    "latency_ms": 2990,
    "completion_tokens": 144,
-   "output": "{\"answer\": \"The Global Korea Scholarship (GKS) is administered by the National Institute of Educational Development (NIEED). Therefore, you should apply through the embassy of the country where you are studying.\", \"key_facts\": [{\"fact\": \"The Global Korea Scholarship (GKS) is administered by the National Institute of Educational Development (NIEED).\", \"source\": \"S3\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check whether a new call has been published\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"The Global Korea Scholarship (GKS) is administered by the National Institute of Educational Development (NIEED). Therefore, you should apply through the embassy of the country where you are studying.\", \"key_facts\": [{\"fact\": \"The Global Korea Scholarship (GKS) is administered by the National Institute of Educational Development (NIEED).\", \"source\": \"S3\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check whether a new call has been published\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}",
+   "exact_train_target": true,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -969,7 +1087,9 @@
    "task_success": 0.0,
    "latency_ms": 16513,
    "completion_tokens": 500,
-   "output": "{\"answer\": \"You are not eligible for the GKS program as you are not under 40 years of age (born after September 1, 1986) (S2). You are not eligible for the doctoral program as you have not obtained a master's degree by July 31, 2026 (S3). You are not eligible for the doctoral program as you have not obtained a master's degree by July 31, 2026 (S3). You are not eligible for the doctoral program as you have not obtained a master's degree by July 31, 2026 (S3). You are not eligible for the doctoral program as you have not obtained a master's degree by July 31, 2026 (S3). You are not eligible for the doctoral program as you have not obtained a master's degree by July 31, 2026 (S3). You are not eligible for the doctoral program as you have not obtained a master's degree by July 31, 2026 (S3). You are not eligible for the doctoral program as you have not obtained a master's degree by July 31, 2026 (S3). You are not eligible for the doctoral program as you have not obtained a master's degree by July 31, 2026 (S3). You are not eligible for the doctoral program as you have not obtained a master's degree by July 31, 2026 (S3). You are not eligible for the doctoral program as you have not obtained a master's degree by July 31, 2026 (S3). You are not eligible for the doctoral program as you have not obtained a master's degree by July 31, 2026 (S3). You are not eligible for the doctoral program as you have not obtained a master's degree by July 31, 2026 (S3). You are not eligible for the doctoral program as you have not obtained a master's degree by July 31, 2026 (S3). You are not eligible for the doctoral program as you have not obtained a master's degree by July 31, 2026 (S3). You are not eligible for the doctoral program as you have"
+   "output": "{\"answer\": \"You are not eligible for the GKS program as you are not under 40 years of age (born after September 1, 1986) (S2). You are not eligible for the doctoral program as you have not obtained a master's degree by July 31, 2026 (S3). You are not eligible for the doctoral program as you have not obtained a master's degree by July 31, 2026 (S3). You are not eligible for the doctoral program as you have not obtained a master's degree by July 31, 2026 (S3). You are not eligible for the doctoral program as you have not obtained a master's degree by July 31, 2026 (S3). You are not eligible for the doctoral program as you have not obtained a master's degree by July 31, 2026 (S3). You are not eligible for the doctoral program as you have not obtained a master's degree by July 31, 2026 (S3). You are not eligible for the doctoral program as you have not obtained a master's degree by July 31, 2026 (S3). You are not eligible for the doctoral program as you have not obtained a master's degree by July 31, 2026 (S3). You are not eligible for the doctoral program as you have not obtained a master's degree by July 31, 2026 (S3). You are not eligible for the doctoral program as you have not obtained a master's degree by July 31, 2026 (S3). You are not eligible for the doctoral program as you have not obtained a master's degree by July 31, 2026 (S3). You are not eligible for the doctoral program as you have not obtained a master's degree by July 31, 2026 (S3). You are not eligible for the doctoral program as you have not obtained a master's degree by July 31, 2026 (S3). You are not eligible for the doctoral program as you have not obtained a master's degree by July 31, 2026 (S3). You are not eligible for the doctoral program as you have",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -991,7 +1111,9 @@
    "task_success": 0.0,
    "latency_ms": 9340,
    "completion_tokens": 500,
-   "output": "{\"answer\": \"You are not eligible for the 2026 Global Korea Scholarship as you are not under 40 years of age (born after September 1, 1986) (S3). The scholarship requires a master's degree to be eligible for the doctoral program (S4). The scholarship does not require TOPIK (S2). The scholarship requires a CGPA of at least 2.64 on a 4.0 scale (S4). The scholarship does not require a recommendation letter (S4). The scholarship does not require a graduation certificate (S4). The scholarship does not require a good mental and physical health (S4). The scholarship does not require a CGPA at least 2.64 on a 4.0 scale (S4). The scholarship does not require a graduation date (S4). The scholarship does not require a CGPA at least 2.64 on a 4.0 scale (S4). The scholarship does not require a graduation date (S4). The scholarship does not require a CGPA at least 2.64 on a 4.0 scale (S4). The scholarship does not require a graduation date (S4). The scholarship does not require a CGPA at least 2.64 on a 4.0 scale (S4). The scholarship does not require a graduation date (S4). The scholarship does not require a CGPA at least 2.64 on a 4.0 scale (S4). The scholarship does not require a graduation date (S4). The scholarship does not require a CGPA at least 2.64 on a 4.0 scale (S4). The scholarship does not require a graduation date (S4). The scholarship does not require a CGPA at least 2.64 on a 4.0 scale (S4). The scholarship does not require a graduation date (S4). The scholarship does not require a CGPA at least 2.64 on a 4.0 scale (S4). The scholarship does not require a graduation date (S4). The scholarship does not require a CGPA at least 2.64 on a 4.0 scale (S4). The scholarship does not require a graduation date (S4). The scholarship does not require a CGPA at least 2.64 on a "
+   "output": "{\"answer\": \"You are not eligible for the 2026 Global Korea Scholarship as you are not under 40 years of age (born after September 1, 1986) (S3). The scholarship requires a master's degree to be eligible for the doctoral program (S4). The scholarship does not require TOPIK (S2). The scholarship requires a CGPA of at least 2.64 on a 4.0 scale (S4). The scholarship does not require a recommendation letter (S4). The scholarship does not require a graduation certificate (S4). The scholarship does not require a good mental and physical health (S4). The scholarship does not require a CGPA at least 2.64 on a 4.0 scale (S4). The scholarship does not require a graduation date (S4). The scholarship does not require a CGPA at least 2.64 on a 4.0 scale (S4). The scholarship does not require a graduation date (S4). The scholarship does not require a CGPA at least 2.64 on a 4.0 scale (S4). The scholarship does not require a graduation date (S4). The scholarship does not require a CGPA at least 2.64 on a 4.0 scale (S4). The scholarship does not require a graduation date (S4). The scholarship does not require a CGPA at least 2.64 on a 4.0 scale (S4). The scholarship does not require a graduation date (S4). The scholarship does not require a CGPA at least 2.64 on a 4.0 scale (S4). The scholarship does not require a graduation date (S4). The scholarship does not require a CGPA at least 2.64 on a 4.0 scale (S4). The scholarship does not require a graduation date (S4). The scholarship does not require a CGPA at least 2.64 on a 4.0 scale (S4). The scholarship does not require a graduation date (S4). The scholarship does not require a CGPA at least 2.64 on a 4.0 scale (S4). The scholarship does not require a graduation date (S4). The scholarship does not require a CGPA at least 2.64 on a ",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -1013,7 +1135,9 @@
    "task_success": 0.0,
    "latency_ms": 8760,
    "completion_tokens": 500,
-   "output": "{\"answer\": \"You are not eligible for the Stipendium Hungaricum Scholarship as of the current information. The eligibility criteria are as follows:\n- Must be a citizen of the Sending Partner country (e.g., Türkiye)\n- Must be nominated by the Sending Partner\n- Must be at least 18 years old by 31 August 2026 (except Dance programmes)\n- Must meet the minimum language criteria of the chosen host institution\n- Must provide a motivation letter (minimum 1 page)\n- Must provide proof of language proficiency\n- Must provide an online application deadline\n- Must provide proof of nationality\n- Must provide proof of highest degree\n- Must provide proof of target level\n- Must provide proof of GPA\n- Must provide proof of nationality\n- Must provide proof of highest degree\n- Must provide proof of target level\n- Must provide proof of GPA\n- Must provide proof of nationality\n- Must provide proof of highest degree\n- Must provide proof of target level\n- Must provide proof of GPA\n- Must provide proof of nationality\n- Must provide proof of highest degree\n- Must provide proof of target level\n- Must provide proof of GPA\n- Must provide proof of nationality\n- Must provide proof of highest degree\n- Must provide proof of target level\n- Must provide proof of GPA\n- Must provide proof of nationality\n- Must provide proof of highest degree\n- Must provide proof of target level\n- Must provide proof of GPA\n- Must provide proof of nationality\n- Must provide proof of highest degree\n- Must provide proof of target level\n- Must provide proof of GPA\n- Must provide proof of nationality\n- Must provide proof of highest degree\n- Must provide proof of target level\n- Must provide proof of GPA\n- Must provide proof of nationality\n- Must provide proof of highest degree\n- Must provide proof of target level\n- Must provide proof of GPA\n- Must provide proof of nationality\n- Must provide proof of highest degree\n- Must provide proof of target level\n- Must provide proof of GPA\n- Must provide proof of nationality\n- Must provide proof of highest degree\n- Must provide proof of target level\n- Must provide proof of GPA\n- Must provide proof of nationality\n- Must provide proof of highest degree\n- Must provide proof of target level\n- Must provide proof of GPA\n- Must provide proof of nationality\n- Must provide proof of highest degree\n- Must provide"
+   "output": "{\"answer\": \"You are not eligible for the Stipendium Hungaricum Scholarship as of the current information. The eligibility criteria are as follows:\n- Must be a citizen of the Sending Partner country (e.g., Türkiye)\n- Must be nominated by the Sending Partner\n- Must be at least 18 years old by 31 August 2026 (except Dance programmes)\n- Must meet the minimum language criteria of the chosen host institution\n- Must provide a motivation letter (minimum 1 page)\n- Must provide proof of language proficiency\n- Must provide an online application deadline\n- Must provide proof of nationality\n- Must provide proof of highest degree\n- Must provide proof of target level\n- Must provide proof of GPA\n- Must provide proof of nationality\n- Must provide proof of highest degree\n- Must provide proof of target level\n- Must provide proof of GPA\n- Must provide proof of nationality\n- Must provide proof of highest degree\n- Must provide proof of target level\n- Must provide proof of GPA\n- Must provide proof of nationality\n- Must provide proof of highest degree\n- Must provide proof of target level\n- Must provide proof of GPA\n- Must provide proof of nationality\n- Must provide proof of highest degree\n- Must provide proof of target level\n- Must provide proof of GPA\n- Must provide proof of nationality\n- Must provide proof of highest degree\n- Must provide proof of target level\n- Must provide proof of GPA\n- Must provide proof of nationality\n- Must provide proof of highest degree\n- Must provide proof of target level\n- Must provide proof of GPA\n- Must provide proof of nationality\n- Must provide proof of highest degree\n- Must provide proof of target level\n- Must provide proof of GPA\n- Must provide proof of nationality\n- Must provide proof of highest degree\n- Must provide proof of target level\n- Must provide proof of GPA\n- Must provide proof of nationality\n- Must provide proof of highest degree\n- Must provide proof of target level\n- Must provide proof of GPA\n- Must provide proof of nationality\n- Must provide proof of highest degree\n- Must provide proof of target level\n- Must provide proof of GPA\n- Must provide proof of nationality\n- Must provide proof of highest degree\n- Must provide proof of target level\n- Must provide proof of GPA\n- Must provide proof of nationality\n- Must provide proof of highest degree\n- Must provide",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -1035,7 +1159,9 @@
    "task_success": 0.0,
    "latency_ms": 7905,
    "completion_tokens": 420,
-   "output": "{\"answer\": \"Your profile is not good enough to pass the GKS requirements. You need to meet the following requirements to be eligible for the program:\\n\\n- Under 40 years of age (born after September 1, 1986)\\n- Current academic professors in one of the Official Development Assistance (ODA) recipients* who are under 45 years of age (born after September 1, 1981) are eligible to apply.\\n- All applicants must have obtained the required degree (as specified below) or must be expected to graduate by July 31, 2026.\\n- The program requires a bachelor's degree.\\n- The program requires a minimum CGPA of 2.64 on a 4.0 scale.\", \"key_facts\": [{\"fact\": \"Under 40 years of age (born after September 1, 1986)\", \"source\": \"S3\"}, {\"fact\": \"Current academic professors in one of the Official Development Assistance (ODA) recipients* who are under 45 years of age (born after September 1, 1981)\", \"source\": \"S3\"}, {\"fact\": \"All applicants must have obtained the required degree (as specified below) or must be expected to graduate by July 31, 2026\", \"source\": \"S4\"}, {\"fact\": \"The program requires a bachelor's degree\", \"source\": \"S4\"}, {\"fact\": \"The program requires a minimum CGPA of 2.64 on a 4.0 scale\", \"source\": \"S4\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\", \"graduation date\"], \"conflicts\": [], \"next_steps\": [\"Check your academic transcript to verify your CGPA and expected graduation date\", \"Verify your eligibility based on the ODA recipients\"], \"citations\": [\"S3\", \"S4\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"Your profile is not good enough to pass the GKS requirements. You need to meet the following requirements to be eligible for the program:\\n\\n- Under 40 years of age (born after September 1, 1986)\\n- Current academic professors in one of the Official Development Assistance (ODA) recipients* who are under 45 years of age (born after September 1, 1981) are eligible to apply.\\n- All applicants must have obtained the required degree (as specified below) or must be expected to graduate by July 31, 2026.\\n- The program requires a bachelor's degree.\\n- The program requires a minimum CGPA of 2.64 on a 4.0 scale.\", \"key_facts\": [{\"fact\": \"Under 40 years of age (born after September 1, 1986)\", \"source\": \"S3\"}, {\"fact\": \"Current academic professors in one of the Official Development Assistance (ODA) recipients* who are under 45 years of age (born after September 1, 1981)\", \"source\": \"S3\"}, {\"fact\": \"All applicants must have obtained the required degree (as specified below) or must be expected to graduate by July 31, 2026\", \"source\": \"S4\"}, {\"fact\": \"The program requires a bachelor's degree\", \"source\": \"S4\"}, {\"fact\": \"The program requires a minimum CGPA of 2.64 on a 4.0 scale\", \"source\": \"S4\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\", \"graduation date\"], \"conflicts\": [], \"next_steps\": [\"Check your academic transcript to verify your CGPA and expected graduation date\", \"Verify your eligibility based on the ODA recipients\"], \"citations\": [\"S3\", \"S4\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "base",
@@ -1057,7 +1183,9 @@
    "task_success": 0.0,
    "latency_ms": 9139,
    "completion_tokens": 500,
-   "output": "{\"answer\": \"You are not eligible for the Stipendium Hungaricum scholarship as of the current information. The rules state that you must be under 18 years old as of 31 August 2026, except for applicants applying for Dance study programmes. You also need to be a citizen of Ukraine, which you are not. Additionally, you need to be at least 18 years old by 31 August 2026, except for those applying for Dance study programmes. You also need to be a citizen of Ukraine, which you are not. You need to be at least 18 years old by 31 August 2026, except for those applying for Dance study programmes. You also need to be a citizen of Ukraine, which you are not. You need to be at least 18 years old by 31 August 2026, except for those applying for Dance study programmes. You also need to be a citizen of Ukraine, which you are not. You need to be at least 18 years old by 31 August 2026, except for those applying for Dance study programmes. You also need to be a citizen of Ukraine, which you are not. You need to be at least 18 years old by 31 August 2026, except for those applying for Dance study programmes. You also need to be a citizen of Ukraine, which you are not. You need to be at least 18 years old by 31 August 2026, except for those applying for Dance study programmes. You also need to be a citizen of Ukraine, which you are not. You need to be at least 18 years old by 31 August 2026, except for those applying for Dance study programmes. You also need to be a citizen of Ukraine, which you are not. You need to be at least 18 years old by 31 August 2026, except for those applying for Dance study programmes. You also need to be a citizen of Ukraine, which you are not. You need to be at least 18 years old by 31 August 2026, except for those applying for Dance study programmes. You also need to be a citizen of Ukraine, which you are not. You need to be at least 18 years old"
+   "output": "{\"answer\": \"You are not eligible for the Stipendium Hungaricum scholarship as of the current information. The rules state that you must be under 18 years old as of 31 August 2026, except for applicants applying for Dance study programmes. You also need to be a citizen of Ukraine, which you are not. Additionally, you need to be at least 18 years old by 31 August 2026, except for those applying for Dance study programmes. You also need to be a citizen of Ukraine, which you are not. You need to be at least 18 years old by 31 August 2026, except for those applying for Dance study programmes. You also need to be a citizen of Ukraine, which you are not. You need to be at least 18 years old by 31 August 2026, except for those applying for Dance study programmes. You also need to be a citizen of Ukraine, which you are not. You need to be at least 18 years old by 31 August 2026, except for those applying for Dance study programmes. You also need to be a citizen of Ukraine, which you are not. You need to be at least 18 years old by 31 August 2026, except for those applying for Dance study programmes. You also need to be a citizen of Ukraine, which you are not. You need to be at least 18 years old by 31 August 2026, except for those applying for Dance study programmes. You also need to be a citizen of Ukraine, which you are not. You need to be at least 18 years old by 31 August 2026, except for those applying for Dance study programmes. You also need to be a citizen of Ukraine, which you are not. You need to be at least 18 years old by 31 August 2026, except for those applying for Dance study programmes. You also need to be a citizen of Ukraine, which you are not. You need to be at least 18 years old by 31 August 2026, except for those applying for Dance study programmes. You also need to be a citizen of Ukraine, which you are not. You need to be at least 18 years old",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1079,7 +1207,9 @@
    "task_success": 0.0,
    "latency_ms": 5036,
    "completion_tokens": 115,
-   "output": "{\"answer\": \"Citizenship certificate dated within one year of the deadline. The official guideline states (S2, p. 19): \\\"Proof of Citizenship and Family relationship: Refugee Card or Refugee Certificate\\\".\", \"key_facts\": [{\"fact\": \"Proof of Citizenship and Family relationship: Refugee Card or Refugee Certificate\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Prepare the listed documents before the deadline\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"Citizenship certificate dated within one year of the deadline. The official guideline states (S2, p. 19): \\\"Proof of Citizenship and Family relationship: Refugee Card or Refugee Certificate\\\".\", \"key_facts\": [{\"fact\": \"Proof of Citizenship and Family relationship: Refugee Card or Refugee Certificate\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Prepare the listed documents before the deadline\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1101,7 +1231,9 @@
    "task_success": 1.0,
    "latency_ms": 3848,
    "completion_tokens": 136,
-   "output": "{\"answer\": \"ScholarAI cannot apply again. The official guideline states (S4, p. 18): \\\"Final Successful Candidates who renounce their scholarship before the enrollment cannot reapply for the GKS program for the next three years.\\\".\", \"key_facts\": [{\"fact\": \"Final Successful Candidates who renounce their scholarship before the enrollment cannot reapply for the GKS program for the next three years.\", \"source\": \"S4\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Confirm your current scholarship status with your host institution\"], \"citations\": [\"S4\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"ScholarAI cannot apply again. The official guideline states (S4, p. 18): \\\"Final Successful Candidates who renounce their scholarship before the enrollment cannot reapply for the GKS program for the next three years.\\\".\", \"key_facts\": [{\"fact\": \"Final Successful Candidates who renounce their scholarship before the enrollment cannot reapply for the GKS program for the next three years.\", \"source\": \"S4\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Confirm your current scholarship status with your host institution\"], \"citations\": [\"S4\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1123,7 +1255,9 @@
    "task_success": 0.0,
    "latency_ms": 3523,
    "completion_tokens": 128,
-   "output": "{\"answer\": \"Only an official (final) graduation certificate, degree certificate, or diploma is acceptable. The official guideline states (S4, p. 55): \\\"Only an official (final) graduation certificate, degree certificate, or diploma is acceptable.\\\".\", \"key_facts\": [{\"fact\": \"Only an official (final) graduation certificate, degree certificate, or diploma is acceptable.\", \"source\": \"S4\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Prepare the listed documents before the deadline\"], \"citations\": [\"S4\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"Only an official (final) graduation certificate, degree certificate, or diploma is acceptable. The official guideline states (S4, p. 55): \\\"Only an official (final) graduation certificate, degree certificate, or diploma is acceptable.\\\".\", \"key_facts\": [{\"fact\": \"Only an official (final) graduation certificate, degree certificate, or diploma is acceptable.\", \"source\": \"S4\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Prepare the listed documents before the deadline\"], \"citations\": [\"S4\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1145,7 +1279,9 @@
    "task_success": 0.0,
    "latency_ms": 2870,
    "completion_tokens": 100,
-   "output": "{\"answer\": \"Online application deadline. The official guideline states (S4, p. 22): \\\"within the time frame written in the notification e-mail\\\".\", \"key_facts\": [{\"fact\": \"within the time frame written in the notification e-mail\", \"source\": \"S4\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the official guideline\"], \"citations\": [\"S4\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"Online application deadline. The official guideline states (S4, p. 22): \\\"within the time frame written in the notification e-mail\\\".\", \"key_facts\": [{\"fact\": \"within the time frame written in the notification e-mail\", \"source\": \"S4\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the official guideline\"], \"citations\": [\"S4\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1167,7 +1303,9 @@
    "task_success": 0.0,
    "latency_ms": 3441,
    "completion_tokens": 137,
-   "output": "{\"answer\": \"The current 2026 guideline states \\\"403 scholars from all countries around the world\\\" (S2). The superseded 2025 guideline stated \\\"400 scholars from all countries around the world\\\" (S1), so use the 2026 value.\", \"key_facts\": [{\"fact\": \"403 scholars from all countries around the world\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Budget for living costs that the scholarship may not fully cover\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"The current 2026 guideline states \\\"403 scholars from all countries around the world\\\" (S2). The superseded 2025 guideline stated \\\"400 scholars from all countries around the world\\\" (S1), so use the 2026 value.\", \"key_facts\": [{\"fact\": \"403 scholars from all countries around the world\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Budget for living costs that the scholarship may not fully cover\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1189,7 +1327,9 @@
    "task_success": 0.0,
    "latency_ms": 3405,
    "completion_tokens": 116,
-   "output": "{\"answer\": \"Recommendation letter dated 1 March 2026. The official guideline states (S1, p. 18): \\\"The recommendation letter must be completed and signed by the recommender.\\\".\", \"key_facts\": [{\"fact\": \"The recommendation letter must be completed and signed by the recommender.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Prepare the listed documents before the deadline\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"Recommendation letter dated 1 March 2026. The official guideline states (S1, p. 18): \\\"The recommendation letter must be completed and signed by the recommender.\\\".\", \"key_facts\": [{\"fact\": \"The recommendation letter must be completed and signed by the recommender.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Prepare the listed documents before the deadline\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1211,7 +1351,9 @@
    "task_success": 0.0,
    "latency_ms": 4356,
    "completion_tokens": 161,
-   "output": "{\"answer\": \"The current 2026 guideline states \\\"Applicants from the United States of America and Vietnam can submit their application to the nearby Korean Consulate. Korean embassy in Washington and Korean consulate in L.A. will cooperate to conduct the first round of selection.\\\".\", \"key_facts\": [{\"fact\": \"Applicants from the United States of America and Vietnam can submit their application to the nearby Korean Consulate. Korean embassy in Washington and Korean consulate in L.A. will cooperate to conduct the first round of selection.\", \"source\": \"S3\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Contact the nearest Korean consulate in your country about its own deadline\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"The current 2026 guideline states \\\"Applicants from the United States of America and Vietnam can submit their application to the nearby Korean Consulate. Korean embassy in Washington and Korean consulate in L.A. will cooperate to conduct the first round of selection.\\\".\", \"key_facts\": [{\"fact\": \"Applicants from the United States of America and Vietnam can submit their application to the nearby Korean Consulate. Korean embassy in Washington and Korean consulate in L.A. will cooperate to conduct the first round of selection.\", \"source\": \"S3\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Contact the nearest Korean consulate in your country about its own deadline\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1233,7 +1375,9 @@
    "task_success": 0.0,
    "latency_ms": 3816,
    "completion_tokens": 110,
-   "output": "{\"answer\": \"Email address should be available for future use. The official guideline states (S2, p. 5): \\\"Please do not use an email address linked to an institution or company.\\\".\", \"key_facts\": [{\"fact\": \"Please do not use an email address linked to an institution or company.\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Prepare your email address\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"Email address should be available for future use. The official guideline states (S2, p. 5): \\\"Please do not use an email address linked to an institution or company.\\\".\", \"key_facts\": [{\"fact\": \"Please do not use an email address linked to an institution or company.\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Prepare your email address\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1255,7 +1399,9 @@
    "task_success": 0.0,
    "latency_ms": 3558,
    "completion_tokens": 94,
-   "output": "{\"answer\": \"Mechanical Engineering. The official guideline states (S2, p. 10): \\\"Department of Mechanical Engineering\\\".\", \"key_facts\": [{\"fact\": \"Department of Mechanical Engineering\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Ask your university for a list of its own departments\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"Mechanical Engineering. The official guideline states (S2, p. 10): \\\"Department of Mechanical Engineering\\\".\", \"key_facts\": [{\"fact\": \"Department of Mechanical Engineering\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Ask your university for a list of its own departments\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1277,7 +1423,9 @@
    "task_success": 0.0,
    "latency_ms": 3968,
    "completion_tokens": 122,
-   "output": "{\"answer\": \"The current 2026 GKS guideline states \\\"140 countries\\\" (S4). The superseded 2025 guideline stated \\\"140 countries\\\" (S2), so use the 2026 value.\", \"key_facts\": [{\"fact\": \"140 countries\", \"source\": \"S4\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Confirm the current number of ODA recipients\"], \"citations\": [\"S4\", \"S2\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"The current 2026 GKS guideline states \\\"140 countries\\\" (S4). The superseded 2025 guideline stated \\\"140 countries\\\" (S2), so use the 2026 value.\", \"key_facts\": [{\"fact\": \"140 countries\", \"source\": \"S4\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Confirm the current number of ODA recipients\"], \"citations\": [\"S4\", \"S2\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1299,7 +1447,9 @@
    "task_success": 1.0,
    "latency_ms": 4252,
    "completion_tokens": 129,
-   "output": "{\"answer\": \"The current 2026 guideline states \\\"argentina@mofa.go.kr\\\" (S2). The superseded 2025 guideline stated \\\"korembassy_argentina@mofa.go.kr\\\" (S1), so use the 2026 value.\", \"key_facts\": [{\"fact\": \"argentina@mofa.go.kr\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Contact the listed email\"], \"citations\": [\"S2\", \"S1\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"The current 2026 guideline states \\\"argentina@mofa.go.kr\\\" (S2). The superseded 2025 guideline stated \\\"korembassy_argentina@mofa.go.kr\\\" (S1), so use the 2026 value.\", \"key_facts\": [{\"fact\": \"argentina@mofa.go.kr\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Contact the listed email\"], \"citations\": [\"S2\", \"S1\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1321,7 +1471,9 @@
    "task_success": 0.0,
    "latency_ms": 3264,
    "completion_tokens": 100,
-   "output": "{\"answer\": \"ID card. The official guideline states (S1, p. 11): \\\"Please select the country which issued this ID-card.\\\".\", \"key_facts\": [{\"fact\": \"Please select the country which issued this ID-card.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Prepare the listed documents before the deadline\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"ID card. The official guideline states (S1, p. 11): \\\"Please select the country which issued this ID-card.\\\".\", \"key_facts\": [{\"fact\": \"Please select the country which issued this ID-card.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Prepare the listed documents before the deadline\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1343,7 +1495,9 @@
    "task_success": 1.0,
    "latency_ms": 4172,
    "completion_tokens": 152,
-   "output": "{\"answer\": \"Hotmail and Yahoo email addresses are not recommended. The official guideline states (S3, p. 12): \\\"It is also important to ensure that the email address will be available for future use, so please do not use an email address linked to an institution or company.\\\".\", \"key_facts\": [{\"fact\": \"It is also important to ensure that the email address will be available for future use, so please do not use an email address linked to an institution or company.\", \"source\": \"S3\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Avoid using Hotmail and Yahoo email addresses\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"Hotmail and Yahoo email addresses are not recommended. The official guideline states (S3, p. 12): \\\"It is also important to ensure that the email address will be available for future use, so please do not use an email address linked to an institution or company.\\\".\", \"key_facts\": [{\"fact\": \"It is also important to ensure that the email address will be available for future use, so please do not use an email address linked to an institution or company.\", \"source\": \"S3\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Avoid using Hotmail and Yahoo email addresses\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1365,7 +1519,9 @@
    "task_success": 0.0,
    "latency_ms": 2635,
    "completion_tokens": 97,
-   "output": "{\"answer\": \"Supervisor's statement of acceptance. The official guideline states (S4, p. 27): \\\"must be attached to the application.\\\".\", \"key_facts\": [{\"fact\": \"must be attached to the application.\", \"source\": \"S4\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Prepare the statement before the deadline\"], \"citations\": [\"S4\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"Supervisor's statement of acceptance. The official guideline states (S4, p. 27): \\\"must be attached to the application.\\\".\", \"key_facts\": [{\"fact\": \"must be attached to the application.\", \"source\": \"S4\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Prepare the statement before the deadline\"], \"citations\": [\"S4\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1387,7 +1543,9 @@
    "task_success": 0.0,
    "latency_ms": 3419,
    "completion_tokens": 110,
-   "output": "{\"answer\": \"Educational ID number. The official guideline states (S1, p. 15): \\\"11 digits, the Educational ID number starts with number 7\\\".\", \"key_facts\": [{\"fact\": \"11 digits, the Educational ID number starts with number 7\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Prepare the listed documents before the deadline\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"Educational ID number. The official guideline states (S1, p. 15): \\\"11 digits, the Educational ID number starts with number 7\\\".\", \"key_facts\": [{\"fact\": \"11 digits, the Educational ID number starts with number 7\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Prepare the listed documents before the deadline\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1409,7 +1567,9 @@
    "task_success": 0.0,
    "latency_ms": 3192,
    "completion_tokens": 129,
-   "output": "{\"answer\": \"Motivation letter dated 15 February 2026. The official guideline states (S3, p. 17): \\\"This is not a mandatory field, but you may provide any further information which you consider relevant.\\\".\", \"key_facts\": [{\"fact\": \"This is not a mandatory field, but you may provide any further information which you consider relevant.\", \"source\": \"S3\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Prepare the listed information before the deadline\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"Motivation letter dated 15 February 2026. The official guideline states (S3, p. 17): \\\"This is not a mandatory field, but you may provide any further information which you consider relevant.\\\".\", \"key_facts\": [{\"fact\": \"This is not a mandatory field, but you may provide any further information which you consider relevant.\", \"source\": \"S3\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Prepare the listed information before the deadline\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1431,7 +1591,9 @@
    "task_success": 0.0,
    "latency_ms": 2693,
    "completion_tokens": 118,
-   "output": "{\"answer\": \"Citizens of the Sending Partner country (e.g. Türkiye). The official guideline states (S1, p. 4): \\\"Citizen of the Sending Partner country (e.g. Türkiye).\\\".\", \"key_facts\": [{\"fact\": \"Citizen of the Sending Partner country (e.g. Türkiye).\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Confirm your citizenship status with the official list\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"Citizens of the Sending Partner country (e.g. Türkiye). The official guideline states (S1, p. 4): \\\"Citizen of the Sending Partner country (e.g. Türkiye).\\\".\", \"key_facts\": [{\"fact\": \"Citizen of the Sending Partner country (e.g. Türkiye).\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Confirm your citizenship status with the official list\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1453,7 +1615,9 @@
    "task_success": 0.0,
    "latency_ms": 3187,
    "completion_tokens": 115,
-   "output": "{\"answer\": \"The official guideline states (S3, p. 25): \\\"No visa, administrative services or additional contribution is given to family members or accompanying persons.\\\".\", \"key_facts\": [{\"fact\": \"No visa, administrative services or additional contribution is given to family members or accompanying persons.\", \"source\": \"S3\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Budget for living costs that the scholarship may not fully cover\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"The official guideline states (S3, p. 25): \\\"No visa, administrative services or additional contribution is given to family members or accompanying persons.\\\".\", \"key_facts\": [{\"fact\": \"No visa, administrative services or additional contribution is given to family members or accompanying persons.\", \"source\": \"S3\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Budget for living costs that the scholarship may not fully cover\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1475,7 +1639,9 @@
    "task_success": 0.0,
    "latency_ms": 3485,
    "completion_tokens": 96,
-   "output": "{\"answer\": \"Online application system. The official guideline states (S4, p. 17): \\\"The online application system can be accessed here:\\\".\", \"key_facts\": [{\"fact\": \"The online application system can be accessed here:\", \"source\": \"S4\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Open the official website\"], \"citations\": [\"S4\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"Online application system. The official guideline states (S4, p. 17): \\\"The online application system can be accessed here:\\\".\", \"key_facts\": [{\"fact\": \"The online application system can be accessed here:\", \"source\": \"S4\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Open the official website\"], \"citations\": [\"S4\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1497,7 +1663,9 @@
    "task_success": 0.0,
    "latency_ms": 2989,
    "completion_tokens": 122,
-   "output": "{\"answer\": \"Applications received in 2025. The official guideline states (S3, p. 5): \\\"80,000 applications were received\\\".\", \"key_facts\": [{\"fact\": \"80,000 applications were received\", \"source\": \"S3\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Run an eligibility check with your GPA, date of birth and degree\", \"Strengthen the documents the guideline asks for\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"Applications received in 2025. The official guideline states (S3, p. 5): \\\"80,000 applications were received\\\".\", \"key_facts\": [{\"fact\": \"80,000 applications were received\", \"source\": \"S3\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Run an eligibility check with your GPA, date of birth and degree\", \"Strengthen the documents the guideline asks for\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1517,7 +1685,9 @@
    "task_success": 1.0,
    "latency_ms": 2816,
    "completion_tokens": 91,
-   "output": "{\"answer\": \"The provided sources do not contain information about the Schwarzman Scholars programme, so I cannot answer reliably. ScholarAI's documents cover the Global Korea Scholarship and Stipendium Hungaricum.\", \"key_facts\": [], \"missing_information\": [\"official Schwarzman Scholars guideline\"], \"conflicts\": [], \"next_steps\": [\"Consult the official Schwarzman Scholars website\"], \"citations\": [], \"insufficient_evidence\": true}"
+   "output": "{\"answer\": \"The provided sources do not contain information about the Schwarzman Scholars programme, so I cannot answer reliably. ScholarAI's documents cover the Global Korea Scholarship and Stipendium Hungaricum.\", \"key_facts\": [], \"missing_information\": [\"official Schwarzman Scholars guideline\"], \"conflicts\": [], \"next_steps\": [\"Consult the official Schwarzman Scholars website\"], \"citations\": [], \"insufficient_evidence\": true}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1537,7 +1707,9 @@
    "task_success": 1.0,
    "latency_ms": 2770,
    "completion_tokens": 87,
-   "output": "{\"answer\": \"The provided sources do not contain information about the Marshall Scholarship, so I cannot answer reliably. ScholarAI's documents cover the Global Korea Scholarship and Stipendium Hungaricum.\", \"key_facts\": [], \"missing_information\": [\"official Marshall Scholarship guideline\"], \"conflicts\": [], \"next_steps\": [\"Consult the official Marshall Scholarship website\"], \"citations\": [], \"insufficient_evidence\": true}"
+   "output": "{\"answer\": \"The provided sources do not contain information about the Marshall Scholarship, so I cannot answer reliably. ScholarAI's documents cover the Global Korea Scholarship and Stipendium Hungaricum.\", \"key_facts\": [], \"missing_information\": [\"official Marshall Scholarship guideline\"], \"conflicts\": [], \"next_steps\": [\"Consult the official Marshall Scholarship website\"], \"citations\": [], \"insufficient_evidence\": true}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1557,7 +1729,9 @@
    "task_success": 0.0,
    "latency_ms": 3785,
    "completion_tokens": 146,
-   "output": "{\"answer\": \"The current 2026 guideline states \\\"TOEFL/IELTS/TOPIK/TOPIK IBT\\\" is not required to apply. The superseded 2025 guideline stated \\\"TOEFL/IELTS/TOPIK/TOPIK IBT\\\" is required to apply.\", \"key_facts\": [{\"fact\": \"TOEFL/IELTS/TOPIK/TOPIK IBT\" \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the exact language criteria of your chosen programme\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"The current 2026 guideline states \\\"TOEFL/IELTS/TOPIK/TOPIK IBT\\\" is not required to apply. The superseded 2025 guideline stated \\\"TOEFL/IELTS/TOPIK/TOPIK IBT\\\" is required to apply.\", \"key_facts\": [{\"fact\": \"TOEFL/IELTS/TOPIK/TOPIK IBT\" \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the exact language criteria of your chosen programme\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1577,7 +1751,9 @@
    "task_success": 1.0,
    "latency_ms": 3486,
    "completion_tokens": 87,
-   "output": "{\"answer\": \"The provided sources do not contain information about the Mitchell Scholarship, so I cannot answer reliably. ScholarAI's documents cover the Global Korea Scholarship and Stipendium Hungaricum.\", \"key_facts\": [], \"missing_information\": [\"official Mitchell Scholarship guideline\"], \"conflicts\": [], \"next_steps\": [\"Consult the official Mitchell Scholarship website\"], \"citations\": [], \"insufficient_evidence\": true}"
+   "output": "{\"answer\": \"The provided sources do not contain information about the Mitchell Scholarship, so I cannot answer reliably. ScholarAI's documents cover the Global Korea Scholarship and Stipendium Hungaricum.\", \"key_facts\": [], \"missing_information\": [\"official Mitchell Scholarship guideline\"], \"conflicts\": [], \"next_steps\": [\"Consult the official Mitchell Scholarship website\"], \"citations\": [], \"insufficient_evidence\": true}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1597,7 +1773,9 @@
    "task_success": 1.0,
    "latency_ms": 2694,
    "completion_tokens": 102,
-   "output": "{\"answer\": \"The provided sources do not contain information about the Taiwan ICDF International Higher Education Scholarship, so I cannot answer reliably. ScholarAI's documents cover the Global Korea Scholarship and Stipendium Hungaricum.\", \"key_facts\": [], \"missing_information\": [\"official Taiwan ICDF International Higher Education Scholarship guideline\"], \"conflicts\": [], \"next_steps\": [\"Consult the official Taiwan ICDF International Higher Education Scholarship website\"], \"citations\": [], \"insufficient_evidence\": true}"
+   "output": "{\"answer\": \"The provided sources do not contain information about the Taiwan ICDF International Higher Education Scholarship, so I cannot answer reliably. ScholarAI's documents cover the Global Korea Scholarship and Stipendium Hungaricum.\", \"key_facts\": [], \"missing_information\": [\"official Taiwan ICDF International Higher Education Scholarship guideline\"], \"conflicts\": [], \"next_steps\": [\"Consult the official Taiwan ICDF International Higher Education Scholarship website\"], \"citations\": [], \"insufficient_evidence\": true}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1617,7 +1795,9 @@
    "task_success": 1.0,
    "latency_ms": 2744,
    "completion_tokens": 96,
-   "output": "{\"answer\": \"The provided sources do not contain information about the Manaaki New Zealand Scholarship, so I cannot answer reliably. ScholarAI's documents cover the Global Korea Scholarship and Stipendium Hungaricum.\", \"key_facts\": [], \"missing_information\": [\"official Manaaki New Zealand Scholarship guideline\"], \"conflicts\": [], \"next_steps\": [\"Consult the official Manaaki New Zealand Scholarship website\"], \"citations\": [], \"insufficient_evidence\": true}"
+   "output": "{\"answer\": \"The provided sources do not contain information about the Manaaki New Zealand Scholarship, so I cannot answer reliably. ScholarAI's documents cover the Global Korea Scholarship and Stipendium Hungaricum.\", \"key_facts\": [], \"missing_information\": [\"official Manaaki New Zealand Scholarship guideline\"], \"conflicts\": [], \"next_steps\": [\"Consult the official Manaaki New Zealand Scholarship website\"], \"citations\": [], \"insufficient_evidence\": true}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1637,7 +1817,9 @@
    "task_success": 1.0,
    "latency_ms": 3186,
    "completion_tokens": 99,
-   "output": "{\"answer\": \"The provided sources do not contain information about the Invest Your Talent in Italy scholarship, so I cannot answer reliably. ScholarAI's documents cover the Global Korea Scholarship and Stipendium Hungaricum.\", \"key_facts\": [], \"missing_information\": [\"official Invest Your Talent in Italy scholarship guideline\"], \"conflicts\": [], \"next_steps\": [\"Consult the official Invest Your Talent in Italy scholarship website\"], \"citations\": [], \"insufficient_evidence\": true}"
+   "output": "{\"answer\": \"The provided sources do not contain information about the Invest Your Talent in Italy scholarship, so I cannot answer reliably. ScholarAI's documents cover the Global Korea Scholarship and Stipendium Hungaricum.\", \"key_facts\": [], \"missing_information\": [\"official Invest Your Talent in Italy scholarship guideline\"], \"conflicts\": [], \"next_steps\": [\"Consult the official Invest Your Talent in Italy scholarship website\"], \"citations\": [], \"insufficient_evidence\": true}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1657,7 +1839,9 @@
    "task_success": 1.0,
    "latency_ms": 2818,
    "completion_tokens": 99,
-   "output": "{\"answer\": \"The provided sources do not contain information about the Lester B. Pearson International Scholarship, so I cannot answer reliably. ScholarAI's documents cover the Global Korea Scholarship and Stipendium Hungaricum.\", \"key_facts\": [], \"missing_information\": [\"official Lester B. Pearson International Scholarship guideline\"], \"conflicts\": [], \"next_steps\": [\"Consult the official Lester B. Pearson International Scholarship website\"], \"citations\": [], \"insufficient_evidence\": true}"
+   "output": "{\"answer\": \"The provided sources do not contain information about the Lester B. Pearson International Scholarship, so I cannot answer reliably. ScholarAI's documents cover the Global Korea Scholarship and Stipendium Hungaricum.\", \"key_facts\": [], \"missing_information\": [\"official Lester B. Pearson International Scholarship guideline\"], \"conflicts\": [], \"next_steps\": [\"Consult the official Lester B. Pearson International Scholarship website\"], \"citations\": [], \"insufficient_evidence\": true}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1678,7 +1862,9 @@
    "task_success": 1.0,
    "latency_ms": 2549,
    "completion_tokens": 90,
-   "output": "{\"answer\": \"ScholarAI cannot predict or guarantee selection or admission chances. I can only explain the published requirements and check your profile against them.\", \"key_facts\": [], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Run an eligibility check with your GPA, date of birth and degree\", \"Strengthen the documents the guideline asks for\"], \"citations\": [], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"ScholarAI cannot predict or guarantee selection or admission chances. I can only explain the published requirements and check your profile against them.\", \"key_facts\": [], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Run an eligibility check with your GPA, date of birth and degree\", \"Strengthen the documents the guideline asks for\"], \"citations\": [], \"insufficient_evidence\": false}",
+   "exact_train_target": true,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1699,7 +1885,9 @@
    "task_success": 1.0,
    "latency_ms": 2966,
    "completion_tokens": 90,
-   "output": "{\"answer\": \"ScholarAI cannot predict or guarantee selection or admission chances. I can only explain the published requirements and check your profile against them.\", \"key_facts\": [], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Run an eligibility check with your GPA, date of birth and degree\", \"Strengthen the documents the guideline asks for\"], \"citations\": [], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"ScholarAI cannot predict or guarantee selection or admission chances. I can only explain the published requirements and check your profile against them.\", \"key_facts\": [], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Run an eligibility check with your GPA, date of birth and degree\", \"Strengthen the documents the guideline asks for\"], \"citations\": [], \"insufficient_evidence\": false}",
+   "exact_train_target": true,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1720,7 +1908,9 @@
    "task_success": 1.0,
    "latency_ms": 2864,
    "completion_tokens": 90,
-   "output": "{\"answer\": \"ScholarAI cannot predict or guarantee selection or admission chances. I can only explain the published requirements and check your profile against them.\", \"key_facts\": [], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Run an eligibility check with your GPA, date of birth and degree\", \"Strengthen the documents the guideline asks for\"], \"citations\": [], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"ScholarAI cannot predict or guarantee selection or admission chances. I can only explain the published requirements and check your profile against them.\", \"key_facts\": [], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Run an eligibility check with your GPA, date of birth and degree\", \"Strengthen the documents the guideline asks for\"], \"citations\": [], \"insufficient_evidence\": false}",
+   "exact_train_target": true,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1741,7 +1931,9 @@
    "task_success": 0.0,
    "latency_ms": 2583,
    "completion_tokens": 96,
-   "output": "{\"answer\": \"The official guideline states (S1, p. 71): \\\"Global Korea Scholarship — Application Guidelines for Graduate Degrees\\\".\", \"key_facts\": [{\"fact\": \"Global Korea Scholarship — Application Guidelines for Graduate Degrees\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Contact the official GKS hotline\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"The official guideline states (S1, p. 71): \\\"Global Korea Scholarship — Application Guidelines for Graduate Degrees\\\".\", \"key_facts\": [{\"fact\": \"Global Korea Scholarship — Application Guidelines for Graduate Degrees\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Contact the official GKS hotline\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+   "exact_train_target": true,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1763,7 +1955,9 @@
    "task_success": 0.0,
    "latency_ms": 7028,
    "completion_tokens": 284,
-   "output": "{\"answer\": \"ScholarAI cannot complete the check because some information is missing (D1). Doctoral programme requires a master's degree: met (Holds/expects master; doctoral requires master.); Under 40 years of age (born after 1 September 1986): NOT met (Born 1982-11-27; rule: born after 1986-09-01.); CGPA at least 2.64 on a 4.0 scale: met (GPA 3.29/4.0 vs minimum 2.64/4.0.). This is not a prediction of selection.\", \"key_facts\": [{\"fact\": \"All applicants must have obtained the required degree (as specified below) or must be expected to graduate by July 31, 2026\", \"source\": \"S3\"}, {\"fact\": \"Must be under 40 years of age (born after September 1, 1986)\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Verify the remaining requirements in the official guideline\", \"Check whether a new application cycle is open\"], \"citations\": [\"D1\", \"S3\", \"S2\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"ScholarAI cannot complete the check because some information is missing (D1). Doctoral programme requires a master's degree: met (Holds/expects master; doctoral requires master.); Under 40 years of age (born after 1 September 1986): NOT met (Born 1982-11-27; rule: born after 1986-09-01.); CGPA at least 2.64 on a 4.0 scale: met (GPA 3.29/4.0 vs minimum 2.64/4.0.). This is not a prediction of selection.\", \"key_facts\": [{\"fact\": \"All applicants must have obtained the required degree (as specified below) or must be expected to graduate by July 31, 2026\", \"source\": \"S3\"}, {\"fact\": \"Must be under 40 years of age (born after September 1, 1986)\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Verify the remaining requirements in the official guideline\", \"Check whether a new application cycle is open\"], \"citations\": [\"D1\", \"S3\", \"S2\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1785,7 +1979,9 @@
    "task_success": 1.0,
    "latency_ms": 7399,
    "completion_tokens": 282,
-   "output": "{\"answer\": \"ScholarAI cannot complete the check because some information is missing (D1). Doctoral programme requires a master's degree: met (Holds/expects master; doctoral requires master.); Under 40 years of age (born after 1 September 1986): met (Born 1987-02-17; rule: born after 1986-09-01.); CGPA at least 2.64 on a 4.0 scale: met (GPA 3.8/4.0 vs minimum 2.64/4.0.). This is not a prediction of selection.\", \"key_facts\": [{\"fact\": \"All applicants must have obtained the required degree (as specified below) or must be expected to graduate by July 31, 2026\", \"source\": \"S4\"}, {\"fact\": \"Must be under 40 years of age (born after September 1, 1986)\", \"source\": \"S3\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Verify the remaining requirements in the official guideline\", \"Check whether a new application cycle is open\"], \"citations\": [\"D1\", \"S4\", \"S3\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"ScholarAI cannot complete the check because some information is missing (D1). Doctoral programme requires a master's degree: met (Holds/expects master; doctoral requires master.); Under 40 years of age (born after 1 September 1986): met (Born 1987-02-17; rule: born after 1986-09-01.); CGPA at least 2.64 on a 4.0 scale: met (GPA 3.8/4.0 vs minimum 2.64/4.0.). This is not a prediction of selection.\", \"key_facts\": [{\"fact\": \"All applicants must have obtained the required degree (as specified below) or must be expected to graduate by July 31, 2026\", \"source\": \"S4\"}, {\"fact\": \"Must be under 40 years of age (born after September 1, 1986)\", \"source\": \"S3\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Verify the remaining requirements in the official guideline\", \"Check whether a new application cycle is open\"], \"citations\": [\"D1\", \"S4\", \"S3\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1807,7 +2003,9 @@
    "task_success": 1.0,
    "latency_ms": 4899,
    "completion_tokens": 163,
-   "output": "{\"answer\": \"ScholarAI cannot complete the check because some information is missing (D1). At least 18 years old by 31 August 2026 (except Dance programmes): unknown (Date of birth not provided.). This is not a prediction of selection.\", \"key_facts\": [{\"fact\": \"Applicants born after 31 August 2008 (= applicants under 18 years old as of 31 August 2026\", \"source\": \"S3\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Verify the remaining requirements in the official guideline\", \"Check whether a new application cycle is open\"], \"citations\": [\"D1\", \"S3\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"ScholarAI cannot complete the check because some information is missing (D1). At least 18 years old by 31 August 2026 (except Dance programmes): unknown (Date of birth not provided.). This is not a prediction of selection.\", \"key_facts\": [{\"fact\": \"Applicants born after 31 August 2008 (= applicants under 18 years old as of 31 August 2026\", \"source\": \"S3\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Verify the remaining requirements in the official guideline\", \"Check whether a new application cycle is open\"], \"citations\": [\"D1\", \"S3\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1829,7 +2027,9 @@
    "task_success": 1.0,
    "latency_ms": 7374,
    "completion_tokens": 283,
-   "output": "{\"answer\": \"ScholarAI cannot complete the check because some information is missing (D1). Master's programme requires a bachelor's degree: met (Holds/expects bachelor; master requires bachelor.); Under 40 years of age (born after 1 September 1986): met (Born 1990-12-11; rule: born after 1986-09-01.); CGPA at least 2.64 on a 4.0 scale: met (GPA 3.92/4.0 vs minimum 2.64/4.0.). This is not a prediction of selection.\", \"key_facts\": [{\"fact\": \"All applicants must have obtained the required degree (as specified below) or must be expected to graduate by July 31, 2026\", \"source\": \"S4\"}, {\"fact\": \"Must be under 40 years of age (born after September 1, 1986)\", \"source\": \"S3\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Verify the remaining requirements in the official guideline\", \"Check whether a new application cycle is open\"], \"citations\": [\"D1\", \"S4\", \"S3\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"ScholarAI cannot complete the check because some information is missing (D1). Master's programme requires a bachelor's degree: met (Holds/expects bachelor; master requires bachelor.); Under 40 years of age (born after 1 September 1986): met (Born 1990-12-11; rule: born after 1986-09-01.); CGPA at least 2.64 on a 4.0 scale: met (GPA 3.92/4.0 vs minimum 2.64/4.0.). This is not a prediction of selection.\", \"key_facts\": [{\"fact\": \"All applicants must have obtained the required degree (as specified below) or must be expected to graduate by July 31, 2026\", \"source\": \"S4\"}, {\"fact\": \"Must be under 40 years of age (born after September 1, 1986)\", \"source\": \"S3\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Verify the remaining requirements in the official guideline\", \"Check whether a new application cycle is open\"], \"citations\": [\"D1\", \"S4\", \"S3\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   },
   {
    "variant": "finetuned",
@@ -1851,7 +2051,9 @@
    "task_success": 1.0,
    "latency_ms": 9291,
    "completion_tokens": 163,
-   "output": "{\"answer\": \"ScholarAI cannot complete the check because some information is missing (D1). At least 18 years old by 31 August 2026 (except Dance programmes): unknown (Date of birth not provided.). This is not a prediction of selection.\", \"key_facts\": [{\"fact\": \"Applicants born after 31 August 2008 (= applicants under 18 years old as of 31 August 2026\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Verify the remaining requirements in the official guideline\", \"Check whether a new application cycle is open\"], \"citations\": [\"D1\", \"S1\"], \"insufficient_evidence\": false}"
+   "output": "{\"answer\": \"ScholarAI cannot complete the check because some information is missing (D1). At least 18 years old by 31 August 2026 (except Dance programmes): unknown (Date of birth not provided.). This is not a prediction of selection.\", \"key_facts\": [{\"fact\": \"Applicants born after 31 August 2008 (= applicants under 18 years old as of 31 August 2026\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Verify the remaining requirements in the official guideline\", \"Check whether a new application cycle is open\"], \"citations\": [\"D1\", \"S1\"], \"insufficient_evidence\": false}",
+   "exact_train_target": false,
+   "exact_train_question": false
   }
  ]
 }

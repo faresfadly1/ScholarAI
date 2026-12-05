@@ -124,8 +124,22 @@ tokens, the same 4-bit base weights; the only difference is the LoRA adapter. Sc
 * **task_success** — all applicable checks pass and no invalid citation is produced;
 * unsupported-number rate and latency.
 
-The original 101-question evaluation and the no-exact-overlap slice are reported only when their
-per-example files are complete. See the [evaluation report](evaluation-report.md) for run status.
+| Original split and diagnostic subsets | n per model | Base successes | Adapted successes |
+|---|---:|---:|---:|
+| All original test examples | 101 | 16 | 76 |
+| No identical training target | 69 | 10 | 48 |
+| No identical training question or target | 64 | 9 | 48 |
+
+The 101 cases yielded valid JSON in 66 base vs 100 adapted outputs, citation F1 of 0.373
+vs 0.875, and exact factual match of 0.350 vs 0.700. Mean generation latency was 6.07
+vs 4.24 seconds. The paired discordant counts were 1 base-only and 61 adapted-only
+successes on the original split. On the independent test they were 3 and 16 respectively,
+with an exploratory exact McNemar p-value of 0.0044. Reused source facts and
+templates make the original-split p-value unsuitable as evidence of generalization.
+
+[Original split rows and corrected paired metrics](../../apps/api/eval/results/e7_base_vs_finetuned_rescored.json).
+Use the independent results for claims about unfamiliar cases.
+
 
 ## 7. Application integration
 
@@ -180,6 +194,16 @@ found one adapted output that stated that information was missing while its rule
 showed an age requirement had failed. That is still a contradictory answer. The app should
 surface deterministic evidence and users should verify factual details on the cited page. Neither
 arm reliably reproduced novel facts in the expected form.
+
+The [split overlap audit](../../apps/api/eval/results/split_overlap_audit.json) also found
+41/50 validation questions verbatim in training, 38/50 identical validation targets and
+50/50 shared fact identifiers. In the original test set, 17/101 targets also occur in validation.
+The 37-case independent test had zero exact or normalized question matches to either split and
+four repeated refusal targets. Context fingerprints found no entire evidence bundles identical
+across the split pairs, which does not exclude reuse of constituent passages. Baseline validation
+loss is not robust evidence of generalization. A separate
+[20-case programme-level validation pack](../../ml/data_isolated_validation) supports future model
+selection without reusing the frozen independent test.
 
 The original and rescored data are kept side by side. To reproduce from `apps/api` with the
 selected adapter and local model server running:

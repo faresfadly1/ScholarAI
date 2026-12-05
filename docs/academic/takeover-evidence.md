@@ -16,6 +16,7 @@ demonstration can run locally.
 | Local multi-source and privacy check | Authenticated requests returned ROR and OpenAlex institution data and Frankfurter FX data from fresh local cache. A real funding answer cited A1 and received all three source types (S/D/A). Answer latency was 13.259 s. In a two-account test, the persisted assistant question appeared only in the submitting account's history. An unauthenticated request to Lab returned 401. |
 | Independent retrieval | Original recall@5 was 0.650 selected, 0.672 dense, 0.727 hybrid. MRR was 0.648, 0.619 and 0.644 respectively. Duplicate-aware nDCG re-scoring was 0.570, 0.567 and 0.584. See `rescored_ndcg.json`; no model or retrieval parameters were selected using these test scores. |
 | Independent generation | E7d compared both models on 37 frozen questions, using identical prompts and decoding. Corrected automated task success was 4/37 base and 17/37 adapted. Citation F1 0.221 → 0.721, valid JSON 31/37 → 36/37, exact fact quotation 4/20 → 3/20 and key-term coverage 16/20 → 8/20. These are automatic proxies, with visible regressions. |
+| CI at `70c72f1` | All five jobs passed. API, web, E2E, Compose configuration, and Docker images. Local tests returned 72 backend, 13 web unit and 2 Playwright workflow passes. |
 | Current public site | Vercel `/api/ready` returned 200 on 6 December. The public deployment is the earlier version. No new cloud resources were provisioned. |
 
 The initial E7d scorer searched the raw JSON for the word “insufficient”, inadvertently matching the
@@ -34,3 +35,15 @@ page, allowing scores above 1. The revised ranking metric discounts by rank, giv
 chunk introduces a newly covered relevant page, and caps the ideal ranking length by distinct
 labelled pages. The original results remain available and precision, recall, hit rate, MRR, and
 latency values are untouched.
+
+
+On the updated build, Discover showed an open Euroculture 2027–2029 scholarship application and
+the January RELIC opening with direct provider links and funding. Discover, Tracker, Lab and Assistant
+had no horizontal page overflow at a 390 px device viewport. A second GKS response rendered as
+valid structured output in 12.278 s with an official page citation. The exact cached base-model
+revision was `8b403126fc14f14cfc99bb4cfa72ecbc129ea677`; its local model weight file was 868,628,559 bytes.
+
+The extended audit checked validation as well as training. The original validation split reused
+41 of 50 normalized questions and 38 of 50 target answers from training. This limits the
+checkpoint-selection evidence. The 20-case isolated validation pack uses two unseen programmes
+and is reserved for future selection. Inspect the linked fine-tuning report for limitations.

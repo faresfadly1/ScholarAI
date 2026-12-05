@@ -163,6 +163,7 @@ difficulty levels), each with page-level relevance labels, answer keys and the e
 | Independent retrieval, 30 cases | Selected recall@5 0.650 versus hybrid 0.727. MRR 0.648 vs 0.644. Re-scored nDCG 0.570 vs 0.584. |
 | E3b, 56 cases | At threshold 0.95, 4/6 out-of-scope cases were rejected and 3/50 answerable cases were incorrectly rejected. |
 | E4, E5/E6 | The two prompt arms and end-to-end comparisons are defined, and metrics require completed paired result files. |
+| E7, 101 cases | Task success 16/101 → 76/101. Removing identical targets: 10/69 → 48/69. The split still shares facts and templates with training. |
 | E7d, 37 cases | Corrected task success 4/37 base vs 17/37 adapted. Citation F1 0.221 vs 0.721. Exact gold-quote hit rate 4/20 vs 3/20, and key-term coverage dropped 16/20 to 8/20. |
 
 The preserved historical ranking files use a duplicate-sensitive nDCG calculation whose
@@ -198,7 +199,8 @@ Demo topology: browser → Next.js → FastAPI → PostgreSQL/pgvector + mlx_lm.
 ## 9. Limitations and future work
 
 The original test split overlaps training targets (32 of 101), and 5 questions appear in
-both splits. Some duplicated targets are fixed refusal templates. The separate 37-case
+both splits. The initial validation split also reuses 41 of 50 training questions. A separate
+20-case validation pack reserves two new programmes for future model selection. Some duplicated targets are fixed refusal templates. The separate 37-case
 test was frozen and reserved for assessment. The model improved response structure and
 citation alignment, while exact quotation and key-term coverage on novel factual cases
 declined. One adapted response had a contradictory eligibility summary even though it

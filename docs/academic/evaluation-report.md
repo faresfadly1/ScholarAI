@@ -223,8 +223,12 @@ The frozen 37-question comparison is available in
 [`e7d_independent_test_rescored.json`](../../apps/api/eval/results/e7d_independent_test_rescored.json).
 JSON validity and citation alignment improved, but novel factual key-term coverage dropped from
 0.80 to 0.40. See the [fine-tuning report](fine-tuning-report.md) for results, failure cases and
-corrections to the scoring method. E4 prompt comparison and E5/E6 full-stack model comparisons
-require complete paired outputs before a result is reported.
+corrections to the scoring method. The [original E7 comparison](../../apps/api/eval/results/e7_base_vs_finetuned_rescored.json)
+is complete. It improved from 16/101 to 76/101. The no-identical-target subset improved
+from 10/69 to 48/69. Excluding both exact questions and exact targets leaves 64 cases
+and gives 9/64 vs 48/64. The original split reuses contexts and topics, so its scores
+should be interpreted with the independent comparison. E4 and E5/E6 require complete
+paired outputs before a result is reported.
 
 
 ### Corrected ranking metric

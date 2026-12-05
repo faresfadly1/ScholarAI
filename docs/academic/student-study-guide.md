@@ -113,10 +113,10 @@ Results and the final choice: see `evaluation-report.md` (E1).
   test split; separate seeds; cross-split de-duplication. Targets are built by code, so labels are
   exact.
 * **Method:** QLoRA (LoRA on a 4-bit base): rank 16, scale 10, dropout 0.05, on q/k/v/o/gate/up/down
-  of the last 16 layers → 10.55 M trainable parameters (0.68 %); Adam, lr 1e-4 after a 30-update warm-up (the configured cosine decay barely engages because mlx-lm counts schedule steps per optimizer update, 112 in total),
-  900 iterations, batch 1 × gradient accumulation 8, prompt tokens masked from the loss,
+  of the last 16 layers → 10.55 M trainable parameters (0.68 %); Adam, lr 1e-4 after a 30-update warm-up (the configured cosine decay barely engages because mlx-lm counts schedule steps per optimizer update, 112 planned updates),
+  900 planned iterations (670 logged), batch 1 × gradient accumulation 8, prompt tokens masked from the loss,
   gradient checkpointing, max length 3 072, seed 13.
-* **Evidence:** `ml/runs/<id>/` holds the exact config, data hashes, environment and log;
+* **Evidence:** `ml/runs/20261205-214928/` holds the exact config, data hashes, environment and log;
   `metrics.json` the loss curves. E7 compares base vs fine-tuned on the 101 held-out examples with
   greedy decoding and the identical prompt.
 * **Integration:** `mlx_lm.server` serves the base model; ScholarAI sends the adapter path per
@@ -136,8 +136,8 @@ Results and the final choice: see `evaluation-report.md` (E1).
 
 ## 9. Responsible AI, privacy, security
 
-* Admission is never predicted (prompt rule, training family “chances”, eval behaviour
-  `refuse_prediction`, UI disclaimers).
+* The system is designed to refuse admission predictions. The adapted model passed 3 of 4
+  independent refusal cases, so the official eligibility evidence remains the student’s reference.
 * Profile data: opt-in per question; only rule-relevant fields; processed by the local model only.
 * Eligibility verdicts come from deterministic code with cited rules — the LLM cannot override them.
 * Existing protections kept: session cookies, CSRF, origin checks, rate limits (assistant 12/min),
@@ -159,3 +159,17 @@ Results and the final choice: see `evaluation-report.md` (E1).
 10. What does the CRAG threshold trade off, and how was 0.95 chosen? (Calibrated on 50 SFT-validation
     questions, checked on the 56 evaluation cases; why can a sigmoid threshold of 0.95 be reasonable
     for an MS MARCO cross-encoder?)
+
+
+### Answers to rehearse
+
+| Question | Answer using this project |
+|---|---|
+| What does the language model do? | It predicts the next token. In ScholarAI it converts cited evidence into a readable explanation and structured fields. The rules engine computes profile checks. |
+| What difference did fine-tuning make? | We froze the 4-bit base and trained small LoRA matrices. On 37 frozen cases, citation F1 rose from 0.221 to 0.721 and task success from 4 to 17. Novel factual key-term coverage fell from 16 to 8 out of 20. The model is better at some behaviours and still needs source verification. |
+| Why checkpoint 500? | The run stopped after 670 logged steps. 500 and 600 tied at validation loss 0.009 as printed, so the earlier one was selected before the independent evaluation. The original validation set had substantial overlap with training. We built a separate programme-level validation pack for future selection. |
+| How was leakage measured? | We compared normalized questions, exact target JSON, fact IDs, full evidence fingerprints and question embedding similarity. 32 of 101 original targets and 41 of 50 validation questions appeared in training. Some identical targets are refusal templates rather than repeated facts. |
+| What are Precision, Recall, MRR and nDCG? | Precision counts relevant chunks among returned results. Recall counts distinct relevant labelled pages recovered. MRR values the first relevant rank. Duplicate-aware nDCG discounts lower ranks and gives credit for new relevant pages. It fixes a bug that let repeated pages earn scores above 1. |
+| Did reranking generalize? | On the independent 30 questions, selected recall@5 was 0.650 compared with 0.727 from simpler hybrid retrieval. MRR was 0.648 vs 0.644. Reranking improved some first hits but lost relevant pages and added time. |
+| How do you verify groundedness? | Open the S/D/A evidence panel and compare each quoted rule to its source. Automatic checks catch invalid citation IDs and some unsupported numbers. They cannot prove every claim correct. |
+| Why run locally? | Apple Silicon can serve the selected adapter with cached weights while using local PostgreSQL. Public CPU parity and production resource budgets remain unverified. |

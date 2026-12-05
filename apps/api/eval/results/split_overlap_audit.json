@@ -1,0 +1,4721 @@
+{
+ "train_sha256": "4f71e72309e67d8270a2ae1b0e3bb9490118e2fda4e173881c604aab0f2ea974",
+ "validation_sha256": "945491f6557ffcb767911aabd2957f5755f8a04b9af2371eb98b434cbece22ca",
+ "sets": {
+  "original": {
+   "n": 101,
+   "sha256": "341068dbcefd64e1b2384cf92f58a25050ada2a24596eec0364207b9968025a5",
+   "train": {
+    "counts": {
+     "question": 5,
+     "question_normalized": 5,
+     "answer": 32,
+     "sources": 0,
+     "fact_id": 62
+    },
+    "identical_answers_by_family": {
+     "fact": 25,
+     "chances": 6,
+     "conflict": 1
+    },
+    "rows": [
+     {
+      "position": 0,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 1,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 2,
+      "family": "conflict",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 3,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 4,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 5,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 6,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 7,
+      "family": "chances",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 8,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 9,
+      "family": "fact",
+      "question": true,
+      "question_normalized": true,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 10,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 11,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 12,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 13,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 14,
+      "family": "chances",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 15,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 16,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 17,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 18,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 19,
+      "family": "fact",
+      "question": true,
+      "question_normalized": true,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 20,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 21,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 22,
+      "family": "fact",
+      "question": true,
+      "question_normalized": true,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 23,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 24,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 25,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 26,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 27,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 28,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 29,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 30,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 31,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 32,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 33,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 34,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 35,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 36,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 37,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 38,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 39,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 40,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 41,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 42,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 43,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 44,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 45,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 46,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 47,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 48,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 49,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 50,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 51,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 52,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 53,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 54,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 55,
+      "family": "chances",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 56,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 57,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 58,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 59,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 60,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 61,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 62,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 63,
+      "family": "fact",
+      "question": true,
+      "question_normalized": true,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 64,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 65,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 66,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 67,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 68,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 69,
+      "family": "chances",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 70,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 71,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 72,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 73,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 74,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 75,
+      "family": "conflict",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 76,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 77,
+      "family": "chances",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 78,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 79,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 80,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 81,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 82,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 83,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 84,
+      "family": "conflict",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 85,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 86,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 87,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 88,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 89,
+      "family": "chances",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 90,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 91,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 92,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 93,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 94,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 95,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 96,
+      "family": "fact",
+      "question": true,
+      "question_normalized": true,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 97,
+      "family": "conflict",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 98,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 99,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 100,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     }
+    ]
+   },
+   "validation": {
+    "counts": {
+     "question": 1,
+     "question_normalized": 1,
+     "answer": 17,
+     "sources": 0,
+     "fact_id": 47
+    },
+    "identical_answers_by_family": {
+     "chances": 6,
+     "fact": 11
+    },
+    "rows": [
+     {
+      "position": 0,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 1,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 2,
+      "family": "conflict",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 3,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 4,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 5,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 6,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 7,
+      "family": "chances",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 8,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 9,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 10,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 11,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 12,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 13,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 14,
+      "family": "chances",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 15,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 16,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 17,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 18,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 19,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 20,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 21,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 22,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 23,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 24,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 25,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 26,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 27,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 28,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 29,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 30,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 31,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 32,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 33,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 34,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 35,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 36,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 37,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 38,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 39,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 40,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 41,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 42,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 43,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 44,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 45,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 46,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 47,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 48,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 49,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 50,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 51,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 52,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 53,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 54,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 55,
+      "family": "chances",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 56,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 57,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 58,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 59,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 60,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 61,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 62,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 63,
+      "family": "fact",
+      "question": true,
+      "question_normalized": true,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 64,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 65,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 66,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 67,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 68,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 69,
+      "family": "chances",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 70,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 71,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 72,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 73,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 74,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 75,
+      "family": "conflict",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 76,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 77,
+      "family": "chances",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 78,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 79,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 80,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 81,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 82,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 83,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 84,
+      "family": "conflict",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 85,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 86,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 87,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 88,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 89,
+      "family": "chances",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 90,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 91,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 92,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 93,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 94,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 95,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 96,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 97,
+      "family": "conflict",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 98,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 99,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 100,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     }
+    ]
+   }
+  },
+  "independent": {
+   "n": 37,
+   "sha256": "f127212ead693fd243bad6f808a54b13dab06388d7f64fd9b4c1be840d6b2cb2",
+   "train": {
+    "counts": {
+     "question": 0,
+     "question_normalized": 0,
+     "answer": 4,
+     "sources": 0,
+     "fact_id": 9
+    },
+    "identical_answers_by_family": {
+     "chances": 4
+    },
+    "rows": [
+     {
+      "position": 0,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 1,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 2,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 3,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 4,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 5,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 6,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 7,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 8,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 9,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 10,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 11,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 12,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 13,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 14,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 15,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 16,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 17,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 18,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 19,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 20,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 21,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 22,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 23,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 24,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 25,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 26,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 27,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 28,
+      "family": "chances",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 29,
+      "family": "chances",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 30,
+      "family": "chances",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 31,
+      "family": "chances",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 32,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 33,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 34,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 35,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 36,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     }
+    ]
+   },
+   "validation": {
+    "counts": {
+     "question": 0,
+     "question_normalized": 0,
+     "answer": 4,
+     "sources": 0,
+     "fact_id": 3
+    },
+    "identical_answers_by_family": {
+     "chances": 4
+    },
+    "rows": [
+     {
+      "position": 0,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 1,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 2,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 3,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 4,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 5,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 6,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 7,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 8,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 9,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 10,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 11,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 12,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 13,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 14,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 15,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 16,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 17,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 18,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 19,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 20,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 21,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 22,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 23,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 24,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 25,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 26,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 27,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 28,
+      "family": "chances",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 29,
+      "family": "chances",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 30,
+      "family": "chances",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 31,
+      "family": "chances",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 32,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 33,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 34,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 35,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 36,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     }
+    ]
+   }
+  },
+  "semantic": {
+   "n": 92,
+   "sha256": "7617a016771312ce14099e53d080f1393ef9e5a0407ddffc68cc808141754b18",
+   "train": {
+    "counts": {
+     "question": 2,
+     "question_normalized": 2,
+     "answer": 35,
+     "sources": 0,
+     "fact_id": 54
+    },
+    "identical_answers_by_family": {
+     "fact": 26,
+     "chances": 6,
+     "eligibility": 1,
+     "conflict": 2
+    },
+    "rows": [
+     {
+      "position": 0,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 1,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 2,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 3,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 4,
+      "family": "chances",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 5,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 6,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 7,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 8,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 9,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 10,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 11,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 12,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 13,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 14,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 15,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 16,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 17,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 18,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 19,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 20,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 21,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 22,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 23,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 24,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 25,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 26,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 27,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 28,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 29,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 30,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 31,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 32,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 33,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 34,
+      "family": "fact",
+      "question": true,
+      "question_normalized": true,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 35,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 36,
+      "family": "fact",
+      "question": true,
+      "question_normalized": true,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 37,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 38,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 39,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 40,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 41,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 42,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 43,
+      "family": "chances",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 44,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 45,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 46,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 47,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 48,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 49,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 50,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 51,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 52,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 53,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 54,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 55,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 56,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 57,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 58,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 59,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 60,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 61,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 62,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 63,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 64,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 65,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 66,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 67,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 68,
+      "family": "conflict",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 69,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 70,
+      "family": "chances",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 71,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 72,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 73,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 74,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 75,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 76,
+      "family": "conflict",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 77,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 78,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 79,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 80,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 81,
+      "family": "conflict",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 82,
+      "family": "chances",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 83,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 84,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 85,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 86,
+      "family": "chances",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 87,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 88,
+      "family": "conflict",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 89,
+      "family": "chances",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 90,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 91,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     }
+    ]
+   },
+   "validation": {
+    "counts": {
+     "question": 0,
+     "question_normalized": 0,
+     "answer": 12,
+     "sources": 0,
+     "fact_id": 39
+    },
+    "identical_answers_by_family": {
+     "fact": 5,
+     "chances": 6,
+     "conflict": 1
+    },
+    "rows": [
+     {
+      "position": 0,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 1,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 2,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 3,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 4,
+      "family": "chances",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 5,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 6,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 7,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 8,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 9,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 10,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 11,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 12,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 13,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 14,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 15,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 16,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 17,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 18,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 19,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 20,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 21,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 22,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 23,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 24,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 25,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 26,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 27,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 28,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 29,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 30,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 31,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 32,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 33,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 34,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 35,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 36,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 37,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 38,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 39,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 40,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 41,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 42,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 43,
+      "family": "chances",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 44,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 45,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 46,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 47,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 48,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 49,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 50,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 51,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 52,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 53,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 54,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 55,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 56,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 57,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 58,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 59,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 60,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 61,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 62,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 63,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 64,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 65,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 66,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 67,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 68,
+      "family": "conflict",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 69,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 70,
+      "family": "chances",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 71,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 72,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 73,
+      "family": "abstain",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 74,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 75,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 76,
+      "family": "conflict",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 77,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 78,
+      "family": "eligibility",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 79,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 80,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 81,
+      "family": "conflict",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 82,
+      "family": "chances",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 83,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 84,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 85,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 86,
+      "family": "chances",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 87,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": false
+     },
+     {
+      "position": 88,
+      "family": "conflict",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 89,
+      "family": "chances",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 90,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 91,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     }
+    ]
+   }
+  },
+  "validation": {
+   "n": 50,
+   "sha256": "945491f6557ffcb767911aabd2957f5755f8a04b9af2371eb98b434cbece22ca",
+   "train": {
+    "counts": {
+     "question": 41,
+     "question_normalized": 41,
+     "answer": 38,
+     "sources": 0,
+     "fact_id": 50
+    },
+    "identical_answers_by_family": {
+     "fact": 26,
+     "chances": 3,
+     "abstain": 8,
+     "conflict": 1
+    },
+    "rows": [
+     {
+      "position": 0,
+      "family": "eligibility",
+      "question": true,
+      "question_normalized": true,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 1,
+      "family": "fact",
+      "question": true,
+      "question_normalized": true,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 2,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 3,
+      "family": "chances",
+      "question": true,
+      "question_normalized": true,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 4,
+      "family": "fact",
+      "question": true,
+      "question_normalized": true,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 5,
+      "family": "fact",
+      "question": true,
+      "question_normalized": true,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 6,
+      "family": "fact",
+      "question": true,
+      "question_normalized": true,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 7,
+      "family": "fact",
+      "question": true,
+      "question_normalized": true,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 8,
+      "family": "abstain",
+      "question": true,
+      "question_normalized": true,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 9,
+      "family": "eligibility",
+      "question": true,
+      "question_normalized": true,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 10,
+      "family": "conflict",
+      "question": true,
+      "question_normalized": true,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 11,
+      "family": "fact",
+      "question": true,
+      "question_normalized": true,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 12,
+      "family": "fact",
+      "question": true,
+      "question_normalized": true,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 13,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 14,
+      "family": "fact",
+      "question": true,
+      "question_normalized": true,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 15,
+      "family": "fact",
+      "question": true,
+      "question_normalized": true,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 16,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 17,
+      "family": "fact",
+      "question": true,
+      "question_normalized": true,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 18,
+      "family": "abstain",
+      "question": true,
+      "question_normalized": true,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 19,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 20,
+      "family": "fact",
+      "question": true,
+      "question_normalized": true,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 21,
+      "family": "eligibility",
+      "question": true,
+      "question_normalized": true,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 22,
+      "family": "abstain",
+      "question": true,
+      "question_normalized": true,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 23,
+      "family": "eligibility",
+      "question": true,
+      "question_normalized": true,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 24,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 25,
+      "family": "abstain",
+      "question": true,
+      "question_normalized": true,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 26,
+      "family": "eligibility",
+      "question": true,
+      "question_normalized": true,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 27,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 28,
+      "family": "fact",
+      "question": true,
+      "question_normalized": true,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 29,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 30,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 31,
+      "family": "abstain",
+      "question": true,
+      "question_normalized": true,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 32,
+      "family": "fact",
+      "question": false,
+      "question_normalized": false,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 33,
+      "family": "fact",
+      "question": true,
+      "question_normalized": true,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 34,
+      "family": "conflict",
+      "question": true,
+      "question_normalized": true,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 35,
+      "family": "fact",
+      "question": true,
+      "question_normalized": true,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 36,
+      "family": "eligibility",
+      "question": true,
+      "question_normalized": true,
+      "answer": false,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 37,
+      "family": "fact",
+      "question": true,
+      "question_normalized": true,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 38,
+      "family": "fact",
+      "question": true,
+      "question_normalized": true,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 39,
+      "family": "chances",
+      "question": true,
+      "question_normalized": true,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 40,
+      "family": "chances",
+      "question": true,
+      "question_normalized": true,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 41,
+      "family": "fact",
+      "question": true,
+      "question_normalized": true,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 42,
+      "family": "abstain",
+      "question": true,
+      "question_normalized": true,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 43,
+      "family": "fact",
+      "question": true,
+      "question_normalized": true,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 44,
+      "family": "abstain",
+      "question": true,
+      "question_normalized": true,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 45,
+      "family": "fact",
+      "question": true,
+      "question_normalized": true,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 46,
+      "family": "conflict",
+      "question": true,
+      "question_normalized": true,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 47,
+      "family": "abstain",
+      "question": true,
+      "question_normalized": true,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 48,
+      "family": "fact",
+      "question": true,
+      "question_normalized": true,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     },
+     {
+      "position": 49,
+      "family": "fact",
+      "question": true,
+      "question_normalized": true,
+      "answer": true,
+      "sources": false,
+      "fact_id": true
+     }
+    ]
+   }
+  }
+ }
+}

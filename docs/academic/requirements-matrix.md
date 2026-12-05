@@ -37,7 +37,7 @@ file.
 | 3.6 | ≥ 2 advanced techniques, explained; ≥ 1 evaluated against a baseline | Hybrid BM25+dense (RRF), query rewriting (rules/LLM), multi-query, contextual retrieval, adaptive metadata filters, corrective RAG, answer verification | E1 dense vs hybrid and E3b CRAG calibration verify the minimum; E3 broader ablation pending | VERIFIED |
 | 3.7 | Prompt engineering; ≥ 2 configurations compared on representative examples | `prompts.yaml` (basic-v1, advanced-v1), Lab → Prompts | E4 | IN PROGRESS |
 | 3.8 | Real fine-tuning of a generative model (QLoRA) | `sft_dataset.py`, `ml/config/qlora_qwen2.5_1.5b.yaml`, `ml/train.sh` | `ml/runs/20261205-214928/` (config, hashes, log, metrics; interrupted after 670, checkpoint 500 selected) | VERIFIED |
-| 3.8 | Base vs fine-tuned on the same held-out examples | `evaluation.py::experiment_finetune` | Completed E7d paired 37-case evaluation; original E7 101 case comparison pending | VERIFIED |
+| 3.8 | Base vs fine-tuned on the same held-out examples | `evaluation.py::experiment_finetune` | Completed paired E7 (101 cases, plus 69- and 64-case slices) and E7d (37 cases) | VERIFIED |
 | 3.8 | Fine-tuned model integrated in the application | `llm.py` adapter per request; Assistant model selector; Lab → Fine-tuning compare | Observed real QLoRA answer and page citation in the local browser | VERIFIED |
 | 3.9 | User-facing integrated application showing sources and evidence | `apps/web`: Discover, scholarship detail, Compare, Assistant, Tracker, AI Lab | Browser checks; `npm run lint`, `tsc`, `next build` | VERIFIED |
 | 4 | ≥ 20 evaluation cases, varied difficulty, multi-source | `eval/questions.yaml` (56 cases) | — | VERIFIED |
