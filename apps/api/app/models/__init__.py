@@ -1,1 +1,1 @@
-"""ScholarAI application module."""
+from app.models import entities, knowledge  # noqa: F401
