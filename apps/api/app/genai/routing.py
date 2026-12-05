@@ -9,7 +9,9 @@ NOT chosen here by intuition: ``ROUTING`` is filled from the validation-only stu
 
 from __future__ import annotations
 
+import json
 import re
+from pathlib import Path
 
 from app.genai.rewrite import detect_programs, wants_history
 
@@ -25,8 +27,9 @@ ELIGIBILITY = re.compile(
 
 FAMILIES = ("chances", "eligibility", "out_of_scope_risk", "conflict", "fact")
 
-# family -> "base" | "finetuned"; set from validation evidence only (see module docstring).
-ROUTING: dict[str, str] = {}
+# family -> "base" | "finetuned"; written by eval/routing_study.py from validation evidence only.
+_RULES = Path(__file__).with_name("routing_rules.json")
+ROUTING: dict[str, str] = json.loads(_RULES.read_text())["routing"] if _RULES.exists() else {}
 
 
 def task_family(question: str) -> str:

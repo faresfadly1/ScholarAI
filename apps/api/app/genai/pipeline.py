@@ -48,7 +48,7 @@ class PipelineConfig:
     crag: bool = True
     crag_threshold: float = 0.95  # calibrated in E3b (SFT validation split)
     prompt: str = "advanced"  # basic | advanced
-    model_variant: str = "finetuned"  # base | finetuned | none (retrieval only)
+    model_variant: str = "finetuned"  # base | finetuned | routed | none (retrieval only)
     structured_data: bool = True
     external_data: bool = True
     profile_currency: str = "TRY"
@@ -278,11 +278,15 @@ def run(db, question: str, cfg: PipelineConfig | None = None, profile: dict | No
                 "gate": "crag_abstain",
             }
         else:
+            variant = cfg.model_variant
+            if variant == "routed":
+                from app.genai.routing import route
+
+                variant, family = route(question)
+                trace["routing"] = {"family": family, "variant": variant}
             try:
                 with _timed(trace, "generation"):
-                    result = generate_answer(
-                        question, sources, cfg.prompt, cfg.model_variant, profile
-                    )
+                    result = generate_answer(question, sources, cfg.prompt, variant, profile)
             except LLMUnavailable as exc:
                 result = {"error": str(exc), "answer": None}
     trace["generation"] = result
