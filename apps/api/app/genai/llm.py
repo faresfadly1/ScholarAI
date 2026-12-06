@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import time
 from contextvars import ContextVar
 from dataclasses import dataclass
@@ -76,6 +77,13 @@ def browser_model(variant: str) -> dict:
         "model_lib_sri": settings.webllm_model_lib_sri,
         "label": settings.llm_local_model,
     }
+
+
+def browser_model_name(variant: str) -> str:
+    """The model the browser actually runs: its Hugging Face repository, else its WebLLM id."""
+    spec = browser_model(variant)
+    found = re.match(r"https://huggingface\.co/([^/]+/[^/]+)/", spec["url"] or "")
+    return found.group(1) if found else spec["model_id"]
 
 
 def generation_key(variant: str, messages: list[dict], max_tokens: int, temperature: float) -> str:
@@ -170,7 +178,7 @@ def adapter_path() -> str | None:
 def model_status() -> dict:
     if _browser():
         return {
-            "base_model": settings.llm_local_model,
+            "base_model": browser_model_name("base"),
             "backend": "browser",
             "provider": _provider(),
             "endpoint": "visitor's browser (WebGPU)",
@@ -274,7 +282,7 @@ def _browser_generate(messages, variant, max_tokens, temperature, purpose) -> Ge
     runtime = supplied.get("runtime") or {}
     return Generation(
         text=supplied["text"],
-        model=settings.llm_local_model,
+        model=browser_model_name(variant),
         variant=variant,
         adapter=settings.llm_finetuned_label if variant == "finetuned" else None,
         latency_ms=int(runtime.get("latency_ms") or 0),

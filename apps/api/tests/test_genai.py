@@ -606,7 +606,7 @@ def _browser_backend(monkeypatch):
 
 
 def test_browser_backend_returns_requests_then_verifies_the_client_output(signed_in, monkeypatch):
-    _browser_backend(monkeypatch)
+    llm_settings = _browser_backend(monkeypatch).settings
     import app.api.genai as routes
     from app.genai.generation import generate_answer
     from app.genai.llm import LLMUnavailable
@@ -665,6 +665,8 @@ def test_browser_backend_returns_requests_then_verifies_the_client_output(signed
     assert done["checks"]["invalid_citations"] == ["S9"]  # verified on the server as before
     assert done["model"]["runtime"]["generated_on"] == "client"
     assert done["model"]["provider"].startswith("WebLLM")
+    # the label names the model the browser ran, not the local MLX model
+    assert done["model"]["model"] == llm_settings.webllm_finetuned_id
     assert len(signed_in.get("/api/assistant/history").json()["items"]) == 1
 
 
@@ -688,3 +690,13 @@ def test_browser_backend_keys_bind_model_prompt_and_decoding(monkeypatch):
     }
     assert len(keys) == 4
     assert llm.model_status()["runs_in_browser"] is True
+
+
+def test_browser_model_name_is_the_published_repository(monkeypatch):
+    llm = _browser_backend(monkeypatch)
+    url = "https://huggingface.co/owner/model-q4f16_1-MLC/resolve/0123abcd/"
+    monkeypatch.setattr(llm.settings, "webllm_base_url", url)
+    assert llm.browser_model_name("base") == "owner/model-q4f16_1-MLC"
+    assert llm.model_status()["base_model"] == "owner/model-q4f16_1-MLC"
+    # non-Hugging Face hosting falls back to the WebLLM model id
+    assert llm.browser_model_name("finetuned") == llm.settings.webllm_finetuned_id
