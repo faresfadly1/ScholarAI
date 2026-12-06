@@ -8,7 +8,7 @@ This is the supported free deployment for the complete ScholarAI application. Th
 | Render           | Free web service             | FastAPI API and short in-process jobs                                                                                                                      |
 | Supabase         | Free                         | PostgreSQL, `vector` extension and private Storage bucket                                                                                                  |
 | Google AI Studio | Gemini API free tier         | Optional, user-opt-in structured AI and embeddings                                                                                                         |
-| Resend           | Free                         | Optional verification and reset emails                                                                                                                     |
+| Brevo            | Free (300 emails/day, no card) | Password-reset and email-verification messages over the HTTPS API                                                                                        |
 | GitHub Pages     | Free for public repositories | Marketing page linking into Vercel                                                                                                                         |
 
 The Render Blueprint in `render.yaml` creates one **Free** Python web service. It does not create a paid service, database, disk, worker, Redis, or billing add-on. Do not upgrade a plan, add a payment method, enable pay-as-you-go billing, or attach paid add-ons. Provider quotas can still temporarily block service. Vercel Hobby is restricted to personal/non-commercial use; this setup is for a personal, educational project, not a commercial service.
@@ -21,7 +21,7 @@ Supabase Free currently includes 500 MB of database size and 1 GB of file storag
 
 Vercel Hobby is free for personal, non-commercial projects; features stop accepting usage when their included limits are reached. Its functions limit request and response bodies to 4.5 MB, so the app caps live document uploads at 4 MB. See [Vercel Hobby](https://vercel.com/docs/plans/hobby) and [function limits](https://vercel.com/docs/functions/limitations).
 
-Gemini is off by default because Google's Gemini free tier may use submitted content to improve its products. The app uses local deterministic extraction, embeddings and scoring until a student explicitly opts in. See [Gemini pricing and data use](https://ai.google.dev/gemini-api/docs/pricing). Resend is optional; accounts remain usable without email delivery, but verification and password reset emails are not delivered until configured.
+Gemini is off by default because Google's Gemini free tier may use submitted content to improve its products. The app uses local deterministic extraction, embeddings and scoring until a student explicitly opts in. See [Gemini pricing and data use](https://ai.google.dev/gemini-api/docs/pricing). Account emails use Brevo's HTTPS API because Render Free blocks outbound SMTP ports. Without `BREVO_API_KEY` accounts still work, but reset and verification emails are not delivered: each attempt is recorded as an `email.<purpose>.failed` audit event and `/ready` reports `email_provider: not configured`.
 
 ## 1. Create Supabase resources
 
@@ -62,11 +62,18 @@ The demo seed creates a fictional CV, transcript, TOEFL sample marked invalid, a
 4. Set Render `APP_URL` to the Vercel production origin, then redeploy Render. Set Vercel's `INTERNAL_PROXY_SECRET` to the exact generated Render value.
 5. Open the deployed Vercel origin and confirm `/health` returns the web health response and `/api/health` reaches FastAPI. The `/ready` API route checks PostgreSQL, the private bucket and the current task mode.
 
-## 4. Optional Gemini and Resend
+## 4. Account emails (Brevo) and optional Gemini
 
 Gemini is not required for signup, uploads, document parsing, evidence, eligibility, fit score, roadmap or simulations. To offer AI assistant and AI extraction, create a Google AI Studio API key without linking a paid billing account. In Render environment variables set `LLM_PROVIDER=gemini`, `GEMINI_API_KEY`, `LLM_CHAT_MODEL=gemini-3.5-flash-lite`, and `LLM_EMBEDDING_MODEL=gemini-embedding-2`; keep `EMBEDDING_DIMENSIONS=1536`. Restart the API and check Settings shows Gemini is available. Each user must opt in before excerpts/profile data are sent.
 
-Resend can optionally send verification and reset messages. Add `RESEND_API_KEY` and `SMTP_FROM` (a sender Resend accepts) to Render. Keep both unset if the free app should operate without email.
+Password reset and email verification need a transactional email provider. ScholarAI uses Brevo Free (300 emails/day, no card):
+
+1. In Brevo, add and verify the sender (Senders, domains, IPs → Add sender). A free-mail sender such as Gmail is accepted: Brevo sends from its own `brevosend.com` domain with the sender's name, which keeps DMARC alignment.
+2. Create a **Restricted** API key with only *Transactional email: All* (Settings → SMTP & API → API keys). Brevo asks for phone and email verification first. Keys expire after 90 days without use.
+3. Leave "blocking of unauthorized IP addresses" off for API keys: Render Free has no fixed outbound IP.
+4. In Render set `BREVO_API_KEY`, `MAIL_FROM_EMAIL` (the verified sender) and `MAIL_FROM_NAME=ScholarAI`, then redeploy. `/ready` must report `"email_provider": "brevo"`.
+
+Every send is recorded per account in `audit_logs` (`email.reset.sent` with Brevo's message id, or `email.reset.failed` with the error class) and failures are logged as `email_delivery_failed`; tokens and addresses never appear in logs. Brevo Free rewrites links in the HTML part for click tracking (the redirect keeps the `#token` fragment) and this cannot be disabled on the free plan; the plain-text part carries the direct link. Resend (`RESEND_API_KEY`) and SMTP remain as alternatives when `BREVO_API_KEY` is unset.
 
 ## 5. Keep GitHub Pages as the marketing page
 
