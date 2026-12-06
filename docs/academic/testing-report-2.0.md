@@ -84,8 +84,10 @@ demo password is configured).
 |---|---|
 | API memory, Render metrics (limit 512 MB) | idle 217 MB; acceptance peak 430 MB; six parallel requests 458 MB; no OOM since the fix (two OOM kills before it) |
 | Six simultaneous RAG requests | all 200; slowest 49 s (requests queue on 0.1 CPU) |
+| Rollback (Render, staging) | previous deploy live in 156 s and forward again in 171 s, healthy both times (`/health`, `/ready` 200) |
+| Backup and restore | staging dump + private files restored into a temporary database: 39/39 tables, identical row counts |
 | Restart (Render) | no observed downtime; data persisted (login and tracker item after restart); first RAG request after restart 11.7 s (encoders load) |
-| Cold start after 17 idle minutes | see §5a |
+| Cold start after 17 idle minutes | API asleep → first `/health` 200 after **138.5 s**; the next `/api/ready` through Vercel 1.3 s. The web client waits up to ~3 min (4 × 45 s) on sign-in/registration and the proxy allows 300 s, so the wake-up is covered; the first RAG request then loads the encoders (≈ 12 s) |
 
 ## 6. Security and privacy
 

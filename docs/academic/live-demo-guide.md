@@ -74,7 +74,7 @@ display a stale label after a provider failure.
 `https://scholarai-indol.vercel.app` (ScholarAI 2.0) in Chrome on the laptop. It runs on free
 hosted services and the laptop's own GPU (WebGPU); nothing depends on the local stack.
 
-* T-30 min: open the site and sign in (this wakes the sleeping API, ≈ 1 min); ask one question with
+* T-30 min: open the site and sign in (this wakes the sleeping API, ≈ 2–3 min); ask one question with
   each model so both are downloaded (≈ 0.9 GB each, once) and cached by the browser; use Wi-Fi.
 * Expect ≈ 15–25 s per answer with the fine-tuned model on an M2. The **base** model on WebGPU
   sometimes repeats text until the 600-token limit (≈ 45–50 s); the server then marks the answer

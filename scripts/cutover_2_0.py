@@ -198,19 +198,33 @@ def apply_env(args):
 
 
 def rollback(args):
-    vercel(
-        "POST", f"/v9/projects/{VERCEL_PROJECT}/rollback/{VERCEL_PREVIOUS_PRODUCTION}"
-    )
-    print("Vercel: production alias rolled back to", VERCEL_PREVIOUS_PRODUCTION)
+    # Render first: its endpoint was rehearsed on staging (back and forward, both healthy).
     render(
         "POST",
-        f"/services/{RENDER_PROD}/rollbacks",
+        f"/services/{RENDER_PROD}/rollback",
         json={"deployId": RENDER_PROD_PREVIOUS_DEPLOY},
     )
     print("Render: rollback to", RENDER_PROD_PREVIOUS_DEPLOY, "started")
+    # Vercel Hobby can roll back only to the immediately previous production deployment, so this
+    # works while the 2.0 merge is the only production deployment after the 1.x one.
+    try:
+        vercel(
+            "POST",
+            f"/v1/projects/{VERCEL_PROJECT}/rollback/{VERCEL_PREVIOUS_PRODUCTION}",
+        )
+        print("Vercel: production alias rolled back to", VERCEL_PREVIOUS_PRODUCTION)
+    except httpx.HTTPStatusError as exc:
+        print(
+            "Vercel rollback refused (HTTP",
+            exc.response.status_code,
+            "): revert the merge on main instead; Vercel then builds 1.x as a new production "
+            "deployment.",
+        )
     print(
-        "Then: turn off auto-deploy or revert the merge on main (git revert -m 1 <merge>), so the "
-        "next push does not redeploy 2.0. The added database tables are unused by the old code."
+        "Then revert the merge on main (git revert -m 1 <merge>) so the next push does not "
+        "redeploy 2.0; Render rollbacks keep auto-deploy on. After a Vercel rollback, production "
+        "domains are no longer assigned automatically: promote the reverted deployment in Vercel. "
+        "The added database tables are unused by the old code."
     )
 
 

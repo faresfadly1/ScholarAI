@@ -16,6 +16,8 @@ credentials from `~/.config/scholarai/` (0600) and never print secret values.
 | UI on desktop (WebGPU) and 390 px mobile; unsupported-device path | `docs/academic/testing-report-2.0.md` |
 | CI on the branch head | all jobs green (api, web, e2e, docker-images, compose-config, Vercel) |
 | Backup script rehearsed | staging: dump + 5 files, restored into a temporary database, 39/39 tables with identical row counts |
+| Render rollback rehearsed (same API call as `rollback`) | staging: back to the previous deploy (`1b2b86f`) live and healthy in 156 s, forward again (`6184b54`) in 171 s; `/health` and `/ready` 200 both times. The rehearsal caught a wrong endpoint path, now fixed |
+| Vercel rollback | not rehearsable on a preview; endpoint and Hobby rule checked in Vercel's documentation |
 
 ## 1. Back up production (read-only)
 
@@ -90,9 +92,13 @@ model; trigger *Free-tier keep-alive* from GitHub Actions (runs on GitHub's mach
 apps/api/.venv/bin/python scripts/cutover_2_0.py rollback --yes
 ```
 
-1. Vercel: production alias back to `dpl_6VCDU7riayrsNzDNb9UU7MGpyfWa` (instant; no rebuild).
-2. Render: rollback to `dep-dc7j030n74is73bclceg`.
-3. Stop the next push from redeploying 2.0: revert the merge on `main` (`git revert -m 1 <merge>`).
+1. Render: rollback to `dep-dc7j030n74is73bclceg` (≈ 3 min; rehearsed on staging).
+2. Vercel: production alias back to `dpl_6VCDU7riayrsNzDNb9UU7MGpyfWa` (seconds; no rebuild). On the
+   Hobby plan this works only while it is the *immediately previous* production deployment, i.e.
+   before anything else is merged into `main`. If Vercel refuses, step 3 alone restores 1.x.
+3. Revert the merge on `main` (`git revert -m 1 <merge>`): Render rollbacks leave auto-deploy on,
+   so this stops the next push from redeploying 2.0. After a Vercel rollback, production domains
+   are no longer assigned automatically; promote the reverted build in Vercel.
 4. Database: nothing to undo; the new tables are unused by 1.x. Full restore from step 1 only if
    data were damaged: `pg_restore --clean --if-exists --no-owner -d "$URL" db.dump` and re-upload
    `storage/` objects.

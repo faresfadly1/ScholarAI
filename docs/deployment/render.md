@@ -15,7 +15,7 @@ The Render Blueprint in `render.yaml` creates one **Free** Python web service. I
 
 ## Free-tier limits
 
-Render Free services sleep after 15 minutes without traffic, take about a minute to wake, and lose local file changes on restart or sleep. The frontend displays a cold-start message. The live app keeps all records in Supabase and files in its private bucket. Render includes 750 instance-hours per workspace each calendar month; over quota without a payment method, its free services are suspended until reset. See [Render's free service limits](https://render.com/docs/free).
+Render Free services sleep after 15 minutes without traffic, take 2–3 minutes to wake (138 s measured for 2.0 after 17 idle minutes), and lose local file changes on restart or sleep. The frontend displays a cold-start message. The live app keeps all records in Supabase and files in its private bucket. Render includes 750 instance-hours per workspace each calendar month; over quota without a payment method, its free services are suspended until reset. See [Render's free service limits](https://render.com/docs/free).
 
 Supabase Free currently includes 500 MB of database size and 1 GB of file storage; free projects with low activity can pause after seven days. Keep uploaded files small and remove accounts/files no longer needed. See [Supabase pricing](https://supabase.com/pricing) and [project pausing](https://supabase.com/docs/guides/platform/free-project-pausing).
 

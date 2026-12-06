@@ -226,7 +226,7 @@ PyTorch in precision, hit rate and recall (nDCG@5 0.571 vs 0.570). Peak API memo
 430 MB (458 MB with six parallel requests). Staging acceptance passed 41/41 checks with real
 in-browser generation of both models. Limits: a ≈ 0.9 GB download per model, WebGPU with 16-bit
 shaders required for generated text (other devices keep retrieval, evidence and rule-based
-eligibility), about a minute to wake the sleeping API, and queueing on 0.1 CPU.
+eligibility), 2–3 minutes to wake the sleeping API (138 s measured), and queueing on 0.1 CPU.
 
 ## 9. Limitations and future work
 
