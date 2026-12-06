@@ -11,7 +11,7 @@ credentials from `~/.config/scholarai/` (0600) and never print secret values.
 
 | Gate | Evidence |
 |---|---|
-| Staging acceptance with real in-browser generation | 41/41 (`docs/deployment/acceptance/staging-webgpu-2026-12-06.json`); extended privacy/isolation set 48/48 |
+| Staging acceptance with real in-browser generation | final combined run 53/53 (`docs/deployment/acceptance/staging-webgpu-final-2026-12-06.json`); earlier 41/41 and 48/48 |
 | Memory on the 512 MB instance | peak 430 MB (acceptance), 458 MB (6 parallel requests); no OOM |
 | UI on desktop (WebGPU) and 390 px mobile; unsupported-device path | `docs/academic/testing-report-2.0.md` |
 | CI on the branch head | all jobs green (api, web, e2e, docker-images, compose-config, Vercel) |

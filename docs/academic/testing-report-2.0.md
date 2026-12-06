@@ -41,6 +41,12 @@ private link returning identical bytes; a second account gets 404 for the first 
 (read, download, delete) and sees none of its tracker; account data export; document deletion
 (then 404); six simultaneous RAG requests all 200; both synthetic accounts deleted (then 401).
 
+**Final combined run: 53/53** (`docs/deployment/acceptance/staging-webgpu-final-2026-12-06.json`,
+13:48–13:57 UTC, after the rollback rehearsal): all of the above in one run, with real generation
+by both models (base 123 s and fine-tuned 97 s per answer including the model switch in the
+browser; Lab live comparison 218 s), six parallel RAG requests all 200 (slowest 53 s). API memory
+peak during the run 361 MB of 512 MB.
+
 ## 3. Browser walkthrough of the staging UI
 
 Headed Chromium with WebGPU (desktop 1366 px), headless Chromium with WebGPU disabled, and a
