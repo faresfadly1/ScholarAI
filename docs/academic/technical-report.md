@@ -38,7 +38,7 @@ flowchart LR
   G --> CTX[Context S# + D# + A#]
   DB --> CTX
   X --> CTX
-  CTX --> P[Prompt advanced-v1] --> M[Qwen2.5-1.5B 4-bit<br/>+ QLoRA adapter] --> VF[Answer verification]
+  CTX --> P[Prompt advanced-v1] --> M[Qwen2.5-1.5B 4-bit<br/>base default · QLoRA selectable] --> VF[Answer verification]
   VF --> UI[Assistant · Discover · Tracker · AI Lab]
   classDef src fill:#eaf3ed,stroke:#227557
 ```
@@ -143,11 +143,17 @@ Details and full results: `fine-tuning-report.md`.
   the top 16 layers (10.55 M trainable parameters, 0.68 %); Adam, learning rate 1e-4 with 30-update
   warm-up; batch 1 with 8-step gradient accumulation; 900 planned iterations; prompt tokens masked; gradient checkpointing; seed 13.
 * **Results:** the run stopped after iteration 670. Validation loss fell from 1.174
-  before the first update to 0.009 at 500 and 600 (reported precision).
-  Checkpoint 500 was selected on validation evidence before held-out inference. The remaining
-  optimizer state was not saved, and the original run remains preserved.
+  before the first update to 0.009 at 500 and 600. Because the SFT validation split proved
+  contaminated (46/50 near-duplicates of training), checkpoints 300–600 were re-compared on an
+  isolated 20-case pack of two unseen Erasmus Mundus programmes: 300 6/20, 400 3/20, **500
+  10/20**, 600 6/20 (base 10/20). Checkpoint 500 was confirmed; training was not restarted.
 * **Integration:** `mlx_lm.server` loads the base model once and applies the adapter per request;
-  the Assistant's model selector and the AI Lab comparison use it.
+  the Assistant's model selector and the AI Lab comparison use it. After E8 (§6) the **base model
+  is the production default** and the fine-tuned adapter remains a working, selectable option.
+* **Export:** the adapter was fused into the dequantized base and converted with llama.cpp
+  (b12977) to GGUF F16 (3.09 GB) and Q4_K_M (0.99 GB). On 12 independent prompts the F16 file was
+  byte-identical to MLX + adapter in 11/12 outputs (same citations 12/12, never equal to base);
+  Q4_K_M on Metal kept the scored quality; Q4_K_M CPU-only lowered citation F1 (0.31 vs 0.56).
 
 ## 6. Evaluation (§4)
 
@@ -166,7 +172,24 @@ difficulty levels), each with page-level relevance labels, answer keys and the e
 | E4, 56 cases | Basic vs advanced prompt, identical context: 62% vs 64% answer correctness (50 answerable), 0/56 vs 50/56 valid JSON. Manual abstention/refusal review: 4/6 vs 1/6 in the answer text. |
 | E5/E6, 56 cases | Correctness: basic RAG 0.40, advanced + base 0.60, advanced + fine-tuned 0.42. Advanced vs basic McNemar p = 0.012; fine-tuned vs base p = 0.29 (n.s.). Fine-tuned: abstention 6/6, hallucination 0/6, JSON 0.96, citation precision 0.55 (base 3/6, 0.40). |
 | E7, 101 cases | Task success 16/101 → 76/101. Removing identical targets: 10/69 → 48/69. The split still shares facts and templates with training. |
+| E7b, 92 cases | Semantic-chunk contexts: task success 0.185 → 0.707 (p < 10⁻¹²) — the chunking mismatch does not explain the end-to-end loss. |
+| E7c, 60 cases | Training probe 0.883: generalisation gradient 0.88 (train) → 0.75 (overlapping test) → 0.46 (independent). |
 | E7d, 37 cases | Corrected task success 4/37 base vs 17/37 adapted. Citation F1 0.221 vs 0.721. Exact gold-quote hit rate 4/20 vs 3/20, and key-term coverage dropped 16/20 to 8/20. |
+| E8b, 56 dev cases | After the A# provenance fix: correctness base 0.60, fine-tuned 0.48, routed 0.56; abstention on unanswerable 0.67 / 1.00 / 0.83. |
+| **E8c, 30 held-out** | **Correctness base 17/30, fine-tuned 11/30 (McNemar p = 0.031), routed 17/30 (= base).** Citation precision 0.48 vs 0.54; JSON 0.97 vs 0.93. |
+
+**Why the fine-tuned model lost factual accuracy end to end.** 240 of 468 training targets share one
+quote template, which the adapter applied to 37/46 answerable questions, often quoting a
+neighbouring record (the PhD instead of the master's stipend); training prompts never contained
+API records (A#) and rarely catalog records (D#); and it learned the refusal sentence "ScholarAI's
+documents cover GKS and SH", abstaining wrongly on 4/16 answerable questions about unseen
+programmes. A provenance bug in converted amounts was fixed (0.42 → 0.48), but not the gap.
+
+**Model choice.** Task-aware routing was derived from the uncontaminated pack only (out-of-scope
+questions → fine-tuned; everything else → base), frozen and committed, and then evaluated once on
+the held-out set. It tied the base model, so by the pre-registered rule it was not adopted, and
+the base model is the default. Eligibility verdicts are deterministic in every configuration; a
+post-generation check flags any narrative that contradicts them.
 
 The preserved historical ranking files use a duplicate-sensitive nDCG calculation whose
 per-case values can exceed 1. Re-scoring awards gain for new relevant pages only. It preserves
@@ -191,26 +214,33 @@ the recorded retrieval order and metrics such as recall and MRR.
 ## 8. Deployment and resource use
 
 The generative stack is local by design: an 8 GB laptop runs the 4-bit 1.5 B model (≈ 1 GB), two
-small encoders and the cross-encoder. PyTorch is an opt-in dependency group so CI and the existing
+small encoders and the cross-encoder. The one-command launcher reached a ready web app in 6–7 s
+(warm disk), the first answer took 9–16 s and later answers 2–12 s, and the stack peaked at ≈ 2.1 GB
+resident memory. PyTorch is an opt-in dependency group so CI and the existing
 free web deployment (Vercel + Render + Supabase) stay unchanged; the full 2.0 stack needs a larger
-inference environment. An Oracle ARM candidate exists on paper; CPU portability, measured
-capacity and staging are unverified. No new provider resources were activated.
+inference environment. Oracle Always Free A1 (Arm; 1 500 OCPU-hours and 9 000 GB-hours a month, about 2 OCPU / 12 GB) is the only zero-cost
+candidate large enough on paper; Hugging Face CPU Spaces now need a paid plan and Render Free has
+512 MB. The GGUF export makes CPU serving possible, but CPU-quantized quality was lower on the
+parity prompts and the Linux/Arm stack has not been staged. No provider resources were activated.
 Demo topology: browser → Next.js → FastAPI → PostgreSQL/pgvector + mlx_lm.server, all on
 127.0.0.1.
 
 ## 9. Limitations and future work
 
 The original test split overlaps training targets (32 of 101), and 5 questions appear in
-both splits. The initial validation split also reuses 41 of 50 training questions. A separate
-20-case validation pack reserves two new programmes for future model selection. Some duplicated targets are fixed refusal templates. The separate 37-case
+both splits. The initial validation split reuses 41 of 50 training questions exactly (46/50 are near-duplicates), so checkpoint selection used a separate 20-case pack of two unseen programmes instead. Some duplicated targets are fixed refusal templates. The separate 37-case
 test was frozen and reserved for assessment. The model improved response structure and
 citation alignment, while exact quotation and key-term coverage on novel factual cases
-declined. One adapted response had a contradictory eligibility summary even though it
-listed the correct rule statuses. The supported-number check also marked a cited page
+declined. Generated eligibility narratives can contradict the rule engine (seen with both
+models in browser acceptance); the contradiction check flags them but is pattern-based. The
+supported-number check also marked a cited page
 number in a correctly sourced answer. These checks are proxies for faithfulness.
 
-The semantic live context differs from the section-aware training context. The paired
-context study is needed to quantify the effect. The frozen independent retrieval test
+The fine-tuned model is significantly less accurate on held-out factual questions (11/30 vs
+17/30) and partly abstains from a memorised corpus-scope prior; its strengths are structure,
+citation precision and abstention. Routing was evaluated on very small validation categories
+(4 cases each), and the family detector misses programme names such as "Dissertation
+Scholarship". Answer checks are lexical proxies, not proof of faithfulness. The frozen independent retrieval test
 showed a real recall and latency cost from reranking and version selection. Current
 application dates are kept in a separately maintained opportunity watch so updates do
 not change the evaluation corpus.
@@ -218,9 +248,11 @@ not change the evaluation corpus.
 ## 10. Conclusion and references
 
 ScholarAI combines searchable evidence with rule-based checks and local generative synthesis.
-The 2.0 assistant and tracker were exercised through the browser, and the independent
-comparison establishes both benefits and regressions. Broader generation results and
-staging acceptance must be evaluated from completed runs.
+Advanced RAG significantly improved end-to-end correctness over basic RAG (0.60 vs 0.40, p = 0.012).
+QLoRA fine-tuning taught the target behaviour — valid JSON, precise citations, abstention and
+refusal — but over-fitted templates and lost factual accuracy on independent questions, so the
+evidence-based choice is the base model as default with the adapter available for comparison.
+Every result, including the negative ones, was measured on frozen data with pre-registered rules.
 
 - OSTİM Technical University, *Generative AI — Final Project*, 12-page specification, pp. 1–12.
 - [Qwen2.5-1.5B-Instruct model card](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct)

@@ -47,7 +47,7 @@ def picture(name, caption):
 
 source = re.sub(
     r"```mermaid.*?```",
-    picture("architecture.png", "Figure 1. Local system boundaries and evidence flow."),
+    picture("architecture_v2.png", "Figure 1. Local system boundaries and evidence flow."),
     source,
     flags=re.DOTALL,
 )
@@ -93,3 +93,18 @@ with tempfile.TemporaryDirectory() as work:
         ],
         check=True,
     )
+
+# WeasyPrint 66 + pydyf 0.12 write an invalid trailer entry "/Info None 0 R" that strict readers
+# reject. It sits inside the xref-stream dictionary, so replacing it with the same number of spaces
+# keeps every byte offset valid.
+data = args.output.read_bytes()
+bad = b"/Info None 0 R"
+if bad in data:
+    args.output.write_bytes(data.replace(bad, b" " * len(bad)))
+try:
+    import pypdf
+
+    print(f"{args.output}: {len(pypdf.PdfReader(str(args.output)).pages)} pages (validated with pypdf)")
+except ImportError:
+    print(f"{args.output}: written (pypdf not installed, not validated)")
+
