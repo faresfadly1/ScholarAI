@@ -1,0 +1,386 @@
+{
+  "base": "https://scholarai-indol.vercel.app",
+  "started": "2026-12-06T19:41:37+00:00",
+  "finished": "2026-12-06T19:43:02+00:00",
+  "account": "acceptance-20261206194142@example.com",
+  "checks": 48,
+  "failed_required": 0,
+  "results": [
+    {
+      "check": "API ready through the web proxy",
+      "pass": true,
+      "required": true,
+      "value": {
+        "status": "ready",
+        "task_mode": "local",
+        "ai_provider": "gemini",
+        "email_provider": "brevo"
+      },
+      "ms": 505
+    },
+    {
+      "check": "page / served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 310
+    },
+    {
+      "check": "page /login served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 314
+    },
+    {
+      "check": "page /register served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 377
+    },
+    {
+      "check": "page /discover served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 307
+    },
+    {
+      "check": "page /assistant served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 311
+    },
+    {
+      "check": "page /lab served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 458
+    },
+    {
+      "check": "page /tracker served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 460
+    },
+    {
+      "check": "page /dashboard served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 409
+    },
+    {
+      "check": "CSP forbids framing",
+      "pass": true,
+      "required": true,
+      "value": true,
+      "ms": null
+    },
+    {
+      "check": "HSTS header",
+      "pass": true,
+      "required": true,
+      "value": "max-age=63072000; includeSubDomains; preload",
+      "ms": null
+    },
+    {
+      "check": "unauthenticated /auth/me refused",
+      "pass": true,
+      "required": true,
+      "value": 401,
+      "ms": 310
+    },
+    {
+      "check": "unauthenticated /tracker refused",
+      "pass": true,
+      "required": true,
+      "value": 401,
+      "ms": 315
+    },
+    {
+      "check": "unauthenticated /lab/health refused",
+      "pass": true,
+      "required": true,
+      "value": 401,
+      "ms": 319
+    },
+    {
+      "check": "unauthenticated /assistant/history refused",
+      "pass": true,
+      "required": true,
+      "value": 401,
+      "ms": 346
+    },
+    {
+      "check": "unauthenticated assistant refused",
+      "pass": true,
+      "required": true,
+      "value": 401,
+      "ms": 466
+    },
+    {
+      "check": "register synthetic account",
+      "pass": true,
+      "required": true,
+      "value": 201,
+      "ms": 1839
+    },
+    {
+      "check": "session cookie Secure/HttpOnly",
+      "pass": true,
+      "required": true,
+      "value": 1,
+      "ms": null
+    },
+    {
+      "check": "logout",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 323
+    },
+    {
+      "check": "login again",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 1730
+    },
+    {
+      "check": "session restored",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 404
+    },
+    {
+      "check": "CSRF: wrong token rejected",
+      "pass": true,
+      "required": true,
+      "value": 403,
+      "ms": null
+    },
+    {
+      "check": "catalog lists verified scholarships",
+      "pass": true,
+      "required": true,
+      "value": 4,
+      "ms": 475
+    },
+    {
+      "check": "opportunity watch",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 346
+    },
+    {
+      "check": "scholarship detail with quoted requirements",
+      "pass": true,
+      "required": true,
+      "value": 16,
+      "ms": 366
+    },
+    {
+      "check": "deterministic eligibility check",
+      "pass": true,
+      "required": true,
+      "value": "needs_information",
+      "ms": 418
+    },
+    {
+      "check": "tracker add and list",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 342
+    },
+    {
+      "check": "Frankfurter exchange rates (external API)",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 441
+    },
+    {
+      "check": "ROR + OpenAlex lookup (external API)",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 326
+    },
+    {
+      "check": "Lab health",
+      "pass": true,
+      "required": true,
+      "value": {
+        "backend": "browser",
+        "server_online": true,
+        "finetuned_online": null,
+        "finetuned_available": true
+      },
+      "ms": 494
+    },
+    {
+      "check": "base model server online",
+      "pass": true,
+      "required": true,
+      "value": "WebLLM on WebGPU in the user's browser (q4f16_1)",
+      "ms": null
+    },
+    {
+      "check": "fine-tuned model available",
+      "pass": true,
+      "required": true,
+      "value": "scholarai-qlora-checkpoint-500 (fused, WebLLM q4f16_1)",
+      "ms": null
+    },
+    {
+      "check": "Lab documents (knowledge base present)",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 786
+    },
+    {
+      "check": "Lab evaluation results",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 587
+    },
+    {
+      "check": "Lab fine-tuning view",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 324
+    },
+    {
+      "check": "RAG inspector: hybrid retrieval + rerank + CRAG",
+      "pass": true,
+      "required": true,
+      "value": 7,
+      "ms": 11304
+    },
+    {
+      "check": "profile read and update persisted",
+      "pass": true,
+      "required": true,
+      "value": [
+        200,
+        200,
+        200
+      ],
+      "ms": 329
+    },
+    {
+      "check": "private document upload (PDF)",
+      "pass": true,
+      "required": true,
+      "value": 202,
+      "ms": 746
+    },
+    {
+      "check": "document detail for its owner",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 510
+    },
+    {
+      "check": "document download returns the same bytes (signed private link)",
+      "pass": true,
+      "required": true,
+      "value": {
+        "status": 307,
+        "bytes": 1122
+      },
+      "ms": 583
+    },
+    {
+      "check": "second synthetic account",
+      "pass": true,
+      "required": true,
+      "value": 201,
+      "ms": null
+    },
+    {
+      "check": "isolation: another account cannot read, download or delete the document",
+      "pass": true,
+      "required": true,
+      "value": [
+        404,
+        404,
+        404
+      ],
+      "ms": null
+    },
+    {
+      "check": "isolation: another account does not see the first account's tracker",
+      "pass": true,
+      "required": true,
+      "value": 0,
+      "ms": null
+    },
+    {
+      "check": "account data export",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 819
+    },
+    {
+      "check": "document deletion",
+      "pass": true,
+      "required": true,
+      "value": [
+        200,
+        404
+      ],
+      "ms": 427
+    },
+    {
+      "check": "6 parallel RAG inspections (retrieval + rerank)",
+      "pass": true,
+      "required": true,
+      "value": {
+        "status": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "max_ms": 46276
+      },
+      "ms": 46281
+    },
+    {
+      "check": "delete second synthetic account",
+      "pass": true,
+      "required": true,
+      "value": [
+        200,
+        401
+      ],
+      "ms": 540
+    },
+    {
+      "check": "delete first synthetic account",
+      "pass": true,
+      "required": true,
+      "value": [
+        200,
+        401
+      ],
+      "ms": 411
+    }
+  ]
+}
