@@ -1,3 +1,8 @@
+> **Superseded (6 Dec 2026).** Not used: Oracle asks for a payment card for identity
+> verification, which the project's zero-cost rules exclude. The deployment that was built and
+> tested is [free-webgpu-2.0.md](free-webgpu-2.0.md) (Vercel + Render Free + Hugging Face +
+> generation in the visitor's browser). This file is kept as a record of the investigation.
+
 # ScholarAI 2.0 public deployment at $0 — Oracle Cloud Always Free + existing Vercel/Supabase
 
 Goal: the complete 2.0 application at the existing URL `https://scholarai-indol.vercel.app`,

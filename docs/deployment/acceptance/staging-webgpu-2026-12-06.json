@@ -1,0 +1,322 @@
+{
+  "base": "https://scholarai-git-generative-ai-final-project-scholar-ai3.vercel.app",
+  "started": "2026-12-06T12:53:02+00:00",
+  "finished": "2026-12-06T12:59:14+00:00",
+  "account": "acceptance-20261206125306@example.com",
+  "checks": 41,
+  "failed_required": 0,
+  "results": [
+    {
+      "check": "API ready through the web proxy",
+      "pass": true,
+      "required": true,
+      "value": {
+        "status": "ready",
+        "task_mode": "local",
+        "ai_provider": "gemini"
+      },
+      "ms": 722
+    },
+    {
+      "check": "page / served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 72
+    },
+    {
+      "check": "page /login served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 99
+    },
+    {
+      "check": "page /register served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 80
+    },
+    {
+      "check": "page /discover served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 67
+    },
+    {
+      "check": "page /assistant served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 66
+    },
+    {
+      "check": "page /lab served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 67
+    },
+    {
+      "check": "page /tracker served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 83
+    },
+    {
+      "check": "page /dashboard served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 71
+    },
+    {
+      "check": "CSP forbids framing",
+      "pass": true,
+      "required": true,
+      "value": true,
+      "ms": null
+    },
+    {
+      "check": "HSTS header",
+      "pass": true,
+      "required": true,
+      "value": "max-age=63072000; includeSubDomains; preload",
+      "ms": null
+    },
+    {
+      "check": "unauthenticated /auth/me refused",
+      "pass": true,
+      "required": true,
+      "value": 401,
+      "ms": 566
+    },
+    {
+      "check": "unauthenticated /tracker refused",
+      "pass": true,
+      "required": true,
+      "value": 401,
+      "ms": 503
+    },
+    {
+      "check": "unauthenticated /lab/health refused",
+      "pass": true,
+      "required": true,
+      "value": 401,
+      "ms": 290
+    },
+    {
+      "check": "unauthenticated /assistant/history refused",
+      "pass": true,
+      "required": true,
+      "value": 401,
+      "ms": 282
+    },
+    {
+      "check": "unauthenticated assistant refused",
+      "pass": true,
+      "required": true,
+      "value": 401,
+      "ms": 284
+    },
+    {
+      "check": "register synthetic account",
+      "pass": true,
+      "required": true,
+      "value": 201,
+      "ms": 1696
+    },
+    {
+      "check": "session cookie Secure/HttpOnly",
+      "pass": true,
+      "required": true,
+      "value": 1,
+      "ms": null
+    },
+    {
+      "check": "logout",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 292
+    },
+    {
+      "check": "login again",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 1612
+    },
+    {
+      "check": "session restored",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 283
+    },
+    {
+      "check": "CSRF: wrong token rejected",
+      "pass": true,
+      "required": true,
+      "value": 403,
+      "ms": null
+    },
+    {
+      "check": "catalog lists verified scholarships",
+      "pass": true,
+      "required": true,
+      "value": 4,
+      "ms": 303
+    },
+    {
+      "check": "opportunity watch",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 308
+    },
+    {
+      "check": "scholarship detail with quoted requirements",
+      "pass": true,
+      "required": true,
+      "value": 16,
+      "ms": 300
+    },
+    {
+      "check": "deterministic eligibility check",
+      "pass": true,
+      "required": true,
+      "value": "needs_information",
+      "ms": 289
+    },
+    {
+      "check": "tracker add and list",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 344
+    },
+    {
+      "check": "Frankfurter exchange rates (external API)",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 284
+    },
+    {
+      "check": "ROR + OpenAlex lookup (external API)",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 295
+    },
+    {
+      "check": "Lab health",
+      "pass": true,
+      "required": true,
+      "value": {
+        "backend": "browser",
+        "server_online": true,
+        "finetuned_online": null,
+        "finetuned_available": true
+      },
+      "ms": 301
+    },
+    {
+      "check": "base model server online",
+      "pass": true,
+      "required": true,
+      "value": "WebLLM on WebGPU in the user's browser (q4f16_1)",
+      "ms": null
+    },
+    {
+      "check": "fine-tuned model available",
+      "pass": true,
+      "required": true,
+      "value": "scholarai-qlora-checkpoint-500 (fused, WebLLM q4f16_1)",
+      "ms": null
+    },
+    {
+      "check": "Lab documents (knowledge base present)",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 288
+    },
+    {
+      "check": "Lab evaluation results",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 946
+    },
+    {
+      "check": "Lab fine-tuning view",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 330
+    },
+    {
+      "check": "RAG inspector: hybrid retrieval + rerank + CRAG",
+      "pass": true,
+      "required": true,
+      "value": 7,
+      "ms": 536
+    },
+    {
+      "check": "assistant (base model) answers with citations",
+      "pass": true,
+      "required": true,
+      "value": {
+        "http": 200,
+        "citations": [
+          "S2"
+        ],
+        "provider": "WebLLM on WebGPU in the user's browser (q4f16_1)"
+      },
+      "ms": 49128
+    },
+    {
+      "check": "assistant (fine-tuned model) answers",
+      "pass": true,
+      "required": true,
+      "value": {
+        "http": 200,
+        "adapter": "scholarai-qlora-checkpoint-500 (fused, WebLLM q4f16_1)",
+        "citations": [
+          "S2"
+        ]
+      },
+      "ms": 88831
+    },
+    {
+      "check": "out-of-scope question abstains (no prediction)",
+      "pass": true,
+      "required": true,
+      "value": "crag_abstain",
+      "ms": 554
+    },
+    {
+      "check": "Lab live comparison base vs fine-tuned",
+      "pass": true,
+      "required": true,
+      "value": {
+        "http": 200,
+        "advanced|base": "ok",
+        "advanced|finetuned": "ok"
+      },
+      "ms": 220616
+    },
+    {
+      "check": "assistant history persisted for the user",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 321
+    }
+  ]
+}

@@ -126,8 +126,9 @@ class Run:
                             "finish_reason": (data.get("webllm") or {}).get(
                                 "finish_reason"
                             ),
+                            # same fields as the web client (apps/web/lib/browser-llm.ts);
+                            # the API rejects anything else
                             "webgpu_adapter": "Apple M2 (WebLLM test page)",
-                            "model_id": req["model"]["model_id"],
                         },
                     }
                 )
@@ -374,6 +375,7 @@ def main() -> int:
             and bool(body.get("answer"))
             and bool(checks.get("citations")),
             {
+                "http": r.status_code,
                 "citations": checks.get("citations"),
                 "provider": (body.get("model") or {}).get("provider") if body else None,
             },
@@ -394,6 +396,7 @@ def main() -> int:
             and bool(body.get("answer"))
             and model.get("variant") == "finetuned",
             {
+                "http": r.status_code,
                 "adapter": model.get("adapter"),
                 "citations": ((body or {}).get("checks") or {}).get("citations"),
             },
@@ -422,7 +425,10 @@ def main() -> int:
             r.status_code == 200
             and all(not v.get("error") for v in res.values())
             and len(res) == 2,
-            {k: (v.get("error") or "ok") for k, v in res.items()},
+            {
+                "http": r.status_code,
+                **{k: (v.get("error") or "ok") for k, v in res.items()},
+            },
             ms,
         )
         r, body, ms = run.call("GET", "/assistant/history")
