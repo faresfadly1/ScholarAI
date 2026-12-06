@@ -689,6 +689,7 @@ small {
   display: flex;
   flex-direction: column;
   gap: 23px;
+  min-width: 0;
 }
 .panel {
   border: 1px solid var(--border);
@@ -2964,7 +2965,8 @@ summary::-webkit-details-marker {
 }
 @media (max-width: 920px) {
   .dashboard-columns {
-    grid-template-columns: 1fr;
+    /* minmax(0, …): wide tables scroll inside .table-scroll instead of widening the page */
+    grid-template-columns: minmax(0, 1fr);
   }
   .dashboard-secondary {
     display: grid;
