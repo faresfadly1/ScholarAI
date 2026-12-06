@@ -8,6 +8,47 @@ from app.core.config import settings
 from app.models.entities import Document, DocumentFact, Profile, Requirement
 from app.scoring.engine import analyze
 
+# Academic and language details from the profile are used only when no processed document
+# supplies them, so a self-reported value never conflicts with or overrides document evidence.
+PROFILE_FALLBACK_KEYS = {
+    "gpa",
+    "gpa_scale",
+    "english_score",
+    "english_test",
+    "test_date",
+    "degree",
+    "field_of_study",
+}
+
+
+def self_reported(value):
+    return {
+        "value": value,
+        "source": "Profile (self-reported)",
+        "page": None,
+        "snippet": str(value),
+        "confidence": 1,
+        "verified": True,
+    }
+
+
+def profile_facts(data, existing):
+    facts = {}
+    for key in ("degree", "field_of_study"):
+        if data.get(key) not in (None, "") and not existing.get(key):
+            facts[key] = [self_reported(data[key])]
+    if data.get("gpa") is not None and not existing.get("gpa") and not existing.get("gpa_scale"):
+        facts["gpa"] = [self_reported(data["gpa"])]
+        facts["gpa_scale"] = [self_reported(data.get("gpa_scale") or 4)]
+    test = str(data.get("english_test") or "").strip().lower()
+    if (
+        test in {"toefl", "ielts"}
+        and data.get("english_score") is not None
+        and not existing.get(test)
+    ):
+        facts[test] = [self_reported(data["english_score"])]
+    return facts
+
 
 def build_snapshot(db, user_id, scholarship):
     profile = db.scalar(select(Profile).where(Profile.user_id == user_id))
@@ -22,32 +63,10 @@ def build_snapshot(db, user_id, scholarship):
     )
     facts = {}
     for key, value in profile.data.items():
-        if (
-            key
-            in {
-                "gpa",
-                "gpa_scale",
-                "english_score",
-                "english_test",
-                "test_date",
-                "degree",
-                "field_of_study",
-            }
-            or value is None
-            or value == ""
-        ):
+        if key in PROFILE_FALLBACK_KEYS or value is None or value == "":
             continue
         for entry in value if isinstance(value, list) else [value]:
-            facts.setdefault(key, []).append(
-                {
-                    "value": entry,
-                    "source": "Profile (self-reported)",
-                    "page": None,
-                    "snippet": str(entry),
-                    "confidence": 1,
-                    "verified": True,
-                }
-            )
+            facts.setdefault(key, []).append(self_reported(entry))
     seen_documents = set()
     for doc in documents:
         # Identical parsed documents cannot satisfy multiple required letters.
@@ -86,6 +105,8 @@ def build_snapshot(db, user_id, scholarship):
                     "corrected_at": fact.corrected_at.isoformat() if fact.corrected_at else None,
                 }
             )
+    for key, entries in profile_facts(profile.data, facts).items():
+        facts[key] = entries
     requirements = [
         {**r.data, "id": r.id, "admin_verified": r.admin_verified}
         for r in db.scalars(
