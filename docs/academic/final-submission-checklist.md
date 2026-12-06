@@ -32,7 +32,7 @@ backup and rollback runbooks and acceptance evidence (`08-deployment/`).
 
 ## Repository and CI
 
-- [x] Work on `generative-ai-final-project`; `main` and production unchanged until the approved cutover.
+- [x] Work on `generative-ai-final-project`; merged into `main` (merge commit, no force push) after the owner approved the cutover.
 - [x] No secrets in the tree or history (20 secret values and key patterns searched: 0 hits; `testing-report-2.0.md` §6).
 - [x] README links every document above.
 - [ ] Release: pull request merged into `main` with a merge commit, all checks green, tag `v2.0.0` (`docs/deployment/cutover-2.0.md`).

@@ -2,8 +2,9 @@
 
 Every row below was executed; nothing is marked as passed without a recorded run. Staging = the
 public free stack (Vercel preview of `generative-ai-final-project` → Render Free API → Neon
-PostgreSQL/pgvector, private S3 bucket, models from Hugging Face). Production results are added
-after the approved cutover.
+PostgreSQL/pgvector, private S3 bucket, models from Hugging Face). Production = 
+https://scholarai-indol.vercel.app/ (Vercel Hobby → Render Free → Supabase Free, private bucket),
+after the owner-approved cutover on 6 December 2026 (§8).
 
 ## 1. Automated test suites
 
@@ -110,4 +111,30 @@ demo password is configured).
 
 * Real phones and Safari (iOS/macOS 26) were not available; mobile was emulated in Chromium.
 * Email delivery (verification/reset) is not configured in the free deployment, as before.
-* Production results are pending the owner-approved cutover (`docs/deployment/cutover-2.0.md`).
+* Vercel's instant rollback could not be rehearsed (preview deployments cannot be promoted on Hobby).
+
+## 8. Production (after the approved cutover, 6 December 2026)
+
+| Check | Result |
+|---|---|
+| Backup before any change | database (28 tables, 212 rows) and 5 private files with SHA-256; restored into a temporary database with identical row counts |
+| Database preparation | Alembic 0001 → 0002 (additive), knowledge base imported: universities 8, catalogue 4/16/27, documents 6, chunks 4548, pages 223; existing data unchanged (5 users, 5 documents); database 34.6 MB of 500 MB |
+| Release | PR #1 merged (merge commit `e3bd218`); Render deploy `dep-dcamvnu7bikc73d2egcg` live; Vercel production `dpl_vD17zvNh11w42SfyLRsy73fRordW` |
+| Production acceptance with real generation | **53/53** (`docs/deployment/acceptance/production-webgpu-2026-12-06.json`): base and fine-tuned answers with citations, Lab live comparison, isolation, private documents, export, deletion, six parallel requests (slowest 47 s); both synthetic accounts deleted |
+| Production UI, Chromium with WebGPU | register → all pages → fine-tuned answer "HUF 43,700" cited S2 p. 6, generated on the device (99 s including the first model download), no console errors; synthetic account deleted |
+| API memory during the run | peak 428 MB of 512 MB |
+| Keep-alive from GitHub's runners | run 47660981227: HTTP 200 from production (no dependency on the Mac) |
+| CI and Pages on `main` | ScholarAI CI and Deploy GitHub Pages: success on `e3bd218` |
+
+**Incident during the cutover.** The 1.x API runs `alembic upgrade head` whenever it starts
+(`apps/api/start-free.sh`). After the additive migration the database was at revision `0002`,
+which 1.x does not know, so when the sleeping 1.x instance woke it failed to start. Production was
+unavailable from about 14:05 to 14:30 UTC, until 2.0 was deployed. The runbook said 1.x would keep
+working; that was wrong. Corrected: the runbook and `cutover_2_0.py rollback` now set
+`alembic_version` to `0001` before rolling back to 1.x. Render did not start the auto-deploy for
+the merge, so the same commit was deployed through the Render API.
+
+**Defect found by the production UI check and fixed:** in browser mode the answer footer and the
+Lab named the local MLX model (`mlx-community/Qwen2.5-1.5B-Instruct-4bit`) instead of the WebLLM
+build that ran. The label now names the published repository (`faresfadly/…-q4f16_1-MLC`); a
+regression test covers it.

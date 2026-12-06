@@ -198,7 +198,13 @@ def apply_env(args):
 
 
 def rollback(args):
-    # Render first: its endpoint was rehearsed on staging (back and forward, both healthy).
+    # The 1.x container runs `alembic upgrade head` at start and refuses an unknown revision, so
+    # it cannot start while the database says 0002 (observed during the cutover). Record 0001; the
+    # 0002 tables stay and are ignored by 1.x. To return to 2.0 later: alembic stamp 0002.
+    url = libpq(prod_env()["DATABASE_URL"])
+    psql(url, "update alembic_version set version_num = '0001'")
+    print("Database: alembic_version set to 0001 (2.0 tables kept)")
+    # Render next: its endpoint was rehearsed on staging (back and forward, both healthy).
     render(
         "POST",
         f"/services/{RENDER_PROD}/rollback",

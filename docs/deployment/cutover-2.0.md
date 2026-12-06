@@ -1,8 +1,8 @@
 # ScholarAI 2.0 production cutover, backup and rollback
 
-Status: **prepared, not executed.** Production is still ScholarAI 1.x: Vercel deployment
-`dpl_6VCDU7riayrsNzDNb9UU7MGpyfWa` and Render deploy `dep-dc7j030n74is73bclceg`, both `main @ 2470eb2`.
-Nothing below runs without the owner's explicit approval.
+Status: **executed 6 December 2026, approved by the owner** (record in §8). Before the cutover,
+production was ScholarAI 1.x: Vercel deployment `dpl_6VCDU7riayrsNzDNb9UU7MGpyfWa` and Render deploy
+`dep-dc7j030n74is73bclceg`, both `main @ 2470eb2`; these are the rollback targets.
 
 Tools: `scripts/prod_backup.py`, `scripts/cutover_2_0.py`, `scripts/acceptance_2_0.py`. They read
 credentials from `~/.config/scholarai/` (0600) and never print secret values.
@@ -36,10 +36,14 @@ apps/api/.venv/bin/python scripts/cutover_2_0.py prepare-db --yes
 ```
 
 `prepare-db` runs Alembic `0001 → 0002` (creates the knowledge-base, catalogue, trace and cache
-tables and the pgvector index; it **changes no existing table**, so the running 1.x code keeps
-working), then imports the same data dump as staging
+tables and the pgvector index; it changes no existing table), then imports the same data dump as staging
 (`~/dev/scholarai-gguf/scholarai-kb-data.sql`, SHA-256 `0e048e5c…a1426f`) in one transaction.
-It refuses to import into non-empty tables. Expected counts: universities 8, catalog_scholarships
+It refuses to import into non-empty tables.
+
+**Correction (learned during the cutover):** the 1.x API runs `alembic upgrade head` whenever it
+starts (`apps/api/start-free.sh`) and fails on the unknown revision `0002`. A sleeping 1.x instance
+therefore cannot wake after this step. Run steps 2–4 back to back, or set `alembic_version` to
+`0001` if the release has to wait. Expected counts: universities 8, catalog_scholarships
 4, catalog_funding 16, catalog_requirements 27, kb_documents 6, kb_chunks 4548, kb_pages 223.
 Supabase Free allows 500 MB; staging's whole database is 30 MB.
 
@@ -56,7 +60,7 @@ apps/api/.venv/bin/python scripts/cutover_2_0.py apply-env --yes [--lab-open tru
 * Vercel production: adds the missing `INTERNAL_PROXY_SECRET` (same value as Render production).
   Pre-existing finding: production currently runs without it.
 
-The 1.x code ignores these settings, so the order with step 4 does not matter.
+The 1.x code ignores these settings.
 
 ## 4. Release
 
@@ -92,6 +96,8 @@ model; trigger *Free-tier keep-alive* from GitHub Actions (runs on GitHub's mach
 apps/api/.venv/bin/python scripts/cutover_2_0.py rollback --yes
 ```
 
+0. Database: `update alembic_version set version_num = '0001'` (the script does this). Without it
+   1.x cannot start (see step 2). The 2.0 tables stay; to return to 2.0 later, `alembic stamp 0002`.
 1. Render: rollback to `dep-dc7j030n74is73bclceg` (≈ 3 min; rehearsed on staging).
 2. Vercel: production alias back to `dpl_6VCDU7riayrsNzDNb9UU7MGpyfWa` (seconds; no rebuild). On the
    Hobby plan this works only while it is the *immediately previous* production deployment, i.e.
@@ -99,7 +105,23 @@ apps/api/.venv/bin/python scripts/cutover_2_0.py rollback --yes
 3. Revert the merge on `main` (`git revert -m 1 <merge>`): Render rollbacks leave auto-deploy on,
    so this stops the next push from redeploying 2.0. After a Vercel rollback, production domains
    are no longer assigned automatically; promote the reverted build in Vercel.
-4. Database: nothing to undo; the new tables are unused by 1.x. Full restore from step 1 only if
+4. Database: apart from step 0 nothing to undo; the new tables are unused by 1.x. Full restore from step 1 only if
    data were damaged: `pg_restore --clean --if-exists --no-owner -d "$URL" db.dump` and re-upload
    `storage/` objects.
 5. Added environment variables are ignored by 1.x; remove them if desired.
+
+## 8. Execution record (6 December 2026, approved by the owner)
+
+| Step | Result |
+|---|---|
+| 1 Backup | `~/ScholarAI-backups/20261206T140409Z/` (outside iCloud, 0700): `db.dump` SHA-256 `22c4b734…77913026`, 212 rows, 5 files; restore check ok (28 tables match) |
+| 2 Plan, prepare-db | alembic 0002, pgvector 0.8.2, KB counts as expected; user data unchanged |
+| 3 apply-env | Render: 9 settings incl. `LAB_OPEN_TO_ALL=true` (owner's choice); Vercel: `INTERNAL_PROXY_SECRET` added |
+| 4 Release | PR #1 merged as `e3bd218`; Render auto-deploy did not trigger, deployed through the API (`dep-dcamvnu7bikc73d2egcg`, live in 216 s); Vercel `dpl_vD17zvNh11w42SfyLRsy73fRordW` |
+| 5 Verify | production acceptance 53/53; UI check with WebGPU passed; keep-alive run 47660981227 HTTP 200; CI and Pages green on `main` |
+| 6 After | Render staging suspended; Vercel bypass secret revoked and the local copy deleted; Neon staging and bucket `scholarai-staging` kept until grading (owner's choice) |
+| Incident | production unavailable ≈ 14:05–14:30 UTC between steps 2 and 4 (see the correction in §2) |
+
+Rollback targets after the release: Render `dep-dc7j030n74is73bclceg`; Vercel
+`dpl_6VCDU7riayrsNzDNb9UU7MGpyfWa` only while no later production deployment exists (Hobby);
+otherwise `git revert -m 1 e3bd218` (and later merges) on `main`.

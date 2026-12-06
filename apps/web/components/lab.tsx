@@ -539,7 +539,7 @@ function FinetuneTab() {
       <div className="stats-grid">
         <div className="stat-card">
           <div className="stat-top">Base model</div>
-          <span className="stat-value small-value">{d.status.base_model.split("/")[1]}</span>
+          <span className="stat-value small-value">{d.status.base_model.split("/").pop()}</span>
           <span className="stat-caption">4-bit, served locally by mlx_lm</span>
         </div>
         <div className="stat-card">
