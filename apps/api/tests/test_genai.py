@@ -555,3 +555,41 @@ def test_lab_eval_lists_every_committed_experiment_and_skips_provenance_files():
         "e8c_model_configs_heldout",
     } <= names
     assert not any("manifest" in n for n in names)
+
+
+def test_llamacpp_backend_sends_finetuned_requests_to_the_fused_model_server(monkeypatch):
+    from app.genai import llm
+
+    calls = []
+
+    def fake_post(url, json, timeout):
+        calls.append((url, json))
+        return httpx.Response(
+            200,
+            json={"choices": [{"message": {"content": "{}"}}], "usage": {"prompt_tokens": 3}},
+            request=httpx.Request("POST", url),
+        )
+
+    monkeypatch.setattr(llm.httpx, "post", fake_post)
+    monkeypatch.setattr(llm.settings, "llm_backend", "llamacpp")
+    monkeypatch.setattr(llm.settings, "llm_local_url", "http://llm-base:8080/v1")
+    monkeypatch.setattr(llm.settings, "llm_finetuned_url", "http://llm-finetuned:8080/v1")
+    messages = [{"role": "user", "content": "q"}]
+
+    base = llm.generate(messages, variant="base")
+    tuned = llm.generate(messages, variant="finetuned")
+
+    assert calls[0][0] == "http://llm-base:8080/v1/chat/completions"
+    assert calls[1][0] == "http://llm-finetuned:8080/v1/chat/completions"
+    assert all("adapters" not in body for _, body in calls)
+    assert base.info()["provider"].startswith("llama.cpp") and base.adapter is None
+    assert tuned.adapter == llm.settings.llm_finetuned_label
+
+
+def test_llamacpp_backend_reports_finetuned_unavailable_without_its_server(monkeypatch):
+    from app.genai import llm
+
+    monkeypatch.setattr(llm.settings, "llm_backend", "llamacpp")
+    monkeypatch.setattr(llm.settings, "llm_finetuned_url", "")
+    with pytest.raises(llm.LLMUnavailable):
+        llm.generate([{"role": "user", "content": "q"}], variant="finetuned")

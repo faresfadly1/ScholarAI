@@ -1,0 +1,10 @@
+{
+  "qwen2.5-1.5b-instruct-base-Q8_0.gguf": {
+    "bytes": 1646572544,
+    "sha256": "c322330b21d28a7fedf1036204f538c80153c4c075eb70aa95046965de0156c4"
+  },
+  "scholarai-qwen2.5-1.5b-ckpt500-Q8_0.gguf": {
+    "bytes": 1646572640,
+    "sha256": "46283ae9ace9616eaf342394358697c1e6e6acddc4e0c53d7388fe565d6b8ac4"
+  }
+}

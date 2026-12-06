@@ -1,0 +1,91 @@
+# ScholarAI 2.0 on one Oracle Cloud Always Free Ampere A1 VM (2 OCPU / 12 GB, aarch64).
+#
+#   docker compose --env-file vm.env up -d --build                 # production (Supabase DB)
+#   docker compose --env-file vm.env --profile staging up -d --build   # + local pgvector DB
+#
+# Only Caddy publishes ports (80 for the ACME challenge, 443 for HTTPS). The API and both model
+# servers are reachable only on the internal Docker network. Model files live on the VM disk in
+# ${MODELS_DIR} and are mounted read-only; they are never baked into images or uploaded anywhere.
+name: scholarai
+
+x-llm: &llm
+  build:
+    context: .
+    dockerfile: llama.Dockerfile
+  image: scholarai-llama:b12977
+  restart: unless-stopped
+  mem_limit: 3g
+  healthcheck:
+    test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/health"]
+    interval: 30s
+    timeout: 5s
+    retries: 5
+    start_period: 60s
+
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      API_DOMAIN: ${API_DOMAIN:?set API_DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL:-}
+      INTERNAL_PROXY_SECRET: ${INTERNAL_PROXY_SECRET:?set INTERNAL_PROXY_SECRET}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [api]
+
+  api:
+    build:
+      context: ../..
+      dockerfile: infra/oracle/api.Dockerfile
+    image: scholarai-api-genai:latest
+    restart: unless-stopped
+    env_file: vm.env
+    environment:
+      LLM_BACKEND: llamacpp
+      LLM_LOCAL_URL: http://llm-base:8080/v1
+      LLM_FINETUNED_URL: http://llm-finetuned:8080/v1
+      LLM_LOCAL_MODEL: Qwen2.5-1.5B-Instruct (base, GGUF Q8_0)
+      LLM_TIMEOUT_SECONDS: "240"
+      HF_HUB_OFFLINE: "1"
+      KB_DEVICE: cpu
+    mem_limit: 3g
+    depends_on: [llm-base, llm-finetuned]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 120s
+
+  llm-base:
+    <<: *llm
+    command: ["-m", "/models/qwen2.5-1.5b-instruct-base-Q8_0.gguf", "--host", "0.0.0.0",
+              "--port", "8080", "-t", "2", "-tb", "2", "-c", "4096", "-np", "1", "--no-webui"]
+    volumes: ["${MODELS_DIR:-/opt/scholarai/models}:/models:ro"]
+
+  llm-finetuned:
+    <<: *llm
+    command: ["-m", "/models/scholarai-qwen2.5-1.5b-ckpt500-Q8_0.gguf", "--host", "0.0.0.0",
+              "--port", "8080", "-t", "2", "-tb", "2", "-c", "4096", "-np", "1", "--no-webui"]
+    volumes: ["${MODELS_DIR:-/opt/scholarai/models}:/models:ro"]
+
+  # Staging only: an isolated PostgreSQL + pgvector on the VM (never published to the internet).
+  db:
+    profiles: [staging]
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: scholarai
+      POSTGRES_USER: scholarai
+      POSTGRES_PASSWORD: ${STAGING_DB_PASSWORD:-}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    mem_limit: 1g
+
+volumes:
+  caddy_data:
+  caddy_config:
+  pgdata:

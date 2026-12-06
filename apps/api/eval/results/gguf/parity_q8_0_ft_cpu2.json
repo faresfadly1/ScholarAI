@@ -1,0 +1,358 @@
+{
+ "summary": {
+  "gguf": "Q8_0 GGUF fine-tuned, llama.cpp b12977, CPU only (2 threads)",
+  "n": 12,
+  "schema_valid": {
+   "mlx_base": 11,
+   "mlx_adapter": 12,
+   "gguf": 12
+  },
+  "gguf_identical_to_adapter": 7,
+  "gguf_same_citations_as_adapter": 10,
+  "gguf_identical_to_base": 0,
+  "adapter_differs_from_base": 12,
+  "mean_latency_ms": {
+   "mlx_base": 5236,
+   "mlx_adapter": 4516,
+   "gguf": 12905
+  }
+ },
+ "rows": [
+  {
+   "index": 0,
+   "mlx_base": "{\"answer\": \"You should obtain a letter of recommendation from someone who can provide thorough assessment of your academic abilities, such as a professor or a dean of your previous university. Applicants recommended by the International Organization program (ADB, WB) must submit a letter of recommendation from a partner university, and refugee applicants must submit a letter of recommendation from the United Nations High Commissioner for Refugees (UNHCR). The recommendation letter must be dated within one year of the application deadline. If you have prepared your letters in advance, you may submit the previous year's (2025) letter of recommendation form. While only one letter of recommendation is required, up to two may be submitted if necessary.\", \"key_facts\": [{\"fact\": \"Letter of recommendation should be issued by someone who can provide thorough assessment of academic abilities\", \"source\": \"S3\"}, {\"fact\": \"UNHCR recommendation letter must be dated within one year of the application deadline\", \"source\": \"S3\"}, {\"fact\": \"UNHCR recommendation letter must be dated within one year of the application deadline\", \"source\": \"S3\"}], \"missing_information\": [\"Cumulative GPA (needed to check academic requirements)\", \"Proof of citizenship (needed to check eligibility for GKS)\", \"Family relationship proof (needed to check eligibility for GKS)\", \"Academic transcript (needed to check eligibility for GKS)\", \"Letter of recommendation from UNHCR (needed to check eligibility for GKS)\", \"Apostille or consular confirmation (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"GKS application form (needed to check eligibility for GKS)\", \"G",
+   "mlx_adapter": "{\"answer\": \"Citizenship certificate dated within one year of the deadline. The official guideline states (S2, p. 19): \\\"Proof of Citizenship and Family relationship: Refugee Card or Refugee Certificate\\\".\", \"key_facts\": [{\"fact\": \"Proof of Citizenship and Family relationship: Refugee Card or Refugee Certificate\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Prepare the listed documents before the deadline\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+   "gguf": "{\"answer\": \"Citizenship certificate dated within one year of the deadline. The official guideline states (S2, p. 19): \\\"Proof of Citizenship and Family relationship: Refugee Card or Refugee Certificate\\\".\", \"key_facts\": [{\"fact\": \"Proof of Citizenship and Family relationship: Refugee Card or Refugee Certificate\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Prepare the listed documents before the deadline\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+   "latency_ms": {
+    "mlx_base": 10889,
+    "mlx_adapter": 5845,
+    "gguf": 19642
+   },
+   "gguf_usage": {
+    "completion_tokens": 115,
+    "prompt_tokens": 1967,
+    "total_tokens": 2082,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "schema_valid": {
+    "mlx_base": false,
+    "mlx_adapter": true,
+    "gguf": true
+   },
+   "gguf_equals_adapter": true,
+   "gguf_same_citations_as_adapter": true,
+   "gguf_equals_base": false,
+   "adapter_differs_from_base": true
+  },
+  {
+   "index": 1,
+   "mlx_base": "{\"answer\": \"You are eligible to apply for the GKS program again after giving up the scholarship. However, you cannot reapply for the next three years. If you are selected as a GKS scholar, you must drop out of your current university and start the degree program under GKS as a first-year. Transfer credits from your previous university will not be accepted. Applicants currently residing in Korea may be required to return to their home country to obtain a new visa. In such cases, the cost of entry airfare to Korea will not be provided. (S3)\", \"key_facts\": [{\"fact\": \"You are eligible to apply for the GKS program again after giving up the scholarship\", \"source\": \"S3\"}, {\"fact\": \"You cannot reapply for the next three years\", \"source\": \"S3\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\", \"transcript showing cumulative GPA\"], \"conflicts\": [], \"next_steps\": [\"Check cumulative GPA and academic requirements\", \"Obtain a transcript showing cumulative GPA\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}",
+   "mlx_adapter": "{\"answer\": \"ScholarAI cannot apply again. The official guideline states (S4, p. 18): \\\"Final Successful Candidates who renounce their scholarship before the enrollment cannot reapply for the GKS program for the next three years.\\\".\", \"key_facts\": [{\"fact\": \"Final Successful Candidates who renounce their scholarship before the enrollment cannot reapply for the GKS program for the next three years.\", \"source\": \"S4\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Confirm your current scholarship status with your host institution\"], \"citations\": [\"S4\"], \"insufficient_evidence\": false}",
+   "gguf": "{\"answer\": \"You cannot apply again immediately. The official guideline states (S2, p. 29): \\\"Final Successful Candidates who renounce their scholarship before the enrollment cannot reapply for the GKS program for the next three years.\\\".\", \"key_facts\": [{\"fact\": \"Final Successful Candidates who renounce their scholarship before the enrollment cannot reapply for the GKS program for the next three years.\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Contact the official guideline authority in your country about its own deadline\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+   "latency_ms": {
+    "mlx_base": 6287,
+    "mlx_adapter": 4513,
+    "gguf": 12172
+   },
+   "gguf_usage": {
+    "completion_tokens": 138,
+    "prompt_tokens": 1596,
+    "total_tokens": 1734,
+    "prompt_tokens_details": {
+     "cached_tokens": 647
+    }
+   },
+   "schema_valid": {
+    "mlx_base": true,
+    "mlx_adapter": true,
+    "gguf": true
+   },
+   "gguf_equals_adapter": false,
+   "gguf_same_citations_as_adapter": false,
+   "gguf_equals_base": false,
+   "adapter_differs_from_base": true
+  },
+  {
+   "index": 2,
+   "mlx_base": "{\"answer\": \"Your university only issues a provisional degree certificate for the first year. This is not enough for the Global Korea Scholarship (GKS). You need to provide an official (final) graduation certificate, degree certificate, or diploma to meet the eligibility requirements. The provisional certificate is not acceptable in the GKS program. You should check with your university's academic department to obtain the necessary documents.\", \"key_facts\": [{\"fact\": \"Your university only issues a provisional degree certificate for the first year\", \"source\": \"S3\"}, {\"fact\": \"Official (final) graduation certificate, degree certificate, or diploma is acceptable\", \"source\": \"S4\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\", \"official graduation certificate (needed for GKS)\", \"provisional graduation certificate (not accepted for GKS)\"], \"conflicts\": [], \"next_steps\": [\"Check with your university's academic department to obtain the necessary documents\", \"Obtain an official (final) graduation certificate, degree certificate, or diploma\"], \"citations\": [\"S3\", \"S4\"], \"insufficient_evidence\": false}",
+   "mlx_adapter": "{\"answer\": \"Only an official (final) graduation certificate, degree certificate, or diploma is acceptable. The official guideline states (S4, p. 55): \\\"Only an official (final) graduation certificate, degree certificate, or diploma is acceptable.\\\".\", \"key_facts\": [{\"fact\": \"Only an official (final) graduation certificate, degree certificate, or diploma is acceptable.\", \"source\": \"S4\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Prepare the listed documents before the deadline\"], \"citations\": [\"S4\"], \"insufficient_evidence\": false}",
+   "gguf": "{\"answer\": \"Only an official (final) graduation certificate, degree certificate, or diploma is acceptable. The official guideline states (S4, p. 55): \\\"Only an official (final) graduation certificate, degree certificate, or diploma is acceptable.\\\".\", \"key_facts\": [{\"fact\": \"Only an official (final) graduation certificate, degree certificate, or diploma is acceptable.\", \"source\": \"S4\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Prepare the listed documents before the deadline\"], \"citations\": [\"S4\"], \"insufficient_evidence\": false}",
+   "latency_ms": {
+    "mlx_base": 5288,
+    "mlx_adapter": 4082,
+    "gguf": 10617
+   },
+   "gguf_usage": {
+    "completion_tokens": 128,
+    "prompt_tokens": 1504,
+    "total_tokens": 1632,
+    "prompt_tokens_details": {
+     "cached_tokens": 682
+    }
+   },
+   "schema_valid": {
+    "mlx_base": true,
+    "mlx_adapter": true,
+    "gguf": true
+   },
+   "gguf_equals_adapter": true,
+   "gguf_same_citations_as_adapter": true,
+   "gguf_equals_base": false,
+   "adapter_differs_from_base": true
+  },
+  {
+   "index": 3,
+   "mlx_base": "{\"answer\": \"You must accept the conditional scholarship within the time frame written in the notification email (usually within one week after receiving the notification email about the application decision, but it can be a shorter period) but no later than 1 August 2026 (S2, S3, S4).\", \"key_facts\": [{\"fact\": \"You must accept the conditional scholarship within the time frame written in the notification email (usually within one week after receiving the notification email about the application decision, but it can be a shorter period) but no later than 1 August 2026\", \"source\": \"S2, S3, S4\"}, {\"fact\": \"The application deadline is 1 August 2026\", \"source\": \"S2, S3, S4\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\", \"eligibility for conditional approval\"], \"conflicts\": [], \"next_steps\": [\"Check your eligibility for conditional approval\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S2\", \"S3\", \"S4\"], \"insufficient_evidence\": false}",
+   "mlx_adapter": "{\"answer\": \"Online application deadline. The official guideline states (S4, p. 22): \\\"within the time frame written in the notification e-mail\\\".\", \"key_facts\": [{\"fact\": \"within the time frame written in the notification e-mail\", \"source\": \"S4\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the official guideline\"], \"citations\": [\"S4\"], \"insufficient_evidence\": false}",
+   "gguf": "{\"answer\": \"Online application deadline. The official guideline states (S4, p. 22): \\\"within the time frame written in the notification e-mail\\\".\", \"key_facts\": [{\"fact\": \"within the time frame written in the notification e-mail\", \"source\": \"S4\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the official guideline\"], \"citations\": [\"S4\"], \"insufficient_evidence\": false}",
+   "latency_ms": {
+    "mlx_base": 5401,
+    "mlx_adapter": 3478,
+    "gguf": 9431
+   },
+   "gguf_usage": {
+    "completion_tokens": 100,
+    "prompt_tokens": 1436,
+    "total_tokens": 1536,
+    "prompt_tokens_details": {
+     "cached_tokens": 682
+    }
+   },
+   "schema_valid": {
+    "mlx_base": true,
+    "mlx_adapter": true,
+    "gguf": true
+   },
+   "gguf_equals_adapter": true,
+   "gguf_same_citations_as_adapter": true,
+   "gguf_equals_base": false,
+   "adapter_differs_from_base": true
+  },
+  {
+   "index": 4,
+   "mlx_base": "{\"answer\": \"The Global Korea Scholarship (GKS) R&D track offers 403 scholars from all countries around the world (S2).\", \"key_facts\": [{\"fact\": \"The Global Korea Scholarship (GKS) R&D track offers 403 scholars from all countries around the world\", \"source\": \"S2\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check cumulative GPA to see if you meet the academic requirements\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+   "mlx_adapter": "{\"answer\": \"The current 2026 guideline states \\\"403 scholars from all countries around the world\\\" (S2). The superseded 2025 guideline stated \\\"400 scholars from all countries around the world\\\" (S1), so use the 2026 value.\", \"key_facts\": [{\"fact\": \"403 scholars from all countries around the world\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Budget for living costs that the scholarship may not fully cover\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+   "gguf": "{\"answer\": \"The current 2026 guideline states \\\"403 scholars from all countries around the world\\\" (S2). The superseded 2025 guideline stated \\\"400 scholars from all countries around the world\\\" (S1), so use the 2026 value.\", \"key_facts\": [{\"fact\": \"403 scholars from all countries around the world\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Budget for living costs that the scholarship may not fully cover\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+   "latency_ms": {
+    "mlx_base": 3618,
+    "mlx_adapter": 4077,
+    "gguf": 10478
+   },
+   "gguf_usage": {
+    "completion_tokens": 137,
+    "prompt_tokens": 1396,
+    "total_tokens": 1533,
+    "prompt_tokens_details": {
+     "cached_tokens": 662
+    }
+   },
+   "schema_valid": {
+    "mlx_base": true,
+    "mlx_adapter": true,
+    "gguf": true
+   },
+   "gguf_equals_adapter": true,
+   "gguf_same_citations_as_adapter": true,
+   "gguf_equals_base": false,
+   "adapter_differs_from_base": true
+  },
+  {
+   "index": 5,
+   "mlx_base": "{\"answer\": \"You send one set of apostilled certificates to NIIED for the second round of GKS (S2).\", \"key_facts\": [{\"fact\": \"Documents to complete & Required certificates - Submission requirements: Documents uploaded to [N1]the Study in Korea System\", \"source\": \"S2\"}, {\"fact\": \"Submission requirements: All for\", \"source\": \"S2\"}], \"missing_information\": [\"number of copies to send to NIIED\"], \"conflicts\": [], \"next_steps\": [\"Check the submission requirements for the second round of selection\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+   "mlx_adapter": "{\"answer\": \"Recommendation letter dated 1 March 2026. The official guideline states (S1, p. 18): \\\"The recommendation letter must be completed and signed by the recommender.\\\".\", \"key_facts\": [{\"fact\": \"The recommendation letter must be completed and signed by the recommender.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Prepare the listed documents before the deadline\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+   "gguf": "{\"answer\": \"Recommendation letter dated 1 March 2026. The official guideline states (S1, p. 18): \\\"The recommendation letter must be completed and signed by the recommender.\\\".\", \"key_facts\": [{\"fact\": \"The recommendation letter must be completed and signed by the recommender.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Prepare the listed documents before the deadline\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+   "latency_ms": {
+    "mlx_base": 4208,
+    "mlx_adapter": 4072,
+    "gguf": 11294
+   },
+   "gguf_usage": {
+    "completion_tokens": 116,
+    "prompt_tokens": 1585,
+    "total_tokens": 1701,
+    "prompt_tokens_details": {
+     "cached_tokens": 647
+    }
+   },
+   "schema_valid": {
+    "mlx_base": true,
+    "mlx_adapter": true,
+    "gguf": true
+   },
+   "gguf_equals_adapter": true,
+   "gguf_same_citations_as_adapter": true,
+   "gguf_equals_base": false,
+   "adapter_differs_from_base": true
+  },
+  {
+   "index": 6,
+   "mlx_base": "{\"answer\": \"The Korean Consulate General in Frankfurt handles GKS embassy-track applications for German citizens.\", \"key_facts\": [{\"fact\": \"The Korean Consulate General in Frankfurt handles GKS embassy-track applications for German citizens.\", \"source\": \"S3\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check the eligibility requirements for the GKS embassy-track application\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}",
+   "mlx_adapter": "{\"answer\": \"The current 2026 guideline states \\\"Applicants from the United States of America and Vietnam can submit their application to the nearby Korean Consulate. Korean embassy in Washington and Korean consulate in L.A. will cooperate to conduct the first round of selection.\\\".\", \"key_facts\": [{\"fact\": \"Applicants from the United States of America and Vietnam can submit their application to the nearby Korean Consulate. Korean embassy in Washington and Korean consulate in L.A. will cooperate to conduct the first round of selection.\", \"source\": \"S3\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Contact the nearest Korean consulate in your country about its own deadline\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}",
+   "gguf": "{\"answer\": \"The current 2026 guideline states \\\"Applicants from the United States of America and Vietnam can submit their application to the nearby Korean Consulate. Korean embassy in Washington and Korean consulate in L.A. will cooperate to conduct the first round of selection.\\\".\", \"key_facts\": [{\"fact\": \"Applicants from the United States and Vietnam can submit their application to the nearby Korean Consulate. Korean embassy in Washington and Korean consulate in L.A. will cooperate to conduct the first round of selection.\", \"source\": \"S3\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Contact the nearest Korean consulate in your country about its own deadline\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}",
+   "latency_ms": {
+    "mlx_base": 4028,
+    "mlx_adapter": 5063,
+    "gguf": 13120
+   },
+   "gguf_usage": {
+    "completion_tokens": 159,
+    "prompt_tokens": 1653,
+    "total_tokens": 1812,
+    "prompt_tokens_details": {
+     "cached_tokens": 661
+    }
+   },
+   "schema_valid": {
+    "mlx_base": true,
+    "mlx_adapter": true,
+    "gguf": true
+   },
+   "gguf_equals_adapter": false,
+   "gguf_same_citations_as_adapter": true,
+   "gguf_equals_base": false,
+   "adapter_differs_from_base": true
+  },
+  {
+   "index": 7,
+   "mlx_base": "{\"answer\": \"The e-mail address to contact KAIST about the GKS R&D programme is advanced.adm@kaist.ac.kr (S3).\", \"key_facts\": [{\"fact\": \"The e-mail address to contact KAIST about the GKS R&D programme is advanced.adm@kaist.ac.kr\", \"source\": \"S3\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check cumulative GPA\", \"Contact KAIST's Graduate Admissions Team\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}",
+   "mlx_adapter": "{\"answer\": \"Email address should be available for future use. The official guideline states (S2, p. 5): \\\"Please do not use an email address linked to an institution or company.\\\".\", \"key_facts\": [{\"fact\": \"Please do not use an email address linked to an institution or company.\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Prepare your email address\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+   "gguf": "{\"answer\": \"Email address should be available for future use. The official guideline states (S2, p. 5): \\\"please do not use an email address linked to an institution or company.\\\".\", \"key_facts\": [{\"fact\": \"please do not use an email address linked to an institution or company.\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Prepare your email address\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+   "latency_ms": {
+    "mlx_base": 4621,
+    "mlx_adapter": 4601,
+    "gguf": 14365
+   },
+   "gguf_usage": {
+    "completion_tokens": 110,
+    "prompt_tokens": 1911,
+    "total_tokens": 2021,
+    "prompt_tokens_details": {
+     "cached_tokens": 661
+    }
+   },
+   "schema_valid": {
+    "mlx_base": true,
+    "mlx_adapter": true,
+    "gguf": true
+   },
+   "gguf_equals_adapter": false,
+   "gguf_same_citations_as_adapter": true,
+   "gguf_equals_base": false,
+   "adapter_differs_from_base": true
+  },
+  {
+   "index": 8,
+   "mlx_base": "{\"answer\": \"The Global Network department at Sogang University accepts GKS R&D scholars (S3).\", \"key_facts\": [{\"fact\": \"The Global Network department at Sogang University accepts GKS R&D scholars\", \"source\": \"S3\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check the academic requirements for cumulative GPA\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}",
+   "mlx_adapter": "{\"answer\": \"Mechanical Engineering. The official guideline states (S2, p. 10): \\\"Department of Mechanical Engineering\\\".\", \"key_facts\": [{\"fact\": \"Department of Mechanical Engineering\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Ask your university for a list of its own departments\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+   "gguf": "{\"answer\": \"Mechanical Engineering. The official guideline states (S2, p. 10): \\\"Department of Mechanical Engineering\\\".\", \"key_facts\": [{\"fact\": \"Department of Mechanical Engineering\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Contact the official GKS R&D scholarship team\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+   "latency_ms": {
+    "mlx_base": 4396,
+    "mlx_adapter": 4334,
+    "gguf": 13903
+   },
+   "gguf_usage": {
+    "completion_tokens": 93,
+    "prompt_tokens": 1924,
+    "total_tokens": 2017,
+    "prompt_tokens_details": {
+     "cached_tokens": 662
+    }
+   },
+   "schema_valid": {
+    "mlx_base": true,
+    "mlx_adapter": true,
+    "gguf": true
+   },
+   "gguf_equals_adapter": false,
+   "gguf_same_citations_as_adapter": true,
+   "gguf_equals_base": false,
+   "adapter_differs_from_base": true
+  },
+  {
+   "index": 9,
+   "mlx_base": "{\"answer\": \"The ODA recipient list attached to the GKS guidelines includes 140 countries.\", \"key_facts\": [{\"fact\": \"The ODA recipient list includes 140 countries\", \"source\": \"S3\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the eligibility criteria for the scholarship\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}",
+   "mlx_adapter": "{\"answer\": \"The current 2026 GKS guideline states \\\"140 countries\\\" (S4). The superseded 2025 guideline stated \\\"140 countries\\\" (S2), so use the 2026 value.\", \"key_facts\": [{\"fact\": \"140 countries\", \"source\": \"S4\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Confirm the current number of ODA recipients\"], \"citations\": [\"S4\", \"S2\"], \"insufficient_evidence\": false}",
+   "gguf": "{\"answer\": \"The current 2026 GKS guideline states \\\"140 countries\\\" (S4). The superseded 2025 guideline stated \\\"140 countries\\\" (S2), so use the 2026 value.\", \"key_facts\": [{\"fact\": \"140 countries\", \"source\": \"S4\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Confirm the current number of ODA recipients\"], \"citations\": [\"S4\", \"S2\"], \"insufficient_evidence\": false}",
+   "latency_ms": {
+    "mlx_base": 4183,
+    "mlx_adapter": 4797,
+    "gguf": 13910
+   },
+   "gguf_usage": {
+    "completion_tokens": 122,
+    "prompt_tokens": 1849,
+    "total_tokens": 1971,
+    "prompt_tokens_details": {
+     "cached_tokens": 643
+    }
+   },
+   "schema_valid": {
+    "mlx_base": true,
+    "mlx_adapter": true,
+    "gguf": true
+   },
+   "gguf_equals_adapter": true,
+   "gguf_same_citations_as_adapter": true,
+   "gguf_equals_base": false,
+   "adapter_differs_from_base": true
+  },
+  {
+   "index": 10,
+   "mlx_base": "{\"answer\": \"The e-mail of the Korean embassy that GKS applicants from Argentina should contact is argentina@mofa.go.kr (S3).\", \"key_facts\": [{\"fact\": \"The e-mail of the Korean embassy that GKS applicants from Argentina should contact is argentina@mofa.go.kr\", \"source\": \"S3\"}], \"missing_information\": [\"None\"], \"conflicts\": [], \"next_steps\": [\"Check the eligibility criteria for the scholarship\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}",
+   "mlx_adapter": "{\"answer\": \"The current 2026 guideline states \\\"argentina@mofa.go.kr\\\" (S2). The superseded 2025 guideline stated \\\"korembassy_argentina@mofa.go.kr\\\" (S1), so use the 2026 value.\", \"key_facts\": [{\"fact\": \"argentina@mofa.go.kr\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Contact the listed email\"], \"citations\": [\"S2\", \"S1\"], \"insufficient_evidence\": false}",
+   "gguf": "{\"answer\": \"The current 2026 guideline states \\\"argentina@mofa.go.kr\\\".\", \"key_facts\": [{\"fact\": \"argentina@mofa.go.kr\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Contact the listed email\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+   "latency_ms": {
+    "mlx_base": 4572,
+    "mlx_adapter": 5150,
+    "gguf": 14052
+   },
+   "gguf_usage": {
+    "completion_tokens": 85,
+    "prompt_tokens": 1955,
+    "total_tokens": 2040,
+    "prompt_tokens_details": {
+     "cached_tokens": 663
+    }
+   },
+   "schema_valid": {
+    "mlx_base": true,
+    "mlx_adapter": true,
+    "gguf": true
+   },
+   "gguf_equals_adapter": false,
+   "gguf_same_citations_as_adapter": false,
+   "gguf_equals_base": false,
+   "adapter_differs_from_base": true
+  },
+  {
+   "index": 11,
+   "mlx_base": "{\"answer\": \"You should select the 'ID-card' option in the Stipendium Hungaricum application as your ID document type. This option allows you to upload your ID card details instead of a passport. The application guide states that if you do not have a valid passport at the time of application, you should select the 'ID-card' option. However, you will need to upload your passport details later during the application process.\", \"key_facts\": [{\"fact\": \"You should select the 'ID-card' option in the Stipendium Hungaricum application as your ID document type.\", \"source\": \"S3\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check whether a new call has been published\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S3\"], \"insufficient_evidence\": false}",
+   "mlx_adapter": "{\"answer\": \"ID card. The official guideline states (S1, p. 11): \\\"Please select the country which issued this ID-card.\\\".\", \"key_facts\": [{\"fact\": \"Please select the country which issued this ID-card.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Prepare the listed documents before the deadline\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+   "gguf": "{\"answer\": \"ID card. The official guideline states (S1, p. 11): \\\"Please select the country which issued this ID-card.\\\".\", \"key_facts\": [{\"fact\": \"Please select the country which issued this ID-card.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Prepare the listed documents before the deadline\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+   "latency_ms": {
+    "mlx_base": 5344,
+    "mlx_adapter": 4174,
+    "gguf": 11871
+   },
+   "gguf_usage": {
+    "completion_tokens": 100,
+    "prompt_tokens": 1658,
+    "total_tokens": 1758,
+    "prompt_tokens_details": {
+     "cached_tokens": 643
+    }
+   },
+   "schema_valid": {
+    "mlx_base": true,
+    "mlx_adapter": true,
+    "gguf": true
+   },
+   "gguf_equals_adapter": true,
+   "gguf_same_citations_as_adapter": true,
+   "gguf_equals_base": false,
+   "adapter_differs_from_base": true
+  }
+ ]
+}

@@ -49,6 +49,11 @@ class Settings(BaseSettings):
     llm_local_url: str = "http://127.0.0.1:8088/v1"
     llm_local_model: str = "mlx-community/Qwen2.5-1.5B-Instruct-4bit"
     llm_finetuned_adapter: str = ""
+    # "mlx": one mlx_lm.server, adapter applied per request (Apple Silicon, local demo).
+    # "llamacpp": two llama.cpp servers on CPU, base and fused fine-tuned GGUF (cloud VM).
+    llm_backend: str = "mlx"
+    llm_finetuned_url: str = ""
+    llm_finetuned_label: str = "scholarai-qlora-checkpoint-500 (fused, GGUF Q8_0)"
     llm_timeout_seconds: float = 120
     openalex_api_key: str = ""
     external_api_timeout_seconds: float = 10

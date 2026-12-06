@@ -1,0 +1,29 @@
+# Public HTTPS entry to the API. Certificates are issued automatically (Let's Encrypt) for
+# API_DOMAIN, e.g. "203-0-113-7.sslip.io" for the VM's public IP 203.0.113.7.
+{
+	email {$ACME_EMAIL}
+}
+
+{$API_DOMAIN} {
+	encode zstd gzip
+	header {
+		-Server
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+	}
+	# Only the Vercel proxy (which sends the shared secret) may call the API. Liveness stays open
+	# so uptime checks work without the secret.
+	handle /health {
+		reverse_proxy api:8000
+	}
+	handle {
+		@noSecret not header X-Scholarai-Proxy-Secret {$INTERNAL_PROXY_SECRET}
+		respond @noSecret "Forbidden" 403
+		reverse_proxy api:8000 {
+			transport http {
+				read_timeout 300s
+				write_timeout 300s
+			}
+		}
+	}
+}

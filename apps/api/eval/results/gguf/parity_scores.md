@@ -5,3 +5,5 @@
 | F16 GGUF, llama.cpp b12977, Metal | 2/12 | 12/12 | 0.556 | 12/12 | 2/12 | 5866 |
 | Q4_K_M GGUF, llama.cpp b12977, Metal | 3/12 | 12/12 | 0.556 | 12/12 | 3/12 | 4045 |
 | Q4_K_M GGUF, llama.cpp b12977, CPU only (4 threads) | 2/12 | 12/12 | 0.306 | 12/12 | 2/12 | 8391 |
+| Q8_0 GGUF base, llama.cpp b12977, CPU only (2 threads) | 1/12 | 12/12 | 0.264 | 12/12 | 1/12 | 15869 |
+| Q8_0 GGUF fine-tuned, llama.cpp b12977, CPU only (2 threads) | 2/12 | 12/12 | 0.639 | 12/12 | 2/12 | 12905 |
