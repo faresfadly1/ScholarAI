@@ -16,7 +16,7 @@ mkdir -p "$WORK" "$OUT"
 FUSED="$WORK/fused-checkpoint-500"
 F16="$WORK/scholarai-qwen2.5-1.5b-ckpt500-f16.gguf"
 Q4="$WORK/scholarai-qwen2.5-1.5b-ckpt500-Q4_K_M.gguf"
-for f in "$FUSED" "$F16" "$Q4"; do
+for f in "$F16" "$Q4"; do
   [[ ! -e "$f" ]] || { echo "refusing to overwrite $f" >&2; exit 1; }
 done
 export HF_HUB_OFFLINE=1
@@ -27,9 +27,15 @@ step() { # name, command...
   /usr/bin/time -l "$@" 2> >(tee "$OUT/$name.time.txt" >&2)
 }
 
-step fuse "$root/ml/.venv/bin/mlx_lm.fuse" --model "$MODEL" --adapter-path "$ADAPTER" \
-  --dequantize --save-path "$FUSED"
-step convert_f16 env PYTHONPATH="$LLAMA_CPP/gguf-py" "$root/apps/api/.venv/bin/python" \
+# mlx_lm.fuse writes the weights, then tries to fetch a model card from the Hub, which fails offline
+# after the weights are saved; a completed fused directory from an earlier run is reused.
+if [[ ! -f "$FUSED/model.safetensors" ]]; then
+  step fuse "$root/ml/.venv/bin/mlx_lm.fuse" --model "$MODEL" --adapter-path "$ADAPTER" \
+    --dequantize --save-path "$FUSED" || [[ -f "$FUSED/model.safetensors" ]]
+fi
+# Converter-only extras (sentencepiece) live in $WORK/pydeps, outside the app environment:
+#   uv pip install --python apps/api/.venv/bin/python --target "$WORK/pydeps" "sentencepiece>=0.1.98,<0.3.0"
+step convert_f16 env PYTHONPATH="$LLAMA_CPP/gguf-py:$WORK/pydeps" "$root/apps/api/.venv/bin/python" \
   "$LLAMA_CPP/convert_hf_to_gguf.py" "$FUSED" --outfile "$F16" --outtype f16
 step quantize_q4_k_m "$LLAMA_BIN/llama-quantize" "$F16" "$Q4" Q4_K_M
 

@@ -1,7 +1,8 @@
 """Inference parity: MLX base vs MLX + adapter vs exported GGUF (fused adapter) on identical prompts.
 
-    ml/.venv/bin/python ml/gguf_parity.py --n 12 --gguf-url http://127.0.0.1:8090/v1 \
-        --out apps/api/eval/results/gguf_parity_<variant>.json
+    apps/api/.venv/bin/python ml/gguf_parity.py --n 12 --mlx-cache apps/api/eval/results/gguf/mlx_outputs.json --mlx-only
+    apps/api/.venv/bin/python ml/gguf_parity.py --n 12 --mlx-cache apps/api/eval/results/gguf/mlx_outputs.json \
+        --gguf-url http://127.0.0.1:8090/v1 --gguf-label f16 --out apps/api/eval/results/gguf/parity_f16.json
 
 Prompts: the first N examples of the frozen E7d independent set (assessment use only; nothing is
 selected on it). Decoding: temperature 0, max_tokens 500, identical messages. For each prompt we
@@ -54,16 +55,32 @@ def main():
     ap.add_argument("--mlx-url", default="http://127.0.0.1:8088/v1")
     ap.add_argument("--mlx-model", default="mlx-community/Qwen2.5-1.5B-Instruct-4bit")
     ap.add_argument("--adapter", default=str(ROOT / "ml/adapters/scholarai-qlora-checkpoint-500"))
-    ap.add_argument("--gguf-url", required=True)
-    ap.add_argument("--gguf-label", required=True)
-    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--gguf-url")
+    ap.add_argument("--gguf-label")
+    ap.add_argument("--mlx-cache", type=Path, required=True,
+                    help="MLX base/adapter outputs; computed once (--mlx-only) so that the MLX and "
+                         "llama.cpp servers never share the 8 GB GPU memory at the same time")
+    ap.add_argument("--mlx-only", action="store_true")
+    ap.add_argument("--out", type=Path)
     args = ap.parse_args()
     examples = [json.loads(x) for x in DATA.read_text().splitlines()][: args.n]
+    if args.mlx_only:
+        cache = []
+        for i, ex in enumerate(examples):
+            msgs = ex["messages"][:-1]
+            base, tb, _ = chat(args.mlx_url, msgs, args.mlx_model)
+            adapted, ta, _ = chat(args.mlx_url, msgs, args.mlx_model, args.adapter)
+            cache.append({"base": base, "tb": tb, "adapted": adapted, "ta": ta})
+            print("mlx", i, flush=True)
+        args.mlx_cache.write_text(json.dumps({"adapter": args.adapter, "n": args.n, "rows": cache},
+                                             indent=1, ensure_ascii=False))
+        return
+    cache = json.loads(args.mlx_cache.read_text())["rows"]
     rows = []
     for i, ex in enumerate(examples):
         msgs = ex["messages"][:-1]
-        base, tb, _ = chat(args.mlx_url, msgs, args.mlx_model)
-        adapted, ta, _ = chat(args.mlx_url, msgs, args.mlx_model, args.adapter)
+        base, tb = cache[i]["base"], cache[i]["tb"]
+        adapted, ta = cache[i]["adapted"], cache[i]["ta"]
         gguf, tg, usage = chat(args.gguf_url, msgs, "gguf")
         rows.append({
             "index": i,

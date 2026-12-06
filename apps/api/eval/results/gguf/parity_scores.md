@@ -1,0 +1,7 @@
+| Variant (12 E7d prompts) | task_success | json_valid | citation_f1 | abstain_correct | fact_exact | mean latency ms |
+|---|---|---|---|---|---|---|
+| mlx_base | 2/12 | 11/12 | 0.256 | 12/12 | 2/12 | 5236 |
+| mlx_adapter | 2/12 | 12/12 | 0.556 | 12/12 | 2/12 | 4516 |
+| F16 GGUF, llama.cpp b12977, Metal | 2/12 | 12/12 | 0.556 | 12/12 | 2/12 | 5866 |
+| Q4_K_M GGUF, llama.cpp b12977, Metal | 3/12 | 12/12 | 0.556 | 12/12 | 3/12 | 4045 |
+| Q4_K_M GGUF, llama.cpp b12977, CPU only (4 threads) | 2/12 | 12/12 | 0.306 | 12/12 | 2/12 | 8391 |
