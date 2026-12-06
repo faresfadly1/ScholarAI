@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, Depends, HTTPException, Request, Response
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request, Response
 from sqlalchemy import delete, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -20,14 +20,18 @@ from app.core.limits import limit
 from app.db.session import get_db
 from app.models.entities import AuthToken, Profile, User
 from app.schemas.contracts import Credentials, EmailInput, Registration, ResetInput, TokenInput
-from app.services.mail import send_token
+from app.services.mail import schedule
 
 router = APIRouter(prefix="/api/auth", tags=["Authentication"])
 
 
 @router.post("/register", status_code=201)
 def register(
-    body: Registration, request: Request, response: Response, db: Session = Depends(get_db)
+    body: Registration,
+    request: Request,
+    response: Response,
+    background: BackgroundTasks,
+    db: Session = Depends(get_db),
 ):
     limit(request, "register", 5)
     user = User(
@@ -43,7 +47,7 @@ def register(
     except IntegrityError:
         db.rollback()
         raise HTTPException(409, "An account with this email already exists") from None
-    send_token(db, user, "verify")
+    schedule(background, db, user, "verify")  # sent after the response; failures are recorded
     return new_session(db, user, response)
 
 
@@ -86,13 +90,46 @@ def logout(
     return {"ok": True}
 
 
+FORGOT_MESSAGE = (
+    "If an account exists for this email, we have sent a password reset link. "
+    "It expires in one hour. Check your spam folder if it does not arrive within a few minutes."
+)
+
+
 @router.post("/forgot-password")
-def forgot(body: EmailInput, request: Request, db: Session = Depends(get_db)):
+def forgot(
+    body: EmailInput,
+    request: Request,
+    background: BackgroundTasks,
+    db: Session = Depends(get_db),
+):
+    # Same answer and timing for unknown addresses: the e-mail is sent after the response.
     limit(request, "password-reset", 3)
-    user = db.scalar(select(User).where(User.email == str(body.email).lower()))
+    email = str(body.email).lower()
+    limit(request, "password-reset-address", 5, user_id=digest(email))
+    user = db.scalar(select(User).where(User.email == email))
     if user:
-        send_token(db, user, "reset")
-    return {"message": "If this account exists, a reset link has been sent."}
+        schedule(background, db, user, "reset")  # at most one e-mail per minute per account
+    return {"message": FORGOT_MESSAGE}
+
+
+@router.post("/resend-verification")
+def resend_verification(
+    request: Request,
+    background: BackgroundTasks,
+    user=Depends(current_user),
+    db: Session = Depends(get_db),
+):
+    limit(request, "resend-verification", 3, user_id=user.id)
+    if user.email_verified:
+        return {"message": "Your email address is already verified."}
+    if not schedule(background, db, user, "verify"):
+        raise HTTPException(
+            429,
+            "A verification email was sent less than a minute ago. Please check your inbox.",
+            headers={"Retry-After": "60"},
+        )
+    return {"message": "We have sent a new verification link. It expires in 24 hours."}
 
 
 def consume_token(db, token, purpose):
@@ -116,7 +153,9 @@ def reset(body: ResetInput, request: Request, db: Session = Depends(get_db)):
     limit(request, "reset", 5)
     user = consume_token(db, body.token, "reset")
     user.password_hash = hasher.hash(body.password)
-    revoke_sessions(db, user.id)
+    user.email_verified = True  # the link proved control of the mailbox
+    revoke_sessions(db, user.id)  # every device signs in again
+    db.execute(delete(AuthToken).where(AuthToken.user_id == user.id, AuthToken.purpose == "reset"))
     db.commit()
     return {"message": "Password updated. Please sign in."}
 

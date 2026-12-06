@@ -11,6 +11,7 @@ from sqlalchemy import text
 from app.api import analyses, auth, documents, genai, profile, scholarships
 from app.core.config import settings
 from app.db.session import engine
+from app.services.mail import provider as mail_provider
 
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 logger = logging.getLogger("scholarai")
@@ -203,4 +204,5 @@ def ready():
         "status": "ready",
         "task_mode": settings.task_mode,
         "ai_provider": settings.llm_provider,
+        "email_provider": mail_provider() or "not configured",
     }

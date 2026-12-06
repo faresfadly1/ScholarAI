@@ -24,7 +24,7 @@ def test_login_logout_and_reset(signed_in):
         db.add(
             AuthToken(
                 user_id=user.id,
-                token_hash=digest("single-use-token"),
+                token_hash=digest("single-use-token-for-the-reset-test"),
                 purpose="reset",
                 expires_at=datetime.now(timezone.utc) + timedelta(minutes=5),
             )
@@ -32,14 +32,14 @@ def test_login_logout_and_reset(signed_in):
         db.commit()
     reset = client.post(
         "/api/auth/reset-password",
-        json={"token": "single-use-token", "password": "NewPassword!2027"},
+        json={"token": "single-use-token-for-the-reset-test", "password": "NewPassword!2027"},
     )
     assert reset.status_code == 200
     assert client.get("/api/profile").status_code == 401
     assert (
         client.post(
             "/api/auth/reset-password",
-            json={"token": "single-use-token", "password": "NewPassword!2027"},
+            json={"token": "single-use-token-for-the-reset-test", "password": "NewPassword!2027"},
         ).status_code
         == 400
     )
