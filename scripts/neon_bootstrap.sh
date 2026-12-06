@@ -6,8 +6,8 @@
 #
 # The connection string is read from a 0600 file and never printed. The dump is data-only
 # (pg_dump --data-only of universities, catalog_*, kb_*), so it must be loaded into freshly
-# migrated, still-empty tables; the script refuses otherwise. Sequences are reset afterwards
-# because a data-only dump carries explicit ids.
+# migrated, still-empty tables; the script refuses otherwise. Ids are application-generated
+# strings (no sequences to reset).
 set -eu
 URL_FILE=$1
 DUMP=$2
@@ -36,7 +36,6 @@ done
 
 "$PSQL" "$DATABASE_URL" -v ON_ERROR_STOP=1 -X -q -1 -f "$DUMP" >/dev/null
 for t in $TABLES; do
-  q "select setval(pg_get_serial_sequence('public.$t', 'id'), coalesce(max(id), 1)) from public.$t" >/dev/null
   echo "$t: $(q "select count(*) from public.$t")"
 done
 echo "database size: $(q 'select pg_size_pretty(pg_database_size(current_database()))')"
