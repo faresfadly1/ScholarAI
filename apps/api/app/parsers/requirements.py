@@ -93,7 +93,10 @@ def extract_requirements(text):
                 criteria += languages
             continue
         gpa = re.search(
-            r"GPA[^\d\n]{0,30}(\d+(?:\.\d+)?)(?:\s*(?:/|out of)\s*(\d+(?:\.\d+)?))?", line, re.I
+            r"GPA[^\d\n]{0,30}(\d+(?:\.\d+)?)"
+            r"(?:\s*(?:/|out of)\s*(\d+(?:\.\d+)?)|\s+(?:on|in)\s+an?\s+(\d+(?:\.\d+)?)(?:\s*-?\s*point)?\s+scale)?",
+            line,
+            re.I,
         )
         if gpa:
             kind, operator = numeric_comparison(line[: gpa.start(1)])
@@ -103,7 +106,7 @@ def extract_requirements(text):
                     kind,
                     "gpa",
                     float(gpa.group(1)),
-                    unit=gpa.group(2) or "",
+                    unit=gpa.group(2) or gpa.group(3) or "",
                     operator=operator,
                 )
             )

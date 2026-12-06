@@ -34,13 +34,16 @@ def evaluate(
         "score": 0.0,
     }
 
-    def finish(status, reason, score=0, confidence=1):
+    def finish(status, reason, score=0, confidence=1, scored=None):
+        # A criterion that could not be judged automatically (manual review, unclear evidence)
+        # is listed as a gap but left out of the Fit Score instead of counting as 0%.
         return {
             **result,
             "status": status,
             "reason": reason,
             "score": round(score, 2),
             "confidence": confidence,
+            "scored": status != UNCERTAIN if scored is None else scored,
         }
 
     if not criterion.source_text.strip():
@@ -80,6 +83,7 @@ def evaluate(
             if criterion.criterion_type == "any_of"
             else " AND ".join(c["reason"] for c in children),
             score,
+            scored=status != UNCERTAIN or any(c["scored"] for c in children),
         )
     if criterion.criterion_type == "manual_review" or (
         criterion.confidence < 0.8 and not criterion.admin_verified
@@ -131,12 +135,6 @@ def evaluate(
             confidence=min(e.get("confidence", 1) for e in entries),
         )
     if criterion.criterion_type == "semantic_match":
-        if criterion.mandatory:
-            return finish(
-                UNCERTAIN,
-                "A qualitative mandatory requirement needs human review; similarity alone cannot establish eligibility.",
-                confidence=0.5,
-            )
         required = (
             criterion.required_value
             if isinstance(criterion.required_value, list)
@@ -151,11 +149,22 @@ def evaluate(
             score = semantic[criterion.id]["score"]
             result["semantic_assessment"] = semantic[criterion.id]
         result["matched_terms"] = matched
+        overlap = f"Evidence overlap: {', '.join(matched) or 'no specific themes'}."
+        if criterion.mandatory:
+            # The overlap still counts toward the Fit Score; only eligibility needs a person.
+            return finish(
+                UNCERTAIN,
+                f"{overlap} A qualitative mandatory requirement needs human review; similarity alone cannot establish eligibility.",
+                score,
+                0.5,
+                scored=True,
+            )
         return finish(
             UNCERTAIN,
-            f"Evidence overlap: {', '.join(matched) or 'no specific themes'}. Qualitative alignment requires review.",
+            f"{overlap} Qualitative alignment requires review.",
             score,
             0.7,
+            scored=True,
         )
     values = {str(e["value"]).lower() for e in entries}
     if len(values) > 1:
@@ -225,11 +234,25 @@ def evaluate(
             passed = any(normalized == str(option).lower().strip() for option in options)
             if criterion.key == "degree":
                 passed = any(normalized.startswith(str(option).lower()) for option in options)
+            if criterion.key == "field_of_study" and not passed:
+                # "Computer Science and AI" names the accepted "Computer Science" field.
+                passed = any(
+                    re.search(
+                        r"(?<!\w)" + re.escape(str(option).lower().strip()) + r"(?!\w)", normalized
+                    )
+                    for option in options
+                )
             # Related degrees/fields are not automatically equated.
             score, reason = (
                 (100 if passed else 0),
                 f"Evidence: {value}. Accepted: {', '.join(map(str, options))}.",
             )
+            if not passed and re.search(r"\brelated\b", criterion.source_text, re.I):
+                return finish(
+                    UNCERTAIN,
+                    f"{reason} The source also accepts related fields; a person must judge whether yours counts.",
+                    confidence=0.5,
+                )
         return finish(
             SAT if passed else FAIL, reason, score, min(e.get("confidence", 1) for e in entries)
         )
@@ -261,6 +284,7 @@ def analyze(snapshot):
             for e in evaluations
             if CATEGORY_MAP.get(e["criterion"]["category"], e["criterion"]["category"]) == category
             and e["status"] != NA
+            and e.get("scored", True)
         ]
         total_weight = sum(e["criterion"]["weight"] for e in relevant)
         score = (
@@ -359,5 +383,5 @@ def analyze(snapshot):
         "days_remaining": days,
         "closed": days is not None and days < 0,
         "disclaimer": DISCLAIMER,
-        "score_method": "Weighted requirement fulfillment. Missing evidence scores zero; categories without criteria are excluded and remaining weights normalized. Semantic overlap is advisory.",
+        "score_method": "Weighted requirement fulfillment. Missing evidence scores zero; requirements that need human review are listed as gaps but excluded from the score; categories without scored criteria are excluded and remaining weights normalized. Semantic overlap is advisory.",
     }

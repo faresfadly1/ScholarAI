@@ -86,15 +86,35 @@ def normalize(text):
     return re.sub(r"[ \t]+", " ", text.replace("\x00", "")).strip()
 
 
+DEGREE = (
+    r"(?<![A-Za-z])(Bachelor(?:'s)?(?: of (?:Science|Engineering|Arts))?"
+    r"|B\.\s?Sc\.?|BSc|B\.\s?Eng\.?|BEng|B\.S\.|B\.A\.)(?![A-Za-z])"
+)
 PATTERNS = {
     "gpa": r"(?:cumulative\s+)?GPA\s*[:=]?\s*(\d+(?:\.\d+)?)\s*(?:/|out of)\s*(\d+(?:\.\d+)?)",
     "toefl": r"(?:TOEFL(?:\s+iBT)?(?:\s+Total)?\s*(?:Score)?|Total\s+Score)\s*[:=]?\s*(\d{2,3})",
-    "ielts": r"(?:IELTS(?:\s+Overall)?(?:\s+Band)?(?:\s+Score)?|Overall Band Score)\s*[:=]?\s*(\d(?:\.\d)?)",
+    "ielts": r"(?:IELTS(?:\s+Academic)?(?:\s+Overall)?(?:\s+Band)?(?:\s+Score)?|Overall Band Score)\s*[:=]?\s*(\d(?:\.\d)?)",
     "graduation_date": r"(?:Expected\s+)?Graduation(?:\s+Date)?\s*:\s*(\d{4}-\d{2}-\d{2})",
     "test_date": r"Test Date\s*:\s*(\d{4}-\d{2}-\d{2})",
-    "field_of_study": r"(?:Major|Field of Study|Bachelor(?:'s)?(?: of (?:Science|Engineering))? in)\s*:?\s*([^\n]+)",
-    "degree": r"(Bachelor(?:'s)?(?: of (?:Science|Engineering))?)",
+    "field_of_study": r"(?:Major|Field of Study|"
+    + DEGREE
+    + r"(?:\s*\(Hons\))?\s+in)\s*:?\s*([^\n]+)",
+    "degree": DEGREE,
 }
+# A self-reported score in a CV names its test explicitly; a bare "Total Score" is not enough.
+CV_LANGUAGE = {
+    "toefl": r"TOEFL(?:\s+iBT)?(?:\s+Total)?(?:\s+Score)?\s*[:=(]?\s*(\d{2,3})",
+    "ielts": r"IELTS(?:\s+Academic)?(?:\s+Overall)?(?:\s+Band)?(?:\s+Score)?\s*[:=(]?\s*(\d(?:\.\d)?)",
+}
+LANGUAGE_DOCUMENTS = {"toefl": "TOEFL certificate", "ielts": "IELTS certificate"}
+
+
+def clean_field(value):
+    """Keep the field name only: drop the institution, dates and anything after a separator."""
+    value = re.split(r"\s*(?:[,;|(–—]|\s-\s|\bat\b|\bfrom\b|\d{4})", value, maxsplit=1)[0]
+    return value.strip(" .:-")
+
+
 SKILLS = [
     "Python",
     "Machine Learning",
@@ -119,16 +139,23 @@ def extract_facts(pages, document_type):
     facts = []
     for page in pages:
         for key, pattern in PATTERNS.items():
-            if key == "toefl" and document_type != "TOEFL certificate":
-                continue
-            if key == "ielts" and document_type != "IELTS certificate":
-                continue
+            if key in LANGUAGE_DOCUMENTS and document_type != LANGUAGE_DOCUMENTS[key]:
+                if document_type != "CV":
+                    continue
+                pattern = CV_LANGUAGE[key]
             for match in re.finditer(pattern, page["text"], re.I):
-                value = (
-                    float(match.group(1))
-                    if key in {"gpa", "toefl", "ielts"}
-                    else match.group(1).strip()
-                )
+                value = match.group(match.lastindex or 1)
+                if key in {"gpa", "toefl", "ielts"}:
+                    value = float(match.group(1))
+                elif key == "degree":
+                    # Every bachelor spelling is one level; the snippet keeps the original wording.
+                    value = "Bachelor"
+                elif key == "field_of_study":
+                    value = clean_field(value)
+                    if not value:
+                        continue
+                else:
+                    value = value.strip()
                 if (
                     key == "toefl"
                     and not 0 <= value <= 120
