@@ -1,0 +1,99 @@
+# ScholarAI 2.0 production cutover, backup and rollback
+
+Status: **prepared, not executed.** Production is still ScholarAI 1.x: Vercel deployment
+`dpl_6VCDU7riayrsNzDNb9UU7MGpyfWa` and Render deploy `dep-dc7j030n74is73bclceg`, both `main @ 2470eb2`.
+Nothing below runs without the owner's explicit approval.
+
+Tools: `scripts/prod_backup.py`, `scripts/cutover_2_0.py`, `scripts/acceptance_2_0.py`. They read
+credentials from `~/.config/scholarai/` (0600) and never print secret values.
+
+## 0. Preconditions (met on 6 Dec 2026)
+
+| Gate | Evidence |
+|---|---|
+| Staging acceptance with real in-browser generation | 41/41 (`docs/deployment/acceptance/staging-webgpu-2026-12-06.json`); extended privacy/isolation set 48/48 |
+| Memory on the 512 MB instance | peak 430 MB (acceptance), 458 MB (6 parallel requests); no OOM |
+| UI on desktop (WebGPU) and 390 px mobile; unsupported-device path | `docs/academic/testing-report-2.0.md` |
+| CI on the branch head | all jobs green (api, web, e2e, docker-images, compose-config, Vercel) |
+| Backup script rehearsed | staging: dump + 5 files, restored into a temporary database, 39/39 tables with identical row counts |
+
+## 1. Back up production (read-only)
+
+```bash
+apps/api/.venv/bin/python scripts/prod_backup.py            # → ~/ScholarAI-backups/<UTC time>/
+```
+
+Proceed only if `manifest.json` shows `"restore_check": {"ok": true, ...}`. The backup holds every
+row of the application schema and every uploaded file (private, mode 0700/0600, outside iCloud).
+
+## 2. Inspect, then prepare the database (additive)
+
+```bash
+apps/api/.venv/bin/python scripts/cutover_2_0.py plan
+apps/api/.venv/bin/python scripts/cutover_2_0.py prepare-db --yes
+```
+
+`prepare-db` runs Alembic `0001 → 0002` (creates the knowledge-base, catalogue, trace and cache
+tables and the pgvector index; it **changes no existing table**, so the running 1.x code keeps
+working), then imports the same data dump as staging
+(`~/dev/scholarai-gguf/scholarai-kb-data.sql`, SHA-256 `0e048e5c…a1426f`) in one transaction.
+It refuses to import into non-empty tables. Expected counts: universities 8, catalog_scholarships
+4, catalog_funding 16, catalog_requirements 27, kb_documents 6, kb_chunks 4548, kb_pages 223.
+Supabase Free allows 500 MB; staging's whole database is 30 MB.
+
+## 3. Production settings
+
+```bash
+apps/api/.venv/bin/python scripts/cutover_2_0.py apply-env --yes [--lab-open true|false]
+```
+
+* Render production: `KB_RUNTIME=onnx`, `KB_ONNX_PRECISION=int8`, `LLM_BACKEND=browser`, the two
+  pinned `WEBLLM_*` URLs, `LLM_FINETUNED_LABEL`, `HF_HUB_OFFLINE=true`, `MALLOC_ARENA_MAX=2`, and
+  `LAB_OPEN_TO_ALL` (**owner's decision**: `true` lets every signed-in user open the AI Lab, as in
+  staging and the demo guide; `false` keeps it for admin accounts only).
+* Vercel production: adds the missing `INTERNAL_PROXY_SECRET` (same value as Render production).
+  Pre-existing finding: production currently runs without it.
+
+The 1.x code ignores these settings, so the order with step 4 does not matter.
+
+## 4. Release
+
+1. Open a pull request `generative-ai-final-project → main`; wait for CI; merge with a merge commit
+   (no force push, no history rewrite).
+2. Render production auto-deploys `main` (Docker build ≈ 3–4 min; migrations already applied).
+   Vercel builds the production deployment from `main`. For a few minutes the new web app may talk
+   to the old API; AI answers fail with a message during that window, everything else works.
+3. The keep-alive workflow starts running daily from `main`.
+
+## 5. Verify (smoke tests)
+
+```bash
+apps/api/.venv/bin/python scripts/acceptance_2_0.py https://scholarai-indol.vercel.app \
+    --webllm-bridge http://127.0.0.1:8095 --out docs/deployment/acceptance/production-<date>.json
+```
+
+Creates two synthetic accounts, exercises every flow including base and fine-tuned generation,
+then deletes both accounts. Also: open the site in a WebGPU browser, ask one question with each
+model; trigger *Free-tier keep-alive* from GitHub Actions (runs on GitHub's machines, not the Mac).
+
+## 6. After verification
+
+* Suspend the Render staging service (`scholarai-staging-api`) to save free hours; keep Neon
+  staging until the course is graded (free, no inactivity pause), then delete it.
+* Delete the Vercel *Protection Bypass for Automation* secret and the local copy
+  `~/.config/scholarai/vercel_bypass_secret`.
+* Tag the release on `main`: `git tag -a v2.0.0 -m "ScholarAI 2.0 final project release"`.
+
+## 7. Rollback (any time)
+
+```bash
+apps/api/.venv/bin/python scripts/cutover_2_0.py rollback --yes
+```
+
+1. Vercel: production alias back to `dpl_6VCDU7riayrsNzDNb9UU7MGpyfWa` (instant; no rebuild).
+2. Render: rollback to `dep-dc7j030n74is73bclceg`.
+3. Stop the next push from redeploying 2.0: revert the merge on `main` (`git revert -m 1 <merge>`).
+4. Database: nothing to undo; the new tables are unused by 1.x. Full restore from step 1 only if
+   data were damaged: `pg_restore --clean --if-exists --no-owner -d "$URL" db.dump` and re-upload
+   `storage/` objects.
+5. Added environment variables are ignored by 1.x; remove them if desired.

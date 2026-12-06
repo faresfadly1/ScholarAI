@@ -213,17 +213,20 @@ the recorded retrieval order and metrics such as recall and MRR.
 
 ## 8. Deployment and resource use
 
-The generative stack is local by design: an 8 GB laptop runs the 4-bit 1.5 B model (≈ 1 GB), two
-small encoders and the cross-encoder. The one-command launcher reached a ready web app in 6–7 s
-(warm disk), the first answer took 9–16 s and later answers 2–12 s, and the stack peaked at ≈ 2.1 GB
-resident memory. PyTorch is an opt-in dependency group so CI and the existing
-free web deployment (Vercel + Render + Supabase) stay unchanged; the full 2.0 stack needs a larger
-inference environment. Oracle Always Free A1 (Arm; 1 500 OCPU-hours and 9 000 GB-hours a month, about 2 OCPU / 12 GB) is the only zero-cost
-candidate large enough on paper; Hugging Face CPU Spaces now need a paid plan and Render Free has
-512 MB. The GGUF export makes CPU serving possible, but CPU-quantized quality was lower on the
-parity prompts and the Linux/Arm stack has not been staged. No provider resources were activated.
-Demo topology: browser → Next.js → FastAPI → PostgreSQL/pgvector + mlx_lm.server, all on
-127.0.0.1.
+Locally, an 8 GB laptop runs the 4-bit 1.5 B model, two small encoders and the cross-encoder
+(first answer 9–16 s, later 2–12 s, peak ≈ 2.1 GB resident). The public deployment keeps the
+existing URL at zero cost without any server able to hold the model: the API (Render Free, 0.1 CPU,
+512 MB) retrieves, reranks, builds every prompt and verifies every answer, and the *visitor's
+browser* generates text with WebLLM on WebGPU. Both models were converted to MLC `q4f16_1` and
+published with pinned revisions; the export was chosen on the isolated validation pack (base
+11/20, fine-tuned 10/20, MLX reference 10/20 each). The server accepts only outputs for prompts it
+built (SHA-256 keys) and re-checks them. The encoders run as pinned ONNX exports quantised to
+per-channel int8, chosen on development questions only; on the frozen retrieval test they match
+PyTorch in precision, hit rate and recall (nDCG@5 0.571 vs 0.570). Peak API memory on Render was
+430 MB (458 MB with six parallel requests). Staging acceptance passed 41/41 checks with real
+in-browser generation of both models. Limits: a ≈ 0.9 GB download per model, WebGPU with 16-bit
+shaders required for generated text (other devices keep retrieval, evidence and rule-based
+eligibility), about a minute to wake the sleeping API, and queueing on 0.1 CPU.
 
 ## 9. Limitations and future work
 

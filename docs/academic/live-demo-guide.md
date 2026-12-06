@@ -70,12 +70,25 @@ display a stale label after a provider failure.
 
 ## Where the demo runs
 
-The demo runs **locally** (the stack above). The public site `https://scholarai-indol.vercel.app` is
-the earlier version built from `main` and is deliberately left untouched; it does not contain the
-fine-tuned model. No zero-cost host that can run the full stack with the fine-tuned model was
-verified (see `deployment-investigation.md`), so the local laptop is the primary demo environment.
-Fallback if the laptop fails: the committed result files and charts in `apps/api/eval/results/`
-and a screen recording of the full script, which the student should record during the rehearsal.
+**Primary, once the owner-approved production cutover is done:** the public site
+`https://scholarai-indol.vercel.app` (ScholarAI 2.0) in Chrome on the laptop. It runs on free
+hosted services and the laptop's own GPU (WebGPU); nothing depends on the local stack.
+
+* T-30 min: open the site and sign in (this wakes the sleeping API, ≈ 1 min); ask one question with
+  each model so both are downloaded (≈ 0.9 GB each, once) and cached by the browser; use Wi-Fi.
+* Expect ≈ 15–25 s per answer with the fine-tuned model on an M2. The **base** model on WebGPU
+  sometimes repeats text until the 600-token limit (≈ 45–50 s); the server then marks the answer
+  *not valid / not grounded*. Show that honestly (it is the measured limitation in the model card)
+  and use the fine-tuned model for the live assistant questions; the base model appears in the
+  Lab's side-by-side comparison.
+* The Lab is visible to every signed-in user only if `LAB_OPEN_TO_ALL=true` was chosen at cutover;
+  otherwise sign in with an admin account.
+
+**Fallback:** the local stack above (MLX models, no internet needed except for fresh external-API
+calls). Before the cutover, or if the public services are unavailable (Render free hours, Supabase
+pause, Wi-Fi), the demo runs locally exactly as scripted. Last resort: the committed result files
+and charts in `apps/api/eval/results/` and a screen recording of the full script made during the
+rehearsal.
 
 ## Questions to rehearse
 
