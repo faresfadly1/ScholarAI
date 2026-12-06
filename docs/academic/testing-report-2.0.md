@@ -178,3 +178,42 @@ deploy `dep-dcanepojo6nc73c0ksh0` (`f04e27b`); it was not needed. The production
 plain-text part has the direct link. Tracking cannot be switched off on the free plan; the tested
 `X-Mailin-Track*` headers had no effect. The token stays single use, valid 1 hour and useless
 without setting a new password on the site.
+
+## 10. Version 2.0.2: CV-vs-scholarship analysis
+
+**Defect.** Analysing a CV against a scholarship returned a Fit Score near 0. In production, a
+realistic CV (Bachelor of Science in Computer Science, GPA 3.4 / 4.0, IELTS 7.0) scored **7.8** against a
+typical master's scholarship and was wrongly flagged "Eligibility issue detected"; writing the
+degree as "B.Sc." made the score 0.
+
+**Causes.**
+
+1. **Field of study:** the parser kept the institution and dates, so exact matching failed.
+2. **Degree:** "B.Sc.", "BEng", "B.S." and "B.A." were not recognised as a bachelor's degree.
+3. **GPA scale:** "on a 4.0 scale" was not read, so the GPA was never compared.
+4. **Unused evidence:** IELTS/TOEFL in a CV, and the profile's GPA, degree, field and English score, were never used.
+5. **Scoring:** criteria needing human review, and the overlap of mandatory qualitative criteria, counted as 0%.
+
+**Fix (PR #5).**
+
+- The parsers trim the field name, accept the bachelor spellings and the scale phrase, and read named IELTS/TOEFL scores in CVs.
+- Profile values fill only facts that no document supplies.
+- A listed field inside a longer name matches; "or a related field" mismatches go to review instead of failing.
+- Mandatory qualitative criteria keep their overlap score, and their status stays UNCERTAIN.
+- Criteria that need human review stay listed as "Review:" gaps but are left out of the Fit Score.
+- Eligibility rules are otherwise unchanged. No migration.
+
+| Check | Result |
+|---|---|
+| Automated | 15 new regression tests (`tests/test_analysis_scoring.py`), all failing before the fix; API suite 109 passed; ruff clean; CI 12/12 |
+| Staging, real flow (PDF CV upload, scholarship, analysis) | score **50.0**, field, degree, GPA and language SATISFIED, "Manual review required" |
+| Production after release (`docs/deployment/acceptance/production-analysis-e2e-2026-12-07.txt`) | before **7.8** with a false eligibility issue; after **50.0**, same criteria SATISFIED; remaining gaps are genuine (letters, transcript, statement of purpose, experience/research wording); account deleted |
+| Regression (`scripts/acceptance_2_0.py --skip-ai`, `docs/deployment/acceptance/production-2.0.2-2026-12-07.json`) | **48/48**; both synthetic accounts deleted. On-device generation needs the WebGPU browser bridge and was not re-run: 2.0.2 does not change AI code |
+
+**Release.** PR #5 merged (merge commit `7900dda`) and deployed to the production Render service
+through the Render API; rollback target `dep-dcarg08u01pc73e6obhg` (`6074d53`) was not needed. Tag
+`v2.0.2`. Analyses created before the release keep their stored result until rerun.
+
+**Not verified.** With AI extraction enabled in Settings, Gemini extracts the requirements; that
+path was not part of this check.
+

@@ -1,0 +1,39 @@
+ScholarAI 2.0.2 - CV vs scholarship analysis, real deployed flow (2026-12-07)
+Throwaway account per run (disposable mail.tm inbox); PDF CV upload -> manual scholarship -> analysis; account and inbox deleted.
+CV: "Bachelor of Science in Computer Science, <university>, 2019-2023", GPA 3.4 / 4.0, IELTS 7.0, internship, skills. Scholarship: bachelor's in CS/Engineering or related field, GPA 3.0 on a 4.0 scale, IELTS 6.5 or TOEFL iBT 90, experience, research interest, 2 letters, transcript, statement of purpose.
+
+== Production BEFORE (v2.0.1, 6074d53) ==
+overall 7.8 | eligibility Eligibility issue detected
+field_of_study NOT_SATISFIED 0 | degree SATISFIED 100 | gpa UNCERTAIN 0 | language MISSING_EVIDENCE 0 | experience UNCERTAIN 0 | research UNCERTAIN 0 | documents MISSING_EVIDENCE 0
+
+== Staging AFTER (f493d42) ==
+status Completed error None
+overall 50.0 | eligibility Manual review required
+categories {"academic": 100.0, "research": 0.0, "technical": null, "language": 100.0, "experience": 0.0, "documents": 0.0}
+  field_of_studyone_of            field_of_study        SATISFIED            100
+  degree        exact_match       degree                SATISFIED            100
+  academic      numeric_min       gpa                   SATISFIED            100
+  language      any_of                                  SATISFIED            100
+  experience    semantic_match    experience            UNCERTAIN            0.0
+  research      semantic_match    research              UNCERTAIN            0.0
+  other         manual_review                           UNCERTAIN              0
+  documents     document_required Recommendation letter MISSING_EVIDENCE     0.0
+  documents     document_required Transcript            MISSING_EVIDENCE     0.0
+  documents     document_required Statement of Purpose  MISSING_EVIDENCE     0.0
+delete account 200 | inbox 204
+
+== Production AFTER (v2.0.2, 7900dda) ==
+status Completed error None
+overall 50.0 | eligibility Manual review required
+categories {"academic": 100.0, "research": 0.0, "technical": null, "language": 100.0, "experience": 0.0, "documents": 0.0}
+  field_of_studyone_of            field_of_study        SATISFIED            100
+  degree        exact_match       degree                SATISFIED            100
+  academic      numeric_min       gpa                   SATISFIED            100
+  language      any_of                                  SATISFIED            100
+  experience    semantic_match    experience            UNCERTAIN            0.0
+  research      semantic_match    research              UNCERTAIN            0.0
+  other         manual_review                           UNCERTAIN              0
+  documents     document_required Recommendation letter MISSING_EVIDENCE     0.0
+  documents     document_required Transcript            MISSING_EVIDENCE     0.0
+  documents     document_required Statement of Purpose  MISSING_EVIDENCE     0.0
+delete account 200 | inbox 204
