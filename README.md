@@ -224,16 +224,18 @@ See `.env.example` for the complete Compose configuration. For a standalone loca
 | `GEMINI_API_KEY` | Optional server-only Gemini API credential |
 | `LLM_CHAT_MODEL`, `LLM_EMBEDDING_MODEL` | Gemini model names: `gemini-3.5-flash-lite` and `gemini-embedding-2` by default |
 | `EMBEDDING_DIMENSIONS` | 1536 for the initial pgvector schema; changing requires a migration and reindex |
-| `RESEND_API_KEY`, `SMTP_FROM` | Optional Resend email delivery and verified sender |
+| `BREVO_API_KEY` | Brevo HTTPS API key for account emails (password reset, email verification); restricted to Transactional email |
+| `MAIL_FROM_EMAIL`, `MAIL_FROM_NAME`, `MAIL_REPLY_TO` | Verified sender address, display name (`ScholarAI`) and optional reply-to |
+| `RESEND_API_KEY`, `SMTP_HOST`, `SMTP_FROM` | Alternative providers, used only when `BREVO_API_KEY` is unset (Render Free blocks SMTP ports) |
 | `DEMO_PASSWORD` | Local synthetic seed password; hosted demo login does not expose a password |
 | `JWT_SECRET` | Reserved compatibility variable; sessions use random opaque DB-backed tokens, not JWTs |
 | `API_INTERNAL_URL` | Next.js API destination, defaults to local port 8000; Docker build uses `api:8000` |
 
-Production free mode requires HTTPS, PostgreSQL, private S3-compatible storage, and the same-origin proxy secret. It deliberately runs task jobs in the API process without Redis or Celery. Gemini and Resend are optional; deterministic extraction, rule evaluation and local embeddings work without them. Users must opt in before document excerpts or profile details are sent to Gemini.
+Production free mode requires HTTPS, PostgreSQL, private S3-compatible storage, and the same-origin proxy secret. It deliberately runs task jobs in the API process without Redis or Celery. Gemini is optional, and account emails need `BREVO_API_KEY` (without it production records every reset request as an `email.reset.failed` audit event and `/ready` reports `email_provider: not configured`); deterministic extraction, rule evaluation and local embeddings work without them. Users must opt in before document excerpts or profile details are sent to Gemini.
 
 ## Zero-Cost Live Deployment
 
-The target infrastructure cost is **$0.00/month** using provider free tiers: Vercel Hobby for the complete Next.js app, Render Free for one FastAPI web service, Supabase Free for PostgreSQL with `vector` and private document storage, Gemini API free tier for optional AI, and Resend Free for optional email. GitHub Pages remains a static marketing site with **Launch ScholarAI** and **Try Demo** links into the Vercel app. The Render Blueprint creates only a free web service; there is no Render database, worker, Redis, paid storage, or required AI key.
+The target infrastructure cost is **$0.00/month** using provider free tiers: Vercel Hobby for the complete Next.js app, Render Free for one FastAPI web service, Supabase Free for PostgreSQL with `vector` and private document storage, Gemini API free tier for optional AI, and Brevo Free (300 emails/day, HTTPS API, no card) for password-reset and verification emails. GitHub Pages remains a static marketing site with **Launch ScholarAI** and **Try Demo** links into the Vercel app. The Render Blueprint creates only a free web service; there is no Render database, worker, Redis, paid storage, or required AI key.
 
 The live free tiers have limits. Render sleeps after inactivity and has temporary local disk, so lasting records and original files live in Supabase; its cold start can take 2–3 minutes (138 s measured after 17 idle minutes; the sign-in page waits and retries). Supabase free projects have storage/database caps and can pause after inactivity. Vercel Hobby has request/build quotas and is intended for personal, non-commercial use. Gemini free-tier privacy terms differ from paid tiers, so ScholarAI disables external AI by default. When free quotas are reached, services can pause or reject work until their limits reset. Keep billing and paid upgrades disabled. See the [deployment guide](docs/deployment/render.md) for setup, CORS, secrets and verification.
 

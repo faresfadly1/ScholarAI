@@ -110,7 +110,7 @@ demo password is configured).
 ## 7. Not tested / limits of this report
 
 * Real phones and Safari (iOS/macOS 26) were not available; mobile was emulated in Chromium.
-* Email delivery (verification/reset) is not configured in the free deployment, as before.
+* Email delivery was not configured in 2.0.0; it was added in 2.0.1 (section 9).
 * Vercel's instant rollback could not be rehearsed (preview deployments cannot be promoted on Hobby).
 
 ## 8. Production (after the approved cutover, 6 December 2026)
@@ -138,3 +138,29 @@ the merge, so the same commit was deployed through the Render API.
 Lab named the local MLX model (`mlx-community/Qwen2.5-1.5B-Instruct-4bit`) instead of the WebLLM
 build that ran. The label now names the published repository (`faresfadly/…-q4f16_1-MLC`); a
 regression test covers it.
+
+## 9. Version 2.0.1: password-reset and verification emails (6 December 2026)
+
+**Defect.** In production, "Forgot password" answered success but sent nothing. The Render service
+had no email provider, and Render Free blocks SMTP ports. Log at 15:13 UTC: the request returned
+200 and no email was sent.
+
+**Fix.** Account emails go through the Brevo HTTPS API (Free plan: 300 emails/day, no card). The
+API key is restricted to *Transactional email* only. The sender is the verified ScholarAI Gmail
+address, which Brevo sends from `brevosend.com` with the display name "ScholarAI". The token
+design, enumeration protection and failure recording are described in `docs/deployment/render.md`
+§4 and `apps/api/app/services/mail.py`. No database migration.
+
+| Check | Result |
+|---|---|
+| Automated | 94 API tests (11 new in `tests/test_mail.py`); web format, ESLint, `tsc`, Vitest 13 |
+| Brevo connectivity (local, real API) | 201 with message id; delivered to Gmail **Inbox** (not spam) |
+| Staging, disposable mail.tm inbox (`docs/deployment/acceptance/staging-email-e2e-2026-12-06.txt`) | **38/38**: verification on registration (delivered in about 4 s), resend cooldown (429), resent link revokes the first, single use; identical answer for unknown and known addresses; reset delivered; tampered, made-up, malformed (422), superseded and expired links rejected; no second email inside the 60 s cooldown; the reset revokes both sessions, the old password fails and the new one works; reused link rejected; rate limit 3/min per client; account and inbox deleted |
+| Staging, Gmail plus-address, real UI (Vercel preview of the fix branch) | email in Gmail Inbox; the tracked button link opens `/verify-email`, the page removes the token from the address bar and verifies the address; a reused link shows "invalid or has expired" with *Resend verification email*; the reset link opens the new-password form without the token in the address bar; reset through the API with the emailed token, then old session 401, old password 401, new password 200; a spent link shows *Request a new reset link* |
+| Operational visibility | `audit_logs`: `email.verify.sent` / `email.reset.sent` with Brevo's message id; logs: `email_delivery` events; scan of the logs found no `token=` and no email address; `/ready` reports `"email_provider": "brevo"` |
+
+**Known limitation.** Brevo Free rewrites links in the HTML part for click tracking (a
+`sendibt2.com` redirect). The redirect keeps the `#token` fragment, so links work, and the
+plain-text part has the direct link. Tracking cannot be switched off on the free plan; the tested
+`X-Mailin-Track*` headers had no effect. The token stays single use, valid 1 hour and useless
+without setting a new password on the site.
