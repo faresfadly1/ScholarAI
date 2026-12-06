@@ -17,6 +17,7 @@ import os
 import secrets
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -133,6 +134,158 @@ class Run:
                     }
                 )
         return r, body, total
+
+
+FIXTURE = Path(__file__).resolve().parents[1] / "apps/api/tests/fixtures/alex-cv.pdf"
+
+
+def privacy_checks(run: Run, args) -> None:
+    """Profile round trip, private document storage, isolation from a second account, account
+    export, parallel retrieval requests within free-tier capacity, then deletion of both
+    synthetic accounts (so a production smoke run leaves no test data behind)."""
+    r, body, ms = run.call("GET", "/profile")
+    ok = r.status_code == 200 and isinstance((body or {}).get("data"), dict)
+    if ok:
+        data = {**body["data"], "full_name": "Acceptance Check"}
+        r2, _, _ = run.call("PUT", "/profile", json=data)
+        r3, body3, _ = run.call("GET", "/profile")
+        ok = r2.status_code == 200 and (body3 or {}).get("data", {}).get(
+            "full_name"
+        ) == ("Acceptance Check")
+        value = [r.status_code, r2.status_code, r3.status_code]
+    else:
+        value = r.status_code
+    run.check("profile read and update persisted", ok, value, ms)
+
+    content = FIXTURE.read_bytes()
+    t = time.perf_counter()
+    up = run.client.post(
+        "/api/documents",
+        data={"document_type": "CV"},
+        files={"file": ("acceptance-cv.pdf", content, "application/pdf")},
+        headers={"X-CSRF-Token": run.csrf},
+    )
+    doc = up.json() if up.status_code == 202 else {}
+    run.check(
+        "private document upload (PDF)",
+        up.status_code == 202 and bool(doc.get("id")),
+        up.status_code,
+        round((time.perf_counter() - t) * 1000),
+    )
+    doc_id = doc.get("id", "missing")
+    r, body, ms = run.call("GET", f"/documents/{doc_id}")
+    run.check("document detail for its owner", r.status_code == 200, r.status_code, ms)
+    r, _, ms = run.call("GET", f"/documents/{doc_id}/download")
+    fetched = b""
+    if r.status_code == 307:
+        signed = r.headers.get("location", "")
+        fetched = (
+            httpx.get(signed, timeout=60).content
+            if signed.startswith("https://")
+            else b""
+        )
+    elif r.status_code == 200:
+        fetched = r.content
+    run.check(
+        "document download returns the same bytes (signed private link)",
+        fetched == content,
+        {"status": r.status_code, "bytes": len(fetched)},
+        ms,
+    )
+
+    other = Run(run.base, args.timeout)
+    other.client.headers.update(
+        {
+            k: v
+            for k, v in run.client.headers.items()
+            if k == "x-vercel-protection-bypass"
+        }
+    )
+    other_email = f"acceptance-other-{datetime.now(UTC):%Y%m%d%H%M%S}@example.com"
+    r, _, _ = other.call(
+        "POST",
+        "/auth/register",
+        json={
+            "name": "Second Account",
+            "email": other_email,
+            "password": secrets.token_urlsafe(18),
+        },
+    )
+    run.check("second synthetic account", r.status_code == 201, r.status_code)
+    seen = [
+        other.call("GET", f"/documents/{doc_id}")[0].status_code,
+        other.call("GET", f"/documents/{doc_id}/download")[0].status_code,
+        other.call("DELETE", f"/documents/{doc_id}")[0].status_code,
+    ]
+    r, listed, _ = other.call("GET", "/documents")
+    r_t, tracked, _ = other.call("GET", "/tracker")
+    tracked_items = (
+        tracked.get("items", tracked) if isinstance(tracked, dict) else tracked
+    )
+    run.check(
+        "isolation: another account cannot read, download or delete the document",
+        all(code == 404 for code in seen)
+        and r.status_code == 200
+        and not any(d.get("id") == doc_id for d in listed or []),
+        seen,
+    )
+    run.check(
+        "isolation: another account does not see the first account's tracker",
+        r_t.status_code == 200 and len(tracked_items or []) == 0,
+        len(tracked_items or []),
+    )
+
+    r, body, ms = run.call("GET", "/account/export")
+    run.check(
+        "account data export",
+        r.status_code == 200
+        and any(d.get("id") == doc_id for d in body.get("documents", [])),
+        r.status_code,
+        ms,
+    )
+    r, _, ms = run.call("DELETE", f"/documents/{doc_id}")
+    r2, _, _ = run.call("GET", f"/documents/{doc_id}")
+    run.check(
+        "document deletion",
+        r.status_code == 200 and r2.status_code == 404,
+        [r.status_code, r2.status_code],
+        ms,
+    )
+
+    # parallel retrieval + reranking (no generation): what several simultaneous visitors cost
+    questions = [
+        "What is the minimum GPA for GKS graduate applicants?",
+        "How much is the monthly stipend for Stipendium Hungaricum master's students?",
+        "What language certificate does DAAD require?",
+        "When is the Chevening application deadline?",
+        "Which documents does GKS require?",
+        "What does Stipendium Hungaricum cover?",
+    ]
+    t = time.perf_counter()
+    with ThreadPoolExecutor(max_workers=len(questions)) as pool:
+        results = list(
+            pool.map(
+                lambda q: run.call("POST", "/lab/inspect", json={"question": q}),
+                questions,
+            )
+        )
+    codes = [r.status_code for r, _, _ in results]
+    run.check(
+        f"{len(questions)} parallel RAG inspections (retrieval + rerank)",
+        all(c == 200 for c in codes),
+        {"status": codes, "max_ms": max(ms for _, _, ms in results)},
+        round((time.perf_counter() - t) * 1000),
+    )
+
+    for who, client in (("second", other), ("first", run)):
+        r, _, ms = client.call("DELETE", "/account")
+        r2, _, _ = client.call("GET", "/auth/me")
+        run.check(
+            f"delete {who} synthetic account",
+            r.status_code == 200 and r2.status_code == 401,
+            [r.status_code, r2.status_code],
+            ms,
+        )
 
 
 def main() -> int:
@@ -438,6 +591,9 @@ def main() -> int:
             r.status_code,
             ms,
         )
+
+    # --- profile, private documents, isolation between accounts, export, concurrency ----------
+    privacy_checks(run, args)
 
     failed = [c for c in run.results if c["required"] and not c["pass"]]
     summary = {
