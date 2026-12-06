@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ScholarAI WebLLM measurement bridge</title>
+<style>body{font:14px system-ui;margin:2rem;max-width:60rem}pre{background:#f4f4f4;padding:1rem;white-space:pre-wrap}</style>
+</head>
+<body>
+<h1>ScholarAI WebLLM measurement bridge</h1>
+<p id="status">starting…</p>
+<pre id="log"></pre>
+<script type="module">
+import * as webllm from "/webllm.js";
+
+const origin = location.origin;
+const log = (m) => { document.getElementById("log").textContent += m + "\n"; console.log(m); };
+const status = (m) => { document.getElementById("status").textContent = m; };
+const { variants } = await (await fetch("/config.json")).json();
+const appConfig = {
+  model_list: Object.values(variants).map((id) => ({
+    model: `${origin}/models/${id}/`,
+    model_id: id,
+    model_lib: `${origin}/libs/Qwen2-1.5B-Instruct-q4f16_1_cs1k-webgpu.wasm`,
+    overrides: { context_window_size: 4096 },
+  })),
+};
+const adapter = await navigator.gpu?.requestAdapter();
+log(`webgpu: ${!!adapter} f16: ${adapter?.features.has("shader-f16")}`);
+const engine = new webllm.MLCEngine({ appConfig });
+engine.setInitProgressCallback((p) => status(p.text));
+let loaded = null;
+window.bridgeStats = [];
+
+async function ensure(id) {
+  if (loaded === id) return null;
+  const t = performance.now();
+  // Browser storage quota (~1.7 GB in the test browser) holds one 0.88 GB model comfortably;
+  // evict the other variant before switching, as the production client does when space is short.
+  if (loaded) await webllm.deleteModelAllInfoInCache(loaded, appConfig);
+  await engine.reload(id);
+  loaded = id;
+  const ms = Math.round(performance.now() - t);
+  log(`loaded ${id} in ${ms} ms`);
+  return ms;
+}
+
+while (true) {
+  let job;
+  try {
+    const r = await fetch("/jobs/next");
+    if (r.status !== 200) continue;
+    job = await r.json();
+  } catch (e) { await new Promise((s) => setTimeout(s, 1000)); continue; }
+  const result = { model_id: job.model_id };
+  try {
+    result.load_ms = await ensure(job.model_id);
+    const t = performance.now();
+    const reply = await engine.chat.completions.create({
+      messages: job.messages,
+      temperature: job.temperature,
+      top_p: 1,
+      repetition_penalty: 1,
+      max_tokens: job.max_tokens,
+    });
+    result.latency_ms = Math.round(performance.now() - t);
+    result.text = reply.choices[0].message.content || "";
+    result.finish_reason = reply.choices[0].finish_reason;
+    result.usage = reply.usage;
+    result.stats = await engine.runtimeStatsText();
+    log(`job ${job.id}: ${result.latency_ms} ms, ${JSON.stringify(reply.usage)}`);
+  } catch (e) {
+    result.error = String(e && e.message || e);
+    log(`job ${job.id} error: ${result.error}`);
+  }
+  window.bridgeStats.push({ id: job.id, ...result, text: undefined });
+  await fetch(`/jobs/${job.id}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(result) });
+}
+</script>
+</body>
+</html>

@@ -1,6 +1,7 @@
 """Tests for the generative-AI modules. They run without PyTorch/model weights (CI-friendly):
 model-dependent pieces are exercised with deterministic fakes, everything else for real."""
 
+import json
 import re
 from datetime import date
 
@@ -593,3 +594,97 @@ def test_llamacpp_backend_reports_finetuned_unavailable_without_its_server(monke
     monkeypatch.setattr(llm.settings, "llm_finetuned_url", "")
     with pytest.raises(llm.LLMUnavailable):
         llm.generate([{"role": "user", "content": "q"}], variant="finetuned")
+
+
+def _browser_backend(monkeypatch):
+    from app.genai import llm
+
+    monkeypatch.setattr(llm.settings, "llm_backend", "browser")
+    monkeypatch.setattr(llm.settings, "webllm_base_url", "https://example.test/base")
+    monkeypatch.setattr(llm.settings, "webllm_finetuned_url", "https://example.test/ft")
+    return llm
+
+
+def test_browser_backend_returns_requests_then_verifies_the_client_output(signed_in, monkeypatch):
+    _browser_backend(monkeypatch)
+    import app.api.genai as routes
+    from app.genai.generation import generate_answer
+    from app.genai.llm import LLMUnavailable
+
+    sources = [{"id": "S1", "type": "document", "label": "GKS, p. 13", "text": "age under 40"}]
+
+    def fake_run(db, question, cfg, profile):
+        try:
+            generation = generate_answer(question, sources, "advanced", cfg.model_variant)
+        except LLMUnavailable as exc:
+            generation = {"error": str(exc), "answer": None}
+        return {
+            "question": question,
+            "config": {"prompt": cfg.prompt},
+            "timings_ms": {},
+            "selected_context": sources,
+            "generation": generation,
+            "latency_ms": 5,
+        }
+
+    monkeypatch.setattr(routes, "run", fake_run)
+    body = {"question": "What is the GKS age limit?", "model_variant": "finetuned"}
+    first = signed_in.post("/api/assistant/ask", json=body).json()
+    assert first["status"] == "generation_required" and len(first["requests"]) == 1
+    request = first["requests"][0]
+    assert request["variant"] == "finetuned" and request["model"]["url"].endswith("/ft")
+    assert request["messages"][-1]["content"].count("age under 40") == 1
+    # nothing is persisted for an incomplete round
+    assert signed_in.get("/api/assistant/history").json()["items"] == []
+
+    answer = json.dumps(
+        {
+            "answer": "Applicants must be under 40.",
+            "key_facts": [{"fact": "Under 40", "source": "S1"}],
+            "missing_information": [],
+            "conflicts": [],
+            "next_steps": [],
+            "citations": ["S1", "S9"],
+            "insufficient_evidence": False,
+        }
+    )
+    wrong = {"key": "0" * 64, "text": answer}
+    still = signed_in.post("/api/assistant/ask", json={**body, "generations": [wrong]}).json()
+    assert still["status"] == "generation_required"  # an output for another prompt is ignored
+
+    done = signed_in.post(
+        "/api/assistant/ask",
+        json={
+            **body,
+            "generations": [
+                {"key": request["key"], "text": answer, "runtime": {"latency_ms": 900}}
+            ],
+        },
+    ).json()
+    assert done["answer"] == "Applicants must be under 40."
+    assert done["checks"]["invalid_citations"] == ["S9"]  # verified on the server as before
+    assert done["model"]["runtime"]["generated_on"] == "client"
+    assert done["model"]["provider"].startswith("WebLLM")
+    assert len(signed_in.get("/api/assistant/history").json()["items"]) == 1
+
+
+def test_browser_backend_runs_a_pending_rewrite_before_the_answer(monkeypatch):
+    llm = _browser_backend(monkeypatch)
+    with llm.client_generation(None) as session:
+        for purpose in ("rewrite", "answer"):
+            with pytest.raises(llm.ClientGenerationRequired):
+                llm.generate([{"role": "user", "content": purpose}], purpose=purpose)
+    assert [r["purpose"] for r in session.required()] == ["rewrite"]
+
+
+def test_browser_backend_keys_bind_model_prompt_and_decoding(monkeypatch):
+    llm = _browser_backend(monkeypatch)
+    msgs = [{"role": "user", "content": "q"}]
+    keys = {
+        llm.generation_key("base", msgs, 600, 0.0),
+        llm.generation_key("finetuned", msgs, 600, 0.0),
+        llm.generation_key("base", msgs, 160, 0.0),
+        llm.generation_key("base", [{"role": "user", "content": "q2"}], 600, 0.0),
+    }
+    assert len(keys) == 4
+    assert llm.model_status()["runs_in_browser"] is True

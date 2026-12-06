@@ -13,10 +13,15 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
-import { api } from "@/lib/api";
+import {
+  apiWithOnDeviceGeneration,
+  OnDeviceConsentRequired,
+  OnDeviceUnsupported,
+} from "@/lib/browser-llm";
 import type { AskResult, Evidence } from "@/types/genai";
 import { Button } from "./ui/button";
 import { PageHeader } from "./ui/common";
+import { OnDeviceGate, OnDeviceStatus } from "./on-device";
 
 const SUGGESTIONS = [
   "What is the minimum GPA for the GKS graduate programme?",
@@ -179,6 +184,13 @@ export function AnswerView({ r }: { r: AskResult }) {
         {r.model
           ? `${r.model.variant === "finetuned" ? "Fine-tuned (QLoRA)" : "Base"} ${r.model.model} · `
           : ""}
+        {r.model?.runtime?.generated_on === "client"
+          ? `generated on your device (WebGPU${
+              r.model.runtime.decode_tokens_per_s
+                ? `, ${Math.round(r.model.runtime.decode_tokens_per_s)} tokens/s`
+                : ""
+            }) · verified by the server · `
+          : ""}
         {r.prompt_version ? `prompt ${r.prompt_version} · ` : ""}
         {r.latency_ms} ms total
         {r.gate === "crag_abstain" ? " · corrective-RAG gate abstained" : ""}
@@ -196,9 +208,10 @@ export function GroundedAssistant() {
   const asked = useRef(false);
   const ask = useMutation({
     mutationFn: (q: string) =>
-      api<AskResult>("/assistant/ask", {
-        method: "POST",
-        body: JSON.stringify({ question: q, use_profile: useProfile, model_variant: variant }),
+      apiWithOnDeviceGeneration<AskResult>("/assistant/ask", {
+        question: q,
+        use_profile: useProfile,
+        model_variant: variant,
       }),
     onSuccess: (r) => {
       setHistory((h) => [r, ...h]);
@@ -269,9 +282,9 @@ export function GroundedAssistant() {
             {useProfile && (
               <p className="field-hint consent-note">
                 <ShieldCheck size={13} /> Only GPA, degree, date of birth, nationality, graduation
-                date and test score are used. They are processed by ScholarAI&apos;s locally hosted
-                model and never sent to an external AI provider. Eligibility verdicts come from
-                deterministic rules, not the model.
+                date and test score are used. They are processed by ScholarAI&apos;s own server and
+                model (which runs in your browser on the public site) and never sent to an external
+                AI provider. Eligibility verdicts come from deterministic rules, not the model.
               </p>
             )}
             {!history.length && !ask.isPending && (
@@ -289,7 +302,16 @@ export function GroundedAssistant() {
                 reranking evidence and generating a cited answer…
               </p>
             )}
-            {ask.error && <p className="error-message">{ask.error.message}</p>}
+            <OnDeviceStatus />
+            {ask.error instanceof OnDeviceConsentRequired ||
+            ask.error instanceof OnDeviceUnsupported ? (
+              <OnDeviceGate
+                error={ask.error}
+                onEnable={() => ask.variables && ask.mutate(ask.variables)}
+              />
+            ) : (
+              ask.error && <p className="error-message">{ask.error.message}</p>
+            )}
             {history.map((r) => (
               <div className="chat-pair" key={r.trace_id || r.question + r.latency_ms}>
                 <div className="chat-user">{r.question}</div>

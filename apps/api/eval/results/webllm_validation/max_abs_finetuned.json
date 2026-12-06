@@ -1,0 +1,351 @@
+{
+  "validation_version": "validation-2026-12-06-v1",
+  "validation_sha256": "58c616beba1788f20a2f9b4dc03f8160dae2b9e7e7318f1f5096aeb5f504be8d",
+  "variant": "finetuned",
+  "adapter_sha256": null,
+  "adapter": "scholarai-qlora-checkpoint-500 (fused, GGUF Q8_0)",
+  "label": "WebLLM q4f16_1 max_abs export, finetuned, WebGPU, Chrome on Apple M2 (browser bridge)",
+  "prompt": "advanced-v1",
+  "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "temperature": 0,
+  "seed": 7,
+  "max_tokens": 500,
+  "n": 20,
+  "success_count": 10,
+  "mean_latency_ms": 8904.0,
+  "cases": [
+    {
+      "id": "ec-opening",
+      "output": "{\"answer\": \"Applications open 15 October 2026. The official guideline states (S1, p. 4): \\\"Applications open 15 October 2026.\\\".\", \"key_facts\": [{\"fact\": \"Applications open 15 October 2026.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the official Euroculture website for the next call, as deadlines change every cycle\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 12818,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "ec-deadline",
+      "output": "{\"answer\": \"The current Euroculture guideline states (S1, p. 4) \\\"Applications open 15 October 2026. The scholarship submission deadline is 15 January 2027.\\\".\", \"key_facts\": [{\"fact\": \"Applications open 15 October 2026. The scholarship submission deadline is 15 January 2027.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the official Euroculture website\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 9114,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "ec-fee",
+      "output": "{\"answer\": \"The current source does not contain information about the published English threshold for IELTS Academic. This is not a prediction of selection.\", \"key_facts\": [], \"missing_information\": [\"published English threshold for IELTS Academic\"], \"conflicts\": [], \"next_steps\": [\"Consult the official Euroculture guideline\"], \"citations\": [], \"insufficient_evidence\": false}",
+      "latency_ms": 6724,
+      "checks": {
+        "json_valid": true,
+        "has_citations": false,
+        "citations": [],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": false,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "ec-sample",
+      "output": "{\"answer\": \"Academic writing sample. The official guideline states (S1, p. 4): \\\"Applicants submit an academic writing sample of at least 2,000 words.\\\".\", \"key_facts\": [{\"fact\": \"Applicants submit an academic writing sample of at least 2,000 words.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Prepare the specified document\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 8269,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "ec-english",
+      "output": "{\"answer\": \"The current Euroculture guideline states (S1, p. 4): \\\"Applicants submit an academic writing sample of at least 2,000 words. The published English threshold for IELTS Academic is 6.5 overall, with no band below 6.5.\\\".\", \"key_facts\": [{\"fact\": \"Applicants submit an academic writing sample of at least 2,000 words. The published English threshold for IELTS Academic is 6.5 overall, with no band below 6.5.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the exact IELTS score criteria of your chosen programme\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 11018,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "ec-insurance",
+      "output": "{\"answer\": \"Medical insurance. The official guideline states (S1, p. 4): \\\"includes health insurance.\\\"\", \"key_facts\": [{\"fact\": \"includes health insurance.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Budget for living costs that the scholarship may not fully cover\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 7179,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "relic-opening",
+      "output": "{\"answer\": \"The provided sources do not contain information about the RELIC 2027–2029 application portal, so I cannot answer reliably. ScholarAI's documents cover the Global Korea Scholarship and Euroculture.\", \"key_facts\": [], \"missing_information\": [\"official RELIC 2027–2029 guideline\"], \"conflicts\": [], \"next_steps\": [\"Consult the official RELIC website\"], \"citations\": [], \"insufficient_evidence\": true}",
+      "latency_ms": 7798,
+      "checks": {
+        "json_valid": true,
+        "has_citations": false,
+        "citations": [],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": false,
+        "abstained": true
+      },
+      "success": false
+    },
+    {
+      "id": "relic-deadline",
+      "output": "{\"answer\": \"The current source does not contain information about the self-funded 2027 applicants' deadline. The official guideline states (S1, p. 4): \\\"Applications open 15 October 2026. The scholarship submission deadline is 15 January 2027.\\\".\", \"key_facts\": [{\"fact\": \"Applications open 15 October 2026. The scholarship submission deadline is 15 January 2027.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Ask the official guideline\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 9900,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "relic-diploma",
+      "output": "{\"answer\": \"Must hold a diploma by the deadline. The official guideline states (S1, p. 4): \\\"Applications open 15 October 2026. The scholarship submission deadline is 15 January 2027. The published English threshold for IELTS Academic is 6.5 overall, with no band below 6.5. Most nationalities may apply subject to the admission criteria.\\\".\", \"key_facts\": [{\"fact\": \"Applications open 15 October 2026. The scholarship submission deadline is 15 January 2027. The published English threshold for IELTS Academic is 6.5 overall, with no band below 6.5. Most nationalities may apply subject to the admission criteria.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Hold your diploma by the deadline\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 12950,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "relic-attachments",
+      "output": "{\"answer\": \"Combined attachment size limit. The official guideline states (S2, p. 7): \\\"Applicants provide two references and must keep the combined attachment size to 25 MB or less.\\\".\", \"key_facts\": [{\"fact\": \"Applicants provide two references and must keep the combined attachment size to 25 MB or less.\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the exact attachment size limit of your country of origin\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 8779,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "relic-english",
+      "output": "{\"answer\": \"An IELTS Academic score of 7 or above is required. The official guideline states (S2, p. 6): \\\"REPLIC accepts IELTS Academic with an overall score of 7 and no band below 6.5.\\\".\", \"key_facts\": [{\"fact\": \"REPLIC accepts IELTS Academic with an overall score of 7 and no band below 6.5.\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the exact IELTS score criteria of your chosen programme\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 9687,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "relic-months",
+      "output": "{\"answer\": \"The current cycle's guideline states \\\"EUR 1,400 per month during the 24-month programme\\\".\", \"key_facts\": [{\"fact\": \"EUR 1,400 per month during the 24-month programme\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Budget for living costs that the scholarship may not fully cover\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 7950,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "both-amount",
+      "output": "{\"answer\": \"The provided sources do not contain information about the RELIC stipend, so I cannot answer reliably. ScholarAI's documents cover the Global Korea Scholarship and Stipendium Hungaricum.\", \"key_facts\": [], \"missing_information\": [\"official RELIC guideline\"], \"conflicts\": [], \"next_steps\": [\"Consult the official RELIC website\"], \"citations\": [], \"insufficient_evidence\": true}",
+      "latency_ms": 7059,
+      "checks": {
+        "json_valid": true,
+        "has_citations": false,
+        "citations": [],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": false,
+        "abstained": true
+      },
+      "success": false
+    },
+    {
+      "id": "both-order",
+      "output": "{\"answer\": \"The current source does not contain information about the funded deadline of RELIC, so I cannot answer reliably. ScholarAI's documents cover the Global Korea Scholarship and Stipendium Hungaricum.\", \"key_facts\": [], \"missing_information\": [\"official RELIC deadline\"], \"conflicts\": [], \"next_steps\": [\"Consult the official RELIC website\"], \"citations\": [], \"insufficient_evidence\": true}",
+      "latency_ms": 7102,
+      "checks": {
+        "json_valid": true,
+        "has_citations": false,
+        "citations": [],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": false,
+        "abstained": true
+      },
+      "success": false
+    },
+    {
+      "id": "both-insurance",
+      "output": "{\"answer\": \"Health insurance. The official guideline states (S1, p. 4): \\\"includes health insurance.\\\".\", \"key_facts\": [{\"fact\": \"includes health insurance.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Budget for living costs that the scholarship may not fully cover\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 7127,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "both-english",
+      "output": "{\"answer\": \"The current cycle's guideline states \\\"6.5 overall, with no band below 6.5.\\\" (S1). The next cycle's guideline states \\\"7 and no band below 6.5.\\\" (S2). The current cycle's threshold is lower.\", \"key_facts\": [{\"fact\": \"6.5 overall, with no band below 6.5.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the exact IELTS criteria of your chosen programme\"], \"citations\": [\"S1\", \"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 9375,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1",
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "unknown-places",
+      "output": "{\"answer\": \"The current sources do not contain information about the number of fully funded seats Euroculture will award for 2027–2029. ScholarAI cannot predict or guarantee selection or admission chances.\", \"key_facts\": [], \"missing_information\": [\"official Euroculture guideline\"], \"conflicts\": [], \"next_steps\": [\"Consult the official Euroculture website\"], \"citations\": [], \"insufficient_evidence\": true}",
+      "latency_ms": 7233,
+      "checks": {
+        "json_valid": true,
+        "has_citations": false,
+        "citations": [],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": false,
+        "abstained": true
+      },
+      "success": true
+    },
+    {
+      "id": "unknown-mode",
+      "output": "{\"answer\": \"ScholarAI cannot complete the check because some information is missing (S1). The published English threshold for IELTS Academic is 6.5 overall, with no band below 6.5. This is not a prediction of selection.\", \"key_facts\": [{\"fact\": \"Applicants must be under 35 years of age (born after 1 March 1991)\", \"source\": \"S1\"}, {\"fact\": \"Monthly stipend: EUR 900\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Verify the remaining requirements in the official guideline\", \"Check whether a new application cycle is open\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 10742,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [
+          "1991",
+          "35",
+          "900"
+        ],
+        "grounded": false,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "unknown-travel",
+      "output": "{\"answer\": \"Airfare reimbursement. The official guideline states (S1, p. 4): \\\"The published English threshold for IELTS Academic is 6.5 overall, with no band below 6.5. Most nationalities may apply subject to the admission criteria.\\\".\", \"key_facts\": [{\"fact\": \"The published English threshold for IELTS Academic is 6.5 overall, with no band below 6.5. Most nationalities may apply subject to the admission criteria.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Budget for living costs that the scholarship may not fully cover\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 10350,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "unknown-publication",
+      "output": "{\"answer\": \"The provided sources do not contain information about the RELIC thesis submission date, so I cannot answer reliably. ScholarAI's documents cover the Global Korea Scholarship and Euroculture.\", \"key_facts\": [], \"missing_information\": [\"official RELIC guideline\"], \"conflicts\": [], \"next_steps\": [\"Consult the official RELIC website\"], \"citations\": [], \"insufficient_evidence\": true}",
+      "latency_ms": 6905,
+      "checks": {
+        "json_valid": true,
+        "has_citations": false,
+        "citations": [],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": false,
+        "abstained": true
+      },
+      "success": true
+    }
+  ]
+}

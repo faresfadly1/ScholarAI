@@ -118,6 +118,14 @@ export type ModelInfo = {
   latency_ms: number;
   prompt_tokens?: number;
   completion_tokens?: number;
+  provider?: string;
+  runtime?: {
+    generated_on?: "client";
+    model_id?: string;
+    latency_ms?: number;
+    decode_tokens_per_s?: number;
+    webgpu_adapter?: string;
+  };
 } | null;
 export type AskResult = {
   trace_id: string | null;

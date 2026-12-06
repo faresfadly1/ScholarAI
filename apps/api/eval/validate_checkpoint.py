@@ -16,6 +16,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--variant", choices=["finetuned", "base"], default="finetuned")
+    parser.add_argument("--label", default="", help="runtime / export description to record")
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Output already exists. Choose a new file to preserve prior evidence.")
@@ -63,7 +64,10 @@ def main():
                 "variant": args.variant,
                 "adapter_sha256": _sha256(Path(adapter) / "adapters.safetensors")
                 if args.variant == "finetuned"
+                and (Path(adapter) / "adapters.safetensors").is_file()
                 else None,
+                "adapter": str(adapter) if args.variant == "finetuned" else None,
+                "label": args.label,
                 "prompt": prompt,
                 "model": gen.model,
                 "temperature": 0,

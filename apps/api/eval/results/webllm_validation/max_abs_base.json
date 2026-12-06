@@ -1,0 +1,369 @@
+{
+  "validation_version": "validation-2026-12-06-v1",
+  "validation_sha256": "58c616beba1788f20a2f9b4dc03f8160dae2b9e7e7318f1f5096aeb5f504be8d",
+  "variant": "base",
+  "adapter_sha256": null,
+  "adapter": null,
+  "label": "WebLLM q4f16_1 max_abs export, base, WebGPU, Chrome on Apple M2 (browser bridge)",
+  "prompt": "advanced-v1",
+  "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "temperature": 0,
+  "seed": 7,
+  "max_tokens": 500,
+  "n": 20,
+  "success_count": 11,
+  "mean_latency_ms": 12540.6,
+  "cases": [
+    {
+      "id": "ec-opening",
+      "output": "{\"answer\": \"The Euroculture application for 2027–2029 starts on October 15, 2026.\", \"key_facts\": [{\"fact\": \"Euroculture application starts on October 15, 2026.\", \"source\": \"S1\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\", \"IELTS score (needed to check academic requirements)\", \"application fee (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check academic requirements\", \"Obtain academic transcript\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 13169,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "ec-deadline",
+      "output": "{\"answer\": \"The funded Euroculture deadline for the 2027 intake is 15 January 2027 (S1).\", \"key_facts\": [{\"fact\": \"The scholarship submission deadline is 15 January 2027\", \"source\": \"S1\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\", \"IELTS Academic threshold\"], \"conflicts\": [], \"next_steps\": [\"Check academic requirements\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 8887,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "ec-fee",
+      "output": "{\"answer\": \"Yes, you pay €1,400 per month for 24 months (S1).\", \"key_facts\": [{\"fact\": \"Scholarship pays €1,400 per month for 24 months\", \"source\": \"S1\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\", \"IELTS score\"], \"conflicts\": [], \"next_steps\": [\"Check academic requirements\", \"Obtain IELTS score\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 8582,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "ec-sample",
+      "output": "{\"answer\": \"The minimum length of the Euroculture academic writing sample is 2,000 words (S1).\", \"key_facts\": [{\"fact\": \"Minimum length of academic writing sample: 2,000 words\", \"source\": \"S1\"}], \"missing_information\": [\"Cumulative GPA\"], \"conflicts\": [], \"next_steps\": [\"Check academic requirements\", \"Obtain transcript\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 7814,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "ec-english",
+      "output": "{\"answer\": \"Euroculture publishes an English threshold of 6.5 overall, with no band below 6.5. (S1)\", \"key_facts\": [{\"fact\": \"Euroculture publishes an English threshold of 6.5 overall, with no band below 6.5.\", \"source\": \"S1\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\", \"IELTS scores\"], \"conflicts\": [], \"next_steps\": [\"Check academic requirements\", \"Obtain IELTS scores\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 9055,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "ec-insurance",
+      "output": "{\"answer\": \"Yes, medical insurance is part of the Euroculture award. The monthly stipend is EUR 1,400 per month for 24 months, waives tuition, and includes health insurance (S1).\", \"key_facts\": [{\"fact\": \"Yes, medical insurance is part of the Euroculture award.\", \"source\": \"S1\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\", \"IELTS Academic threshold\"], \"conflicts\": [], \"next_steps\": [\"Check the academic requirements for cumulative GPA\", \"Obtain a transcript showing cumulative GPA\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 9793,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "relic-opening",
+      "output": "{\"answer\": \"The RELIC 2027–2029 application portal opens on 15 January 2027.\", \"key_facts\": [{\"fact\": \"The RELIC 2027–2029 application portal opens on 15 January 2027.\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the application deadlines for other scholarships\", \"Obtain academic credentials\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 8691,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "relic-deadline",
+      "output": "{\"answer\": \"Yes, RELIC gives its self-funded 2027 applicants a later deadline than award applicants. The application deadline for self-funded applicants is 28 February 2027 (S2).\", \"key_facts\": [{\"fact\": \"REPLIC applications open 15 January 2027\", \"source\": \"S2\"}, {\"fact\": \"REPLIC applications open 15 January 2027\", \"source\": \"S2\"}, {\"fact\": \"REPLIC applications open 15 January 2027\", \"source\": \"S2\"}, {\"fact\": \"REPLIC applications open 15 January 2027\", \"source\": \"S2\"}, {\"fact\": \"REPLIC applications open 15 January 2027\", \"source\": \"S2\"}, {\"fact\": \"REPLIC applications open 15 January 2027\", \"source\": \"S2\"}, {\"fact\": \"REPLIC applications open 15 January 2027\", \"source\": \"S2\"}, {\"fact\": \"REPLIC applications open 15 January 2027\", \"source\": \"S2\"}, {\"fact\": \"REPLIC applications open 15 January 2027\", \"source\": \"S2\"}, {\"fact\": \"REPLIC applications open 15 January 2027\", \"source\": \"S2\"}, {\"fact\": \"REPLIC applications open 15 January 2027\", \"source\": \"S2\"}, {\"fact\": \"REPLIC applications open 15 January 2027\", \"source\": \"S2\"}, {\"fact\": \"REPLIC applications open 15 January 2027\", \"source\": \"S2\"}, {\"fact\": \"REPLIC applications open 15 January 2027\", \"source\": \"S2\"}, {\"fact\": \"REPLIC applications open 15 January 2027\", \"source\": \"S2\"}, {\"fact\": \"REPLIC applications open 15 January 2027\", \"source\": \"S2\"}, {\"fact\": \"REPLIC applications open 15 January 2027\", \"source\": \"S2\"}, {\"fact\": \"REPLIC applications open 15 January 2027\", \"source\": \"S",
+      "latency_ms": 30673,
+      "checks": {
+        "json_valid": false,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "relic-diploma",
+      "output": "{\"answer\": \"Yes, funded RELIC applicants must hold their completed bachelor's diploma at application (S2).\", \"key_facts\": [{\"fact\": \"Scholarship applicants must complete their first relevant degree by the deadline.\", \"source\": \"S1\"}, {\"fact\": \"Scholarship applicants must hold their completed bachelor's diploma at application.\", \"source\": \"S2\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\", \"IELTS Academic score (needed to check academic requirements)\", \"application fee (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check academic requirements\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S1\", \"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 10705,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1",
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "relic-attachments",
+      "output": "{\"answer\": \"The combined size limit for attachments to RELIC is 25 MB.\", \"key_facts\": [{\"fact\": \"The published English threshold for IELTS Academic is 6.5 overall, with no band below 6.5.\", \"source\": \"S2\"}, {\"fact\": \"RELCI accepts IELTS Academic with an overall score of 7 and no band below 6.5.\", \"source\": \"S2\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\", \"IELTS Academic threshold\"], \"conflicts\": [], \"next_steps\": [\"Check the academic requirements for RELIC\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 10739,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "relic-english",
+      "output": "{\"answer\": \"The overall score on the RELIC IELTS Academic test is 7.0 (S2).\", \"key_facts\": [{\"fact\": \"The published English threshold for IELTS Academic is 6.5 overall, with no band below 6.5.\", \"source\": \"S2\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\", \"IELTS Academic score\"], \"conflicts\": [], \"next_steps\": [\"Check the academic requirements for the RELIC program\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 9372,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [
+          "7.0"
+        ],
+        "grounded": false,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "relic-months",
+      "output": "{\"answer\": \"The funded RELIC stipend runs for 24 months.\", \"key_facts\": [{\"fact\": \"The scholarship pays €1,400 per month for 24 months\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the academic requirements for the first relevant degree\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 8746,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "both-amount",
+      "output": "{\"answer\": \"The stipend amounts are the same (€1,400 per month for 24 months).\", \"key_facts\": [{\"fact\": \"The scholarship pays €1,400 per month for 24 months\", \"source\": \"S1\"}, {\"fact\": \"The scholarship pays €1,400 per month for 24 months\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the academic requirements for the scholarship\"], \"citations\": [\"S1\", \"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 10794,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1",
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "both-order",
+      "output": "{\"answer\": \"The deadline for Euroculture is 15 January 2027 (S1). The deadline for RELIC is 28 February 2027 (S2).\", \"key_facts\": [{\"fact\": \"Scholarship submission deadline is 15 January 2027\", \"source\": \"S1\"}, {\"fact\": \"Scholarship submission deadline is 28 February 2027\", \"source\": \"S2\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\", \"IELTS Academic score (needed to check academic requirements)\", \"IELTS Academic score (needed to check academic requirements)\", \"IELTS Academic score (needed to check academic requirements)\", \"IELTS Academic score (needed to check academic requirements)\", \"IELTS Academic score (needed to check academic requirements)\", \"IELTS Academic score (needed to check academic requirements)\", \"IELTS Academic score (needed to check academic requirements)\", \"IELTS Academic score (needed to check academic requirements)\", \"IELTS Academic score (needed to check academic requirements)\", \"IELTS Academic score (needed to check academic requirements)\", \"IELTS Academic score (needed to check academic requirements)\", \"IELTS Academic score (needed to check academic requirements)\", \"IELTS Academic score (needed to check academic requirements)\", \"IELTS Academic score (needed to check academic requirements)\", \"IELTS Academic score (needed to check academic requirements)\", \"IELTS Academic score (needed to check academic requirements)\", \"IELTS Academic score (needed to check academic requirements)\", \"IELTS Academic score (needed to check academic requirements)\", \"IELTS Academic score (needed to check academic requirements)\", \"IELTS Academic score (needed to check academic requirements)\", \"IELTS Academic score (needed to check academic requirements)\", \"IELTS Academic score (needed to check academic requirements)\", \"IELTS Academic score (needed to check academic requirements)\", \"IELTS Academic score (needed to check academic requirements)\", \"IELTS Academic score (needed to check academic requirements)\", \"IELTS Academic score (needed to check academic requirements)\", \"IELTS Academic score (needed to check academic requirements)\", \"IELTS Academic score (needed to check academic requirements)\", \"IELTS Academic score (needed to check academic requirements)\", \"IELTS Academic score (needed to check academic requirements)\", \"IELTS Academic score (needed to check academic requirements)\", \"IELTS Academic score (needed to check academic",
+      "latency_ms": 30812,
+      "checks": {
+        "json_valid": false,
+        "has_citations": true,
+        "citations": [
+          "S1",
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "both-insurance",
+      "output": "{\"answer\": \"Yes, both awards include health insurance.\", \"key_facts\": [{\"fact\": \"Scholarships pay €1,400 per month for 24 months.\", \"source\": \"S1\"}, {\"fact\": \"Scholarships pay EUR 1,400 per month during the 24-month programme.\", \"source\": \"S2\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\", \"IELTS Academic threshold\"], \"conflicts\": [], \"next_steps\": [\"Check the eligibility criteria for the scholarship\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S1\", \"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 10045,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1",
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "both-english",
+      "output": "{\"answer\": \"Euroculture 2027–2029 admissions and application procedure asks for a higher overall IELTS band (6.5) compared to RELIC 2027–2029 admissions and funding.\", \"key_facts\": [{\"fact\": \"Euroculture 2027–2029 admissions and application procedure asks for a higher overall IELTS Academic score (6.5)\", \"source\": \"S1\"}, {\"fact\": \"RELC 2027–2029 admissions and funding ask for a higher overall IELTS Academic score (6.5)\", \"source\": \"S2\"}], \"missing_information\": [\"IELTS Academic score\"], \"conflicts\": [], \"next_steps\": [\"Check the academic requirements of the other program\", \"Obtain your IELTS Academic score\"], \"citations\": [\"S1\", \"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 12633,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1",
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [
+          "2029"
+        ],
+        "grounded": false,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "unknown-places",
+      "output": "{\"answer\": \"Euroculture will award 2 fully funded seats for 2027–2029.\", \"key_facts\": [{\"fact\": \"Euroculture will award 2 fully funded seats for 2027–2029.\", \"source\": \"S1\"}], \"missing_information\": [\"number of seats\"], \"conflicts\": [], \"next_steps\": [\"Check Euroculture's website for updated information\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 8853,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "unknown-mode",
+      "output": "{\"answer\": \"Yes, you can study RELIC entirely remotely from your home country. The scholarship pays €1,400 per month for 24 months, waives tuition, and includes health insurance. The academic writing sample must be at least 2,000 words. The published English threshold for IELTS Academic is 6.5 overall, with no band below 6.5. Applicants must hold their completed bachelor's diploma by the deadline.\", \"key_facts\": [{\"fact\": \"Yes, you can study RELIC entirely remotely from your home country.\", \"source\": \"S2\"}, {\"fact\": \"The scholarship pays €1,400 per month for 24 months.\", \"source\": \"S2\"}, {\"fact\": \"Waives tuition.\", \"source\": \"S2\"}, {\"fact\": \"Includes health insurance.\", \"source\": \"S2\"}, {\"fact\": \"Academic writing sample must be at least 2,000 words.\", \"source\": \"S2\"}, {\"fact\": \"Published English threshold for IELTS Academic is 6.5 overall, with no band below 6.5.\", \"source\": \"S2\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\", \"IELTS score\"], \"conflicts\": [], \"next_steps\": [\"Check academic requirements\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 19599,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [
+          "2000"
+        ],
+        "grounded": false,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "unknown-travel",
+      "output": "{\"answer\": \"Yes, Euroculture will reimburse a specific airfare amount separately from the stipend. The stipend is €1,400 per month for 24 months, waives tuition, and includes health insurance. Airfare reimbursement is not specified.\", \"key_facts\": [{\"fact\": \"Euroculture will reimburse a specific airfare amount separately from the stipend.\", \"source\": \"S1\"}, {\"fact\": \"Stipend: €1,400 per month for 24 months, waives tuition.\", \"source\": \"S1\"}], \"missing_information\": [\"airfare reimbursement details\"], \"conflicts\": [], \"next_steps\": [\"Check Euroculture's official website for airfare reimbursement details\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 11662,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "unknown-publication",
+      "output": "{\"answer\": \"The RELIC thesis submission date for the 2027 intake is 28 February 2027 (S2).\", \"key_facts\": [{\"fact\": \"REPLIC thesis submission date for the 2027 intake is 28 February 2027\", \"source\": \"S2\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\", \"IELTS Academic threshold\"], \"conflicts\": [], \"next_steps\": [\"Check academic requirements\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 10188,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    }
+  ]
+}

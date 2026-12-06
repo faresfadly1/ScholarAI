@@ -26,7 +26,8 @@
     "tailwind-merge": "latest",
     "class-variance-authority": "latest",
     "@radix-ui/react-slot": "latest",
-    "@radix-ui/react-dialog": "latest"
+    "@radix-ui/react-dialog": "latest",
+    "@mlc-ai/web-llm": "0.2.89"
   },
   "devDependencies": {
     "typescript": "latest",

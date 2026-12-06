@@ -4,8 +4,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends tesseract-ocr l
 COPY --from=ghcr.io/astral-sh/uv:0.12.21 /uv /usr/local/bin/uv
 WORKDIR /app
 COPY apps/api/pyproject.toml apps/api/uv.lock ./
-RUN uv sync --frozen --no-dev --python /usr/local/bin/python
+# "onnx" group: PyTorch-free embeddings/reranking (KB_RUNTIME=onnx) for the 512 MB free instance.
+RUN uv sync --frozen --no-dev --group onnx --python /usr/local/bin/python
 COPY apps/api/ ./
+# Bake the pinned ONNX encoder exports into the image so a running server needs no model download.
+ENV HF_HOME=/app/.hf
+RUN python -c "from app.genai.onnx_encoders import ONNX_MODELS, fetch; [fetch(m) for m in ONNX_MODELS]"
 RUN useradd --create-home --uid 10001 scholar && mkdir -p .data && chown -R scholar:scholar /app
 USER scholar
 EXPOSE 8000

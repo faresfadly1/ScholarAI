@@ -23,6 +23,12 @@ import {
   YAxis,
 } from "recharts";
 import { api } from "@/lib/api";
+import {
+  apiWithOnDeviceGeneration,
+  OnDeviceConsentRequired,
+  OnDeviceUnsupported,
+} from "@/lib/browser-llm";
+import { OnDeviceGate, OnDeviceStatus } from "./on-device";
 import type { AskResult, Evidence, RetrievedItem, StructuredAnswer } from "@/types/genai";
 import { Button } from "./ui/button";
 import { ErrorState, Loading, PageHeader } from "./ui/common";
@@ -315,7 +321,7 @@ function RagTab() {
     context_k: 5,
   });
   const run = useMutation({
-    mutationFn: () => api<Trace>("/lab/inspect", { method: "POST", body: JSON.stringify(cfg) }),
+    mutationFn: () => apiWithOnDeviceGeneration<Trace>("/lab/inspect", cfg),
   });
   const set = (k: string, v: unknown) => setCfg((c) => ({ ...c, [k]: v }));
   const t = run.data;
@@ -402,7 +408,13 @@ function RagTab() {
             </Button>
           </div>
         </form>
-        {run.error && <p className="error-message">{run.error.message}</p>}
+        <OnDeviceStatus />
+        {run.error instanceof OnDeviceConsentRequired ||
+        run.error instanceof OnDeviceUnsupported ? (
+          <OnDeviceGate error={run.error} onEnable={() => run.mutate()} />
+        ) : (
+          run.error && <p className="error-message">{run.error.message}</p>
+        )}
       </section>
       {t && (
         <>
@@ -647,10 +659,10 @@ function CompareTab({ kind }: { kind: "prompt" | "model" }) {
   );
   const run = useMutation({
     mutationFn: () =>
-      api<{ evidence: Evidence[]; results: Record<string, GenResult> }>("/lab/compare", {
-        method: "POST",
-        body: JSON.stringify({ question, compare: kind }),
-      }),
+      apiWithOnDeviceGeneration<{ evidence: Evidence[]; results: Record<string, GenResult> }>(
+        "/lab/compare",
+        { question, compare: kind },
+      ),
   });
   return (
     <section className="panel padded">
@@ -676,7 +688,12 @@ function CompareTab({ kind }: { kind: "prompt" | "model" }) {
           {run.isPending ? <LoaderCircle size={16} className="spin" /> : null} Compare
         </Button>
       </form>
-      {run.error && <p className="error-message">{run.error.message}</p>}
+      <OnDeviceStatus />
+      {run.error instanceof OnDeviceConsentRequired || run.error instanceof OnDeviceUnsupported ? (
+        <OnDeviceGate error={run.error} onEnable={() => run.mutate()} />
+      ) : (
+        run.error && <p className="error-message">{run.error.message}</p>
+      )}
       {run.data && (
         <>
           <div className="compare-columns">
@@ -888,6 +905,8 @@ type Health = {
     endpoint: string;
     server_online: boolean;
     finetuned_available: boolean;
+    runs_in_browser?: boolean;
+    provider?: string;
   };
   external_cache: { provider: string; entries: number; last_fetch: string }[];
   last_eval: { experiment: string; at: string } | null;
@@ -923,7 +942,10 @@ function HealthTab() {
           <Dot ok={!!h.pgvector?.ok} /> pgvector {h.pgvector?.version}
         </div>
         <div>
-          <Dot ok={h.llm.server_online} /> Local LLM server · {h.llm.endpoint}
+          <Dot ok={h.llm.server_online} />{" "}
+          {h.llm.runs_in_browser
+            ? `Language models run in your browser · ${h.llm.provider}`
+            : `Local LLM server · ${h.llm.endpoint}`}
         </div>
         <div>
           <Dot ok={h.llm.finetuned_available} /> QLoRA adapter

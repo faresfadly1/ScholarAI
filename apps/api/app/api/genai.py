@@ -273,10 +273,46 @@ def fx(
 
 
 # ------------------------------------------------------------------ grounded assistant
+class ClientRuntime(StrictModel):
+    """Details the browser reports about its own run (shown, never trusted for scoring)."""
+
+    latency_ms: int | None = Field(default=None, ge=0, le=3_600_000)
+    prompt_tokens: int | None = Field(default=None, ge=0, le=100_000)
+    completion_tokens: int | None = Field(default=None, ge=0, le=100_000)
+    decode_tokens_per_s: float | None = Field(default=None, ge=0, le=100_000)
+    prefill_tokens_per_s: float | None = Field(default=None, ge=0, le=1_000_000)
+    finish_reason: str | None = Field(default=None, max_length=32)
+    webgpu_adapter: str | None = Field(default=None, max_length=120)
+
+
+class ClientGeneration(StrictModel):
+    """Browser backend: the output of one generation request the server returned earlier."""
+
+    key: str = Field(pattern=r"^[0-9a-f]{64}$")
+    text: str = Field(max_length=20_000)
+    runtime: ClientRuntime | None = None
+
+
+Generations = list[ClientGeneration] | None
+
+
+def _client_outputs(generations: Generations) -> list[dict] | None:
+    return [g.model_dump(exclude_none=True) for g in generations] if generations else None
+
+
+def _generation_required(session) -> dict | None:
+    """Browser backend: the response telling the client which generations to run, if any."""
+    required = session.required()
+    if not required:
+        return None
+    return {"status": "generation_required", "requests": required}
+
+
 class AskInput(StrictModel):
     question: str = Field(min_length=3, max_length=600)
     use_profile: bool = False
     model_variant: Literal["finetuned", "base"] = "base"  # E8c: see PipelineConfig
+    generations: Generations = Field(default=None, max_length=4)
 
 
 def _public_trace(trace: dict) -> dict:
@@ -303,10 +339,15 @@ def _public_trace(trace: dict) -> dict:
 def ask(
     body: AskInput, request: Request, user=Depends(current_user), db: Session = Depends(get_db)
 ):
+    from app.genai.llm import client_generation
+
     limit(request, "assistant", 12, user.id)
     profile = eligibility_profile(_profile(db, user)) if body.use_profile else None
     cfg = PipelineConfig(model_variant=body.model_variant)
-    trace = run(db, body.question, cfg, profile)
+    with client_generation(_client_outputs(body.generations)) as session:
+        trace = run(db, body.question, cfg, profile)
+    if pending := _generation_required(session):
+        return pending
     if user.email == DEMO_EMAIL:  # shared synthetic account: never persist visitors' questions
         return {"trace_id": None, **_public_trace(trace)}
     row = RagTrace(
@@ -458,6 +499,7 @@ class InspectInput(StrictModel):
     structured_data: bool = True
     context_k: int = Field(default=5, ge=1, le=10)
     profile: dict | None = None
+    generations: Generations = Field(default=None, max_length=4)
 
 
 def _cfg(body: InspectInput) -> PipelineConfig:
@@ -472,11 +514,16 @@ def _cfg(body: InspectInput) -> PipelineConfig:
 def lab_inspect(
     body: InspectInput, request: Request, user=Depends(lab_user), db: Session = Depends(get_db)
 ):
+    from app.genai.llm import client_generation
+
     limit(request, "lab", 30, user.id)
     try:
-        trace = run(db, body.question, _cfg(body), body.profile)
+        with client_generation(_client_outputs(body.generations)) as session:
+            trace = run(db, body.question, _cfg(body), body.profile)
     except (TypeError, ValueError) as exc:
         raise HTTPException(422, "Invalid profile value (dates must be YYYY-MM-DD)") from exc
+    if pending := _generation_required(session):
+        return pending
     return json.loads(json.dumps(trace, default=str))
 
 
@@ -484,6 +531,7 @@ class CompareInput(StrictModel):
     question: str = Field(min_length=3, max_length=600)
     compare: Literal["prompt", "model"]
     profile: dict | None = None
+    generations: Generations = Field(default=None, max_length=4)
 
 
 @router.post("/lab/compare")
@@ -493,7 +541,7 @@ def lab_compare(
     """Same retrieved context, one variable changed: prompt (basic vs advanced, base model) or
     model (base vs fine-tuned, advanced prompt)."""
     from app.genai.generation import generate_answer
-    from app.genai.llm import LLMUnavailable
+    from app.genai.llm import LLMUnavailable, client_generation
 
     limit(request, "lab", 10, user.id)
     base_cfg = PipelineConfig(model_variant="none")
@@ -505,13 +553,16 @@ def lab_compare(
         else [("advanced", "base"), ("advanced", "finetuned")]
     )
     results = {}
-    for prompt, variant in arms:
-        try:
-            results[f"{prompt}|{variant}"] = generate_answer(
-                body.question, sources, prompt, variant, body.profile
-            )
-        except LLMUnavailable as exc:
-            results[f"{prompt}|{variant}"] = {"error": str(exc)}
+    with client_generation(_client_outputs(body.generations)) as session:
+        for prompt, variant in arms:
+            try:
+                results[f"{prompt}|{variant}"] = generate_answer(
+                    body.question, sources, prompt, variant, body.profile
+                )
+            except LLMUnavailable as exc:
+                results[f"{prompt}|{variant}"] = {"error": str(exc)}
+    if pending := _generation_required(session):
+        return pending
     return {
         "question": body.question,
         "evidence": sources,

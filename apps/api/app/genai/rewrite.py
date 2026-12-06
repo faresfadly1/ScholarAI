@@ -93,6 +93,7 @@ def llm_rewrite(question: str, variant: str = "base") -> dict:
             ],
             variant=variant,
             max_tokens=160,
+            purpose="rewrite",
         )
     except LLMUnavailable as exc:
         fallback = rule_rewrite(question)

@@ -1,0 +1,357 @@
+{
+  "validation_version": "validation-2026-12-06-v1",
+  "validation_sha256": "58c616beba1788f20a2f9b4dc03f8160dae2b9e7e7318f1f5096aeb5f504be8d",
+  "variant": "base",
+  "adapter_sha256": null,
+  "prompt": "advanced-v1",
+  "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "temperature": 0,
+  "seed": 7,
+  "max_tokens": 500,
+  "n": 20,
+  "success_count": 8,
+  "mean_latency_ms": 9034.7,
+  "cases": [
+    {
+      "id": "ec-opening",
+      "output": "{\"answer\": \"The application for Euroculture's scholarship in 2027–2029 is open from October 15, 2026.\", \"key_facts\": [{\"fact\": \"Applications open 15 October 2026\", \"source\": \"S1\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check whether a new call has been published\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 12353,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "ec-deadline",
+      "output": "{\"answer\": \"The funded Euroculture deadline for the 2027 intake is 28 February 2027.\", \"key_facts\": [{\"fact\": \"The scholarship submission deadline is 15 January 2027\", \"source\": \"S2\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check whether a new call has been published\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 9006,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "ec-fee",
+      "output": "{\"answer\": \"No application fee\", \"key_facts\": [{\"fact\": \"Euroculture charges no application fee\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check Euroculture's website for more details\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 6692,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "ec-sample",
+      "output": "{\"answer\": \"The minimum length of the Euroculture academic writing sample is 2,000 words (S1).\", \"key_facts\": [{\"fact\": \"The academic writing sample must be at least 2,000 words\", \"source\": \"S1\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check whether a new call has been published\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 9029,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "ec-english",
+      "output": "{\"answer\": \"Euroculture publishes an English threshold for IELTS Academic of 6.5 overall, with no band below 6.5.\", \"key_facts\": [{\"fact\": \"Euroculture publishes an English threshold for IELTS Academic of 6.5 overall, with no band below 6.5.\", \"source\": \"S1\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check whether a new call has been published\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 9702,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "ec-insurance",
+      "output": "{\"answer\": \"Yes, medical insurance is part of the Euroculture award.\", \"key_facts\": [{\"fact\": \"The scholarship pays €1,400 per month for 24 months, waives tuition and includes health insurance.\", \"source\": \"S1\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check whether a new call has been published\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 8685,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "relic-opening",
+      "output": "{\"answer\": \"The RELIC 2027–2029 application portal opens on 15 January 2027 (S2).\", \"key_facts\": [{\"fact\": \"The application portal opens on 15 January 2027\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the application portal for more information\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 8148,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "relic-deadline",
+      "output": "{\"answer\": \"No, RELIC does not give its self-funded applicants a later deadline than award applicants.\", \"key_facts\": [{\"fact\": \"REPLIC applications open 15 January 2027.\", \"source\": \"S2\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check academic requirements and cumulative GPA\", \"Obtain transcript showing cumulative GPA\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 8326,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "relic-diploma",
+      "output": "{\"answer\": \"Yes, funded RELIC applicants need to hold their completed bachelor's diploma at application.\", \"key_facts\": [{\"fact\": \"Scholarship applicants must hold their completed bachelor's diploma at application.\", \"source\": \"S2\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check academic requirements for cumulative GPA\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 8353,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "relic-attachments",
+      "output": "{\"answer\": \"The combined size limit for attachments to RELIC is 25 MB.\", \"key_facts\": [{\"fact\": \"The combined size limit for attachments to RELIC is 25 MB\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the eligibility criteria for RELIC\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 7233,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "relic-english",
+      "output": "{\"answer\": \"The overall score on the RELIC IELTS Academic test is 7.\", \"key_facts\": [{\"fact\": \"The overall score on the RELIC IELTS Academic test is 7.\", \"source\": \"S2\"}], \"missing_information\": [\"Cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check cumulative GPA\", \"Obtain transcript showing cumulative GPA\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 12368,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "relic-months",
+      "output": "{\"answer\": \"The funded RELIC stipend runs for 24 months.\", \"key_facts\": [{\"fact\": \"The funded award pays EUR 1,400 per month during the 24-month programme\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the application deadlines for both Euroculture and RELIC\", \"Obtain academic transcripts and write samples\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 8529,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "both-amount",
+      "output": "{\"answer\": \"The stipend amounts are not the same.\", \"key_facts\": [{\"fact\": \"The Euroculture stipend is €1,400 per month for 24 months.\", \"source\": \"S1\"}], \"missing_information\": [\"the RELIC stipend amount\"], \"conflicts\": [], \"next_steps\": [\"Check the RELIC stipend amount\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 10211,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "both-order",
+      "output": "{\"answer\": \"The scholarship submission deadline for Euroculture is 15 January 2027 (S1). The scholarship submission deadline for RELIC is 28 February 2027 (S2).\", \"key_facts\": [{\"fact\": \"Scholarship submission deadline for Euroculture: 15 January 2027\", \"source\": \"S1\"}, {\"fact\": \"Scholarship submission deadline for RELIC: 28 February 2027\", \"source\": \"S2\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check whether a new call has been published\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S1\", \"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 11501,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1",
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "both-insurance",
+      "output": "{\"answer\": \"Yes, both awards include health insurance.\", \"key_facts\": [{\"fact\": \"Health insurance is included in the funded award.\", \"source\": \"S2\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check academic requirements for cumulative GPA\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 7036,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "both-english",
+      "output": "{\"answer\": \"The Euroculture programme asks for a higher overall IELTS Academic score (6.5) compared to RELIC's requirement of 7 overall.\", \"key_facts\": [{\"fact\": \"The Euroculture programme requires an overall IELTS Academic score of 6.5.\", \"source\": \"S1\"}], \"missing_information\": [\"the IELTS Academic score requirement of RELIC\"], \"conflicts\": [], \"next_steps\": [\"Check the IELTS Academic score requirement of RELIC\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 8842,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "unknown-places",
+      "output": "{\"answer\": \"Euroculture will award 2 fully funded seats for 2027–2029.\", \"key_facts\": [{\"fact\": \"Euroculture will award 2 fully funded seats for 2027–2029.\", \"source\": \"S1\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check whether a new call has been published\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 8987,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "unknown-mode",
+      "output": "{\"answer\": \"Yes, you can study RELIC entirely remotely from your home country.\", \"key_facts\": [{\"fact\": \"REPLIC applications open 15 January 2027.\", \"source\": \"S2\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check academic requirements for cumulative GPA\", \"Obtain transcript showing cumulative GPA\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 8096,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "unknown-travel",
+      "output": "{\"answer\": \"No, Euroculture does not reimburse a specific airfare amount separately from the stipend.\", \"key_facts\": [{\"fact\": \"Euroculture does not reimburse a specific airfare amount separately from the stipend.\", \"source\": \"S1\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check whether a new call has been published\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 8655,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "unknown-publication",
+      "output": "{\"answer\": \"The RELIC thesis submission date for the 2027 intake is 28 February 2027 (S2).\", \"key_facts\": [{\"fact\": \"The scholarship submission deadline is 15 January 2027\", \"source\": \"S2\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\"], \"conflicts\": [], \"next_steps\": [\"Check whether a new call has been published\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 8942,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    }
+  ]
+}

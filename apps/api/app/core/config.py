@@ -46,6 +46,9 @@ class Settings(BaseSettings):
     kb_candidate_k: int = 30
     kb_context_k: int = 5
     kb_device: str = "cpu"
+    # "torch": Sentence-Transformers (local, experiments). "onnx": the same pinned checkpoints via
+    # onnxruntime, no PyTorch (512 MB free cloud instance). See app/genai/onnx_encoders.py.
+    kb_runtime: str = "torch"
     llm_local_url: str = "http://127.0.0.1:8088/v1"
     llm_local_model: str = "mlx-community/Qwen2.5-1.5B-Instruct-4bit"
     llm_finetuned_adapter: str = ""
@@ -55,6 +58,18 @@ class Settings(BaseSettings):
     llm_finetuned_url: str = ""
     llm_finetuned_label: str = "scholarai-qlora-checkpoint-500 (fused, GGUF Q8_0)"
     llm_timeout_seconds: float = 120
+    # "browser" backend: public WebLLM model repositories (see app/genai/llm.py).
+    webllm_base_id: str = "scholarai-qwen2.5-1.5b-base-q4f16_1-MLC"
+    webllm_base_url: str = ""
+    webllm_finetuned_id: str = "scholarai-qwen2.5-1.5b-ckpt500-q4f16_1-MLC"
+    webllm_finetuned_url: str = ""
+    # Prebuilt WebLLM WebGPU library for Qwen2 1.5B q4f16_1 (MLC, pinned commit) and its SRI hash.
+    webllm_model_lib_url: str = (
+        "https://raw.githubusercontent.com/mlc-ai/binary-mlc-llm-libs/"
+        "146ed9cd4b4062e967b017fd2291f7106b50599f/web-llm-models/v0_2_87/base/"
+        "Qwen2-1.5B-Instruct-q4f16_1_cs1k-webgpu.wasm"
+    )
+    webllm_model_lib_sri: str = "sha256-FV73NZyFn31kb0xa3FSNd5R12j4xlnAcep1LgoJ1Wag="
     openalex_api_key: str = ""
     external_api_timeout_seconds: float = 10
     external_cache_hours: int = 24
