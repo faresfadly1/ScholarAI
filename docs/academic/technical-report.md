@@ -206,8 +206,8 @@ the recorded retrieval order and metrics such as recall and MRR.
   and currency codes.
 * Existing controls retained: session cookies + CSRF + origin checks, strict request schemas, rate
   limits on the assistant/lab/external endpoints, owner-scoped tracker rows (tested), the shared
-  demo account cannot persist data, AI Lab operator controls are restricted to administrators in production. The loopback
-  launcher opens the lab for academic review.
+  demo account cannot persist data. The AI Lab has no data-changing operations; on the public site it
+  is open to signed-in users (`LAB_OPEN_TO_ALL`, the owner's choice).
 * Reproducibility: pinned document hashes, committed configs, seeds, data hashes per training run,
   and scripts that regenerate every number in this report.
 
@@ -223,8 +223,8 @@ published with pinned revisions; the export was chosen on the isolated validatio
 built (SHA-256 keys) and re-checks them. The encoders run as pinned ONNX exports quantised to
 per-channel int8, chosen on development questions only; on the frozen retrieval test they match
 PyTorch in precision, hit rate and recall (nDCG@5 0.571 vs 0.570). Peak API memory on Render was
-430 MB (458 MB with six parallel requests). Staging acceptance passed 41/41 checks with real
-in-browser generation of both models. Limits: a ≈ 0.9 GB download per model, WebGPU with 16-bit
+428–458 MB. Acceptance passed 53/53 checks on staging and on production with real in-browser
+generation of both models. Limits: a ≈ 0.9 GB download per model, WebGPU with 16-bit
 shaders required for generated text (other devices keep retrieval, evidence and rule-based
 eligibility), 2–3 minutes to wake the sleeping API (138 s measured), and queueing on 0.1 CPU.
 

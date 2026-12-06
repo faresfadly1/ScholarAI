@@ -107,6 +107,6 @@ uninterrupted availability **cannot be guaranteed**:
 * Local fallback for the live demo: `docs/academic/live-demo-guide.md` (runs entirely on the
   laptop, including the MLX models).
 
-## 6. Production cutover (only after the owner approves)
+## 6. Production cutover (executed 6 December 2026 with the owner's approval)
 
 See [cutover-2.0.md](cutover-2.0.md) for the exact checklist, backup and rollback commands.

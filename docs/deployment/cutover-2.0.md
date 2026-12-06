@@ -109,3 +109,19 @@ apps/api/.venv/bin/python scripts/cutover_2_0.py rollback --yes
    data were damaged: `pg_restore --clean --if-exists --no-owner -d "$URL" db.dump` and re-upload
    `storage/` objects.
 5. Added environment variables are ignored by 1.x; remove them if desired.
+
+## 8. Execution record (6 December 2026, approved by the owner)
+
+| Step | Result |
+|---|---|
+| 1 Backup | `~/ScholarAI-backups/20261206T140409Z/` (outside iCloud, 0700): `db.dump` SHA-256 `22c4b734…77913026`, 212 rows, 5 files; restore check ok (28 tables match) |
+| 2 Plan, prepare-db | alembic 0002, pgvector 0.8.2, KB counts as expected; user data unchanged |
+| 3 apply-env | Render: 9 settings incl. `LAB_OPEN_TO_ALL=true` (owner's choice); Vercel: `INTERNAL_PROXY_SECRET` added |
+| 4 Release | PR #1 merged as `e3bd218`; Render auto-deploy did not trigger, deployed through the API (`dep-dcamvnu7bikc73d2egcg`, live in 216 s); Vercel `dpl_vD17zvNh11w42SfyLRsy73fRordW` |
+| 5 Verify | production acceptance 53/53; UI check with WebGPU passed; keep-alive run 47660981227 HTTP 200; CI and Pages green on `main` |
+| 6 After | Render staging suspended; Vercel bypass secret revoked and the local copy deleted; Neon staging and bucket `scholarai-staging` kept until grading (owner's choice) |
+| Incident | production unavailable ≈ 14:05–14:30 UTC between steps 2 and 4 (see the correction in §2) |
+
+Rollback targets after the release: Render `dep-dc7j030n74is73bclceg`; Vercel
+`dpl_6VCDU7riayrsNzDNb9UU7MGpyfWa` only while no later production deployment exists (Hobby);
+otherwise `git revert -m 1 e3bd218` (and later merges) on `main`.
