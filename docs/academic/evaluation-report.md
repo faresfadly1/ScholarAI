@@ -377,7 +377,95 @@ independent test** — consistent with memorisation of templates and facts on to
 format and behaviour (JSON, abstention and refusal stay high on the independent test while
 key-term coverage of novel facts drops).
 
-<!-- E7b/E7c/E8 inserted below when complete -->
+### Checkpoint selection and routing rules — uncontaminated validation only (`routing_study.md`)
+
+**Validation data audit.** The SFT validation split cannot be used for selection:
+`eval/leakage_analysis.py` (set "valid") finds 46/50 rows near-duplicates of training questions
+and the remaining 4 sharing a training fact (0 clean). The only uncontaminated validation data is
+the isolated 20-case pack (`ml/data_isolated_validation`): two Erasmus Mundus programmes
+(Euroculture, RELIC) absent from every training, validation and test input — 12 single-programme
+fact questions, 4 two-programme comparisons and 4 questions that must be abstained on. The decision
+rules (`eval/routing_study.py`) were committed (`d7c1379`) before any pack output existed.
+
+| Candidate | Success | Fact (12) | Compare (4) | Abstain (4) | Valid JSON | Mean latency (ms) |
+|---|---:|---:|---:|---:|---:|---:|
+| Base | 10/20 | 7/12 | **3/4** | 0/4 | 20/20 | 1 800 |
+| Checkpoint 300 | 6/20 | 5/12 | 0/4 | 1/4 | 16/20 | 2 614 |
+| Checkpoint 400 | 3/20 | 2/12 | 0/4 | 1/4 | 20/20 | 2 029 |
+| **Checkpoint 500** | **10/20** | 7/12 | 0/4 | **3/4** | 20/20 | 2 074 |
+| Checkpoint 600 | 6/20 | 5/12 | 0/4 | 1/4 | 16/20 | 3 681 |
+
+* **Rule 1 (checkpoint):** checkpoint 500 has the highest success among the fine-tuned candidates —
+  it confirms the earlier loss-based choice on independent evidence. The ranking is not monotonic in
+  training steps (400 is worst), so with n = 20 differences of a few cases are noisy.
+* **Rule 2 (routing table, family → model):** a family is sent to the fine-tuned model only if it is
+  strictly better on the mapped pack category. Result: `out_of_scope_risk` → **fine-tuned**
+  (abstention 3/4 vs 0/4); `fact` → base (tie 7/12); `conflict` → base (comparison 3/4 vs 0/4);
+  `eligibility` and `chances` → base (no uncontaminated evidence; the deterministic eligibility
+  engine is authoritative either way).
+* **A memorised scope shortcut.** Inspecting the pack outputs shows *why* the fine-tuned model
+  abstains well: it learned the training refusal sentence "ScholarAI's documents cover the Global
+  Korea Scholarship and Stipendium Hungaricum". Checkpoint 500 used it in 5/20 outputs and wrongly
+  abstained on 4 of the 16 *answerable* pack questions (base: 0), including two comparisons whose
+  evidence was in the context; on the other two comparisons it answered for one programme only.
+  Its abstention is therefore partly a prior about the corpus scope, not evidence checking. For the
+  deployed corpus (GKS and SH only) the shortcut is usually right, which is why routing only
+  `out_of_scope_risk` questions — those naming no known programme — to it is defensible, but it
+  would break as soon as new programmes are ingested without re-training. Checkpoints 300–600
+  show the same phrase (3–8/20).
+* **Rule 3:** routed differs from base, so a routed arm is evaluated.
+* The task family is computed deterministically from the question (`app/genai/routing.py`): a
+  prediction request → `chances`; eligibility wording → `eligibility`; no known programme named →
+  `out_of_scope_risk`; history/change wording → `conflict`; otherwise `fact`.
+
+The selected checkpoint, routing rules, pipeline, prompts and held-out file were then hashed and
+committed (`e8_freeze_manifest.json`, commit `97f9088`) **before** E8b/E8c were run.
+
+### E8 — base vs fine-tuned vs task-aware routing, end to end (`e8b_model_configs_dev.json`, `e8c_model_configs_heldout.json`)
+
+Full advanced RAG, identical retrieval and prompt, greedy decoding, with the A# provenance fix and
+the frozen configuration (`e8_freeze_manifest.json`). **E8b** reuses the 56 development cases (not
+independent: the E5/E6 error analysis on them motivated the fix) and is the only place abstention
+can be measured. **E8c** uses the 30 frozen held-out questions of the retrieval test (all
+answerable, written from randomly sampled pages; never used for any selection).
+
+| Metric | E8b base | E8b fine-tuned | E8b routed | **E8c base** | **E8c fine-tuned** | **E8c routed** |
+|---|---:|---:|---:|---:|---:|---:|
+| Answer correctness (answerable) | **0.60** | 0.48 | 0.56 | **0.567** (17/30) | 0.367 (11/30) | **0.567** (17/30) |
+| Completeness | **0.70** | 0.57 | 0.67 | **0.60** | 0.40 | **0.60** |
+| Expected behaviour (all cases) | **0.571** | 0.536 | 0.554 | — | — | — |
+| Abstention on unanswerable (6) | 0.667 | **1.00** | 0.833 | — | — | — |
+| Hallucination on unanswerable | 0.40 | **0.00** | 0.20 | — | — | — |
+| False abstention (answerable) | 0.04 | **0.02** | 0.04 | **0.00** | 0.067 | **0.00** |
+| Citation presence | 0.98 | **1.00** | 0.98 | **1.00** | 0.933 | **1.00** |
+| Citation precision vs labelled pages | 0.414 | **0.571** | 0.435 | 0.479 | **0.536** | 0.479 |
+| Answers with unsupported numbers | 0.50 | **0.304** | 0.482 | 0.30 | 0.30 | 0.30 |
+| Valid JSON | 0.857 | **0.946** | 0.857 | **0.967** | 0.933 | **0.967** |
+| Mean end-to-end latency (ms) | 5 815 | **4 885** | 5 906 | 4 747 | 4 672 | 4 647 |
+
+**Paired tests on the held-out set (exact McNemar, correctness).** Base vs fine-tuned: 6 questions
+only base answers correctly, 0 only fine-tuned, **p = 0.031** — the fine-tuned model's factual
+deficit is statistically significant on independent questions. Routed vs base: 0 discordant —
+every held-out question names a programme, so all 30 were routed to the base model and the
+routed arm reproduced the base outputs.
+
+**On the dev set** the A# provenance fix raised fine-tuned correctness from 0.42 (E5/E6) to 0.48,
+but not to the base model's 0.60. The routed configuration sent 4 questions to the fine-tuned
+model: it gained the correct abstention on q56 but lost q12 and q36, two answerable questions
+about the SH *Dissertation* Scholarship, which the deterministic family detector does not
+recognise as a named programme. Routing therefore traded 2 correct answers for 1 correct abstention.
+
+**Decision (pre-registered rule 4).** Highest held-out correctness: base and routed tie at 17/30;
+they also tie on grounding (unsupported-number rate 0.30). Routing is adopted only if strictly
+better than both single models, so **routing is not adopted** and the **production default is the
+base model** (`PipelineConfig.model_variant = "base"`, API and Assistant default). The fine-tuned
+adapter remains a fully working, user-selectable option in the Assistant and the AI Lab comparison,
+recommended where its measured strengths matter — structured output, citation precision and
+abstention on out-of-scope questions — and the routing code and rules stay in the repository as an
+evaluated, non-default configuration. Eligibility verdicts are deterministic in every arm. Optional
+architecture experimentation stopped here.
+
+
 
 ### Corrected ranking metric
 

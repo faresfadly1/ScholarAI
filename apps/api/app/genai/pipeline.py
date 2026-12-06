@@ -48,7 +48,10 @@ class PipelineConfig:
     crag: bool = True
     crag_threshold: float = 0.95  # calibrated in E3b (SFT validation split)
     prompt: str = "advanced"  # basic | advanced
-    model_variant: str = "finetuned"  # base | finetuned | routed | none (retrieval only)
+    model_variant: str = "base"  # base | finetuned | routed | none (retrieval only)
+    # Default = base: highest correctness on the frozen held-out set (E8c 17/30 vs fine-tuned 11/30,
+    # McNemar p = 0.031); routed tied base and was not adopted (pre-registered rule 4,
+    # eval/routing_study.py). The fine-tuned adapter remains selectable per request.
     structured_data: bool = True
     external_data: bool = True
     profile_currency: str = "TRY"

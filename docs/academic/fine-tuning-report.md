@@ -141,33 +141,6 @@ templates make the original-split p-value unsuitable as evidence of generalizati
 Use the independent results for claims about unfamiliar cases.
 
 
-## 7. Application integration
-
-`ml/serve.sh` starts `mlx_lm.server` with the base model; `app/genai/llm.py` sends
-`"adapters": <adapter path>` for the fine-tuned variant, so one process serves both. The Assistant
-page has a *Model* selector (fine-tuned / base), and **AI Lab → Fine-tuning lab** shows the loss
-curve, the E7 chart and a live side-by-side comparison on any question with identical retrieved
-context. The production pipeline default is `model_variant="finetuned"`.
-
-## 8. Reproduce
-
-```bash
-cd apps/api && uv run python -m app.genai.sft_dataset --out ../../ml/data
-```
-
-```bash
-cd ml && ./train.sh
-```
-
-```bash
-cd ml && ./serve.sh
-```
-
-```bash
-cd apps/api && uv run python -m app.genai.evaluation finetune
-```
-
-
 ## 7. Frozen independent test and observed regressions (E7d)
 
 The committed split at `9945b78` had 37 cases. Its SHA-256 is saved in the result
@@ -212,3 +185,58 @@ selected adapter and local model server running:
 .venv/bin/python -m app.genai.evaluation finetune_independent
 .venv/bin/python -m eval.rescore_finetune e7d_independent_test
 ```
+
+## 8. Context mismatch, over-fitting and checkpoint validation
+
+* **E7b — semantic contexts.** Rebuilding the test families with semantic-chunk contexts (the live
+  chunking) gives task success 0.185 → 0.707 (92 cases, 50 vs 2 discordant, p < 10⁻¹²), close to the
+  0.752 on section contexts: the chunking mismatch alone is not the cause of the end-to-end loss.
+* **E7c — training probe.** 0.883 task success on 60 training examples. The gradient training 0.88 →
+  overlapping test 0.75 → independent test 0.46 indicates memorisation on top of learned behaviour.
+* **End-to-end (E5/E6, 56 dev cases, before the A# provenance fix).** Inside the full advanced RAG
+  pipeline the adapter lowered answer correctness from 0.60 to 0.42 (14 vs 8 discordant, McNemar
+  p = 0.29, not significant) while raising abstention on unanswerable questions from 3/6 to 6/6,
+  citation precision 0.40 → 0.55 and valid JSON 0.86 → 0.96. Diagnosis
+  (`eval/results/regression_diagnosis.md`): 240/468 training targets share one quote template, which
+  the model used in 37/46 answerable cases (16 correct), often quoting a neighbouring record; training
+  prompts never contained external-API (A#) records and only eligibility prompts contained catalog
+  (D#) records, while live contexts average 1.2 A# and 1.3 D#.
+* **Checkpoint validation on the uncontaminated pack** (two unseen Erasmus Mundus programmes, 20
+  cases; the SFT validation split is 46/50 near-duplicates of training and was not used):
+  checkpoint 300 6/20, 400 3/20, **500 10/20**, 600 6/20, base 10/20. Checkpoint 500 is confirmed.
+  It wrongly abstained on 4/16 answerable pack questions with the memorised sentence "ScholarAI's
+  documents cover the Global Korea Scholarship and Stipendium Hungaricum" — its strong abstention is
+  partly a learned prior about the corpus scope.
+
+Training was **not** restarted. Remedies for a future run: include D# and A# records and several
+similar records per prompt, vary target phrasing instead of one template, add programmes outside
+GKS/SH to the abstention data so scope is learned from evidence, and select checkpoints on an
+uncontaminated validation split.
+
+## 9. Application integration
+
+`ml/serve.sh` starts `mlx_lm.server` with the base model; `app/genai/llm.py` sends
+`"adapters": <adapter path>` for the fine-tuned variant, so one process serves both. The Assistant
+page has a *Model* selector (fine-tuned / base), and **AI Lab → Fine-tuning lab** shows the loss
+curve, the E7 chart and a live side-by-side comparison on any question with identical retrieved
+context. The production pipeline default is `model_variant="finetuned"`.
+
+## 10. Reproduce
+
+```bash
+cd apps/api && uv run python -m app.genai.sft_dataset --out ../../ml/data
+```
+
+```bash
+cd ml && ./train.sh
+```
+
+```bash
+cd ml && ./serve.sh
+```
+
+```bash
+cd apps/api && uv run python -m app.genai.evaluation finetune
+```
+
+

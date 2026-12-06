@@ -276,7 +276,7 @@ def fx(
 class AskInput(StrictModel):
     question: str = Field(min_length=3, max_length=600)
     use_profile: bool = False
-    model_variant: Literal["finetuned", "base"] = "finetuned"
+    model_variant: Literal["finetuned", "base"] = "base"  # E8c: see PipelineConfig
 
 
 def _public_trace(trace: dict) -> dict:

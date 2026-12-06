@@ -185,7 +185,7 @@ export function AnswerView({ r }: { r: AskResult }) {
 export function GroundedAssistant() {
   const params = useSearchParams();
   const [question, setQuestion] = useState(params.get("q") || "");
-  const [variant, setVariant] = useState<"finetuned" | "base">("finetuned");
+  const [variant, setVariant] = useState<"finetuned" | "base">("base");
   const [useProfile, setUseProfile] = useState(false);
   const [history, setHistory] = useState<AskResult[]>([]);
   const asked = useRef(false);
@@ -248,8 +248,8 @@ export function GroundedAssistant() {
                   value={variant}
                   onChange={(e) => setVariant(e.target.value as "finetuned" | "base")}
                 >
+                  <option value="base">Base model (default)</option>
                   <option value="finetuned">Fine-tuned (QLoRA)</option>
-                  <option value="base">Base model</option>
                 </select>
               </label>
               <label className="check-row">
