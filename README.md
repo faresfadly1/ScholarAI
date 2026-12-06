@@ -65,7 +65,7 @@ Deployment: [free WebGPU architecture and limits](docs/deployment/free-webgpu-2.
 (`scripts/acceptance_2_0.py`). The submission folder is assembled by `scripts/build_submission.py`.
 
 ScholarAI 2.0 is live at https://scholarai-indol.vercel.app/ (released 6 December 2026; tag
-`v2.0.0`). Generated answers need a browser with WebGPU; the same demonstration also runs fully
+`v2.0.0`; `v2.0.1` adds password-reset and verification emails). Generated answers need a browser with WebGPU; the same demonstration also runs fully
 locally (see the demo guide). Cloud limits: [free WebGPU architecture](docs/deployment/free-webgpu-2.0.md).
 
 ## Repository

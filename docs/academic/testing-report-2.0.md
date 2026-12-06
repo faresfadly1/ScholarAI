@@ -159,6 +159,20 @@ design, enumeration protection and failure recording are described in `docs/depl
 | Staging, Gmail plus-address, real UI (Vercel preview of the fix branch) | email in Gmail Inbox; the tracked button link opens `/verify-email`, the page removes the token from the address bar and verifies the address; a reused link shows "invalid or has expired" with *Resend verification email*; the reset link opens the new-password form without the token in the address bar; reset through the API with the emailed token, then old session 401, old password 401, new password 200; a spent link shows *Request a new reset link* |
 | Operational visibility | `audit_logs`: `email.verify.sent` / `email.reset.sent` with Brevo's message id; logs: `email_delivery` events; scan of the logs found no `token=` and no email address; `/ready` reports `"email_provider": "brevo"` |
 
+**Production (release approved 6 December 2026).** PR #3 merged (merge commit `6074d53`, CI
+12/12). `BREVO_API_KEY`, `MAIL_FROM_EMAIL` and `MAIL_FROM_NAME` were set on the production Render
+service and the commit deployed through the Render API. The rollback target was the previous live
+deploy `dep-dcanepojo6nc73c0ksh0` (`f04e27b`); it was not needed. The production domain serves
+`6074d53` and `/api/ready` reports `"email_provider": "brevo"`. Tag `v2.0.1`.
+
+| Check (production, through `https://scholarai-indol.vercel.app`) | Result |
+|---|---|
+| Disposable mail.tm inbox (`docs/deployment/acceptance/production-email-e2e-2026-12-06.txt`) | **36/36**: the staging set without the expired-link checks, which need a database change; emails arrive in about 4 s; account and inbox deleted |
+| Gmail plus-address and real UI | verification email in Inbox, link to the production site, the page removes the token from the address bar, "Email verified"; reset email in Inbox, the form opens without the token in the address bar; reset with the emailed token, then old session 401, old password 401, new password 200; account deleted |
+| Rate limit | a reset request within a minute of 4 others from the same client got 429 and succeeded after the window |
+| Regression (`scripts/acceptance_2_0.py --skip-ai`, `docs/deployment/acceptance/production-2.0.1-2026-12-06.json`) | **48/48** functional, isolation, privacy and RAG checks; both synthetic accounts deleted. On-device generation was not re-run: 2.0.1 does not change AI code, and the 53/53 run with generation is in section 8 |
+| Logs | `email_delivery` events with provider `brevo`; no `token=` and no email address in the logs |
+
 **Known limitation.** Brevo Free rewrites links in the HTML part for click tracking (a
 `sendibt2.com` redirect). The redirect keeps the `#token` fragment, so links work, and the
 plain-text part has the direct link. Tracking cannot be switched off on the free plan; the tested
