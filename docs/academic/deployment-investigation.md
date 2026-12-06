@@ -43,8 +43,32 @@ Compare the original base, original adapted, fused F16 and Q4 variants on the sa
 prompts and labels. Record cold-start time, peak RSS, input/output tokens, wall latency,
 structured output, citation and grounding checks. Use the same prompt template and decoding
 limits. The CPU candidate must demonstrate a difference from the base caused by its learned
-adapter and pass paired inference before staging. The export and parity measurements remain
-unverified. Do not publish a model repository or upload these artifacts before the owner chooses a destination.
+adapter and pass paired inference before staging. Do not publish a model repository or upload
+these artifacts before the owner chooses a destination.
+
+### Export and parity results (6 Dec 2026, Apple M2)
+
+`ml/export_gguf.sh` ran the commands above with llama.cpp b12977 (converter commit 1579b02).
+Outputs are outside the repository (`~/dev/scholarai-gguf/`, not committed); sizes, SHA-256 and
+per-step `/usr/bin/time -l` records are in `apps/api/eval/results/gguf/export_manifest.json`.
+Fuse peaked at 5.18 GB RSS; conversion took 16 s; quantization 23 s (peak 1.69 GB).
+F16 is 3.09 GB, Q4_K_M 0.99 GB. `ml/gguf_parity.py` ran the first 12 E7d independent prompts
+through MLX base, MLX + adapter and each GGUF in `llama-server` (greedy, same template and
+limits; MLX and GGUF phases run separately to stay within 8 GB):
+
+| Variant | Ready | RSS | Identical to MLX + adapter | Same citations | Task success | Citation F1 | Mean latency |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| F16, Metal | 3.27 s | 3.2 GB | 11/12 | 12/12 | 2/12 | 0.556 | 5 866 ms |
+| Q4_K_M, Metal | 1.68 s | 1.2–1.8 GB | 1/12 | 9/12 | 3/12 | 0.556 | 4 045 ms |
+| Q4_K_M, CPU only (4 threads) | 1.37 s | 2.2–2.8 GB | 0/12 | 7/12 | 2/12 | 0.306 | 8 391 ms |
+
+The F16 export reproduces the adapter (and never matched the base outputs), so the fusion and
+conversion are correct. Q4_K_M on Metal kept the scored quality. **CPU-only Q4_K_M lowered
+citation F1 from 0.56 to 0.31** on these 12 prompts and took ≈ 8.4 s per answer on an M2 CPU;
+an Arm server CPU was not measured. Twelve prompts are a smoke test, not an evaluation: a CPU
+deployment would need its own E8-style run before release. Because E8 selected the **base**
+model as the default, a CPU deployment could also serve a base-model GGUF; that file was not
+exported or measured.
 
 ## 3. Deployment and acceptance boundaries
 
@@ -64,3 +88,17 @@ unverified. Do not publish a model repository or upload these artifacts before t
 No new infrastructure was activated. The only external dependency for the local demo is
 optional fresh public-data API access. Provider-side provisioning and billing are outside
 the verified local rehearsal.
+
+## 4. Feasibility conclusion (6 Dec 2026)
+
+- **Zero-cost public hosting of the full 2.0 stack: not achieved.** Hugging Face compute Spaces
+  need a paid plan, ZeroGPU covers only a Gradio model endpoint with per-visitor minutes, and
+  Render Free (512 MB) cannot hold the model. Oracle Always Free A1 (≈ 2 OCPU / 12 GB) is the only
+  candidate large enough on paper; it requires the owner's card-verified Oracle account, and
+  the Linux/Arm stack, CPU latency and CPU-quantized quality have not been staged or accepted.
+- **Cost incurred: $0.** No provider account, instance, model repository or paid plan was
+  created; nothing was uploaded.
+- **Existing production (`https://scholarai-indol.vercel.app`, from `main`) is unchanged.**
+- **Recommended path:** academic demonstration on the local stack; optional OCI A1 staging only
+  after the owner creates the account and approves it, followed by an E8-style evaluation on the
+  staged CPU model before any public cutover.
