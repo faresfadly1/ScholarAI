@@ -1,0 +1,8 @@
+{
+  "adapter": "scholarai-qlora-checkpoint-500",
+  "adapter_sha256": "1b422dacdc60820aaa81aaad930b93e8227104f3f8f6035a0f9df9db819ca8ed",
+  "base_model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "llama_cpp": "version: 1.1.1-dev (build 12977, commit 1579b0254)",
+  "f16_bytes": 3093668960, "f16_sha256": "23de67e9e35fc2e824a0e13ecfe62a6d0c736bb3550678b8d9762a7737cf0e9c",
+  "q4_k_m_bytes": 986048096, "q4_k_m_sha256": "b5c5a9011c046275c8675d213f73541edc3fa29ebc3f4c9b4881de84a130f01e"
+}

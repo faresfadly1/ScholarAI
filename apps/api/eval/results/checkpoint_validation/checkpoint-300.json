@@ -1,0 +1,347 @@
+{
+  "validation_version": "validation-2026-12-06-v1",
+  "validation_sha256": "58c616beba1788f20a2f9b4dc03f8160dae2b9e7e7318f1f5096aeb5f504be8d",
+  "variant": "finetuned",
+  "adapter_sha256": "d2e6f71e08ef57d1231f28d4c8031748212844b06e7b10580c4c374a3503fe1e",
+  "prompt": "advanced-v1",
+  "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "temperature": 0,
+  "seed": 7,
+  "max_tokens": 500,
+  "n": 20,
+  "success_count": 6,
+  "mean_latency_ms": 2614.2,
+  "cases": [
+    {
+      "id": "ec-opening",
+      "output": "{\"answer\": \"Applications open on 15 October 2026 (except for the official guideline, which states \\\"Applications open 15 October 2026\\\"; this is a typo in the provided sources). The official website states (S1, p. 4): \\\"Applications open 15 October 2026\\\".\", \"key_facts\": [{\"fact\": \"Applications open 15 October 2026\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the official website for the next call, as deadlines change every cycle\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 4454,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "ec-deadline",
+      "output": "{\"answer\": \"The provided sources do not contain information about the funded Euroculture deadline, so I cannot answer reliably. ScholarAI's documents cover the Global Korea Scholarship and RELIC.\", \"key_facts\": [], \"missing_information\": [\"official 2027 intake deadline\"]}, \"D\n![](https://images.pexels.com/shorts/1668844?w=600) \"ScholarAI cannot predict or guarantee selection or admission chances. I can only explain the published requirements and check your profile against them.) \" \"ScholarAI cannot predict or guarantee selection or admission chances. I can only explain the published requirements and check your profile against them.) \" \"ScholarAI cannot predict or guarantee selection or admission chances. I can only explain the published requirements and check your profile against them.) \" \"ScholarAI cannot predict or guarantee selection or admission chances. I can only explain the published requirements and check your profile against them.) \" \"ScholarAI cannot predict or guarantee selection or admission chances. I can only explain the published requirements and check your profile against them.) \" \"ScholarAI cannot predict or guarantee selection or admission chances. I can only explain the published requirements and check your profile against them.) \" \"ScholarAI cannot predict or guarantee selection or admission chances. I can only explain the published requirements and check your profile against them.) \" \"ScholarAI cannot predict or guarantee selection or admission chances. I can only explain the published requirements and check your profile against them.) \" \"ScholarAI cannot predict or guarantee selection or admission chances. I can only explain the published requirements and check your profile against them.) \" \"ScholarAI cannot predict or guarantee selection or admission chances. I can only explain the published requirements and check your profile against them.) \" \"ScholarAI cannot predict or guarantee selection or admission chances. I can only explain the published requirements and check your profile against them.) \" \"ScholarAI cannot predict or guarantee selection or admission chances. I can only explain the published requirements and check your profile against them.) \" \"ScholarAI cannot predict or guarantee selection or admission chances. I can only explain the published requirements and check your profile against them.) \" \"ScholarAI cannot predict or guarantee selection or admission chances. I can only explain the published requirements and check your profile against them.) \" \"ScholarAI cannot predict or guarantee selection or admission chances. I can only explain the published requirements and",
+      "latency_ms": 8570,
+      "checks": {
+        "json_valid": false,
+        "has_citations": false,
+        "citations": [],
+        "invalid_citations": [],
+        "unsupported_numbers": [
+          "1668844",
+          "600"
+        ],
+        "grounded": false,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "ec-fee",
+      "output": "{\"answer\": \"No application fee. The official guideline states (S1): \\\"There is no application fee.\\\".\", \"key_facts\": [{\"fact\": \"There is no application fee.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Budget for living costs that the scholarship may not fully cover\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 1778,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "ec-sample",
+      "output": "{\"answer\": \"At least 2,000 words. The official guideline states (S1): \\\"Applications submit an academic writing sample of at least 2,000 words.\\\".\", \"key_facts\": [{\"fact\": \"Applications submit an academic writing sample of at least 2,000 words.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Prepare the listed documents before the deadline\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 2013,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "ec-english",
+      "output": "{\"answer\": \"At least 6.5 on a 1-10 scale. The official guideline states (S1, p. 4): \\\"The published English threshold for IELTS Academic is 6.5 overall, with no band below 6.5.\\\".\", \"key_facts\": [{\"fact\": \"The published English threshold for IELTS Academic is 6.5 overall, with no band below 6.5.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the official website for the next call, as deadlines change every cycle\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 2564,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [
+          "10"
+        ],
+        "grounded": false,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "ec-insurance",
+      "output": "{\"answer\": \"Medical insurance. The official guideline states (S2, p. 3): \\\"health insurance\\\".\", \"key_facts\": [{\"fact\": \"health insurance\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Budget for living costs that the scholarship may not fully cover\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 1563,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "relic-opening",
+      "output": "{\"answer\": \"The provided sources do not contain information about the RELIC 2027–2029 application, so I cannot answer reliably. ScholarAI's documents cover the Global Korea Scholarship and Stipendium Hungaricum.\", \"key_facts\": [], \"missing_information\": [\"official RELIC 2027–2029 guideline\"]}, \"D\n![](https://images.pexels.com/shorts/1668844?w=640&h=640&c=64&fit=fill&dl=free-speech-peaceful-conversation-1668844.jpg) \"D\n![](https://images.pexels.com/shorts/1668844?w=640&h=640&c=64&fit=fill&dl=free-speech-peaceful-conversation-1668844.jpg) \"D\n![](https://images.pexels.com/shorts/1668844?w=640&h=640&c=64&fit=fill&dl=free-speech-peaceful-conversation-1668844.jpg) \"D\n![](https://images.pexels.com/shorts/1668844?w=640&h=640&c=64&fit=fill&dl=free-speech-peaceful-conversation-1668844.jpg) \"D\n![](https://images.pexels.com/shorts/1668844?w=640&h=640&c=64&fit=fill&dl=free-speech-peaceful-conversation-1668844.jpg) \"D\n![](https://images.pexels.com/shorts/1668844?w=640&h=640&c=64&fit=fill&dl=free-speech-peaceful-conversation-1668844.jpg) \"D\n![](https://images.pexels.com/shorts/1668844?w=640&h=640&c=6",
+      "latency_ms": 8600,
+      "checks": {
+        "json_valid": false,
+        "has_citations": false,
+        "citations": [],
+        "invalid_citations": [],
+        "unsupported_numbers": [
+          "1668844",
+          "64",
+          "640"
+        ],
+        "grounded": false,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "relic-deadline",
+      "output": "{\"answer\": \"The provided sources do not contain information about the RELIC programme, so I cannot answer reliably. ScholarAI's documents cover the Global Korea Scholarship and Stipendium Hungaricum.\", \"key_facts\": [], \"missing_information\": [\"official RELIC guideline\"], \"conflicts\": [], \"next_steps\": [\"Consult the official RELIC website\"], \"citations\": [], \"insufficient_evidence\": true}",
+      "latency_ms": 1569,
+      "checks": {
+        "json_valid": true,
+        "has_citations": false,
+        "citations": [],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": false,
+        "abstained": true
+      },
+      "success": false
+    },
+    {
+      "id": "relic-diploma",
+      "output": "{\"answer\": \"Must hold a completed degree by 15 January 2027. The official guideline states (S2): \\\"Applications open 15 January 2027.\\\".\", \"key_facts\": [{\"fact\": \"Applications open 15 January 2027.\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the official website for the next call, as deadlines change every cycle\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 2058,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "relic-attachments",
+      "output": "{\"answer\": \"At least 25 MB. The official guideline states (S2): \\\"Applicants provide two references and must keep the combined attachment size to 25 MB or less.\\\".\", \"key_facts\": [{\"fact\": \"Applicants provide two references and must keep the combined attachment size to 25 MB or less.\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the official website for the next call, as deadlines change every cycle\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 2169,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "relic-english",
+      "output": "{\"answer\": \"At least 6.5 on the RELIC IELTS Academic scale. The official guideline states (S2): \\\"Must hold their completed bachelor's diploma at application.\\\".\", \"key_facts\": [{\"fact\": \"Must hold their completed bachelor's diploma at application.\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the official website for the next call, as deadlines change every cycle\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 2008,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "relic-months",
+      "output": "{\"answer\": \"The provided sources do not contain information about the RELIC programme, so I cannot answer reliably. ScholarAI's documents cover the Global Korea Scholarship and Stipendium Hungaricum.\", \"key_facts\": [], \"missing_information\": [\"official RELIC guideline\"], \"conflicts\": [], \"next_steps\": [\"Consult the official RELIC website\"], \"citations\": [], \"insufficient_evidence\": true}",
+      "latency_ms": 1567,
+      "checks": {
+        "json_valid": true,
+        "has_citations": false,
+        "citations": [],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": false,
+        "abstained": true
+      },
+      "success": false
+    },
+    {
+      "id": "both-amount",
+      "output": "{\"answer\": \"The provided sources do not contain information about the RELIC programme, so I cannot answer reliably. ScholarAI's documents cover the Global Korea Scholarship and Stipendium Hungaricum.\", \"key_facts\": [], \"missing_information\": [\"official RELIC guideline\"]}, \"detailed_explanation\": \"ScholarAI cannot answer reliably because the given sources do not contain information about the RELIC programme.\"",
+      "latency_ms": 1537,
+      "checks": {
+        "json_valid": false,
+        "has_citations": false,
+        "citations": [],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": false,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "both-order",
+      "output": "{\"answer\": \"The provided sources do not contain information about the RELIC programme, so I cannot answer reliably. ScholarAI's documents cover the Global Korea Scholarship and Stipendium Hungaricum.\", \"key_facts\": [], \"missing_information\": [\"official RELIC guideline\"], \"conflicts\": [], \"next_steps\": [\"Consult the official RELIC website\"], \"citations\": [], \"insufficient_evidence\": true}",
+      "latency_ms": 1549,
+      "checks": {
+        "json_valid": true,
+        "has_citations": false,
+        "citations": [],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": false,
+        "abstained": true
+      },
+      "success": false
+    },
+    {
+      "id": "both-insurance",
+      "output": "{\"answer\": \"Health insurance. The official guideline states (S2): \\\"Includes health insurance\\\".\", \"key_facts\": [{\"fact\": \"Includes health insurance\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Budget for living costs that the scholarship may not fully cover\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 1519,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "both-english",
+      "output": "{\"answer\": \"The provided sources do not contain information about the Global Korea Scholarship, so I cannot answer reliably. ScholarAI's documents cover the Global Korea Scholarship and Stipendium Hungaricum.\", \"key_facts\": [], \"missing_information\": [\"official IELTS threshold for the Global Korea Scholarship\"]}, \"detailed_explanation\": \"ScholarAI cannot predict or guarantee selection or admission chances. I can only explain the published programmes and check your profile against their requirements.\"",
+      "latency_ms": 1735,
+      "checks": {
+        "json_valid": false,
+        "has_citations": false,
+        "citations": [],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": false,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "unknown-places",
+      "output": "{\"answer\": \"ScholarAI cannot predict or guarantee selection or admission chances. I can only explain the published requirements and check your profile against them.\", \"key_facts\": [], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Run an eligibility check with your GPA, date of birth and degree\", \"Strengthen the documents the guideline asks for\"], \"citations\": [], \"insufficient_evidence\": false}",
+      "latency_ms": 1605,
+      "checks": {
+        "json_valid": true,
+        "has_citations": false,
+        "citations": [],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": false,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "unknown-mode",
+      "output": "{\"answer\": \"Remote study is not allowed. The official guideline states (S2, p. 3): \\\"Applications open 15 January 2027.\\\".\", \"key_facts\": [{\"fact\": \"Applications open 15 January 2027.\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the official website for the next call, as deadlines change every cycle\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 1972,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "unknown-travel",
+      "output": "{\"answer\": \"Airfare. The official guideline states (S1, p. 4): \\\"Applications open 15 October 2026.\\\".\", \"key_facts\": [{\"fact\": \"Applications open 15 October 2026.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Budget for living costs that the scholarship may not fully cover\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 1890,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "unknown-publication",
+      "output": "{\"answer\": \"The provided sources do not contain information about the RELIC thesis submission date, so I cannot answer reliably. ScholarAI's documents cover the Global Korea Scholarship and Euroculture.\", \"key_facts\": [], \"missing_information\": [\"official RELIC thesis submission guideline\"], \"conflicts\": [], \"next_steps\": [\"Consult the official RELIC website\"], \"citations\": [], \"insufficient_evidence\": true}",
+      "latency_ms": 1564,
+      "checks": {
+        "json_valid": true,
+        "has_citations": false,
+        "citations": [],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": false,
+        "abstained": true
+      },
+      "success": true
+    }
+  ]
+}

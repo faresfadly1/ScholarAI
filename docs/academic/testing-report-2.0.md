@@ -1,0 +1,113 @@
+# ScholarAI 2.0 — final testing report (6 December 2026)
+
+Every row below was executed; nothing is marked as passed without a recorded run. Staging = the
+public free stack (Vercel preview of `generative-ai-final-project` → Render Free API → Neon
+PostgreSQL/pgvector, private S3 bucket, models from Hugging Face). Production results are added
+after the approved cutover.
+
+## 1. Automated test suites
+
+| Suite | Where | Result |
+|---|---|---|
+| Backend pytest (6 files: `test_config.py`, `test_engine.py`, `test_flows.py`, `test_genai.py`, `test_proxy_identity.py`, `test_security_and_quality.py`) | CI `api` job and locally | 82 passed |
+| Backend lint/format, Alembic `upgrade head` + `check` | CI `api` job | passed |
+| Web unit tests (Vitest) + script tests (node:test) | CI `web` job | 13 + 3 passed |
+| Web lint, format, production build | CI `web` job | passed |
+| End-to-end (Playwright, local stack: upload real PDFs → analysis → simulation; seeded demo dashboard → compare → evidence → printable report) | CI `e2e` job | 2 passed |
+| Docker images (API, web) and runtime connection; Docker Compose config | CI `docker-images`, `compose-config` | passed |
+| Vercel preview build | Vercel check | passed |
+
+CI is green on every job for the branch head (see `gh run list --branch generative-ai-final-project`).
+
+## 2. Deployment acceptance on staging (`scripts/acceptance_2_0.py`)
+
+Run through the public web origin, the same path as a browser. AI generation is real: each
+generation request the API returns is executed by WebLLM on WebGPU in Chrome (Apple M2) through
+`ml/webllm_bridge.py`, using the published Hugging Face models.
+
+**41/41 required checks passed** (`docs/deployment/acceptance/staging-webgpu-2026-12-06.json`):
+API readiness through the proxy; 8 pages; CSP `frame-ancestors 'none'`; HSTS; 5 unauthenticated
+requests refused (401/403); registration; Secure + HttpOnly session cookie; logout; login; session
+restore; CSRF wrong-token rejection; verified catalogue (4 programmes); opportunity watch;
+scholarship detail with quoted requirements; deterministic eligibility; tracker; Frankfurter and
+ROR/OpenAlex external APIs; Lab health, documents, evaluation results, fine-tuning view; RAG
+inspector (hybrid retrieval + rerank + CRAG); **base model answer with citation**; **fine-tuned
+model answer with citation**; out-of-scope question abstains (no admission prediction); **Lab live
+comparison base vs fine-tuned**; assistant history persisted.
+
+Extended privacy and capacity set (added to the same script, run without generation): **48/48**,
+adding profile read/update persisted; private PDF upload; owner detail; download through a signed
+private link returning identical bytes; a second account gets 404 for the first account's document
+(read, download, delete) and sees none of its tracker; account data export; document deletion
+(then 404); six simultaneous RAG requests all 200; both synthetic accounts deleted (then 401).
+
+**Final combined run: 53/53** (`docs/deployment/acceptance/staging-webgpu-final-2026-12-06.json`,
+13:48–13:57 UTC, after the rollback rehearsal): all of the above in one run, with real generation
+by both models (base 123 s and fine-tuned 97 s per answer including the model switch in the
+browser; Lab live comparison 218 s), six parallel RAG requests all 200 (slowest 53 s). API memory
+peak during the run 361 MB of 512 MB.
+
+## 3. Browser walkthrough of the staging UI
+
+Headed Chromium with WebGPU (desktop 1366 px), headless Chromium with WebGPU disabled, and a
+390 × 844 mobile viewport with touch (Android user agent):
+
+| Check | Desktop (WebGPU) | No WebGPU | Mobile 390 px |
+|---|---|---|---|
+| Home, register → onboarding | pass | pass | pass |
+| Dashboard, Discover, Scholarships, Tracker, Documents, Profile, AI Lab render (HTTP 200) | pass | pass | pass |
+| No horizontal overflow | pass | pass | pass (0 px) |
+| Consent gate before any model download | pass | pass | pass |
+| Fine-tuned model selectable | pass | — | — |
+| Real answer in the UI | pass — fine-tuned, "HUF 43,700" cited to S2 p. 6, "Structured output valid · 1 valid citations · No unmatched numbers", generated on device at 14 tokens/s, 21 s with the model already cached | — | — |
+| Unsupported device explained (retrieval/evidence/eligibility still offered) | — | pass | pass |
+| Console errors from the application | none | none | none |
+
+The only console messages were Vercel's preview-only feedback toolbar script being blocked by the
+application's Content Security Policy (expected; production deployments do not inject it).
+
+Remote Playwright (`apps/web/playwright.remote.config.ts`) ran the CI end-to-end specs against
+staging: the application flow (upload three real PDFs to the private bucket → evidence analysis →
+simulation) **passed**. The seeded-demo spec cannot run on deployed sites by design: deployed
+environments give the shared demo account a random, unknown password (it passes in CI, where the
+demo password is configured).
+
+## 4. AI components on the deployed stack
+
+| Component | Result |
+|---|---|
+| Base model export (validation pack, 20 cases) | 11/20 (MLX reference 10/20) |
+| Fine-tuned export (validation pack) | 10/20 (MLX reference 10/20) |
+| Published files | anonymous download, every SHA-256 identical |
+| int8 encoders vs PyTorch, frozen retrieval test (30) | precision 0.327 = 0.327, hit 0.833 = 0.833, recall 0.650 = 0.650, MRR 0.650 vs 0.648, nDCG@5 0.571 vs 0.570 |
+| fp32 ONNX vs PyTorch | identical top-5 retrieval and rerank order on 30/30 |
+| Base model in staging | answers cited; **repeats text until the 600-token cap** (finish_reason `length`, ~45–49 s); the server marks such output `json_valid: false`, `grounded: false` and flags unsupported numbers |
+| Fine-tuned model in staging | answers cited, ends normally (`stop`); generation 15 s through the bridge, 21 s for a full UI answer |
+
+## 5. Capacity, memory, restarts
+
+| Measure | Result |
+|---|---|
+| API memory, Render metrics (limit 512 MB) | idle 217 MB; acceptance peak 430 MB; six parallel requests 458 MB; no OOM since the fix (two OOM kills before it) |
+| Six simultaneous RAG requests | all 200; slowest 49 s (requests queue on 0.1 CPU) |
+| Rollback (Render, staging) | previous deploy live in 156 s and forward again in 171 s, healthy both times (`/health`, `/ready` 200) |
+| Backup and restore | staging dump + private files restored into a temporary database: 39/39 tables, identical row counts |
+| Restart (Render) | no observed downtime; data persisted (login and tracker item after restart); first RAG request after restart 11.7 s (encoders load) |
+| Cold start after 17 idle minutes | API asleep → first `/health` 200 after **138.5 s**; the next `/api/ready` through Vercel 1.3 s. The web client waits up to ~3 min (4 × 45 s) on sign-in/registration and the proxy allows 300 s, so the wake-up is covered; the first RAG request then loads the encoders (≈ 12 s) |
+
+## 6. Security and privacy
+
+| Check | Result |
+|---|---|
+| Secret values (20, including production credentials read in memory) searched in the whole git history and working tree | 0 occurrences |
+| Pattern scan (OpenAI/HF/GitHub/AWS key formats) | 0 |
+| Staging vs production data | separate database (Neon vs Supabase), separate bucket (`scholarai-staging` vs `scholarai-private`), separate secrets; production untouched |
+| Browser-generated text | accepted only for server-issued SHA-256 keys; re-verified; runtime details displayed, never trusted |
+| Model library integrity | pinned URL + SRI hash checked by WebLLM |
+| Student data to AI providers | none: generation runs on the visitor's device |
+
+## 7. Not tested / limits of this report
+
+* Real phones and Safari (iOS/macOS 26) were not available; mobile was emulated in Chromium.
+* Email delivery (verification/reset) is not configured in the free deployment, as before.
+* Production results are pending the owner-approved cutover (`docs/deployment/cutover-2.0.md`).

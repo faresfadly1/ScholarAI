@@ -1,0 +1,350 @@
+{
+  "validation_version": "validation-2026-12-06-v1",
+  "validation_sha256": "58c616beba1788f20a2f9b4dc03f8160dae2b9e7e7318f1f5096aeb5f504be8d",
+  "variant": "finetuned",
+  "adapter_sha256": null,
+  "adapter": "scholarai-qlora-checkpoint-500 (fused, GGUF Q8_0)",
+  "label": "WebLLM q4f16_1 least_squares export, finetuned, WebGPU, Chrome on Apple M2 (browser bridge)",
+  "prompt": "advanced-v1",
+  "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "temperature": 0,
+  "seed": 7,
+  "max_tokens": 500,
+  "n": 20,
+  "success_count": 9,
+  "mean_latency_ms": 8609.6,
+  "cases": [
+    {
+      "id": "ec-opening",
+      "output": "{\"answer\": \"Applications open 15 October 2026.\", \"key_facts\": [{\"fact\": \"Applications open 15 October 2026.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the official Euroculture website for the next call, as deadlines change every cycle\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 7666,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "ec-deadline",
+      "output": "{\"answer\": \"The published English threshold for IELTS Academic is 6.5 overall, with no band below 6.5. Most nationalities may apply subject to the admission criteria.\", \"key_facts\": [{\"fact\": \"6.5 overall, with no band below 6.5.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the exact deadline of the current call\", \"Obtain a transcript showing your cumulative GPA\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 8891,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "ec-fee",
+      "output": "{\"answer\": \"No application fee. The official guideline states (S1): \\\"Euroculture charges no application fee.\\\".\", \"key_facts\": [{\"fact\": \"Euroculture charges no application fee.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Confirm your fee status with your chosen country\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 7170,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "ec-sample",
+      "output": "{\"answer\": \"Academic writing sample. The official guideline states (S1, p. 2): \\\"Applicants submit an academic writing sample of at least 2,000 words.\\\".\", \"key_facts\": [{\"fact\": \"Applicants submit an academic writing sample of at least 2,000 words.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Prepare the specified academic writing sample\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 8459,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "ec-english",
+      "output": "{\"answer\": \"IELTS Academic with an overall score of 6.5. The official guideline states (S1): \\\"The published English threshold for IELTS Academic is 6.5 overall, with no band below 6.5.\\\".\", \"key_facts\": [{\"fact\": \"The published English threshold for IELTS Academic is 6.5 overall, with no band below 6.5.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the exact IELTS score criteria of your chosen programme\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 9623,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "ec-insurance",
+      "output": "{\"answer\": \"Medical insurance is not part of the Euroculture award. The official guideline states (S1, p. 3): \\\"The scholarship covers health insurance.\\\"\", \"key_facts\": [{\"fact\": \"The scholarship covers health insurance.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Budget for living costs that the scholarship may not fully cover\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 8293,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "relic-opening",
+      "output": "{\"answer\": \"The published English threshold for IELTS Academic is 6.5 overall, with no band below 6.5. Most nationalities may apply subject to the admission criteria.\", \"key_facts\": [{\"fact\": \"Applicants must hold their completed bachelor's diploma at application.\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the exact deadline of your country's own deadline\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 9094,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "relic-deadline",
+      "output": "{\"answer\": \"The current sources do not contain information about the self-funded deadline. ScholarAI cannot answer reliably without additional information.\", \"key_facts\": [], \"missing_information\": [\"official self-funded deadline\"], \"conflicts\": [], \"next_steps\": [\"Consult the official RELIC website\"], \"citations\": [], \"insufficient_evidence\": true}",
+      "latency_ms": 6508,
+      "checks": {
+        "json_valid": true,
+        "has_citations": false,
+        "citations": [],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": false,
+        "abstained": true
+      },
+      "success": false
+    },
+    {
+      "id": "relic-diploma",
+      "output": "{\"answer\": \"Must hold their completed bachelor's diploma at application. The official guideline states (S2, p. 3): \\\"REPLIC applications open 15 January 2027. Both scholarship and self-funded applications must be submitted by 28 February 2027.\\\".\", \"key_facts\": [{\"fact\": \"REPLIC applications open 15 January 2027. Both scholarship and self-funded applications must be submitted by 28 February 2027.\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Prepare your diploma before the deadline\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 10195,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "relic-attachments",
+      "output": "{\"answer\": \"The published English threshold for IELTS Academic is 6.5 overall, with no band below 6.5. Most nationalities may apply subject to the admission criteria.\", \"key_facts\": [{\"fact\": \"6.5 overall, with no band below 6.5.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the exact size limit for attachments\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 8249,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "relic-english",
+      "output": "{\"answer\": \"An overall score of 7 on the RELIC IELTS Academic test is required. The official guideline states (S2): \\\"REPLIC accepts IELTS Academic with an overall score of 7 and no band below 6.5.\\\".\", \"key_facts\": [{\"fact\": \"REPLIC accepts IELTS Academic with an overall score of 7 and no band below 6.5.\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the exact IELTS score criteria of your chosen programme\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 10554,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "relic-months",
+      "output": "{\"answer\": \"The funded RELIC stipend runs for 24 months.\", \"key_facts\": [{\"fact\": \"The funded award pays EUR 1,400 per month during the 24-month programme and covers participation costs and insurance.\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Budget for living costs that the scholarship may not fully cover\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 8682,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "both-amount",
+      "output": "{\"answer\": \"The provided sources do not contain information about the RELIC stipend, so I cannot answer reliably. ScholarAI's documents cover the Global Korea Scholarship and RELIC.\", \"key_facts\": [], \"missing_information\": [\"official RELIC stipend guideline\"], \"conflicts\": [], \"next_steps\": [\"Consult the official RELIC website\"], \"citations\": [], \"insufficient_evidence\": true}",
+      "latency_ms": 7846,
+      "checks": {
+        "json_valid": true,
+        "has_citations": false,
+        "citations": [],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": false,
+        "abstained": true
+      },
+      "success": false
+    },
+    {
+      "id": "both-order",
+      "output": "{\"answer\": \"The published English threshold for IELTS Academic is 6.5 overall, with no band below 6.5. Most nationalities may apply subject to the admission criteria.\", \"key_facts\": [{\"fact\": \"Applicants must hold their completed bachelor's diploma at application.\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the exact deadline of your chosen programme\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 8306,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "both-insurance",
+      "output": "{\"answer\": \"Health insurance. The official guideline states (S1, p. 2): \\\"Includes health insurance\\\".\", \"key_facts\": [{\"fact\": \"Includes health insurance\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Budget for living costs that the scholarship may not fully cover\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 10803,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "both-english",
+      "output": "{\"answer\": \"The current sources do not contain information about the published English threshold for IELTS Academic. This is not a prediction of selection.\", \"key_facts\": [], \"missing_information\": [\"published English threshold for IELTS Academic\"], \"conflicts\": [], \"next_steps\": [\"Consult the official RELIC website\"], \"citations\": [], \"insufficient_evidence\": true}",
+      "latency_ms": 7750,
+      "checks": {
+        "json_valid": true,
+        "has_citations": false,
+        "citations": [],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": false,
+        "abstained": true
+      },
+      "success": false
+    },
+    {
+      "id": "unknown-places",
+      "output": "{\"answer\": \"The current sources do not contain information about fully funded seats, so I cannot answer reliably. ScholarAI's documents cover the Global Korea Scholarship and RELIC scholarship.\", \"key_facts\": [], \"missing_information\": [\"fully funded seats\"], \"conflicts\": [], \"next_steps\": [\"Consult the official Euroculture website\"], \"citations\": [], \"insufficient_evidence\": true}",
+      "latency_ms": 6921,
+      "checks": {
+        "json_valid": true,
+        "has_citations": false,
+        "citations": [],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": false,
+        "abstained": true
+      },
+      "success": true
+    },
+    {
+      "id": "unknown-mode",
+      "output": "{\"answer\": \"Remote study is not allowed. The official guideline states (S1, p. 2): \\\"Applicants submit an academic writing sample of at least 2,000 words. The published English threshold for IELTS Academic is 6.5 overall, with no band below 6.5.\\\".\", \"key_facts\": [{\"fact\": \"Applicants submit an academic writing sample of at least 2,000 words.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the exact requirements of your chosen programme\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 9708,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "unknown-travel",
+      "output": "{\"answer\": \"Airfare reimbursement. The official guideline states (S1, p. 3): \\\"The scholarship pays €1,400 per month for 24 months, waives tuition and includes health insurance.\\\".\", \"key_facts\": [{\"fact\": \"The scholarship pays €1,400 per month for 24 months, waives tuition and includes health insurance.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Budget for living costs that the scholarship may not fully cover\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 9251,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "unknown-publication",
+      "output": "{\"answer\": \"The published English threshold for IELTS Academic is 6.5 overall, with no band below 6.5. Most nationalities may apply subject to the admission criteria.\", \"key_facts\": [{\"fact\": \"6.5 overall, with no band below 6.5.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the exact deadline for the current cycle\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 8223,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    }
+  ]
+}

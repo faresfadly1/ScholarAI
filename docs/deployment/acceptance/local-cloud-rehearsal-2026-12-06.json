@@ -1,0 +1,312 @@
+{
+  "base": "http://127.0.0.1:3400",
+  "started": "2026-12-06T01:15:45+00:00",
+  "finished": "2026-12-06T01:17:08+00:00",
+  "account": "acceptance-20261206011545@example.com",
+  "checks": 40,
+  "failed_required": 1,
+  "results": [
+    {
+      "check": "API ready through the web proxy",
+      "pass": true,
+      "required": true,
+      "value": {
+        "status": "ready",
+        "task_mode": "local",
+        "ai_provider": "mock"
+      },
+      "ms": 24
+    },
+    {
+      "check": "page / served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 14
+    },
+    {
+      "check": "page /login served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 5
+    },
+    {
+      "check": "page /register served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 5
+    },
+    {
+      "check": "page /discover served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 5
+    },
+    {
+      "check": "page /assistant served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 3
+    },
+    {
+      "check": "page /lab served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 4
+    },
+    {
+      "check": "page /tracker served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 3
+    },
+    {
+      "check": "page /dashboard served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 6
+    },
+    {
+      "check": "CSP forbids framing",
+      "pass": true,
+      "required": true,
+      "value": true,
+      "ms": null
+    },
+    {
+      "check": "unauthenticated /auth/me refused",
+      "pass": true,
+      "required": true,
+      "value": 401,
+      "ms": 224
+    },
+    {
+      "check": "unauthenticated /tracker refused",
+      "pass": true,
+      "required": true,
+      "value": 401,
+      "ms": 6
+    },
+    {
+      "check": "unauthenticated /lab/health refused",
+      "pass": true,
+      "required": true,
+      "value": 401,
+      "ms": 3
+    },
+    {
+      "check": "unauthenticated /assistant/history refused",
+      "pass": true,
+      "required": true,
+      "value": 401,
+      "ms": 3
+    },
+    {
+      "check": "unauthenticated assistant refused",
+      "pass": true,
+      "required": true,
+      "value": 401,
+      "ms": 7
+    },
+    {
+      "check": "register synthetic account",
+      "pass": true,
+      "required": true,
+      "value": 201,
+      "ms": 80
+    },
+    {
+      "check": "session cookie Secure/HttpOnly",
+      "pass": false,
+      "required": false,
+      "value": 1,
+      "ms": null
+    },
+    {
+      "check": "logout",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 11
+    },
+    {
+      "check": "login again",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 42
+    },
+    {
+      "check": "session restored",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 6
+    },
+    {
+      "check": "CSRF: wrong token rejected",
+      "pass": false,
+      "required": true,
+      "value": 200,
+      "ms": null
+    },
+    {
+      "check": "catalog lists verified scholarships",
+      "pass": true,
+      "required": true,
+      "value": 4,
+      "ms": 17
+    },
+    {
+      "check": "opportunity watch",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 21
+    },
+    {
+      "check": "scholarship detail with quoted requirements",
+      "pass": true,
+      "required": true,
+      "value": 16,
+      "ms": 9
+    },
+    {
+      "check": "deterministic eligibility check",
+      "pass": true,
+      "required": true,
+      "value": "needs_information",
+      "ms": 7
+    },
+    {
+      "check": "tracker add and list",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 4
+    },
+    {
+      "check": "Frankfurter exchange rates (external API)",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 472
+    },
+    {
+      "check": "ROR + OpenAlex lookup (external API)",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 929
+    },
+    {
+      "check": "Lab health",
+      "pass": true,
+      "required": true,
+      "value": {
+        "backend": "llamacpp",
+        "server_online": true,
+        "finetuned_online": true,
+        "finetuned_available": true
+      },
+      "ms": 159
+    },
+    {
+      "check": "base model server online",
+      "pass": true,
+      "required": true,
+      "value": "llama.cpp server (CPU, GGUF Q8_0)",
+      "ms": null
+    },
+    {
+      "check": "fine-tuned model available",
+      "pass": true,
+      "required": true,
+      "value": "scholarai-qlora-checkpoint-500 (fused, GGUF Q8_0)",
+      "ms": null
+    },
+    {
+      "check": "Lab documents (knowledge base present)",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 12
+    },
+    {
+      "check": "Lab evaluation results",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 41
+    },
+    {
+      "check": "Lab fine-tuning view",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 37
+    },
+    {
+      "check": "RAG inspector: hybrid retrieval + rerank + CRAG",
+      "pass": true,
+      "required": true,
+      "value": 7,
+      "ms": 7675
+    },
+    {
+      "check": "assistant (base model) answers with citations",
+      "pass": true,
+      "required": true,
+      "value": {
+        "citations": [
+          "S2"
+        ],
+        "provider": "llama.cpp server (CPU, GGUF Q8_0)"
+      },
+      "ms": 15802
+    },
+    {
+      "check": "assistant (fine-tuned model) answers",
+      "pass": true,
+      "required": true,
+      "value": {
+        "adapter": "scholarai-qlora-checkpoint-500 (fused, GGUF Q8_0)",
+        "citations": [
+          "S1"
+        ]
+      },
+      "ms": 21307
+    },
+    {
+      "check": "out-of-scope question abstains (no prediction)",
+      "pass": true,
+      "required": true,
+      "value": "crag_abstain",
+      "ms": 2135
+    },
+    {
+      "check": "Lab live comparison base vs fine-tuned",
+      "pass": true,
+      "required": true,
+      "value": {
+        "advanced|base": "ok",
+        "advanced|finetuned": "ok"
+      },
+      "ms": 34333
+    },
+    {
+      "check": "assistant history persisted for the user",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 90
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Uncontaminated validation data for the routing study: the base model on the isolated pack.
+# (The SFT validation split was audited as 0/50 clean — see leakage_analysis.json — so it is not
+# used for selection.) Never touches E7d or the held-out sets.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+OUT="$ROOT/apps/api/eval/results/checkpoint_validation"
+LOGS="$ROOT/apps/api/eval/results/logs"
+export HF_HUB_OFFLINE=1 LLM_LOCAL_URL="http://127.0.0.1:8088/v1"
+export LLM_FINETUNED_ADAPTER="${LLM_FINETUNED_ADAPTER:-$ROOT/ml/adapters/scholarai-qlora-checkpoint-500}"
+while pgrep -f "validate_checkpoints.sh" >/dev/null || [[ -d "$LOGS/academic-evaluation.lock" ]]; do sleep 20; done
+SERVER=""
+if ! curl -fsS --max-time 2 "$LLM_LOCAL_URL/models" >/dev/null; then
+  "$ROOT/ml/serve.sh" >"$LOGS/routing-validation-mlx.log" 2>&1 &
+  SERVER=$!
+  for _ in $(seq 1 90); do curl -fsS --max-time 2 "$LLM_LOCAL_URL/models" >/dev/null && break; sleep 1; done
+fi
+cd "$ROOT/apps/api"
+[[ -f "$OUT/base.json" ]] || .venv/bin/python -m eval.validate_checkpoint "$OUT/base.json" --variant base >"$LOGS/validate-base.log" 2>&1 && echo "done base pack"
+[[ -n "$SERVER" ]] && kill "$SERVER" 2>/dev/null; wait 2>/dev/null || true

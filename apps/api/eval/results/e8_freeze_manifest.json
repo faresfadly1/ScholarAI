@@ -1,0 +1,12 @@
+{
+ "frozen_at": "2026-12-05T23:50:03+00:00",
+ "purpose": "Frozen before E8b/E8c (held-out) were run; nothing below may change after this commit.",
+ "selected_checkpoint": "ml/adapters/scholarai-qlora-checkpoint-500",
+ "adapter_sha256": "1b422dacdc60820aaa81aaad930b93e8227104f3f8f6035a0f9df9db819ca8ed",
+ "routing_rules_sha256": "05a71aea49425c94cbfd45e8b3f93860dab5cbed253d2ef654360a3d8bc8b131",
+ "routing_py_sha256": "e04966dd60dc4a8fd5b32a139c6f85403477a7fedebc6a3e8524231e0efe3430",
+ "pipeline_py_sha256": "4627605b64640b5fa26c3371e6b4cd3a0c1643474f7998ec278ba13465217162",
+ "prompts_yaml_sha256": "007c5a418449a16a07f858739d9dc49a741da90cd468c5811a9d8c35a967226f",
+ "heldout_cases_sha256": "506459765af05bc3703ea56b1de8739b5f1936abb8d4b8db914f30d34b1ffe46",
+ "base_commit": "1945cc6d8d07f793687e21c598471085ef03fe15"
+}

@@ -1,0 +1,54 @@
+huggingface_hub.errors.OfflineModeIsEnabled: Cannot reach https://huggingface.co/mlx-community/Qwen2.5-1.5B-Instruct-4bit/resolve/main/README.md: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/faresfadly/dev/ScholarAI/ml/.venv/lib/python3.12/site-packages/mlx_lm/__main__.py", line 6, in <module>
+    cli.main()
+  File "/Users/faresfadly/dev/ScholarAI/ml/.venv/lib/python3.12/site-packages/mlx_lm/cli.py", line 40, in main
+    submodule.main()
+  File "/Users/faresfadly/dev/ScholarAI/ml/.venv/lib/python3.12/site-packages/mlx_lm/convert.py", line 260, in main
+    convert(**vars(args))
+  File "/Users/faresfadly/dev/ScholarAI/ml/.venv/lib/python3.12/site-packages/mlx_lm/convert.py", line 167, in convert
+    save(
+  File "/Users/faresfadly/dev/ScholarAI/ml/.venv/lib/python3.12/site-packages/mlx_lm/utils.py", line 1201, in save
+    create_model_card(dst_path, hf_repo)
+  File "/Users/faresfadly/dev/ScholarAI/ml/.venv/lib/python3.12/site-packages/mlx_lm/utils.py", line 862, in create_model_card
+    card = ModelCard.load(hf_path)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/faresfadly/dev/ScholarAI/ml/.venv/lib/python3.12/site-packages/huggingface_hub/repocard.py", line 175, in load
+    hf_hub_download(
+  File "/Users/faresfadly/dev/ScholarAI/ml/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/faresfadly/dev/ScholarAI/ml/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 277, in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/faresfadly/dev/ScholarAI/ml/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1060, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/faresfadly/dev/ScholarAI/ml/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1207, in _hf_hub_download_to_cache_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+  File "/Users/faresfadly/dev/ScholarAI/ml/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 2001, in _raise_on_head_call_error
+    raise LocalEntryNotFoundError(
+huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the file on the Hub and we cannot find the requested files in the local cache. Please check your connection and try again or make sure your Internet connection is on.
+       65.85 real         1.17 user         2.86 sys
+           505200640  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              283967  page reclaims
+                2344  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               33045  voluntary context switches
+               49345  involuntary context switches
+         27607244749  instructions retired
+         12374182738  cycles elapsed
+          3770402808  peak memory footprint

@@ -3,7 +3,9 @@ import { isIP } from "node:net";
 import { classifyUpstreamFailure } from "../../../lib/upstream-diagnostics";
 
 export const dynamic = "force-dynamic";
-export const maxDuration = 60;
+// CPU generation in the cloud deployment (llama.cpp on 2 Arm cores) and the Lab's two-model comparison
+// can exceed 60 s. 300 s is the Vercel Hobby maximum with Fluid compute.
+export const maxDuration = 300;
 
 const forwardedRequestHeaders = [
   "accept",

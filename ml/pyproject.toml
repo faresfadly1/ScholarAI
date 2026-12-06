@@ -1,0 +1,8 @@
+[project]
+name = "scholarai-ml"
+version = "0.1.0"
+description = "ScholarAI fine-tuning (MLX LoRA/QLoRA) and local model serving"
+requires-python = ">=3.12"
+dependencies = ["mlx-lm", "pyyaml", "matplotlib"]
+[tool.uv]
+package = false

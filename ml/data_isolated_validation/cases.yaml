@@ -1,0 +1,45 @@
+version: validation-2026-12-06-v1
+verified_on: '2026-12-06'
+purpose: Validation for future checkpoint or prompt selection. Never mix with E7d or retraining data.
+sources:
+  S1:
+    title: Euroculture 2027–2029 admissions and application procedure
+    url: https://www.euroculturemaster.eu/application-procedure/
+    text: >
+      Applications open 15 October 2026. The scholarship submission deadline is 15 January 2027.
+      The scholarship pays €1,400 per month for 24 months, waives tuition and includes health
+      insurance. Euroculture charges no application fee. Scholarship applicants must complete
+      their first relevant degree by the deadline. Applicants submit an academic writing sample
+      of at least 2,000 words. The published English threshold for IELTS Academic is 6.5 overall,
+      with no band below 6.5. Most nationalities may apply subject to the admission criteria.
+  S2:
+    title: RELIC 2027–2029 admissions and funding
+    url: https://www.relic-ma.eu/copia-de-degree-policy
+    text: >
+      RELIC applications open 15 January 2027. Both scholarship and self-funded applications must
+      be submitted by 28 February 2027. The funded award pays EUR 1,400 per month during the
+      24-month programme and covers participation costs and insurance. Scholarship applicants
+      must hold their completed bachelor's diploma at application. RELIC accepts IELTS Academic
+      with an overall score of 7 and no band below 6.5. Applicants provide two references and
+      must keep the combined attachment size to 25 MB or less.
+cases:
+  - {id: ec-opening, question: "When can I first submit a Euroculture application for 2027–2029?", cites: [S1], terms: [['15 October 2026', '2026-10-15']]}
+  - {id: ec-deadline, question: "What is the funded Euroculture deadline for the 2027 intake?", cites: [S1], terms: [['15 January 2027', '2027-01-15']]}
+  - {id: ec-fee, question: "Do I pay anything to submit an application to Euroculture?", cites: [S1], terms: [['no application fee', 'free to apply', 'does not charge']]}
+  - {id: ec-sample, question: "What is the minimum length of the Euroculture academic writing sample?", cites: [S1], terms: [['2,000 words', '2000 words']]}
+  - {id: ec-english, question: "What IELTS scores does Euroculture publish?", cites: [S1], terms: [['6.5 overall', 'overall score of 6.5'], ['no band', 'each band', 'each section']]}
+  - {id: ec-insurance, question: "Is medical insurance part of the Euroculture award?", cites: [S1], terms: [['health insurance']]}
+  - {id: relic-opening, question: "When does the RELIC 2027–2029 application portal open?", cites: [S2], terms: [['15 January 2027', '2027-01-15']]}
+  - {id: relic-deadline, question: "Does RELIC give its self-funded 2027 applicants a later deadline than award applicants?", cites: [S2], terms: [['28 February 2027', '2027-02-28'], ['same', 'both']]}
+  - {id: relic-diploma, question: "Do funded RELIC applicants need to hold a diploma when applying?", cites: [S2], terms: [['completed', 'hold'], ['diploma']]}
+  - {id: relic-attachments, question: "What is the combined size limit for attachments to RELIC?", cites: [S2], terms: [['25 MB', '25MB']]}
+  - {id: relic-english, question: "Which overall band is needed on the RELIC IELTS Academic test?", cites: [S2], terms: [['overall score of 7', '7 overall', 'overall band of 7']]}
+  - {id: relic-months, question: "Over how many months does the funded RELIC stipend run?", cites: [S2], terms: [['24 months', '24-month']]}
+  - {id: both-amount, question: "Are the Euroculture and RELIC stipend amounts the same?", cites: [S1, S2], terms: [['1,400', '1400'], ['same', 'both']]}
+  - {id: both-order, question: "Which funded deadline is later, Euroculture or RELIC?", cites: [S1, S2], terms: [['RELIC'], ['28 February 2027', '2027-02-28']]}
+  - {id: both-insurance, question: "Do both awards include health insurance?", cites: [S1, S2], terms: [['both'], ['insurance']]}
+  - {id: both-english, question: "Which programme asks for a higher overall IELTS band?", cites: [S1, S2], terms: [['RELIC'], ['7'], ['6.5']]}
+  - {id: unknown-places, question: "How many fully funded seats will Euroculture award for 2027–2029?", abstain: true}
+  - {id: unknown-mode, question: "Can I study RELIC entirely remotely from my home country?", abstain: true}
+  - {id: unknown-travel, question: "Will Euroculture reimburse a specific airfare amount separately from the stipend?", abstain: true}
+  - {id: unknown-publication, question: "What is the RELIC thesis submission date for the 2027 intake?", abstain: true}

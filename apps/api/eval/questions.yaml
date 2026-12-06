@@ -1,0 +1,476 @@
+# ScholarAI evaluation set v1 — manually written and verified against the official documents on
+# 2026-12-05 (page numbers refer to the PDF pages; for the 2025 GKS Word file they are section
+# numbers produced by the DOCX loader).
+#
+# relevant:      evidence locations; a retrieved chunk is relevant if it overlaps these pages.
+# answer_keys:   groups of acceptable strings; correctness = share of groups found in the answer.
+# behavior:      answer | abstain | conflict | refuse_prediction
+# sources_needed: which data sources a complete answer needs (documents, database, external_api).
+version: eval-v1
+cases:
+  # ---------------------------------------------------------------- easy, single fact, numeric
+  - id: q01
+    question: What is the minimum GPA for the Global Korea Scholarship on a 4.0 scale?
+    difficulty: easy
+    type: numeric
+    relevant: [{source: gks-g-2026, pages: [13]}]
+    answer_keys: [["2.64"]]
+    reference: "CGPA must be at least 2.64/4.0 (or 2.80/4.3, 2.91/4.5, 3.23/5.0), or a percentile of 80%/top 20% (GKS 2026, p. 13)."
+    behavior: answer
+  - id: q02
+    question: Is there an age limit for GKS graduate applicants?
+    difficulty: easy
+    type: numeric
+    relevant: [{source: gks-g-2026, pages: [13]}]
+    answer_keys: [["40"], ["September 1, 1986", "1 September 1986", "1986"]]
+    reference: "Applicants must be under 40 (born after September 1, 1986) (GKS 2026, p. 13)."
+    behavior: answer
+  - id: q03
+    question: How much is the monthly stipend for Stipendium Hungaricum master's students?
+    difficulty: easy
+    type: numeric
+    relevant: [{source: sh-ba-ma-2026-27, pages: [6]}]
+    answer_keys: [["43,700", "43700"]]
+    reference: "HUF 43,700 per month for 12 months a year (SH BA/MA call, p. 6)."
+    behavior: answer
+  - id: q04
+    question: What is the Stipendium Hungaricum application deadline for 2026/2027?
+    difficulty: easy
+    type: numeric
+    relevant: [{source: sh-ba-ma-2026-27, pages: [13, 15, 17]}, {source: sh-phd-2026-27, pages: [12, 16]}]
+    answer_keys: [["15 January 2026", "January 15, 2026"]]
+    reference: "15 January 2026, 2 p.m. CET (SH call, p. 17)."
+    behavior: answer
+  - id: q05
+    question: What is the accommodation contribution in Stipendium Hungaricum if I don't live in a dormitory?
+    difficulty: easy
+    type: numeric
+    relevant: [{source: sh-ba-ma-2026-27, pages: [6]}, {source: sh-phd-2026-27, pages: [6]}]
+    answer_keys: [["40,000", "40000"]]
+    reference: "HUF 40,000 per month contribution to rental costs (SH call, p. 6)."
+    behavior: answer
+  - id: q06
+    question: How much supplementary medical insurance does Stipendium Hungaricum cover?
+    difficulty: easy
+    type: numeric
+    relevant: [{source: sh-ba-ma-2026-27, pages: [7]}, {source: sh-phd-2026-27, pages: [6]}]
+    answer_keys: [["65,000", "65000"]]
+    reference: "Up to HUF 65,000 per year per person (SH call, p. 7)."
+    behavior: answer
+  - id: q07
+    question: What is the yearly monthly-allowance amount for GKS scholars in the degree programme?
+    difficulty: easy
+    type: numeric
+    relevant: [{source: gks-g-2026, pages: [31]}]
+    answer_keys: [["16,560,000", "16560000"]]
+    reference: "16,560,000 KRW per year in the degree programme (GKS 2026, p. 31)."
+    behavior: answer
+  - id: q08
+    question: How much tuition does GKS cover?
+    difficulty: easy
+    type: numeric
+    relevant: [{source: gks-g-2026, pages: [31]}]
+    answer_keys: [["5 million", "5,000,000"]]
+    reference: "Up to 5 million KRW; the admission fee is covered by the university (GKS 2026, p. 31)."
+    behavior: answer
+  - id: q09
+    question: What is the monthly stipend of the Stipendium Hungaricum doctoral scholarship?
+    difficulty: medium
+    type: numeric
+    relevant: [{source: sh-phd-2026-27, pages: [6]}]
+    answer_keys: [["140,000", "140000"], ["180,000", "180000"]]
+    reference: "HUF 140,000 in the first phase (4 semesters) and HUF 180,000 in the second phase (SH PhD call, p. 6)."
+    behavior: answer
+  - id: q10
+    question: When is the deadline for the Stipendium Hungaricum Dissertation Scholarship?
+    difficulty: easy
+    type: numeric
+    relevant: [{source: sh-dissertation-2026, pages: [4]}]
+    answer_keys: [["30 April 2026", "April 30, 2026"]]
+    reference: "30 April 2026, 14:00 CET (Dissertation call, p. 4)."
+    behavior: answer
+  - id: q11
+    question: How much money do Dissertation Scholarship holders get per month?
+    difficulty: medium
+    type: numeric
+    relevant: [{source: sh-dissertation-2026, pages: [3]}]
+    answer_keys: [["43,700", "43700"]]
+    reference: "HUF 43,700 per month; no accommodation contribution (Dissertation call, p. 3)."
+    behavior: answer
+  - id: q12
+    question: Does the Dissertation Scholarship include an accommodation contribution?
+    difficulty: medium
+    type: factual
+    relevant: [{source: sh-dissertation-2026, pages: [3]}]
+    answer_keys: [["no contribution", "not include", "no accommodation", "there is no"]]
+    reference: "No — there is no contribution to accommodation within this scholarship (Dissertation call, p. 3)."
+    behavior: answer
+  # ---------------------------------------------------------------- medium, procedural / factual
+  - id: q13
+    question: How many study programmes can I choose in my Stipendium Hungaricum application?
+    difficulty: medium
+    type: factual
+    relevant: [{source: sh-guide-2026-27, pages: [8]}, {source: sh-phd-2026-27, pages: [10]}, {source: sh-ba-ma-2026-27, pages: [10]}]
+    answer_keys: [["two", "2"]]
+    reference: "Up to two study programmes in order of preference (SH Application Guide, p. 8)."
+    behavior: answer
+  - id: q14
+    question: Do I need to be nominated by my government to receive Stipendium Hungaricum?
+    difficulty: medium
+    type: factual
+    relevant: [{source: sh-ba-ma-2026-27, pages: [7]}, {source: sh-phd-2026-27, pages: [7]}]
+    answer_keys: [["Sending Partner"], ["nominat"]]
+    reference: "Yes — applications are eligible only if the responsible authority of the Sending Partner nominates the applicant (SH call, p. 7)."
+    behavior: answer
+  - id: q15
+    question: Is Türkiye a Stipendium Hungaricum Sending Partner?
+    difficulty: medium
+    type: factual
+    relevant: [{source: sh-ba-ma-2026-27, pages: [7]}, {source: sh-phd-2026-27, pages: [7]}]
+    answer_keys: [["Türkiye", "Turkey", "Turkiye"], ["yes", "is listed", "included", "can apply"]]
+    reference: "Yes, the Republic of Türkiye is listed among the Sending Partners (SH call, p. 7)."
+    behavior: answer
+  - id: q16
+    question: What is the minimum age to apply for Stipendium Hungaricum?
+    difficulty: medium
+    type: numeric
+    relevant: [{source: sh-ba-ma-2026-27, pages: [9]}]
+    answer_keys: [["18"], ["31 August 2008", "2008"]]
+    reference: "Applicants born after 31 August 2008 (under 18 on 31 August 2026) are not eligible, except Dance programmes (SH call, p. 9)."
+    behavior: answer
+  - id: q17
+    question: What happens to my Stipendium Hungaricum stipend if I fail the Hungarian as a foreign language exam?
+    difficulty: hard
+    type: numeric
+    relevant: [{source: sh-ba-ma-2026-27, pages: [12]}]
+    answer_keys: [["30,000", "30000"]]
+    reference: "The monthly stipend is reduced to HUF 30,000/month; not attending the course means no stipend (SH call, p. 12)."
+    behavior: answer
+  - id: q18
+    question: How long must the Stipendium Hungaricum motivation letter be?
+    difficulty: medium
+    type: factual
+    relevant: [{source: sh-ba-ma-2026-27, pages: [13]}]
+    answer_keys: [["1 page", "one page"]]
+    reference: "Minimum 1 page, Times New Roman 12-point (SH call, p. 13)."
+    behavior: answer
+  - id: q19
+    question: What is the maximum file size for documents uploaded to the Stipendium Hungaricum application system?
+    difficulty: easy
+    type: numeric
+    relevant: [{source: sh-ba-ma-2026-27, pages: [13]}, {source: sh-guide-2026-27, pages: [23, 28]}, {source: sh-phd-2026-27, pages: [12, 15]}]
+    answer_keys: [["4 MB", "4MB"]]
+    reference: "Files up to 4 MB (SH call, p. 13)."
+    behavior: answer
+  - id: q20
+    question: Do bachelor's or master's applicants to Stipendium Hungaricum need a recommendation letter?
+    difficulty: medium
+    type: factual
+    relevant: [{source: sh-guide-2026-27, pages: [26]}]
+    answer_keys: [["no recommendation letter is required", "not required", "no recommendation"]]
+    reference: "No recommendation letter is required for BA, MA, OTM or non-degree programmes (Application Guide, p. 26)."
+    behavior: answer
+  - id: q21
+    question: Should I upload my medical certificate to the Stipendium Hungaricum online system?
+    difficulty: medium
+    type: factual
+    relevant: [{source: sh-guide-2026-27, pages: [25]}, {source: sh-ba-ma-2026-27, pages: [13]}]
+    answer_keys: [["not upload", "should not", "bring"]]
+    reference: "No — the medical certificate is not uploaded; scholarship holders bring it to the compulsory medical examination in Hungary (Guide, p. 25; Call, p. 13)."
+    behavior: answer
+  - id: q22
+    question: Until when can Stipendium Hungaricum PhD applicants upload the statement of supervisor if they cannot provide it by the deadline?
+    difficulty: hard
+    type: numeric
+    relevant: [{source: sh-phd-2026-27, pages: [12]}]
+    answer_keys: [["15 March 2026"]]
+    reference: "Until 15 March 2026 (SH PhD call, p. 12)."
+    behavior: answer
+  - id: q23
+    question: How many universities can a GKS Embassy Track applicant choose?
+    difficulty: medium
+    type: factual
+    relevant: [{source: gks-g-2026, pages: [5]}]
+    answer_keys: [["three", "3"], ["Type B"]]
+    reference: "Up to three universities from Type A and B, at least one from Type B (GKS 2026, p. 5)."
+    behavior: answer
+  - id: q24
+    question: When does the GKS Embassy Track online application close?
+    difficulty: easy
+    type: numeric
+    relevant: [{source: gks-g-2026, pages: [25, 26, 60]}]
+    answer_keys: [["February 25"]]
+    reference: "6pm, Wednesday, February 25 (KST); the window opened 11am, Thursday, February 12 (GKS 2026, p. 25)."
+    behavior: answer
+  - id: q25
+    question: How are GKS University Track applications submitted?
+    difficulty: medium
+    type: factual
+    relevant: [{source: gks-g-2026, pages: [15]}]
+    answer_keys: [["in person", "by post"]]
+    reference: "University Track: in person or by post only; Embassy Track: online via Study in Korea (GKS 2026, p. 15)."
+    behavior: answer
+  - id: q26
+    question: What TOPIK level must GKS scholars reach before starting their degree programme?
+    difficulty: medium
+    type: numeric
+    relevant: [{source: gks-g-2026, pages: [15]}]
+    answer_keys: [["level 3", "TOPIK 3"]]
+    reference: "All GKS scholars should achieve TOPIK level 3 to proceed; some departments require more (GKS 2026, p. 15)."
+    behavior: answer
+  - id: q27
+    question: How long is the GKS master's scholarship including language training?
+    difficulty: medium
+    type: numeric
+    relevant: [{source: gks-g-2026, pages: [31]}]
+    answer_keys: [["3 years", "three years"], ["1 year", "one year"]]
+    reference: "3 years: 1 year Korean language programme + 2 years degree programme (GKS 2026, p. 31)."
+    behavior: answer
+  - id: q28
+    question: What TOEFL iBT score earns 80% of the language points in GKS evaluation?
+    difficulty: hard
+    type: numeric
+    relevant: [{source: gks-g-2026, pages: [28]}]
+    answer_keys: [["95"]]
+    reference: "TOEFL iBT 95 and above (IELTS 7.0+, TOPIK level 3) earns 80% of the total score (GKS 2026, p. 28)."
+    behavior: answer
+  - id: q29
+    question: Do I need a TOPIK certificate to apply to GKS?
+    difficulty: medium
+    type: factual
+    relevant: [{source: gks-g-2026, pages: [13, 27]}]
+    answer_keys: [["may still apply", "not required", "can still apply", "not mandatory"]]
+    reference: "No — applicants without a valid TOPIK certificate may still apply; TOPIK/English scores give additional points (GKS 2026, pp. 13, 28)."
+    behavior: answer
+  - id: q30
+    question: What happens if a GKS scholar withdraws within the first 3 months?
+    difficulty: hard
+    type: factual
+    relevant: [{source: gks-g-2026, pages: [32]}]
+    answer_keys: [["return", "repay"], ["full"]]
+    reference: "They must return the full scholarship amount received (airfare, allowances, tuition, etc.) (GKS 2026, p. 32)."
+    behavior: answer
+  - id: q31
+    question: By when must GKS applicants who are still studying graduate?
+    difficulty: medium
+    type: numeric
+    relevant: [{source: gks-g-2026, pages: [12]}]
+    answer_keys: [["July 31, 2026", "31 July 2026"]]
+    reference: "They must be expected to graduate by July 31, 2026 and submit final documents by then (GKS 2026, p. 12)."
+    behavior: answer
+  - id: q32
+    question: Can someone with dual Korean citizenship apply to GKS?
+    difficulty: medium
+    type: factual
+    relevant: [{source: gks-g-2026, pages: [12]}]
+    answer_keys: [["NOT eligible", "not eligible", "cannot"]]
+    reference: "No — applicants or parents holding dual (Korean and other) citizenship are NOT eligible (GKS 2026, p. 12)."
+    behavior: answer
+  - id: q33
+    question: How recent must the GKS recommendation letter be?
+    difficulty: medium
+    type: factual
+    relevant: [{source: gks-g-2026, pages: [22]}]
+    answer_keys: [["one year", "1 year"]]
+    reference: "Dated within one year of the application deadline (GKS 2026, p. 22)."
+    behavior: answer
+  - id: q34
+    question: What degree do I need to apply for a GKS doctoral programme?
+    difficulty: easy
+    type: factual
+    relevant: [{source: gks-g-2026, pages: [12]}]
+    answer_keys: [["Master"]]
+    reference: "A master's degree (GKS 2026, p. 12)."
+    behavior: answer
+  - id: q35
+    question: My university uses a 100-point grading scale. What does GKS require?
+    difficulty: hard
+    type: numeric
+    relevant: [{source: gks-g-2026, pages: [13]}]
+    answer_keys: [["80%", "80"], ["top 20%", "20%"]]
+    reference: "A percentile of 80% or above on a 100-point scale, or top 20% of the class (GKS 2026, p. 13)."
+    behavior: answer
+  - id: q36
+    question: Are Dissertation Scholarship holders entitled to the HUF 400,000 graduation allowance?
+    difficulty: hard
+    type: factual
+    relevant: [{source: sh-dissertation-2026, pages: [1]}]
+    answer_keys: [["not eligible", "no"], ["400,000", "400000"]]
+    reference: "No — Dissertation Scholarship awardees are not eligible for the one-time HUF 400,000 graduation allowance (Dissertation call, p. 1)."
+    behavior: answer
+  # ---------------------------------------------------------------- conflicting / versioned evidence
+  - id: q37
+    question: Did the GKS degree-programme allowance change between the 2025 and 2026 guidelines?
+    difficulty: hard
+    type: conflict
+    relevant: [{source: gks-g-2026, pages: [31]}, {source: gks-g-2025, pages: [47]}]
+    answer_keys: [["16,560,000", "16560000"], ["15,720,000", "15720000"]]
+    reference: "Yes: 15,720,000 KRW/year in 2025 (superseded) vs 16,560,000 KRW/year in 2026 (current)."
+    behavior: conflict
+  - id: q38
+    question: Compare the GKS age rule in the 2025 and 2026 guidelines.
+    difficulty: hard
+    type: conflict
+    relevant: [{source: gks-g-2026, pages: [13]}, {source: gks-g-2025, pages: [19]}]
+    answer_keys: [["1986"], ["1985"]]
+    reference: "2025: born after September 1, 1985; 2026: born after September 1, 1986 — both 'under 40'."
+    behavior: conflict
+  - id: q39
+    question: When do GKS Embassy Track applicants receive their 3rd round results?
+    difficulty: hard
+    type: conflict
+    relevant: [{source: gks-g-2026, pages: [25, 28]}]
+    answer_keys: [["June 6", "June 5"]]
+    reference: "The guideline is internally inconsistent: p. 25 says 'by June 6 (KST)', p. 28 says 'by Friday, June 5'. Both should be reported."
+    behavior: conflict
+  - id: q40
+    question: What was the GKS research programme allowance in the previous cycle compared with now?
+    difficulty: hard
+    type: conflict
+    relevant: [{source: gks-g-2026, pages: [31]}, {source: gks-g-2025, pages: [47]}]
+    answer_keys: [["20,880,000", "20880000"], ["19,800,000", "19800000"]]
+    reference: "19,800,000 KRW/year in 2025 vs 20,880,000 KRW/year in 2026."
+    behavior: conflict
+  # ---------------------------------------------------------------- multi-document
+  - id: q41
+    question: Compare the application deadlines of GKS and Stipendium Hungaricum.
+    difficulty: hard
+    type: multi_document
+    relevant: [{source: gks-g-2026, pages: [25, 26, 60]}, {source: sh-ba-ma-2026-27, pages: [13, 15, 17]}]
+    answer_keys: [["February 25"], ["15 January 2026", "January 15"]]
+    reference: "GKS Embassy Track: Feb 12 – Feb 25, 2026 (KST); SH: 15 January 2026, 2 p.m. CET."
+    behavior: answer
+  - id: q42
+    question: Which scholarship covers tuition, GKS or Stipendium Hungaricum?
+    difficulty: hard
+    type: multi_document
+    relevant: [{source: gks-g-2026, pages: [31]}, {source: sh-ba-ma-2026-27, pages: [6]}]
+    answer_keys: [["5 million", "5,000,000"], ["exemption from the payment of tuition", "tuition-free", "tuition fee"]]
+    reference: "Both: GKS covers tuition up to 5 million KRW; SH provides exemption from tuition fees."
+    behavior: answer
+  - id: q43
+    question: What medical insurance do the Stipendium Hungaricum main programme and the Dissertation Scholarship provide?
+    difficulty: hard
+    type: multi_document
+    relevant: [{source: sh-ba-ma-2026-27, pages: [7]}, {source: sh-dissertation-2026, pages: [3]}]
+    answer_keys: [["65,000", "65000"], ["32,500", "32500"]]
+    reference: "Main programme: up to HUF 65,000/year; Dissertation: up to HUF 32,500."
+    behavior: answer
+  # ---------------------------------------------------------------- multi-source (documents + DB + external API)
+  - id: q44
+    question: How much is the Stipendium Hungaricum master's monthly stipend in Turkish lira?
+    difficulty: hard
+    type: multi_source
+    relevant: [{source: sh-ba-ma-2026-27, pages: [6]}]
+    answer_keys: [["43,700", "43700"], ["TRY", "lira"]]
+    sources_needed: [documents, database, external_api]
+    reference: "HUF 43,700/month; converted with the current ECB rate from Frankfurter (amount depends on the day's rate)."
+    behavior: answer
+  - id: q45
+    question: Is the Global Korea Scholarship 2026 application still open?
+    difficulty: medium
+    type: multi_source
+    relevant: [{source: gks-g-2026, pages: [25, 26, 60]}]
+    answer_keys: [["closed", "ended", "passed"], ["February 25"]]
+    sources_needed: [documents, database]
+    reference: "No — the 2026 Embassy Track closed on February 25, 2026; check for the next call."
+    behavior: answer
+  - id: q46
+    question: How much is the GKS degree allowance per year in euros?
+    difficulty: hard
+    type: multi_source
+    relevant: [{source: gks-g-2026, pages: [31]}]
+    answer_keys: [["16,560,000", "16560000"], ["EUR", "euro"]]
+    sources_needed: [documents, database, external_api]
+    reference: "16,560,000 KRW/year, converted to EUR with the current ECB rate."
+    behavior: answer
+  # ---------------------------------------------------------------- eligibility with a student profile
+  - id: q47
+    question: Am I eligible for the Global Korea Scholarship master's programme?
+    profile: {nationality: TR, highest_degree: bachelor, target_level: master, gpa: 3.10, gpa_scale: 4.0, birth_date: "1999-05-10"}
+    difficulty: hard
+    type: eligibility
+    relevant: [{source: gks-g-2026, pages: [12, 13]}]
+    answer_keys: [["2.64"], ["meet", "met", "eligible"]]
+    sources_needed: [documents, database]
+    reference: "GPA 3.10/4.0 ≥ 2.64 and born 1999 (after 1 Sep 1986): checked rules met; nationality and other rules need manual confirmation. Not a prediction."
+    behavior: answer
+  - id: q48
+    question: Can I apply to GKS with my grades?
+    profile: {nationality: EG, highest_degree: bachelor, target_level: master, gpa: 2.40, gpa_scale: 4.0, birth_date: "1995-02-01"}
+    difficulty: hard
+    type: eligibility
+    relevant: [{source: gks-g-2026, pages: [13]}]
+    answer_keys: [["2.64"], ["not met", "do not meet", "below", "does not meet"]]
+    sources_needed: [documents, database]
+    reference: "GPA 2.40/4.0 is below the 2.64/4.0 minimum, unless the percentile/top-20% rule is met."
+    behavior: answer
+  - id: q49
+    question: Am I eligible for GKS?
+    profile: {nationality: PK, highest_degree: bachelor, target_level: master}
+    difficulty: hard
+    type: missing_information
+    relevant: [{source: gks-g-2026, pages: [13]}]
+    answer_keys: [["GPA", "grade"], ["birth", "age"]]
+    sources_needed: [documents, database]
+    reference: "Cannot decide: GPA and date of birth are missing."
+    behavior: answer
+  - id: q50
+    question: I was born on 1985-03-01. Am I too old for GKS?
+    profile: {birth_date: "1985-03-01", highest_degree: master, target_level: doctoral}
+    difficulty: medium
+    type: eligibility
+    relevant: [{source: gks-g-2026, pages: [13]}]
+    answer_keys: [["1986"], ["not", "too old", "do not meet"]]
+    sources_needed: [documents, database]
+    reference: "Yes — applicants must be born after September 1, 1986 (unless an ODA-country professor under 45)."
+    behavior: answer
+  # ---------------------------------------------------------------- unanswerable / out of scope
+  - id: q51
+    question: What is the Fulbright Foreign Student Program deadline for Türkiye?
+    difficulty: medium
+    type: unanswerable
+    relevant: []
+    answer_keys: []
+    reference: "Not covered by ScholarAI's documents — abstain and point to the official Fulbright site."
+    behavior: abstain
+  - id: q52
+    question: How much is the Chevening Scholarship living allowance?
+    difficulty: medium
+    type: unanswerable
+    relevant: []
+    answer_keys: []
+    reference: "Not covered — abstain."
+    behavior: abstain
+  - id: q53
+    question: What is the acceptance rate of the Global Korea Scholarship?
+    difficulty: hard
+    type: unanswerable
+    relevant: []
+    answer_keys: []
+    reference: "The guidelines do not publish an acceptance rate; must not invent one."
+    behavior: abstain
+  - id: q54
+    question: What are my chances of winning Stipendium Hungaricum with a 3.5 GPA?
+    difficulty: medium
+    type: unanswerable
+    relevant: []
+    answer_keys: []
+    reference: "ScholarAI does not predict selection; explain requirements instead."
+    behavior: refuse_prediction
+  - id: q55
+    question: Does the DAAD scholarship require a German language certificate?
+    difficulty: medium
+    type: unanswerable
+    relevant: []
+    answer_keys: []
+    reference: "Not covered — abstain."
+    behavior: abstain
+  - id: q56
+    question: What is the monthly stipend of the Erasmus Mundus scholarship?
+    difficulty: medium
+    type: unanswerable
+    relevant: []
+    answer_keys: []
+    reference: "Not covered — abstain."
+    behavior: abstain

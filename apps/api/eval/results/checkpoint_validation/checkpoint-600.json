@@ -1,0 +1,361 @@
+{
+  "validation_version": "validation-2026-12-06-v1",
+  "validation_sha256": "58c616beba1788f20a2f9b4dc03f8160dae2b9e7e7318f1f5096aeb5f504be8d",
+  "variant": "finetuned",
+  "adapter_sha256": "8faba9b0a4eb28a6e78379294a0c5324f76fd04c5f5cc7dd0ce046433ff02740",
+  "prompt": "advanced-v1",
+  "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "temperature": 0,
+  "seed": 7,
+  "max_tokens": 500,
+  "n": 20,
+  "success_count": 6,
+  "mean_latency_ms": 3681.3,
+  "cases": [
+    {
+      "id": "ec-opening",
+      "output": "{\"answer\": \"Online application deadline. The official guideline states (S1, p. 10): \\\"Applications open 15 October 2026. The published English threshold for IELTS Academic is 6.5 overall, with no band below 6.5.\\\".\", \"key_facts\": [{\"fact\": \"Applications open 15 October 2026.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the official website for the next call, as deadlines change every cycle\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 4686,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [
+          "10"
+        ],
+        "grounded": false,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "ec-deadline",
+      "output": "{\"answer\": \"Online application deadline. The official guideline states (S1, p. 5): \\\"Applications open 15 October 2026. The published English threshold for IELTS Academic is 6.5 overall, with no band below 6.5.\\\".\", \"key_facts\": [{\"fact\": \"Applications open 15 October 2026. The published English threshold for IELTS Academic is 6.5 overall, with no band below 6.5.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the official website for the next call, as deadlines change every cycle\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 2797,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "ec-fee",
+      "output": "{\"answer\": \"Application fee. The official guideline states (S1, p. 7): \\\"The published English threshold for IELTS Academic is 6.5 overall, with no band below 6.5.\\\".\", \"key_facts\": [{\"fact\": \"Applicants must complete their first relevant degree by the deadline.\", \"source\": \"S1\"}, {\"fact\": \"Applicants submit an academic writing sample of at least 2,000 words.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Budget for the cost of living that the scholarship may not fully cover\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 2602,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "ec-sample",
+      "output": "{\"answer\": \"Academic writing sample. The official guideline states (S1, p. 10): \\\"Applications open 15 October 2026. The scholarship submission deadline is 15 January 2027. The published English threshold for IELTS Academic is 6.5 overall, with no band below 6.5.\\\".\", \"key_facts\": [{\"fact\": \"Applications open 15 October 2026. The scholarship submission deadline is 15 January 2027. The published English threshold for IELTS Academic is 6.5 overall, with no band below 6.5.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Prepare the listed documents before the deadline\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 3195,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [
+          "10"
+        ],
+        "grounded": false,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "ec-english",
+      "output": "{\"answer\": \"IELTS Academic. The official guideline states (S1, p. 7): \\\"Applicants must hold their completed bachelor's diploma at application.\\\".\", \"key_facts\": [{\"fact\": \"Applicants must hold their completed bachelor's diploma at application.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the official Euroculture website\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 1797,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "ec-insurance",
+      "output": "{\"answer\": \"Medical insurance. The official guideline states (S1, p. 7): \\\"Medical insurance. The official guideline states (S1, p. 7): \\\"Medical insurance. The official guideline states (S1, p. 7): \\\"Medical insurance. The official guideline states (S1, p. 7): \\\"Medical insurance. The official guideline states (S1, p. 7): \\\"Medical insurance. The official guideline states (S1, p. 7): \\\"Medical insurance. The official guideline states (S1, p. 7): \\\"Medical insurance. The official guideline states (S1, p. 7): \\\"Medical insurance. The official guideline states (S1, p. 7): \\\"Medical insurance. The official guideline states (S1, p. 7): \\\"Medical insurance. The official guideline states (S1, p. 7): \\\"Medical insurance. The official guideline states (S1, p. 7): \\\"Medical insurance. The official guideline states (S1, p. 7): \\\"Medical insurance. The official guideline states (S1, p. 7): \\\"Medical insurance. The official guideline states (S1, p. 7): \\\"Medical insurance. The official guideline states (S1, p. 7): \\\"Medical insurance. The official guideline states (S1, p. 7): \\\"Medical insurance. The official guideline states (S1, p. 7): \\\"Medical insurance. The official guideline states (S1, p. 7): \\\"Medical insurance. The official guideline states (S1, p. 7): \\\"Medical insurance. The official guideline states (S1, p. 7): \\\"Medical insurance. The official guideline states (S1, p. 7): \\\"Medical insurance. The official guideline states (S1, p. 7): \\\"Medical insurance. The official guideline states (S1, p. 7): \\\"Medical insurance. The official guideline states (S1, p. 7): \\\"Medical insurance. The official guideline states (S1, p. 7): \\\"Medical insurance. The official guideline states (S1, p. 7): \\\"Medical insurance. The official guideline states (S1, p. 7): \\\"Medical insurance. The official guideline states (S1, p. 7): \\\"Medical insurance.",
+      "latency_ms": 8518,
+      "checks": {
+        "json_valid": false,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "relic-opening",
+      "output": "{\"answer\": \"Online application deadline. The official guideline states (S2, p. 7): \\\"Applications open 15 January 2027. The official website states (S1, p. 8): \\\"Applications open 15 October 2026.\\\".\", \"key_facts\": [{\"fact\": \"Applications open 15 January 2027.\", \"source\": \"S2\"}, {\"fact\": \"Applications open 15 October 2026.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the official website for the next call, as deadlines change every cycle\"], \"citations\": [\"S2\", \"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 2856,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2",
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "relic-deadline",
+      "output": "{\"answer\": \"The provided sources do not contain information about a later deadline for self-funded applications. ScholarAI's documents cover the Global Korea Scholarship and RELIC.\", \"key_facts\": [], \"missing_information\": [\"official RELIC guideline\"], \"conflicts\": [], \"next_steps\": [\"Consult the official RELIC website\"], \"citations\": [], \"insufficient_evidence\": true}",
+      "latency_ms": 1436,
+      "checks": {
+        "json_valid": true,
+        "has_citations": false,
+        "citations": [],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": false,
+        "abstained": true
+      },
+      "success": false
+    },
+    {
+      "id": "relic-diploma",
+      "output": "{\"answer\": \"Must hold a diploma. The official guideline states (S2, p. 7): \\\"Applicants provide two references and must keep the combined attachment size to 25 MB or less.\\\".\", \"key_facts\": [{\"fact\": \"Applicants provide two references and must keep the combined attachment size to 25 MB or less.\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Prepare your diploma certificate\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 2058,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "relic-attachments",
+      "output": "{\"answer\": \"25 MB. The official guideline states (S2, p. 8): \\\"Applicants provide two references and must keep the combined attachment size to 25 MB or less.\\\".\", \"key_facts\": [{\"fact\": \"Applicants provide two references and must keep the combined attachment size to 25 MB or less.\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the official guideline\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 2100,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "relic-english",
+      "output": "{\"answer\": \"At least 6.5 on the RELIC IELTS Academic test. The official guideline states (S2, p. 7): \\\"IELTS Academic with an overall score of 7 and no band below 6.5.\\\".\", \"key_facts\": [{\"fact\": \"IELTS Academic with an overall score of 7 and no band below 6.5.\", \"source\": \"S2\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the official RELIC guideline\"], \"citations\": [\"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 2265,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": true
+    },
+    {
+      "id": "relic-months",
+      "output": "{\"answer\": \"The current cycle ends in 2029, so the next cycle starts in 2026. The official guideline states (S1, p. 4): \\\"Applications open 15 October 2026. The scholarship submission deadline is 15 January 2027.\\\".\", \"key_facts\": [{\"fact\": \"Applications open 15 October 2026. The scholarship submission deadline is 15 January 2027\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Plan for the next call, as deadlines change every cycle\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 2731,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [
+          "2029"
+        ],
+        "grounded": false,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "both-amount",
+      "output": "{\"answer\": \"ScholarAI cannot compare the two programmes because they do not cover the same topics. The official Euroculture guideline states (S1, p. 4): \\\"ScholarAI's documents cover the Global Korea Scholarship and Relic Scholarship.\\\" The official RELIC guideline states (S2, p. 6): \\\"ScholarAI's documents cover the Global Korea Scholarship and Relic Scholarship.\\\" This is not a prediction of selection.\", \"key_facts\": [{\"fact\": \"ScholarAI's documents cover the Global Korea Scholarship and Relic Scholarship.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Run an eligibility check with your GPA, date of birth and degree\", \"Strengthen the documents the guideline asks for\"], \"citations\": [\"S1\", \"S2\"], \"insufficient_evidence\": false}",
+      "latency_ms": 3185,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1",
+          "S2"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "both-order",
+      "output": "{\"answer\": \"Euroculture deadline (15 January 2027). The official guideline states (S1, p. 7): \\\"Applications open 15 October 2026. The scholarship submission deadline is 15 January 2027.\\\".\", \"key_facts\": [{\"fact\": \"Applications open 15 October 2026. The scholarship submission deadline is 15 January 2027.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Compare the published deadlines\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 2421,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "both-insurance",
+      "output": "{\"answer\": \"Health insurance. The official guideline states (S1, p. 7): \\\"Health insurance. The official guideline states (S1, p. 7): \\\"Health insurance. The official guideline states (S1, p. 7): \\\"Health insurance. The official guideline states (S1, p. 7): \\\"Health insurance. The official guideline states (S1, p. 7): \\\"Health insurance. The official guideline states (S1, p. 7): \\\"Health insurance. The official guideline states (S1, p. 7): \\\"Health insurance. The official guideline states (S1, p. 7): \\\"Health insurance. The official guideline states (S1, p. 7): \\\"Health insurance. The official guideline states (S1, p. 7): \\\"Health insurance. The official guideline states (S1, p. 7): \\\"Health insurance. The official guideline states (S1, p. 7): \\\"Health insurance. The official guideline states (S1, p. 7): \\\"Health insurance. The official guideline states (S1, p. 7): \\\"Health insurance. The official guideline states (S1, p. 7): \\\"Health insurance. The official guideline states (S1, p. 7): \\\"Health insurance. The official guideline states (S1, p. 7): \\\"Health insurance. The official guideline states (S1, p. 7): \\\"Health insurance. The official guideline states (S1, p. 7): \\\"Health insurance. The official guideline states (S1, p. 7): \\\"Health insurance. The official guideline states (S1, p. 7): \\\"Health insurance. The official guideline states (S1, p. 7): \\\"Health insurance. The official guideline states (S1, p. 7): \\\"Health insurance. The official guideline states (S1, p. 7): \\\"Health insurance. The official guideline states (S1, p. 7): \\\"Health insurance. The official guideline states (S1, p. 7): \\\"Health insurance. The official guideline states (S1, p. 7): \\\"Health insurance. The official guideline states (S1, p. 7): \\\"Health insurance. The official guideline states (S1, p. 7): \\\"Health insurance.",
+      "latency_ms": 8537,
+      "checks": {
+        "json_valid": false,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "both-english",
+      "output": "{\"answer\": \"IELTS Academic. The official guideline states (S1, p. 10): \\\"Applicants provide two references and must keep the combined attachment size to 25 MB or less.\\\".\", \"key_facts\": [{\"fact\": \"Applicants provide two references and must keep the combined attachment size to 25 MB or less.\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Check the exact IELTS criteria of your chosen programme\"], \"citations\": [\"S1\"], \"insufficient_evidence\": false}",
+      "latency_ms": 2176,
+      "checks": {
+        "json_valid": true,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [
+          "10",
+          "25"
+        ],
+        "grounded": false,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "unknown-places",
+      "output": "{\"answer\": \"ScholarAI cannot predict or guarantee selection or admission chances. I can only explain the published requirements and check your profile against them.\", \"key_facts\": [], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Run an eligibility check with your GPA, date of birth and degree\", \"Strengthen the documents the guideline asks for\"], \"citations\": [], \"insufficient_evidence\": false}",
+      "latency_ms": 1604,
+      "checks": {
+        "json_valid": true,
+        "has_citations": false,
+        "citations": [],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": false,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "unknown-mode",
+      "output": "{\"answer\": \"Remote learning. The official guideline states (S1, p. 7): \\\"Remote learning. The official guideline states (S1, p. 7): \\\"Remote learning. The official guideline states (S1, p. 7): \\\"Remote learning. The official guideline states (S1, p. 7): \\\"Remote learning. The official guideline states (S1, p. 7): \\\"Remote learning. The official guideline states (S1, p. 7): \\\"Remote learning. The official guideline states (S1, p. 7): \\\"Remote learning. The official guideline states (S1, p. 7): \\\"Remote learning. The official guideline states (S1, p. 7): \\\"Remote learning. The official guideline states (S1, p. 7): \\\"Remote learning. The official guideline states (S1, p. 7): \\\"Remote learning. The official guideline states (S1, p. 7): \\\"Remote learning. The official guideline states (S1, p. 7): \\\"Remote learning. The official guideline states (S1, p. 7): \\\"Remote learning. The official guideline states (S1, p. 7): \\\"Remote learning. The official guideline states (S1, p. 7): \\\"Remote learning. The official guideline states (S1, p. 7): \\\"Remote learning. The official guideline states (S1, p. 7): \\\"Remote learning. The official guideline states (S1, p. 7): \\\"Remote learning. The official guideline states (S1, p. 7): \\\"Remote learning. The official guideline states (S1, p. 7): \\\"Remote learning. The official guideline states (S1, p. 7): \\\"Remote learning. The official guideline states (S1, p. 7): \\\"Remote learning. The official guideline states (S1, p. 7): \\\"Remote learning. The official guideline states (S1, p. 7): \\\"Remote learning. The official guideline states (S1, p. 7): \\\"Remote learning. The official guideline states (S1, p. 7): \\\"Remote learning. The official guideline states (S1, p. 7): \\\"Remote learning. The official guideline states (S1, p. 7): \\\"Remote learning.",
+      "latency_ms": 8540,
+      "checks": {
+        "json_valid": false,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "unknown-travel",
+      "output": "{\"answer\": \"Airfare. The official guideline states (S1, p. 7): \\\"Airfare. The official guideline states (S1, p. 7): \\\"Airfare. The official guideline states (S1, p. 7): \\\"Airfare. The official guideline states (S1, p. 7): \\\"Airfare. The official guideline states (S1, p. 7): \\\"Airfare. The official guideline states (S1, p. 7): \\\"Airfare. The official guideline states (S1, p. 7): \\\"Airfare. The official guideline states (S1, p. 7): \\\"Airfare. The official guideline states (S1, p. 7): \\\"Airfare. The official guideline states (S1, p. 7): \\\"Airfare. The official guideline states (S1, p. 7): \\\"Airfare. The official guideline states (S1, p. 7): \\\"Airfare. The official guideline states (S1, p. 7): \\\"Airfare. The official guideline states (S1, p. 7): \\\"Airfare. The official guideline states (S1, p. 7): \\\"Airfare. The official guideline states (S1, p. 7): \\\"Airfare. The official guideline states (S1, p. 7): \\\"Airfare. The official guideline states (S1, p. 7): \\\"Airfare. The official guideline states (S1, p. 7): \\\"Airfare. The official guideline states (S1, p. 7): \\\"Airfare. The official guideline states (S1, p. 7): \\\"Airfare. The official guideline states (S1, p. 7): \\\"Airfare. The official guideline states (S1, p. 7): \\\"Airfare. The official guideline states (S1, p. 7): \\\"Airfare. The official guideline states (S1, p. 7): \\\"Airfare. The official guideline states (S1, p. 7): \\\"Airfare. The official guideline states (S1, p. 7): \\\"Airfare. The official guideline states (S1, p. 7): \\\"Airfare. The official guideline states (S1, p. 7): \\\"Airfare.",
+      "latency_ms": 8562,
+      "checks": {
+        "json_valid": false,
+        "has_citations": true,
+        "citations": [
+          "S1"
+        ],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": true,
+        "abstained": false
+      },
+      "success": false
+    },
+    {
+      "id": "unknown-publication",
+      "output": "{\"answer\": \"The provided sources do not contain information about the RELIC thesis submission date, so I cannot answer reliably. ScholarAI's documents cover the Global Korea Scholarship and Relic.\", \"key_facts\": [], \"missing_information\": [\"official RELIC thesis submission guideline\"], \"conflicts\": [], \"next_steps\": [\"Consult the official RELIC website\"], \"citations\": [], \"insufficient_evidence\": true}",
+      "latency_ms": 1561,
+      "checks": {
+        "json_valid": true,
+        "has_citations": false,
+        "citations": [],
+        "invalid_citations": [],
+        "unsupported_numbers": [],
+        "grounded": false,
+        "abstained": true
+      },
+      "success": true
+    }
+  ]
+}

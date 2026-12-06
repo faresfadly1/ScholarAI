@@ -18,6 +18,10 @@ import {
   X,
   LogOut,
   Sparkles,
+  Compass,
+  MessagesSquare,
+  ListChecks,
+  FlaskConical,
 } from "lucide-react";
 import { api, ApiError } from "@/lib/api";
 import type { Auth } from "@/types";
@@ -27,10 +31,14 @@ const nav = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
   { href: "/profile", label: "My profile", icon: UserRound },
   { href: "/documents", label: "Documents", icon: Files },
+  { href: "/discover", label: "Discover", icon: Compass },
+  { href: "/assistant", label: "Assistant", icon: MessagesSquare },
+  { href: "/tracker", label: "Tracker", icon: ListChecks },
   { href: "/scholarships", label: "Scholarships", icon: GraduationCap },
   { href: "/analyses", label: "My analyses", icon: ChartNoAxesCombined },
   { href: "/compare", label: "Compare", icon: Columns3 },
   { href: "/roadmap", label: "Application roadmap", icon: Route },
+  { href: "/lab", label: "AI Lab", icon: FlaskConical },
 ];
 export function Logo({ light = false }: { light?: boolean }) {
   return (
@@ -110,7 +118,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
             >
               <n.icon size={18} />
               <span>{n.label}</span>
-              {n.href === "/analyses" && <span className="nav-new">AI</span>}
+              {(n.href === "/analyses" || n.href === "/assistant") && (
+                <span className="nav-new">AI</span>
+              )}
             </Link>
           ))}
         </nav>
@@ -174,7 +184,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
               className="search-box"
               onSubmit={(e) => {
                 e.preventDefault();
-                router.push(`/scholarships?q=${encodeURIComponent(search)}`);
+                router.push(`/discover?q=${encodeURIComponent(search)}`);
               }}
             >
               <Search size={16} />

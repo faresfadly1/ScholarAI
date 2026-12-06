@@ -1,0 +1,34 @@
+{
+  "split": "eval/questions.yaml (development)",
+  "cases": 50,
+  "torch": {
+    "precision": 0.324,
+    "hit": 0.82,
+    "recall": 0.718,
+    "mrr": 0.6273,
+    "ndcg": 0.6207
+  },
+  "per_tensor": {
+    "precision": 0.324,
+    "hit": 0.84,
+    "recall": 0.7413,
+    "mrr": 0.656,
+    "ndcg": 0.6483,
+    "bge_query_cosine_min": 0.9599,
+    "bge_query_cosine_mean": 0.9785,
+    "identical_top5_citations": "19/50",
+    "no_metric_below_torch": true
+  },
+  "per_channel": {
+    "precision": 0.332,
+    "hit": 0.82,
+    "recall": 0.7213,
+    "mrr": 0.642,
+    "ndcg": 0.6345,
+    "bge_query_cosine_min": 0.9935,
+    "bge_query_cosine_mean": 0.9971,
+    "identical_top5_citations": "19/50",
+    "no_metric_below_torch": true
+  },
+  "chosen": "per_channel"
+}

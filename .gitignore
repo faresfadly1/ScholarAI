@@ -16,3 +16,11 @@ test-results/
 *.tsbuildinfo
 apps/web/next-env.d.ts
 coverage/
+apps/api/knowledge/raw/
+
+# Generative-AI final project
+ml/.venv/
+ml/adapters/**/*.safetensors
+apps/api/eval/results/*.log
+apps/api/eval/results/logs/
+infra/oracle/vm.env
