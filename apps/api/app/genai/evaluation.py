@@ -731,7 +731,9 @@ def _three_model_arms(cases, prefix, cases_file="questions.yaml"):
     summary, all_rows, provenance = {}, [], {}
     rules_path = Path(__file__).with_name("routing_rules.json")
     if not rules_path.exists():
-        raise SystemExit("routing_rules.json missing: run eval/routing_study.py and freeze it first")
+        raise SystemExit(
+            "routing_rules.json missing: run eval/routing_study.py and freeze it first"
+        )
     variants = ["base", "finetuned"]
     if not json.loads(rules_path.read_text()).get("routed_equals_base"):
         variants.append("routed")

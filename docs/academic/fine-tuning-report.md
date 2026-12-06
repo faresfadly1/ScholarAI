@@ -217,9 +217,14 @@ uncontaminated validation split.
 
 `ml/serve.sh` starts `mlx_lm.server` with the base model; `app/genai/llm.py` sends
 `"adapters": <adapter path>` for the fine-tuned variant, so one process serves both. The Assistant
-page has a *Model* selector (fine-tuned / base), and **AI Lab → Fine-tuning lab** shows the loss
+page has a *Model* selector (base / fine-tuned), and **AI Lab → Fine-tuning lab** shows the loss
 curve, the E7 chart and a live side-by-side comparison on any question with identical retrieved
-context. The production pipeline default is `model_variant="finetuned"`.
+context. The production pipeline default is `model_variant="base"`: on the frozen 30-question
+held-out set (E8c) the base model answered 17/30 correctly and the adapter 11/30 (exact McNemar
+p = 0.031); the pre-registered task-aware routing tied the base model and was not adopted
+(`eval/results/routing_study.md`). The adapter stays selectable per request, and whatever model
+writes the answer, eligibility verdicts come from the rule engine; `verdict_conflict` flags
+any generated narrative that contradicts them.
 
 ## 10. Reproduce
 

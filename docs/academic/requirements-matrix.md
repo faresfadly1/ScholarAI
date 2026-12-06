@@ -41,8 +41,8 @@ file.
 | 3.8 | Fine-tuned model integrated in the application | `llm.py` adapter per request; Assistant model selector; Lab → Fine-tuning compare | Observed real QLoRA answer and page citation in the local browser | VERIFIED |
 | 3.9 | User-facing integrated application showing sources and evidence | `apps/web`: Discover, scholarship detail, Compare, Assistant, Tracker, AI Lab | Browser checks; `npm run lint`, `tsc`, `next build` | VERIFIED |
 | 4 | ≥ 20 evaluation cases, varied difficulty, multi-source | `eval/questions.yaml` (56 cases) | — | VERIFIED |
-| 4 | Six required experiments with quantitative results and examples | `evaluation.py`, `ml/plot_results.py`, `evaluation-report.md` | `eval/results/*.json|csv`, `charts/*.png` | IN PROGRESS |
-| Deliverables | Source code, README with setup, technical report 5–8 pp, evaluation results, fine-tuning code + artifacts, demo instructions | repository branch `generative-ai-final-project`; `docs/academic/` | — | IN PROGRESS |
+| 4 | Six required experiments with quantitative results and examples | `evaluation.py`, `ml/plot_results.py`, `evaluation-report.md` | `eval/results/*.json|csv`, `charts/*.png`: E1 chunking/embeddings, E2 reranking, E3 advanced-RAG ablation, E4 prompts, E5/E6 basic vs advanced RAG and base vs fine-tuned (McNemar), E7–E7d and E8b/E8c base vs fine-tuned vs routed (held-out 30, frozen before the run) | VERIFIED |
+| Deliverables | Source code, README with setup, technical report 5–8 pp, evaluation results, fine-tuning code + artifacts, demo instructions | repository branch `generative-ai-final-project`; `docs/academic/` | Technical report PDF 7 pages, rendered 6 Dec 2026 and inspected page by page (`final-submission-checklist.md`); submission itself is the owner's step | VERIFIED |
 
 ## Non-functional constraints from the project brief
 
@@ -51,7 +51,7 @@ file.
 | Existing features preserved | Existing routes and pages preserved. Backend and web test output in takeover evidence. | VERIFIED |
 | No mock/hard-coded AI output | Mock provider is not used by any new component; offline model → explicit "generation offline" state, never a canned answer | VERIFIED |
 | No fabricated results | All numbers in reports are read from committed result files | VERIFIED |
-| No secrets in frontend or git | `.env` ignored; no keys required (all APIs keyless) | IN PROGRESS |
+| No secrets in frontend or git | `.env` ignored, only `.env.example` tracked; no keys required (all APIs keyless); 6 Dec 2026 scan of tracked files found no API keys, tokens or private keys and no file > 5 MB. Only finding: the local/CI seed password of the synthetic demo account is written in README, CI and docs, as on `main` since the first commit — it must not be reused for any deployed account | VERIFIED |
 | No student data to external AI providers | Generation is local; profile use opt-in | VERIFIED |
 | No paid services | None activated | VERIFIED |
 | No admission prediction | Prompt rule, SFT family `chances` and UI guidance. Adapted model refused 3/4 independent prediction requests; remaining failure prevents a universal guarantee. | IMPLEMENTED — NOT VERIFIED |

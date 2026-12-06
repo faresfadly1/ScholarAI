@@ -735,8 +735,10 @@ const TITLES: Record<string, string> = {
   e7_base_vs_finetuned_rescored: "E7 · Original test split (corrected)",
   e7d_independent_test_rescored: "E7d · Independent test (corrected)",
   e3b_crag_calibration: "E3b · Corrective-RAG threshold calibration",
-  e7b_context_mismatch_semantic_rescored: "E7b · Semantic-chunk contexts (context mismatch, corrected)",
-  e7c_overfitting_train_probe_rescored: "E7c · Training-split probe (over-fitting check, corrected)",
+  e7b_context_mismatch_semantic_rescored:
+    "E7b · Semantic-chunk contexts (context mismatch, corrected)",
+  e7c_overfitting_train_probe_rescored:
+    "E7c · Training-split probe (over-fitting check, corrected)",
   e8b_model_configs_dev: "E8b · Base vs fine-tuned vs routed, 56 development cases",
   e8c_model_configs_heldout: "E8c · Base vs fine-tuned vs routed, 30 held-out questions",
   final_retrieval_test: "Held-out retrieval test (30 questions)",

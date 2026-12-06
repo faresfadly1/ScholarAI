@@ -518,14 +518,29 @@ def test_generated_verdict_is_checked_against_rule_engine():
     from app.genai.generation import verdict_conflict
 
     # The two contradictions observed in browser acceptance (6 Dec 2026).
-    assert verdict_conflict("You are eligible to apply for the GKS 2026 as a master's applicant (S5).", "needs_information")
-    assert verdict_conflict("You do not meet at least one mandatory requirement checked by ScholarAI (D2).", "needs_information")
+    assert verdict_conflict(
+        "You are eligible to apply for the GKS 2026 as a master's applicant (S5).",
+        "needs_information",
+    )
+    assert verdict_conflict(
+        "You do not meet at least one mandatory requirement checked by ScholarAI (D2).",
+        "needs_information",
+    )
     assert verdict_conflict("You are eligible for this programme.", "not_eligible")
-    assert verdict_conflict("You are not eligible: the age rule fails.", "meets_checked_requirements")
+    assert verdict_conflict(
+        "You are not eligible: the age rule fails.", "meets_checked_requirements"
+    )
     # Consistent or non-committal narratives are not flagged.
-    assert not verdict_conflict("You are not eligible because the age rule is not met (D2).", "not_eligible")
-    assert not verdict_conflict("More information is needed: your nationality is unknown (D2).", "needs_information")
-    assert not verdict_conflict("The checked requirements are met (D2); this is not a prediction.", "meets_checked_requirements")
+    assert not verdict_conflict(
+        "You are not eligible because the age rule is not met (D2).", "not_eligible"
+    )
+    assert not verdict_conflict(
+        "More information is needed: your nationality is unknown (D2).", "needs_information"
+    )
+    assert not verdict_conflict(
+        "The checked requirements are met (D2); this is not a prediction.",
+        "meets_checked_requirements",
+    )
     assert not verdict_conflict("The minimum GPA is 2.64/4.0 (S2).", "needs_information")
     assert verdict_conflict("anything", None) is None
 
@@ -534,5 +549,9 @@ def test_lab_eval_lists_every_committed_experiment_and_skips_provenance_files():
     from app.api.genai import lab_eval
 
     names = {item["experiment"] for item in lab_eval(user=None)["items"]}
-    assert {"e3_advanced_rag_retrieval", "e8b_model_configs_dev", "e8c_model_configs_heldout"} <= names
+    assert {
+        "e3_advanced_rag_retrieval",
+        "e8b_model_configs_dev",
+        "e8c_model_configs_heldout",
+    } <= names
     assert not any("manifest" in n for n in names)

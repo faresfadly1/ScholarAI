@@ -16,12 +16,12 @@ Items listed as verified have recorded evidence. The student owns submission and
 |---|---|
 | Complete source code | repository (branch above), or a ZIP from `git archive` |
 | README with setup instructions | `README.md`, `docs/academic/live-demo-guide.md` |
-| Technical report (5–8 pages) | `docs/academic/technical-report.md` and the separate 6-page report PDF |
+| Technical report (5–8 pages) | `docs/academic/technical-report.md` and the 7-page PDF `~/Documents/ScholarAI-final-artifacts/ScholarAI-2.0-Technical-Report.pdf` (SHA-256 `5ccf276a…4937e`, not committed) |
 | Evaluation results | `apps/api/eval/results/` (JSON, CSV, `tables.md`, `charts/`), `docs/academic/evaluation-report.md` |
 | Fine-tuning code and artifacts | `apps/api/app/genai/sft_dataset.py`, `ml/` (config, scripts, data, `runs/<id>/`, adapter) |
 | Application demo instructions | `docs/academic/live-demo-guide.md` |
 
-- [x] PDF rendered and inspected page by page. Regenerate from its Markdown source with `python ml/render_report.py /path/to/report.pdf` using Pandoc and WeasyPrint.
+- [x] PDF rendered and inspected page by page. Regenerate from its Markdown source with `python ml/render_report.py /path/to/report.pdf` using Pandoc and WeasyPrint (7 pages, 6 Dec 2026; the renderer repairs a WeasyPrint 66/pydyf 0.12 trailer defect and validates the file with pypdf).
 - [ ] *(owner)* Submit through the course channel the instructor specified, before 27 Dec 2026.
 - [x] Selected checkpoint 500 tested and packaged separately as `scholarai-checkpoint-500.zip`.
 - [ ] *(owner)* Include the checkpoint archive with the source, report and evaluation evidence.
