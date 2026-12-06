@@ -36,6 +36,13 @@ class Settings(BaseSettings):
     free_deployment_mode: bool = False
     gemini_api_key: str = ""
     resend_api_key: str = ""
+    # Transactional e-mail over HTTPS (Render Free blocks SMTP). MAIL_FROM_EMAIL must be a sender
+    # verified with the provider; without an authenticated domain Brevo rewrites a free-mailbox
+    # sender to its own authenticated domain.
+    brevo_api_key: str = ""
+    mail_from_email: str = ""
+    mail_from_name: str = "ScholarAI"
+    mail_reply_to: str = ""
     # --- Generative AI final project: knowledge base, local models, external data ---
     kb_raw_dir: str = "knowledge/raw"
     kb_manifest: str = "knowledge/sources.yaml"

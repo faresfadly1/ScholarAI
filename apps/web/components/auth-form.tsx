@@ -18,6 +18,18 @@ const schema = z.object({
 });
 type Values = z.infer<typeof schema>;
 const subscribe = () => () => {};
+// Account links carry the token in the URL fragment (#token=…), which browsers never send to a
+// server, so it cannot appear in request logs. Read it once, then remove it from the address bar.
+let linkToken: string | null = null;
+function readLinkToken() {
+  if (linkToken === null) {
+    const fromHash = new URLSearchParams(window.location.hash.slice(1)).get("token");
+    const fromQuery = new URLSearchParams(window.location.search).get("token");
+    linkToken = fromHash || fromQuery || "";
+    if (linkToken) window.history.replaceState(null, "", window.location.pathname);
+  }
+  return linkToken;
+}
 export function AuthForm({
   mode,
 }: {
@@ -31,7 +43,7 @@ export function AuthForm({
   const router = useRouter(),
     search = useSearchParams(),
     client = useQueryClient();
-  const token = search.get("token") || "";
+  const token = useSyncExternalStore(subscribe, readLinkToken, () => "");
   const demoRequested = mode === "login" && search.get("demo") === "1";
   const authMode = mode === "login" || mode === "register";
   useEffect(() => {
@@ -158,6 +170,28 @@ export function AuthForm({
                 {mutation.error && (
                   <p className="error-message" role="alert">
                     {mutation.error.message}
+                    {mode === "reset-password" && (
+                      <>
+                        {" "}
+                        <Link href="/forgot-password">Request a new reset link</Link>
+                      </>
+                    )}
+                    {mode === "verify-email" && (
+                      <>
+                        {" "}
+                        Sign in and use <Link href="/settings">Resend verification email</Link>.
+                      </>
+                    )}
+                  </p>
+                )}
+                {!authMode && mode !== "forgot-password" && ready && !token && (
+                  <p className="error-message" role="alert">
+                    This page needs the link from your email.{" "}
+                    {mode === "reset-password" ? (
+                      <Link href="/forgot-password">Request a new reset link</Link>
+                    ) : (
+                      <Link href="/settings">Resend verification email</Link>
+                    )}
                   </p>
                 )}
                 <Button

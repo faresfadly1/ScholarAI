@@ -1,0 +1,45 @@
+disposable inbox created on euploading.com
+PASS  register returns 201  - 201
+PASS  new account starts unverified
+PASS  verification e-mail delivered to the real inbox  - 4.2s
+PASS  sender name is ScholarAI  - from 13040860.brevosend.com
+PASS  verify link points to the app with a #token fragment
+PASS  text says the link expires in 24 hours
+PASS  HTML is the branded template
+PASS  resend within a minute is refused (429)  - 429
+waiting 62 s for the per-account cooldown ...
+PASS  resend after the cooldown is accepted  - 200
+PASS  resent verification e-mail delivered  - 4.4s
+PASS  resent link differs from the first
+PASS  superseded verification link is rejected  - 400
+PASS  current verification link verifies the address  - 200
+PASS  account is now verified
+PASS  verification link is single use  - 400
+PASS  forgot-password answer is identical for unknown and known addresses
+PASS  forgot-password response carries no token
+PASS  reset e-mail delivered to the real inbox  - 4.2s
+PASS  reset link points to the app with a #token fragment
+PASS  text says the link expires in 1 hour
+PASS  tampered token rejected  - 400
+PASS  made-up token rejected  - 400
+PASS  malformed token rejected by validation  - 422
+PASS  no second e-mail inside the cooldown
+waiting for the cooldown before requesting a fresh link ...
+PASS  second reset e-mail delivered after the cooldown
+PASS  superseded reset link rejected  - 400
+PASS  expired reset link rejected  - 400
+waiting for the cooldown before the final link ...
+PASS  third reset e-mail delivered
+PASS  second session signs in with the old password
+PASS  reset with the current link succeeds  - 200
+PASS  first session revoked
+PASS  second session revoked
+PASS  old password rejected  - 401
+PASS  new password signs in  - 200
+PASS  reset link is single use  - 400
+PASS  forgot-password rate limit (3 per minute per client)  - [200, 200, 200, 429]
+PASS  test account deleted  - 200
+PASS  disposable inbox deleted  - 204
+
+38/38 passed
+

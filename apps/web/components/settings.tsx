@@ -32,6 +32,10 @@ export function SettingsPage() {
       } else client.invalidateQueries({ queryKey: ["session"] });
     },
   });
+  const resend = useMutation({
+    mutationFn: () =>
+      api<{ message: string }>("/auth/resend-verification", { method: "POST", body: "{}" }),
+  });
   const exportData = useMutation({
     mutationFn: () => api("/account/export"),
     onSuccess: (data) => downloadJson(data, "scholarai-account.json"),
@@ -78,8 +82,26 @@ export function SettingsPage() {
             <span className="muted">
               {q.data?.user.email_verified
                 ? "Email verified"
-                : "Email verification pending. Check your verification email."}
+                : "Email verification pending. Check your inbox (and spam folder) for the link."}
             </span>
+            {q.data && !q.data.user.email_verified && (
+              <>
+                <Button
+                  type="button"
+                  variant="outline"
+                  disabled={resend.isPending}
+                  onClick={() => resend.mutate()}
+                >
+                  Resend verification email
+                </Button>
+                {resend.isSuccess && <p role="status">{resend.data.message}</p>}
+                {resend.error && (
+                  <p className="error-message" role="alert">
+                    {resend.error.message}
+                  </p>
+                )}
+              </>
+            )}
             <Button disabled={update.isPending}>Save name</Button>
           </form>
         </section>
