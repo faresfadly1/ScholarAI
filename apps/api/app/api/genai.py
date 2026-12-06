@@ -573,6 +573,8 @@ def lab_eval(user=Depends(lab_user)):
         if (RESULTS / f"{path.stem}_rescored.json").exists():
             continue  # Original artifacts remain available by experiment ID.
         data = json.loads(path.read_text())
+        if not {"experiment", "summary", "config"} <= set(data):
+            continue  # e.g. e8_freeze_manifest.json: provenance, not an experiment result
         corrections = corrected_ndcg.get(path.stem, {})
         if corrections:
             data["config"]["ndcg_definition"] = "novel relevant page per ranked chunk"

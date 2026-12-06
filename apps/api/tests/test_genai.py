@@ -528,3 +528,11 @@ def test_generated_verdict_is_checked_against_rule_engine():
     assert not verdict_conflict("The checked requirements are met (D2); this is not a prediction.", "meets_checked_requirements")
     assert not verdict_conflict("The minimum GPA is 2.64/4.0 (S2).", "needs_information")
     assert verdict_conflict("anything", None) is None
+
+
+def test_lab_eval_lists_every_committed_experiment_and_skips_provenance_files():
+    from app.api.genai import lab_eval
+
+    names = {item["experiment"] for item in lab_eval(user=None)["items"]}
+    assert {"e3_advanced_rag_retrieval", "e8b_model_configs_dev", "e8c_model_configs_heldout"} <= names
+    assert not any("manifest" in n for n in names)
