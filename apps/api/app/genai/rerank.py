@@ -42,7 +42,7 @@ class Reranker:
 
     def _predict(self, pairs: list[tuple[str, str]]) -> list[float]:
         if self.runtime == "onnx":
-            return self.model.predict(pairs, batch_size=16)
+            return self.model.predict(pairs)  # its own memory-bounded batch size
         logits = self.model.predict(
             pairs,
             batch_size=16,

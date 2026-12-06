@@ -49,6 +49,14 @@ class Settings(BaseSettings):
     # "torch": Sentence-Transformers (local, experiments). "onnx": the same pinned checkpoints via
     # onnxruntime, no PyTorch (512 MB free cloud instance). See app/genai/onnx_encoders.py.
     kb_runtime: str = "torch"
+    # onnx runtime only: "fp32" (publisher exports) or "int8" (dynamic int8 of the same exports,
+    # for the 512 MB free instance; ml/quantize_encoders.py). kb_onnx_int8_dir overrides the
+    # pinned Hugging Face copy with a local folder (testing).
+    kb_onnx_precision: str = "fp32"
+    kb_onnx_int8_repo: str = "faresfadly/scholarai-onnx-int8-encoders"
+    # pinned commit of the published int8 files (ml/hf_publish_encoders.py); sha256 in its manifest
+    kb_onnx_int8_revision: str = "9fbfcfe2d82c9777a9a0f59e91ae975329de5c30"
+    kb_onnx_int8_dir: str = ""
     llm_local_url: str = "http://127.0.0.1:8088/v1"
     llm_local_model: str = "mlx-community/Qwen2.5-1.5B-Instruct-4bit"
     llm_finetuned_adapter: str = ""

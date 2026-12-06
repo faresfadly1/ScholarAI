@@ -8,7 +8,7 @@ Same pinned checkpoints, two runtimes. Measured, not assumed:
   4. the frozen held-out retrieval test (eval/retrieval_test.yaml) with the selected default
      configuration under each runtime — metrics and identical top-5 citations per case.
 
-    cd apps/api && .venv/bin/python eval/onnx_parity.py   # needs the local KB database
+    cd apps/api && .venv/bin/python eval/onnx_parity.py [int8]   # needs the local KB database
 """
 
 from __future__ import annotations
@@ -33,12 +33,18 @@ from app.genai.evaluation import eval_retrieval_config  # noqa: E402
 from app.genai.pipeline import PipelineConfig, retrieve  # noqa: E402
 from app.models.knowledge import KbChunk  # noqa: E402
 
-OUT = API / "eval/results/onnx_parity.json"
+PRECISION = sys.argv[1] if len(sys.argv) > 1 else "fp32"  # fp32 | int8
+OUT = API / (
+    "eval/results/onnx_parity.json"
+    if PRECISION == "fp32"
+    else f"eval/results/onnx_parity_{PRECISION}.json"
+)
 MODELS = ["BAAI/bge-small-en-v1.5", "intfloat/e5-small-v2"]
 
 
 def use(runtime: str):
     settings.kb_runtime = runtime
+    settings.kb_onnx_precision = PRECISION
     embeddings.get_embedder.cache_clear()
     rerank._load_reranker.cache_clear()
 
@@ -69,7 +75,12 @@ def main():
                 .limit(200)
             )
         ]
-    report: dict = {"questions": len(questions), "passages": len(passages), "vectors": {}}
+    report: dict = {
+        "onnx_precision": PRECISION,
+        "questions": len(questions),
+        "passages": len(passages),
+        "vectors": {},
+    }
 
     vectors: dict = {}
     for runtime in ("torch", "onnx"):

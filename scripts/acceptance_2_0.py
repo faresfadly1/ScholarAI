@@ -158,7 +158,8 @@ def main() -> int:
     bypass = os.environ.get(args.bypass_env)
     if bypass:
         run.client.headers["x-vercel-protection-bypass"] = bypass
-        run.client.headers["x-vercel-set-bypass-cookie"] = "true"
+        # header on every request; asking Vercel to set a cookie instead answers the first request
+        # with a redirect
     started = datetime.now(UTC).isoformat(timespec="seconds")
 
     # --- availability, pages and security headers -------------------------------------------

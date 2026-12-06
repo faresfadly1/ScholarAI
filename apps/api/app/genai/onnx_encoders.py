@@ -9,6 +9,10 @@ configuration (bge-small: CLS; e5-small: mean). Parity with the PyTorch path is 
 
 Revisions are pinned: a silent upstream change would otherwise alter the vectors that are compared
 with the stored (PyTorch-computed) passage embeddings.
+
+``KB_ONNX_PRECISION=int8`` loads dynamic-int8 versions of the same exports (about a quarter of the
+memory; ``ml/quantize_encoders.py``) from a pinned Hugging Face revision; their effect on retrieval
+is measured in ``eval/onnx_parity.py`` like the fp32 path.
 """
 
 from __future__ import annotations
@@ -44,19 +48,35 @@ def _require():
         ) from exc
 
 
-def fetch(model_name: str) -> tuple[str, str, str]:
+def int8_file(model_name: str) -> str:
+    return f"{model_name.split('/')[1]}-int8.onnx"
+
+
+def fetch(model_name: str, precision: str | None = None) -> tuple[str, str, str]:
     """Paths of (onnx model, tokenizer.json) for a pinned model; downloads once into the HF cache
     (the Docker image does this at build time, so a running server needs no network)."""
     from huggingface_hub import hf_hub_download
 
+    from app.core.config import settings
+
     if model_name not in ONNX_MODELS:
         raise ValueError(f"No pinned ONNX export for {model_name}")
     revision, onnx_file, _ = ONNX_MODELS[model_name]
-    return (
-        hf_hub_download(model_name, onnx_file, revision=revision),
-        hf_hub_download(model_name, "tokenizer.json", revision=revision),
-        revision,
-    )
+    tokenizer = hf_hub_download(model_name, "tokenizer.json", revision=revision)
+    if (precision or settings.kb_onnx_precision) == "int8":
+        if settings.kb_onnx_int8_dir:
+            from pathlib import Path
+
+            return str(Path(settings.kb_onnx_int8_dir) / int8_file(model_name)), tokenizer, "int8"
+        if not settings.kb_onnx_int8_revision:
+            raise RuntimeError("KB_ONNX_PRECISION=int8 needs KB_ONNX_INT8_REVISION (pinned)")
+        path = hf_hub_download(
+            settings.kb_onnx_int8_repo,
+            int8_file(model_name),
+            revision=settings.kb_onnx_int8_revision,
+        )
+        return path, tokenizer, f"int8@{settings.kb_onnx_int8_revision[:12]}"
+    return hf_hub_download(model_name, onnx_file, revision=revision), tokenizer, revision
 
 
 class _Session:
@@ -127,9 +147,11 @@ class OnnxCrossEncoder:
         self._s = _Session(model_name, threads)
         self.revision = self._s.revision
 
-    def predict(self, pairs: list[tuple[str, str]], batch_size: int = 4) -> list[float]:
-        # Small batches: attention activations grow with batch x length^2 (512 tokens), and a
-        # batch of 16 pushed the 512 MB free instance over its limit (measured: OOM-killed).
+    def predict(self, pairs: list[tuple[str, str]], batch_size: int = 1) -> list[float]:
+        # One pair per run: attention activations grow with batch x padded length^2 (up to 512
+        # tokens), so batches of 16 and then 4 pushed the 512 MB free instance over its limit
+        # (OOM-killed). Measured on 30 of the longest KB passages: +53 MB instead of +240 MB at
+        # batch 4, and no slower (2.9 s vs 3.1 s), since nothing is padded.
         scores: list[float] = []
         for i in range(0, len(pairs), batch_size):
             batch = pairs[i : i + batch_size]

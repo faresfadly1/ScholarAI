@@ -1,4 +1,5 @@
 {
+  "onnx_precision": "fp32",
   "questions": 86,
   "passages": 200,
   "vectors": {
@@ -15,8 +16,8 @@
         "cosine_mean": 1.0,
         "max_abs_diff": 0.0
       },
-      "query_ms_torch": 27.3,
-      "query_ms_onnx": 22.0
+      "query_ms_torch": 14.7,
+      "query_ms_onnx": 20.1
     },
     "intfloat/e5-small-v2": {
       "query": {
@@ -31,8 +32,8 @@
         "cosine_mean": 1.0,
         "max_abs_diff": 1e-06
       },
-      "query_ms_torch": 18.5,
-      "query_ms_onnx": 18.1
+      "query_ms_torch": 14.8,
+      "query_ms_onnx": 17.3
     }
   },
   "reranker": {
@@ -41,8 +42,8 @@
     "max_abs_logit_diff": 8e-06,
     "mean_abs_logit_diff": 1.8e-06,
     "identical_top5_order": "30/30",
-    "ms_per_30_candidates_torch": 65.9,
-    "ms_per_30_candidates_onnx": 338.0
+    "ms_per_30_candidates_torch": 66.2,
+    "ms_per_30_candidates_onnx": 172.0
   },
   "retrieval_test": {
     "cases": 30,
@@ -52,9 +53,9 @@
       "recall": 0.6496,
       "mrr": 0.6483,
       "ndcg": 0.5699,
-      "latency_ms_mean": 466.6,
-      "latency_ms_p50": 449.5,
-      "latency_ms_p95": 607.4
+      "latency_ms_mean": 436.3,
+      "latency_ms_p50": 420.1,
+      "latency_ms_p95": 669.5
     },
     "onnx": {
       "precision": 0.3267,
@@ -62,9 +63,9 @@
       "recall": 0.6496,
       "mrr": 0.6483,
       "ndcg": 0.5699,
-      "latency_ms_mean": 3313.9,
-      "latency_ms_p50": 3332.1,
-      "latency_ms_p95": 4269.5
+      "latency_ms_mean": 1121.4,
+      "latency_ms_p50": 1068.8,
+      "latency_ms_p95": 1543.1
     },
     "identical_top5_citations": "30/30"
   },

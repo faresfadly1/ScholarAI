@@ -9,7 +9,8 @@ RUN uv sync --frozen --no-dev --group onnx --python /usr/local/bin/python
 COPY apps/api/ ./
 # Bake the pinned ONNX encoder exports into the image so a running server needs no model download.
 ENV HF_HOME=/app/.hf
-RUN python -c "from app.genai.onnx_encoders import ONNX_MODELS, fetch; [fetch(m) for m in ONNX_MODELS]"
+# both precisions, at their pinned revisions: KB_ONNX_PRECISION then switches with no download
+RUN python -c "from app.genai.onnx_encoders import ONNX_MODELS, fetch; [fetch(m, p) for m in ONNX_MODELS for p in ('fp32', 'int8')]"
 RUN useradd --create-home --uid 10001 scholar && mkdir -p .data && chown -R scholar:scholar /app
 USER scholar
 EXPOSE 8000
