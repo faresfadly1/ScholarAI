@@ -69,7 +69,13 @@ class _Session:
         options = ort.SessionOptions()
         options.intra_op_num_threads = threads
         options.inter_op_num_threads = 1
-        options.enable_cpu_mem_arena = False  # lower resident memory on the 512 MB instance
+        # lower resident memory on the 512 MB instance: no arena, no pre-planned activation buffers
+        options.enable_cpu_mem_arena = False
+        options.enable_mem_pattern = False
+        # basic (exact) graph rewrites only and no weight pre-packing: about 45 MB less per session
+        # than the defaults (measured), with the same outputs (eval/onnx_parity.py)
+        options.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_BASIC
+        options.add_session_config_entry("session.disable_prepacking", "1")
         self.session = ort.InferenceSession(
             onnx_path, sess_options=options, providers=["CPUExecutionProvider"]
         )
@@ -121,7 +127,9 @@ class OnnxCrossEncoder:
         self._s = _Session(model_name, threads)
         self.revision = self._s.revision
 
-    def predict(self, pairs: list[tuple[str, str]], batch_size: int = 16) -> list[float]:
+    def predict(self, pairs: list[tuple[str, str]], batch_size: int = 4) -> list[float]:
+        # Small batches: attention activations grow with batch x length^2 (512 tokens), and a
+        # batch of 16 pushed the 512 MB free instance over its limit (measured: OOM-killed).
         scores: list[float] = []
         for i in range(0, len(pairs), batch_size):
             batch = pairs[i : i + batch_size]

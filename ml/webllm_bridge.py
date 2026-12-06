@@ -76,7 +76,9 @@ def make_handler(models: Path, libs: Path):
             if p == "/log":
                 return self._json(200, log)
             if p == "/status":
-                return self._json(200, {"queued": jobs.qsize(), "results_waiting": len(results)})
+                return self._json(
+                    200, {"queued": jobs.qsize(), "results_waiting": len(results)}
+                )
             if p.endswith("/v1/models"):
                 return self._json(200, {"data": [{"id": v} for v in VARIANTS]})
             for prefix, base in (("/models/", models), ("/libs/", libs)):
@@ -84,7 +86,10 @@ def make_handler(models: Path, libs: Path):
                     rel = p[len(prefix) :].replace("/resolve/main/", "/")
                     f = (base / rel).resolve()
                     if base.resolve() in f.parents and f.is_file():
-                        ctype = mimetypes.guess_type(f.name)[0] or "application/octet-stream"
+                        ctype = (
+                            mimetypes.guess_type(f.name)[0]
+                            or "application/octet-stream"
+                        )
                         if f.suffix == ".wasm":
                             ctype = "application/wasm"
                         return self._send(200, f.read_bytes(), ctype)
@@ -99,7 +104,9 @@ def make_handler(models: Path, libs: Path):
                 with done:
                     results[job_id] = body
                     done.notify_all()
-                log.append({"job": job_id, **{k: v for k, v in body.items() if k != "text"}})
+                log.append(
+                    {"job": job_id, **{k: v for k, v in body.items() if k != "text"}}
+                )
                 return self._json(200, {"ok": True})
             variant = p.strip("/").split("/")[0]
             if variant not in VARIANTS or not p.endswith("/chat/completions"):
@@ -112,19 +119,27 @@ def make_handler(models: Path, libs: Path):
                     "messages": body["messages"],
                     "temperature": body.get("temperature", 0),
                     "max_tokens": body.get("max_tokens", 600),
+                    # optional: the exact model the ScholarAI API asked for (published HF revision)
+                    "model": body.get("webllm_model"),
                 }
             )
             with done:
                 done.wait_for(lambda: job_id in results, timeout=900)
             res = results.pop(job_id, None)
             if not res or res.get("error"):
-                return self._json(502, {"error": (res or {}).get("error", "browser timeout")})
+                return self._json(
+                    502, {"error": (res or {}).get("error", "browser timeout")}
+                )
             self._json(
                 200,
                 {
-                    "choices": [{"message": {"role": "assistant", "content": res["text"]}}],
+                    "choices": [
+                        {"message": {"role": "assistant", "content": res["text"]}}
+                    ],
                     "usage": res.get("usage") or {},
-                    "webllm": {k: v for k, v in res.items() if k not in ("text", "usage")},
+                    "webllm": {
+                        k: v for k, v in res.items() if k not in ("text", "usage")
+                    },
                 },
             )
 
@@ -137,7 +152,9 @@ def main():
     ap.add_argument("--libs", type=Path, required=True)
     ap.add_argument("--port", type=int, default=8095)
     args = ap.parse_args()
-    server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(args.models, args.libs))
+    server = ThreadingHTTPServer(
+        ("127.0.0.1", args.port), make_handler(args.models, args.libs)
+    )
     print(f"bridge on http://127.0.0.1:{args.port}/", flush=True)
     server.serve_forever()
 

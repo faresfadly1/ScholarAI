@@ -31,6 +31,18 @@ engine.setInitProgressCallback((p) => status(p.text));
 let loaded = null;
 window.bridgeStats = [];
 
+function register(spec) {
+  if (!spec || appConfig.model_list.some((m) => m.model_id === spec.model_id && m.model === spec.url)) return;
+  appConfig.model_list = appConfig.model_list.filter((m) => m.model_id !== spec.model_id);
+  appConfig.model_list.push({
+    model: spec.url, model_id: spec.model_id, model_lib: spec.model_lib,
+    overrides: { context_window_size: 4096 },
+    ...(spec.model_lib_sri ? { integrity: { model_lib: spec.model_lib_sri, onFailure: "error" } } : {}),
+  });
+  engine.setAppConfig(appConfig);
+  if (loaded === spec.model_id) loaded = null;  // force a reload from the new source
+}
+
 async function ensure(id) {
   if (loaded === id) return null;
   const t = performance.now();
@@ -53,7 +65,8 @@ while (true) {
   } catch (e) { await new Promise((s) => setTimeout(s, 1000)); continue; }
   const result = { model_id: job.model_id };
   try {
-    result.load_ms = await ensure(job.model_id);
+    register(job.model);
+    result.load_ms = await ensure(job.model ? job.model.model_id : job.model_id);
     const t = performance.now();
     const reply = await engine.chat.completions.create({
       messages: job.messages,
