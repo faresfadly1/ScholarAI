@@ -165,6 +165,37 @@ def verify_answer(parsed: dict | None, raw: str, sources: list[dict], question: 
     }
 
 
+_CLAIM_NEGATIVE = re.compile(
+    r"\b(not eligible|ineligible|(?:do|does|did) not meet|don't meet|doesn't meet|"
+    r"fails? (?:at least )?(?:one|a|the))\b",
+    re.I,
+)
+_CLAIM_POSITIVE = re.compile(
+    r"\b(you are eligible|you're eligible|you would be eligible|you qualify|"
+    r"you meet (?:all|every|the)|(?:checked |all )?requirements are (?:all )?met)\b",
+    re.I,
+)
+
+
+def verdict_conflict(answer: str | None, overall: str | None) -> bool | None:
+    """Does a generated narrative contradict the deterministic eligibility verdict?
+
+    The rule engine (``catalog.check_eligibility``) is authoritative; the language model only
+    explains it. ``None`` when there is no verdict to compare against. Only definitive claims are
+    compared: a positive claim contradicts "not_eligible" and "needs_information"; a negative claim
+    contradicts "meets_checked_requirements" and "needs_information" (no rule was failed)."""
+    if not overall:
+        return None
+    text = answer or ""
+    negative = bool(_CLAIM_NEGATIVE.search(text))
+    positive = bool(_CLAIM_POSITIVE.search(text)) and not negative
+    if overall == "not_eligible":
+        return positive
+    if overall == "meets_checked_requirements":
+        return negative
+    return positive or negative
+
+
 def generate_answer(
     question: str,
     sources: list[dict],

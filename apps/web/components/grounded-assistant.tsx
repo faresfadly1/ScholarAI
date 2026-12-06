@@ -87,6 +87,11 @@ export function CheckBadges({ checks }: { checks: AskResult["checks"] }) {
           ? `Numbers to verify: ${checks.unsupported_numbers.join(", ")}`
           : "No unmatched numbers detected"}
       </span>
+      {checks.verdict_conflict && (
+        <span className="badge badge-red" role="alert">
+          The generated text contradicts the rule-based check — rely on the rule-based check
+        </span>
+      )}
       {checks.abstained && (
         <span className="badge badge-amber">Abstained — insufficient evidence</span>
       )}

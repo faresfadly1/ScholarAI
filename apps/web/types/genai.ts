@@ -97,6 +97,8 @@ export type Checks = {
   citations: string[];
   invalid_citations: string[];
   unsupported_numbers: string[];
+  /** true when the generated text contradicts the deterministic eligibility verdict */
+  verdict_conflict?: boolean | null;
   grounded?: boolean;
   abstained: boolean;
 };

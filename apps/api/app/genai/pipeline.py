@@ -238,7 +238,7 @@ def structured_records(db, question: str, profile: dict | None, cfg: PipelineCon
 
 
 def run(db, question: str, cfg: PipelineConfig | None = None, profile: dict | None = None) -> dict:
-    from app.genai.generation import build_sources, generate_answer
+    from app.genai.generation import build_sources, generate_answer, verdict_conflict
     from app.genai.llm import LLMUnavailable
 
     cfg = cfg or PipelineConfig()
@@ -292,6 +292,15 @@ def run(db, question: str, cfg: PipelineConfig | None = None, profile: dict | No
                     result = generate_answer(question, sources, cfg.prompt, variant, profile)
             except LLMUnavailable as exc:
                 result = {"error": str(exc), "answer": None}
+            else:
+                # The deterministic verdict is authoritative: flag (never rewrite) a generated
+                # narrative that contradicts it. Added after browser acceptance; E1–E8 predate it.
+                verdicts = [r["eligibility"]["overall"] for r in records if r.get("eligibility")]
+                if len(verdicts) == 1 and result.get("checks"):
+                    conflict = verdict_conflict(result.get("answer"), verdicts[0])
+                    result["checks"]["verdict_conflict"] = conflict
+                    if conflict:
+                        result["checks"]["grounded"] = False
     trace["generation"] = result
     trace["latency_ms"] = round((time.perf_counter() - started) * 1000)
     return trace
