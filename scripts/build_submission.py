@@ -63,6 +63,7 @@ DOCS = {
     "05-architecture": [
         ("apps/api/eval/results/charts/architecture.png", None),
         ("apps/api/eval/results/charts/architecture_v2.png", None),
+        ("apps/api/eval/results/charts/deployment_v203.png", None),
         ("docs/architecture", "notes"),
     ],
     "06-database": [("docs/database/schema.md", None)],
