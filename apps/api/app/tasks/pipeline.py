@@ -112,7 +112,9 @@ def chunks_for_pages(db, user_id, pages, document_id=None, scholarship_id=None):
 
 
 def process_document(db, item):
-    pages = parse_pages(storage.get(item.storage_key), item.mime_type)
+    pages = parse_pages(
+        storage.get(item.storage_key), item.mime_type, columns=item.document_type == "CV"
+    )
     item.progress = 35
     db.commit()
     extraction = extract_facts(pages, item.document_type)

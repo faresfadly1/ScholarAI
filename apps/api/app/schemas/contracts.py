@@ -67,6 +67,9 @@ CriterionType = Literal[
     "manual_review",
     "any_of",
     "all_of",
+    "degree_level",
+    "evidence_review",
+    "language_level",
 ]
 
 
@@ -101,6 +104,9 @@ class Criterion(StrictModel):
     confidence: float = Field(default=0.9, ge=0, le=1)
     admin_verified: bool = False
     children: list["Criterion"] = Field(default_factory=list)
+    # Structured qualifiers read from the source, e.g. {"after_degree": true},
+    # {"completed_by": "funding_start"}, {"selection": true}, {"source_index": 1}.
+    conditions: dict[str, Any] = Field(default_factory=dict)
 
 
 class ScholarshipExtractionSchema(StrictModel):

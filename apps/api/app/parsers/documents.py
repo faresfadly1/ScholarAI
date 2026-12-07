@@ -50,14 +50,47 @@ def detect_mime(data: bytes):
     raise ValueError("Only valid PDF, DOCX, PNG and JPG files are supported")
 
 
-def parse_pages(data, mime):
+def column_text(page):
+    """Reading order for a two-column CV: the main column (with the header) first, then the
+    narrow sidebar. Returns None when the page is not a two-column layout."""
+    width = page.rect.width
+    lines = []
+    for block in page.get_text("dict")["blocks"]:
+        for line in block.get("lines", []):
+            text = "".join(span["text"] for span in line["spans"]).strip()
+            if text:
+                lines.append((line["bbox"], text))
+    if len(lines) < 12:
+        return None
+    left = [ln for ln in lines if ln[0][2] <= 0.36 * width]
+    right = [ln for ln in lines if ln[0][0] >= 0.30 * width and ln[0][2] > 0.36 * width]
+    spanning = [ln for ln in lines if ln not in left and ln not in right]
+    if len(left) < 5 or len(right) < 5 or len(spanning) > 0.1 * len(lines):
+        return None
+    left_width = max(b[2] for b, _ in left) - min(b[0] for b, _ in left)
+    right_width = max(b[2] for b, _ in right) - min(b[0] for b, _ in right)
+    main, sidebar = (right + spanning, left) if right_width >= left_width else (left + spanning, right)
+
+    def ordered(group):
+        rows = []
+        for bbox, text in sorted(group, key=lambda ln: (round(ln[0][1]), ln[0][0])):
+            if rows and abs(rows[-1][0] - bbox[1]) <= 3:
+                rows[-1][1].append(text)
+            else:
+                rows.append([bbox[1], [text]])
+        return "\n".join(" ".join(parts) for _, parts in rows)
+
+    return ordered(main) + "\n" + ordered(sidebar)
+
+
+def parse_pages(data, mime, columns=False):
     pages = []
     if mime == "application/pdf":
         with fitz.open(stream=data, filetype="pdf") as pdf:
             if pdf.is_encrypted or len(pdf) > 100:
                 raise ValueError("PDF must be unencrypted and at most 100 pages")
             for i, page in enumerate(pdf):
-                text = page.get_text()
+                text = (column_text(page) if columns else None) or page.get_text()
                 if len(text.strip()) < 25:
                     pix = page.get_pixmap(matrix=fitz.Matrix(1.5, 1.5))
                     text = pytesseract.image_to_string(
@@ -135,8 +168,14 @@ SKILLS = [
 ]
 
 
-def extract_facts(pages, document_type):
+def extract_facts(pages, document_type, today=None):
+    from app.parsers.cv import cv_facts
+
     facts = []
+    extras = {}
+    if document_type == "CV":
+        cv, extras = cv_facts(pages, today)
+        facts.extend(cv)
     for page in pages:
         for key, pattern in PATTERNS.items():
             if key in LANGUAGE_DOCUMENTS and document_type != LANGUAGE_DOCUMENTS[key]:
@@ -199,7 +238,9 @@ def extract_facts(pages, document_type):
             ),
             (
                 "experience",
-                [
+                []
+                if document_type == "CV"  # section-aware CV parsing records experience entries
+                else [
                     line
                     for line in page["text"].splitlines()
                     if re.search(r"internship|intern at|employed|work experience", line, re.I)
@@ -224,4 +265,6 @@ def extract_facts(pages, document_type):
         ],
         research=[str(f.value) for f in facts if f.key == "research"],
         experience=[str(f.value) for f in facts if f.key == "experience"],
+        projects=extras.get("projects", []),
+        certifications=extras.get("certifications", []),
     )

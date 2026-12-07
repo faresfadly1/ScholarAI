@@ -117,7 +117,7 @@ def test_field_match_accepts_listed_field_inside_a_longer_name():
     ok = evaluate(rule, {"field_of_study": [{"value": "Computer Science and AI", "confidence": 1}]})
     assert ok["status"] == "SATISFIED"
     related = evaluate(rule, {"field_of_study": [{"value": "Data Science", "confidence": 1}]})
-    assert related["status"] == "UNCERTAIN"  # "related field" is a human decision, not a failure
+    assert related["status"] == "MANUAL_REVIEW"  # "related field" is a human decision
 
 
 def test_mandatory_qualitative_match_keeps_its_overlap_score():
@@ -130,7 +130,7 @@ def test_mandatory_qualitative_match_keeps_its_overlap_score():
         source_text="Research experience in computer vision",
     )
     result = evaluate(rule, {"research": [{"value": "Thesis on computer vision", "confidence": 1}]})
-    assert result["status"] == "UNCERTAIN"
+    assert result["status"] == "MANUAL_REVIEW"
     assert result["score"] > 0
 
 
@@ -144,7 +144,9 @@ def test_requirements_needing_human_review_do_not_drag_the_score_to_zero():
     assert result["categories"]["language"]["score"] == 100
     assert result["categories"]["academic"]["score"] is None
     assert result["overall_score"] == 100
-    assert any(g["title"].startswith("Review:") for g in result["gaps"])
+    # Citizenship is an eligibility gate the applicant confirms; it is not part of the Fit Score.
+    assert any(g["title"].startswith("Confirm:") for g in result["gaps"])
+    assert result["fit"]["coverage"] == 100
 
 
 def test_profile_fills_gaps_but_never_overrides_documents():

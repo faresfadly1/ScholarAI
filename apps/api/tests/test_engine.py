@@ -81,7 +81,8 @@ def test_weight_and_simulation_immutability():
         "as_of": "2026-09-30",
         "scholarship": {},
     }
-    assert analyze(snapshot)["overall_score"] == 88.9
+    # A threshold is met or not met: 80 < 90 is a decided "Not met", so language scores 0.
+    assert analyze(snapshot)["overall_score"] == 0
     result = simulate(snapshot, {"toefl": 100})
     assert result["simulated_score"] == 100
     assert snapshot["facts"]["toefl"][0]["value"] == 80

@@ -1,0 +1,303 @@
+"""Section-aware facts from a CV.
+
+Only explicit statements become facts, each with the exact line it came from. Nothing is inferred
+from absence: a CV without a GPA or a test score yields no GPA or test score. A language level a
+candidate states about themselves (for example "English (C1)") is recorded as self-reported; it is
+never treated as an official certificate.
+"""
+
+import re
+from datetime import date
+
+from app.schemas.contracts import ExtractedFact
+
+DEMONYMS = {
+    "egyptian": "Egypt", "turkish": "Turkey", "german": "Germany", "hungarian": "Hungary",
+    "indian": "India", "pakistani": "Pakistan", "nigerian": "Nigeria", "kenyan": "Kenya",
+    "ghanaian": "Ghana", "moroccan": "Morocco", "tunisian": "Tunisia", "algerian": "Algeria",
+    "jordanian": "Jordan", "lebanese": "Lebanon", "syrian": "Syria", "iraqi": "Iraq",
+    "indonesian": "Indonesia", "vietnamese": "Vietnam", "chinese": "China", "brazilian": "Brazil",
+    "mexican": "Mexico", "korean": "Korea", "japanese": "Japan", "american": "United States",
+    "british": "United Kingdom", "french": "France", "italian": "Italy", "spanish": "Spain",
+    "sudanese": "Sudan", "yemeni": "Yemen", "palestinian": "Palestine", "libyan": "Libya",
+    "omani": "Oman", "bangladeshi": "Bangladesh", "ethiopian": "Ethiopia", "iranian": "Iran",
+    "saudi": "Saudi Arabia", "emirati": "United Arab Emirates", "kazakh": "Kazakhstan",
+    "azerbaijani": "Azerbaijan", "ukrainian": "Ukraine", "filipino": "Philippines",
+    "malaysian": "Malaysia",
+}  # fmt: skip
+COUNTRY_NAMES = {v.lower(): v for v in DEMONYMS.values()} | {
+    "türkiye": "Turkey", "turkiye": "Turkey", "uk": "United Kingdom", "usa": "United States",
+}  # fmt: skip
+LANGUAGE_NAMES = [
+    "Arabic", "English", "Turkish", "German", "French", "Spanish", "Italian", "Hungarian",
+    "Russian", "Chinese", "Japanese", "Korean", "Persian", "Urdu", "Hindi", "Portuguese", "Dutch",
+]  # fmt: skip
+CEFR = r"\b([ABC][12])\b"
+SECTIONS = {
+    "summary": r"summary|profile|about me|objective",
+    "contact": r"contact(?: information)?|personal (?:details|information)",
+    "education": r"education(?:al background)?|academic background",
+    "experience": r"(?:work |professional )?experience|employment(?: history)?|internships?",
+    "projects": r"projects?",
+    "certificates": r"certificates?|certifications?|courses|licen[cs]es",
+    "skills": r"(?:technical |soft |core )?skills|competencies",
+    "languages": r"languages?",
+    "research": r"research|publications?",
+    "awards": r"awards?|honou?rs|achievements",
+    "volunteering": r"volunteer(?:ing)?|activities",
+    "references": r"references?",
+}
+MONTH = {
+    m: i + 1
+    for i, m in enumerate(
+        ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+    )
+}
+DATE_RANGE = re.compile(
+    r"(?:(?P<m1>[A-Za-z]{3,9})\.?,?\s+)?(?P<y1>(?:19|20)\d{2})\s*[-–—]\s*(?:(?:(?P<m2>[A-Za-z]{3,9})\.?,?\s+)?"
+    r"(?P<y2>(?:19|20)\d{2})|(?P<open>present|current|now|ongoing|today|expected))",
+    re.I,
+)
+OPEN_START = re.compile(
+    r"(?P<m1>[A-Za-z]{3,9})\.?,?\s+(?P<y1>(?:19|20)\d{2})\s*[-–—]\s*(?P<open>present|current|now)",
+    re.I,
+)
+
+
+def collapse_spacing(line):
+    """'A N K A R A , T U R K E Y' → 'ANKARA, TURKEY' (letter-spaced headings)."""
+    if re.fullmatch(r"(?:\S ){4,}\S", line):
+        return re.sub(r"\s*,\s*", ", ", re.sub(r"(?<=\S) (?=\S)", "", line.replace("  ", "\0")))
+    return line
+
+
+def heading(line):
+    text = line.strip().rstrip(":").strip()
+    if not text or len(text) > 40 or not (text.isupper() or text.istitle()):
+        return None
+    for name, pattern in SECTIONS.items():
+        if re.fullmatch(pattern, text, re.I):
+            return name
+    return None
+
+
+def month_number(word):
+    return MONTH.get((word or "")[:3].lower())
+
+
+def fact(key, value, page, snippet, confidence=0.9):
+    return ExtractedFact(
+        key=key, value=value, page=page, snippet=snippet.strip()[:500], confidence=confidence
+    )
+
+
+def cv_facts(pages, today=None):
+    today = today or date.today()
+    facts, extras = [], {
+        "education": [],
+        "experience": [],
+        "projects": [],
+        "certifications": [],
+        "languages": [],
+    }
+    lines = [(p["page"], ln.strip()) for p in pages for ln in p["text"].splitlines() if ln.strip()]
+    if not lines:
+        return facts, extras
+
+    # Name: the first short line that looks like a person's name.
+    for page, line in lines[:6]:
+        words = line.split()
+        if (
+            2 <= len(words) <= 4
+            and not re.search(r"[\d@/:|]", line)
+            and not heading(line)
+            and all(w[:1].isupper() for w in words)
+        ):
+            facts.append(fact("name", " ".join(w.capitalize() for w in words), page, line, 0.85))
+            break
+    # Location: a "City, Country" header line (often letter-spaced).
+    for page, line in lines[:8]:
+        collapsed = collapse_spacing(line)
+        match = re.search(r"([A-Za-zÀ-ÿ.'-]{2,40}),\s*([A-Za-zÀ-ÿ .'-]{2,40})$", collapsed)
+        if match and match.group(2).strip().lower() in COUNTRY_NAMES:
+            facts.append(
+                fact(
+                    "location_country",
+                    COUNTRY_NAMES[match.group(2).strip().lower()],
+                    page,
+                    line,
+                    0.85,
+                )
+            )
+            break
+
+    text_all = "\n".join(line for _, line in lines)
+    for page, line in lines:
+        age = re.search(r"\b(\d{2})[- ]years?[- ]old\b|\bAge\s*:\s*(\d{2})\b", line, re.I)
+        if age:
+            facts.append(fact("age", int(age.group(1) or age.group(2)), page, line, 0.85))
+        nationality = re.search(
+            r"(?:nationality|citizenship)\s*:\s*([A-Za-z ]{3,30})|"
+            r"(?:\d{2}[- ]years?[- ]old|\bI am an?)\s+(" + "|".join(DEMONYMS) + r")\b",
+            line,
+            re.I,
+        )
+        if nationality:
+            raw = (nationality.group(1) or nationality.group(2)).strip().lower()
+            country = DEMONYMS.get(raw) or COUNTRY_NAMES.get(raw)
+            if country:
+                facts.append(fact("nationality", country, page, line, 0.85))
+        for language in LANGUAGE_NAMES:
+            match = re.search(rf"\b{language}\b\s*[:(–-]\s*([^)\n]{{0,40}})", line)
+            if not match:
+                continue
+            detail = match.group(1)
+            level = re.search(CEFR, detail)
+            value = (
+                level.group(1).upper()
+                if level
+                else "NATIVE"
+                if re.search(r"native|mother tongue", detail, re.I)
+                else None
+            )
+            extras["languages"].append({"language": language, "level": value, "snippet": line})
+            if value:
+                facts.append(fact(f"language_level:{language.lower()}", value, page, line, 0.85))
+
+    # Section walk.
+    section = None
+    entries = []
+    for page, line in lines:
+        name = heading(line)
+        if name:
+            section = name
+            continue
+        if section:
+            entries.append((section, page, line))
+
+    education = [(p, ln) for s, p, ln in entries if s == "education"]
+    for index, (page, line) in enumerate(education):
+        level = re.search(
+            r"\b(undergraduate|bachelor(?:'s)?|b\.?\s?sc|bsc|b\.?eng|beng|master(?:'s)?|m\.?\s?sc|"
+            r"msc|ph\.?d|doctor(?:ate)?)\b",
+            line,
+            re.I,
+        )
+        if not level:
+            continue
+        word = level.group(1).lower()
+        degree = (
+            "Master"
+            if word.startswith("m")
+            else "Doctorate"
+            if word.startswith(("ph", "doc"))
+            else "Bachelor"
+        )
+        parts = [p.strip() for p in line.split(",")]
+        institution = next(
+            (p for p in parts if re.search(r"universit|institute|college|school|academy", p, re.I)),
+            "",
+        )
+        field = ""
+        after = line[level.end() :]
+        field_match = re.match(r"\s*(?:of science|of engineering|of arts)?\s*(?:,|in|-|–)\s*([^,|(]+)", after, re.I)
+        if field_match and not re.search(r"universit|institute|college", field_match.group(1), re.I):
+            field = field_match.group(1).strip(" .")
+        dates_line = " ".join(ln for _, ln in education[index : index + 3])
+        dates = DATE_RANGE.search(dates_line)
+        status = None
+        if dates and dates.group("open"):
+            status = "in_progress"
+        elif dates and dates.group("y2"):
+            status = "completed" if int(dates.group("y2")) <= today.year else "in_progress"
+        if re.search(
+            r"final (?:semester|year)|currently (?:studying|completing|pursuing|enrolled)|"
+            r"expected graduation|graduating in",
+            text_all,
+            re.I,
+        ) and status != "completed":
+            status = "in_progress"
+        facts.append(fact("degree", degree, page, line, 0.9))
+        if field:
+            facts.append(fact("field_of_study", field, page, line, 0.9))
+        if institution:
+            facts.append(fact("institution", institution, page, line, 0.9))
+        if status:
+            snippet = dates.group(0) if dates else line
+            evidence_line = next(
+                (ln for _, ln in education[index : index + 3] if snippet in ln), line
+            )
+            facts.append(fact("degree_status", status, page, evidence_line, 0.85))
+        extras["education"].append(
+            {
+                "degree": degree,
+                "field": field,
+                "institution": institution,
+                "dates": dates.group(0) if dates else "",
+                "status": status,
+                "source_page": page,
+            }
+        )
+        break  # the most recent (first listed) degree is the one requirements refer to
+
+    experience_lines = [(p, ln) for s, p, ln in entries if s == "experience"]
+    total_months = 0
+    for index, (page, line) in enumerate(experience_lines):
+        role = re.match(r"([^,|]{2,60}?(?:intern|engineer|developer|assistant|analyst|manager|"
+                        r"consultant|specialist|officer|researcher|technician|administrator|"
+                        r"lead|designer|scientist|teacher|tutor)\w*)\s*[,|–-]", line, re.I)  # fmt: skip
+        if not role:
+            continue
+        window = " ".join(ln for _, ln in experience_lines[index : index + 2])
+        span = DATE_RANGE.search(window) or OPEN_START.search(window)
+        months = None
+        if span:
+            start_month = month_number(span.group("m1")) or 1
+            start = (int(span.group("y1")), start_month)
+            if span.groupdict().get("open"):
+                end = (today.year, today.month)
+            else:
+                end = (int(span.group("y2")), month_number(span.group("m2")) or 12)
+            months = max(0, (end[0] - start[0]) * 12 + end[1] - start[1])
+            total_months += months
+        internship = bool(re.search(r"\bintern(?:ship)?\b", line, re.I))
+        facts.append(fact("experience", line, page, line, 0.9))
+        extras["experience"].append(
+            {
+                "title": role.group(1).strip(),
+                "line": line,
+                "dates": span.group(0) if span else "",
+                "months": months,
+                "internship": internship,
+                "source_page": page,
+            }
+        )
+    if extras["experience"] and any(e["months"] is not None for e in extras["experience"]):
+        first = extras["experience"][0]
+        facts.append(
+            fact(
+                "work_experience_months",
+                total_months,
+                first["source_page"],
+                first["dates"] or first["line"],
+                0.85,
+            )
+        )
+
+    for section, page, line in entries:
+        if section == "projects":
+            title = re.match(r"([A-Z0-9][A-Z0-9 &.'-]{2,60})\s*\|\s*(.+)$", line)
+            if title:
+                facts.append(fact("projects", title.group(1).strip().title(), page, line, 0.85))
+                extras["projects"].append(title.group(1).strip().title())
+        elif section == "certificates":
+            cert = re.match(r"(.{4,90}?),\s*(Cisco|DataCamp|Coursera|Udemy|Google|Microsoft|"
+                            r"IBM|AWS|Amazon|Meta|edX|Oracle|[A-Z][\w&.]+(?: [A-Z][\w&.]+)?)\s*$",
+                            line)  # fmt: skip
+            if cert:
+                facts.append(fact("certifications", line, page, line, 0.85))
+                extras["certifications"].append(line)
+        elif section == "skills" and len(line) <= 60 and not re.search(r"\d{4}", line):
+            facts.append(fact("soft_skills" if not re.search(r"python|java|sql|c\+\+", line, re.I)
+                              else "skills", line, page, line, 0.85))  # fmt: skip
+    return facts, extras
