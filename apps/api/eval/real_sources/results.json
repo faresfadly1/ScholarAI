@@ -1,0 +1,366 @@
+{
+ "as_of": "2026-12-07",
+ "summary": {
+  "requirement_precision": 100.0,
+  "requirement_recall": 100.0,
+  "document_precision": 100.0,
+  "document_recall": 100.0,
+  "citation_accuracy": 100.0,
+  "metadata_accuracy": 100.0,
+  "page_type_accuracy": 100.0,
+  "counts": {
+   "req": [
+    38,
+    0,
+    0
+   ],
+   "doc": [
+    20,
+    0,
+    0
+   ],
+   "cit": [
+    84,
+    84
+   ],
+   "meta": [
+    14,
+    14
+   ],
+   "pt": [
+    7,
+    7
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "name": "DAAD Study Scholarships - Master Studies for All Academic Disciplines",
+   "fetch": [
+    {
+     "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50026200",
+     "status": "ok",
+     "error": null
+    }
+   ],
+   "page_type": "scholarship_requirements",
+   "page_type_ok": true,
+   "req": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0
+   },
+   "doc": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0
+   },
+   "missed_requirements": [],
+   "extra_requirements": [],
+   "missed_documents": [],
+   "extra_documents": [],
+   "citations": [
+    22,
+    22
+   ],
+   "metadata": [
+    {
+     "field": "country",
+     "expected": "Germany",
+     "got": "Germany",
+     "ok": true
+    },
+    {
+     "field": "deadline",
+     "expected": null,
+     "got": null,
+     "ok": true
+    },
+    {
+     "field": "stipend",
+     "expected": 992,
+     "got": 992.0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "S2",
+   "name": "DAAD Development-Related Postgraduate Courses (EPOS)",
+   "fetch": [
+    {
+     "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777",
+     "status": "ok",
+     "error": null
+    }
+   ],
+   "page_type": "scholarship_requirements",
+   "page_type_ok": true,
+   "req": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0
+   },
+   "doc": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 0
+   },
+   "missed_requirements": [],
+   "extra_requirements": [],
+   "missed_documents": [],
+   "extra_documents": [],
+   "citations": [
+    22,
+    22
+   ],
+   "metadata": [
+    {
+     "field": "country",
+     "expected": "Germany",
+     "got": "Germany",
+     "ok": true
+    },
+    {
+     "field": "deadline",
+     "expected": null,
+     "got": null,
+     "ok": true
+    },
+    {
+     "field": "stipend",
+     "expected": 992,
+     "got": 992.0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "S3",
+   "name": "EMECS - European Master in Embedded Computing Systems (Erasmus Mundus)",
+   "fetch": [
+    {
+     "url": "https://emecs.eit.uni-kl.de/admission",
+     "status": "ok",
+     "error": null
+    }
+   ],
+   "page_type": "scholarship_requirements",
+   "page_type_ok": true,
+   "req": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0
+   },
+   "doc": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0
+   },
+   "missed_requirements": [],
+   "extra_requirements": [],
+   "missed_documents": [],
+   "extra_documents": [],
+   "citations": [
+    8,
+    8
+   ],
+   "metadata": [
+    {
+     "field": "country",
+     "expected": null,
+     "got": null,
+     "ok": true
+    },
+    {
+     "field": "deadline",
+     "expected": "2024-01-31",
+     "got": "2024-01-31",
+     "ok": true
+    },
+    {
+     "field": "stipend",
+     "expected": 1000,
+     "got": 1000.0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "S4",
+   "name": "Stipendium Hungaricum 2026/27 (apply page + Call for Applications + documents list)",
+   "fetch": [
+    {
+     "url": "https://stipendiumhungaricum.hu/apply/",
+     "status": "ok",
+     "error": null
+    },
+    {
+     "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2025/10/BA_MA_OTM_Call_for_Applications_2026_27.pdf",
+     "status": "ok",
+     "error": null
+    },
+    {
+     "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2025/10/document-for-applicants-ba-ma-otm_26.pdf",
+     "status": "ok",
+     "error": null
+    }
+   ],
+   "page_type": "scholarship_requirements",
+   "page_type_ok": true,
+   "req": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0
+   },
+   "doc": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0
+   },
+   "missed_requirements": [],
+   "extra_requirements": [],
+   "missed_documents": [],
+   "extra_documents": [],
+   "citations": [
+    20,
+    20
+   ],
+   "metadata": [
+    {
+     "field": "country",
+     "expected": "Hungary",
+     "got": "Hungary",
+     "ok": true
+    },
+    {
+     "field": "deadline",
+     "expected": "2026-01-15",
+     "got": "2026-01-15",
+     "ok": true
+    },
+    {
+     "field": "funding_type",
+     "expected": "Fully funded",
+     "got": "Fully funded",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "S5",
+   "name": "DAAD - Who we are (organisation page)",
+   "fetch": [
+    {
+     "url": "https://www.daad.de/en/the-daad/who-we-are/",
+     "status": "ok",
+     "error": null
+    }
+   ],
+   "page_type": "organization",
+   "page_type_ok": true,
+   "req": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0
+   },
+   "doc": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0
+   },
+   "missed_requirements": [],
+   "extra_requirements": [],
+   "missed_documents": [],
+   "extra_documents": [],
+   "citations": [
+    0,
+    0
+   ],
+   "metadata": []
+  },
+  {
+   "id": "S6",
+   "name": "Chevening - Who can apply (hub page)",
+   "fetch": [
+    {
+     "url": "https://www.chevening.org/scholarships/who-can-apply/",
+     "status": "ok",
+     "error": null
+    }
+   ],
+   "page_type": "scholarship_overview",
+   "page_type_ok": true,
+   "req": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0
+   },
+   "doc": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0
+   },
+   "missed_requirements": [],
+   "extra_requirements": [],
+   "missed_documents": [],
+   "extra_documents": [],
+   "citations": [
+    0,
+    0
+   ],
+   "metadata": []
+  },
+  {
+   "id": "S7",
+   "name": "Chevening Scholarships (eligibility page + work-experience page)",
+   "fetch": [
+    {
+     "url": "https://chevening.org/resource-hub/guidance/eligibility/",
+     "status": "ok",
+     "error": null
+    },
+    {
+     "url": "https://chevening.org/scholarships/who-can-apply/work-experience/",
+     "status": "ok",
+     "error": null
+    }
+   ],
+   "page_type": "scholarship_requirements",
+   "page_type_ok": true,
+   "req": {
+    "tp": 11,
+    "fp": 0,
+    "fn": 0
+   },
+   "doc": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0
+   },
+   "missed_requirements": [],
+   "extra_requirements": [],
+   "missed_documents": [],
+   "extra_documents": [],
+   "citations": [
+    12,
+    12
+   ],
+   "metadata": [
+    {
+     "field": "country",
+     "expected": "United Kingdom",
+     "got": "United Kingdom",
+     "ok": true
+    },
+    {
+     "field": "deadline",
+     "expected": null,
+     "got": null,
+     "ok": true
+    }
+   ]
+  }
+ ]
+}

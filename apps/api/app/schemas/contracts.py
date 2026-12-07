@@ -67,6 +67,9 @@ CriterionType = Literal[
     "manual_review",
     "any_of",
     "all_of",
+    "degree_level",
+    "evidence_review",
+    "language_level",
 ]
 
 
@@ -101,6 +104,9 @@ class Criterion(StrictModel):
     confidence: float = Field(default=0.9, ge=0, le=1)
     admin_verified: bool = False
     children: list["Criterion"] = Field(default_factory=list)
+    # Structured qualifiers read from the source, e.g. {"after_degree": true},
+    # {"completed_by": "funding_start"}, {"selection": true}, {"source_index": 1}.
+    conditions: dict[str, Any] = Field(default_factory=dict)
 
 
 class ScholarshipExtractionSchema(StrictModel):
@@ -155,7 +161,23 @@ class ScholarshipInput(StrictModel):
 
 class UrlInput(StrictModel):
     url: str = Field(max_length=2000)
-    name: str = Field(default="Imported scholarship", max_length=250)
+    # Optional: when empty (or just the URL) the official page title is used.
+    name: str = Field(default="", max_length=250)
+    extra_urls: list[str] = Field(default_factory=list, max_length=4)
+
+
+class SourceInput(StrictModel):
+    url: str = Field(default="", max_length=2000)
+    text: str = Field(default="", max_length=100000)
+    label: str = Field(default="", max_length=120)
+
+    @model_validator(mode="after")
+    def one_kind(self):
+        if bool(self.url.strip()) == bool(self.text.strip()):
+            raise ValueError("Provide either a URL or pasted text")
+        if self.text and len(self.text.strip()) < 10:
+            raise ValueError("Pasted text is too short")
+        return self
 
 
 class ScholarshipUpdate(StrictModel):

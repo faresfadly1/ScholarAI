@@ -1,0 +1,848 @@
+{
+ "summary": {
+  "cases": 56,
+  "cv_extraction_accuracy": 100.0,
+  "requirement_precision": 100.0,
+  "requirement_recall": 100.0,
+  "status_accuracy_exact": 100.0,
+  "status_accuracy_decision_level": 100.0,
+  "eligibility_accuracy": 100.0,
+  "fit_score_accuracy": 100.0,
+  "scoring_maths_reproduced": 100.0,
+  "citation_accuracy": 100.0,
+  "open_requirements_decided_as_not_met": "0/104",
+  "false_critical_gaps": 0,
+  "false_not_eligible": 0,
+  "missed_not_eligible": 0,
+  "labels": {
+   "requirement_statuses": 232,
+   "cv_facts": 77
+  }
+ },
+ "cv": {
+  "C1": [],
+  "C2": [],
+  "C3": [],
+  "C4": [],
+  "C5": [],
+  "C6": [],
+  "C7": [],
+  "C8": []
+ },
+ "requirements": {
+  "P1": {
+   "missed": [],
+   "extra": []
+  },
+  "P2": {
+   "missed": [],
+   "extra": []
+  },
+  "P3": {
+   "missed": [],
+   "extra": []
+  },
+  "P4": {
+   "missed": [],
+   "extra": []
+  },
+  "P5": {
+   "missed": [],
+   "extra": []
+  },
+  "P6": {
+   "missed": [],
+   "extra": []
+  },
+  "P7": {
+   "missed": [],
+   "extra": []
+  }
+ },
+ "cases": [
+  {
+   "id": "P1-C1",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "eligible",
+    "got": "eligible"
+   },
+   "fit": {
+    "expected": 100.0,
+    "got": 100.0,
+    "status": "complete"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P1-C2",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "not_eligible",
+    "got": "not_eligible"
+   },
+   "fit": {
+    "expected": 0.0,
+    "got": 0.0,
+    "status": "complete"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P1-C3",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "eligible",
+    "got": "eligible"
+   },
+   "fit": {
+    "expected": 100.0,
+    "got": 100.0,
+    "status": "complete"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P1-C4",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "not_eligible",
+    "got": "not_eligible"
+   },
+   "fit": {
+    "expected": 71.4,
+    "got": 71.4,
+    "status": "complete"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P1-C5",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "missing_evidence",
+    "got": "missing_evidence"
+   },
+   "fit": {
+    "expected": null,
+    "got": null,
+    "status": "insufficient"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P1-C6",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "eligible",
+    "got": "eligible"
+   },
+   "fit": {
+    "expected": 100.0,
+    "got": 100.0,
+    "status": "complete"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P1-C7",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "eligible",
+    "got": "eligible"
+   },
+   "fit": {
+    "expected": 100.0,
+    "got": 100.0,
+    "status": "complete"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P1-C8",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "manual_review",
+    "got": "manual_review"
+   },
+   "fit": {
+    "expected": 100.0,
+    "got": 100.0,
+    "status": "provisional"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P2-C1",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "missing_evidence",
+    "got": "missing_evidence"
+   },
+   "fit": {
+    "expected": 80.0,
+    "got": 80.0,
+    "status": "complete"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P2-C2",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "missing_evidence",
+    "got": "missing_evidence"
+   },
+   "fit": {
+    "expected": 71.4,
+    "got": 71.4,
+    "status": "provisional"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P2-C3",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "missing_evidence",
+    "got": "missing_evidence"
+   },
+   "fit": {
+    "expected": 71.4,
+    "got": 71.4,
+    "status": "provisional"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P2-C4",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "manual_review",
+    "got": "manual_review"
+   },
+   "fit": {
+    "expected": 71.4,
+    "got": 71.4,
+    "status": "provisional"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P2-C5",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "missing_evidence",
+    "got": "missing_evidence"
+   },
+   "fit": {
+    "expected": null,
+    "got": null,
+    "status": "insufficient"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P2-C6",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "manual_review",
+    "got": "manual_review"
+   },
+   "fit": {
+    "expected": 71.4,
+    "got": 71.4,
+    "status": "provisional"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P2-C7",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "missing_evidence",
+    "got": "missing_evidence"
+   },
+   "fit": {
+    "expected": 80.0,
+    "got": 80.0,
+    "status": "complete"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P2-C8",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "manual_review",
+    "got": "manual_review"
+   },
+   "fit": {
+    "expected": 80.0,
+    "got": 80.0,
+    "status": "provisional"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P3-C1",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "manual_review",
+    "got": "manual_review"
+   },
+   "fit": {
+    "expected": 100.0,
+    "got": 100.0,
+    "status": "provisional"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P3-C2",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "not_eligible",
+    "got": "not_eligible"
+   },
+   "fit": {
+    "expected": 71.4,
+    "got": 71.4,
+    "status": "provisional"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P3-C3",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "not_eligible",
+    "got": "not_eligible"
+   },
+   "fit": {
+    "expected": 64.3,
+    "got": 64.3,
+    "status": "provisional"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P3-C4",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "not_eligible",
+    "got": "not_eligible"
+   },
+   "fit": {
+    "expected": 71.4,
+    "got": 71.4,
+    "status": "provisional"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P3-C5",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "missing_evidence",
+    "got": "missing_evidence"
+   },
+   "fit": {
+    "expected": null,
+    "got": null,
+    "status": "insufficient"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P3-C6",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "manual_review",
+    "got": "manual_review"
+   },
+   "fit": {
+    "expected": 100.0,
+    "got": 100.0,
+    "status": "provisional"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P3-C7",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "not_eligible",
+    "got": "not_eligible"
+   },
+   "fit": {
+    "expected": 64.3,
+    "got": 64.3,
+    "status": "provisional"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P3-C8",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "manual_review",
+    "got": "manual_review"
+   },
+   "fit": {
+    "expected": 100.0,
+    "got": 100.0,
+    "status": "provisional"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P4-C1",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "missing_evidence",
+    "got": "missing_evidence"
+   },
+   "fit": {
+    "expected": 81.0,
+    "got": 81.0,
+    "status": "complete"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P4-C2",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "missing_evidence",
+    "got": "missing_evidence"
+   },
+   "fit": {
+    "expected": 81.0,
+    "got": 81.0,
+    "status": "provisional"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P4-C3",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "not_eligible",
+    "got": "not_eligible"
+   },
+   "fit": {
+    "expected": 45.2,
+    "got": 45.2,
+    "status": "complete"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P4-C4",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "missing_evidence",
+    "got": "missing_evidence"
+   },
+   "fit": {
+    "expected": 81.0,
+    "got": 81.0,
+    "status": "complete"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P4-C5",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "missing_evidence",
+    "got": "missing_evidence"
+   },
+   "fit": {
+    "expected": null,
+    "got": null,
+    "status": "insufficient"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P4-C6",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "missing_evidence",
+    "got": "missing_evidence"
+   },
+   "fit": {
+    "expected": 81.0,
+    "got": 81.0,
+    "status": "complete"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P4-C7",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "not_eligible",
+    "got": "not_eligible"
+   },
+   "fit": {
+    "expected": 45.2,
+    "got": 45.2,
+    "status": "complete"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P4-C8",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "missing_evidence",
+    "got": "missing_evidence"
+   },
+   "fit": {
+    "expected": 81.0,
+    "got": 81.0,
+    "status": "complete"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P5-C1",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "missing_evidence",
+    "got": "missing_evidence"
+   },
+   "fit": {
+    "expected": 80.0,
+    "got": 80.0,
+    "status": "complete"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P5-C2",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "missing_evidence",
+    "got": "missing_evidence"
+   },
+   "fit": {
+    "expected": 71.4,
+    "got": 71.4,
+    "status": "provisional"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P5-C3",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "missing_evidence",
+    "got": "missing_evidence"
+   },
+   "fit": {
+    "expected": 71.4,
+    "got": 71.4,
+    "status": "provisional"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P5-C4",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "not_eligible",
+    "got": "not_eligible"
+   },
+   "fit": {
+    "expected": 23.8,
+    "got": 23.8,
+    "status": "provisional"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P5-C5",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "missing_evidence",
+    "got": "missing_evidence"
+   },
+   "fit": {
+    "expected": null,
+    "got": null,
+    "status": "insufficient"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P5-C6",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "missing_evidence",
+    "got": "missing_evidence"
+   },
+   "fit": {
+    "expected": 71.4,
+    "got": 71.4,
+    "status": "provisional"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P5-C7",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "not_eligible",
+    "got": "not_eligible"
+   },
+   "fit": {
+    "expected": 55.0,
+    "got": 55.0,
+    "status": "provisional"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P5-C8",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "not_eligible",
+    "got": "not_eligible"
+   },
+   "fit": {
+    "expected": 55.0,
+    "got": 55.0,
+    "status": "provisional"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P6-C1",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "not_eligible",
+    "got": "not_eligible"
+   },
+   "fit": {
+    "expected": 0.0,
+    "got": 0.0,
+    "status": "provisional"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P6-C2",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "not_eligible",
+    "got": "not_eligible"
+   },
+   "fit": {
+    "expected": 0.0,
+    "got": 0.0,
+    "status": "provisional"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P6-C3",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "missing_evidence",
+    "got": "missing_evidence"
+   },
+   "fit": {
+    "expected": 100.0,
+    "got": 100.0,
+    "status": "provisional"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P6-C4",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "not_eligible",
+    "got": "not_eligible"
+   },
+   "fit": {
+    "expected": 0.0,
+    "got": 0.0,
+    "status": "provisional"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P6-C5",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "missing_evidence",
+    "got": "missing_evidence"
+   },
+   "fit": {
+    "expected": null,
+    "got": null,
+    "status": "insufficient"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P6-C6",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "not_eligible",
+    "got": "not_eligible"
+   },
+   "fit": {
+    "expected": 0.0,
+    "got": 0.0,
+    "status": "provisional"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P6-C7",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "not_eligible",
+    "got": "not_eligible"
+   },
+   "fit": {
+    "expected": 0.0,
+    "got": 0.0,
+    "status": "provisional"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P6-C8",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "not_eligible",
+    "got": "not_eligible"
+   },
+   "fit": {
+    "expected": 0.0,
+    "got": 0.0,
+    "status": "provisional"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P7-C1",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "eligible",
+    "got": "eligible"
+   },
+   "fit": {
+    "expected": 100.0,
+    "got": 100.0,
+    "status": "complete"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P7-C2",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "not_eligible",
+    "got": "not_eligible"
+   },
+   "fit": {
+    "expected": 0.0,
+    "got": 0.0,
+    "status": "provisional"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P7-C3",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "not_eligible",
+    "got": "not_eligible"
+   },
+   "fit": {
+    "expected": 100.0,
+    "got": 100.0,
+    "status": "complete"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P7-C4",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "eligible",
+    "got": "eligible"
+   },
+   "fit": {
+    "expected": 100.0,
+    "got": 100.0,
+    "status": "complete"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P7-C5",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "missing_evidence",
+    "got": "missing_evidence"
+   },
+   "fit": {
+    "expected": null,
+    "got": null,
+    "status": "insufficient"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P7-C6",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "eligible",
+    "got": "eligible"
+   },
+   "fit": {
+    "expected": 100.0,
+    "got": 100.0,
+    "status": "complete"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P7-C7",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "not_eligible",
+    "got": "not_eligible"
+   },
+   "fit": {
+    "expected": 100.0,
+    "got": 100.0,
+    "status": "complete"
+   },
+   "maths_reproduced": true
+  },
+  {
+   "id": "P7-C8",
+   "status_mismatches": [],
+   "eligibility": {
+    "expected": "eligible",
+    "got": "eligible"
+   },
+   "fit": {
+    "expected": 100.0,
+    "got": 100.0,
+    "status": "complete"
+   },
+   "maths_reproduced": true
+  }
+ ]
+}

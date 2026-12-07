@@ -55,6 +55,8 @@ jobs:
           for attempt in $(seq 1 45); do curl -fsS http://localhost:8000/ready >/dev/null && curl -fsS http://localhost:3000/login >/dev/null && break; sleep 2; done
           status=0
           npm run test:e2e || status=$?
+          # Every major page at widths 320-1920 must fit without global overflow hiding.
+          (cd apps/web && PLAYWRIGHT_BASE_URL=http://localhost:3000 npx playwright test -c playwright.responsive.config.ts --project=chromium) || status=$?
           # Stop the servers so the background `uv run` releases the uv cache lock before setup-uv's post step prunes it.
           pkill -f "uvicorn app.main:app" || true
           pkill -f "next start" || true

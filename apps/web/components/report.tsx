@@ -7,6 +7,15 @@ import type { Analysis, Task } from "@/types";
 import { Button } from "./ui/button";
 import { ErrorState, Loading } from "./ui/common";
 import { Logo } from "./shell";
+import { FitMaths } from "./fit";
+import {
+  ELIGIBILITY_LABELS,
+  fitOf,
+  fitStatusLabel,
+  scoreText,
+  STATUS_LABELS,
+  statusLabel,
+} from "@/lib/fit";
 export function Report({ id }: { id: string }) {
   const q = useQuery({
     queryKey: ["report", id],
@@ -21,6 +30,7 @@ export function Report({ id }: { id: string }) {
   const a = q.data.analysis;
   if (a.status !== "Completed")
     return <Loading text="Your report will be available after analysis completes." />;
+  const fit = fitOf(a.result);
   return (
     <article className="print-report">
       <div className="split">
@@ -41,32 +51,54 @@ export function Report({ id }: { id: string }) {
         </dd>
       </dl>
       <h2>Executive summary</h2>
-      <p>{a.result.eligibility}</p>
       <p>
-        Overall Fit Score: <strong>{a.result.overall_score}/100</strong> · Documents:{" "}
-        {a.result.documents_complete}/{a.result.documents_required} · Critical gaps:{" "}
-        {a.result.critical_gaps}
+        Mandatory eligibility:{" "}
+        <strong>
+          {(a.result.eligibility_status && ELIGIBILITY_LABELS[a.result.eligibility_status]) ||
+            a.result.eligibility}
+        </strong>
       </p>
+      <p>
+        Fit Score:{" "}
+        <strong>
+          {fit.value === null ? "unavailable" : `${scoreText(fit)}/100`} ({fitStatusLabel(fit)})
+        </strong>
+        {fit.range && fit.status === "provisional"
+          ? ` · possible range ${Math.round(fit.range.min)}–${Math.round(fit.range.max)}`
+          : ""}
+        {!fit.legacy
+          ? ` · evidence coverage ${fit.coverage}% (${fit.decided}/${fit.applicable})`
+          : ""}
+        {" · "}Documents: {a.result.documents_complete}/{a.result.documents_required} · Mandatory
+        requirements not met: {a.result.critical_gaps}
+      </p>
+      {fit.message && <p>{fit.message}</p>}
       <h2>Fit Score</h2>
-      <p>{a.result.score_method}</p>
-      <table>
-        <tbody>
-          {Object.entries(a.result.categories).map(([k, c]) => (
-            <tr key={k}>
-              <th>{label(k)}</th>
-              <td>{c.score ?? "Not evaluated"}</td>
-              <td>Weight: {c.weight}%</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <FitMaths result={a.result} />
+      {fit.open_requirements.length > 0 && (
+        <>
+          <h3>Missing information (not counted in the score)</h3>
+          <ul>
+            {fit.open_requirements.map((o, i) => (
+              <li key={i}>
+                {o.title} —{" "}
+                {STATUS_LABELS[o.status as keyof typeof STATUS_LABELS] || label(o.status)}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
       <h2>Eligibility & requirement evidence</h2>
       {a.result.evaluations.map((e, i) => (
         <section className="report-evidence" key={i}>
           <h3>
-            {e.criterion.title} — {label(e.status)}
+            {e.criterion.title} — {statusLabel(e)}
+            {e.criterion.mandatory ? "" : " (preferred)"}
           </h3>
           <blockquote>{e.criterion.source_text}</blockquote>
+          {e.criterion.source_url && (
+            <p className="report-source">Source: {e.criterion.source_url}</p>
+          )}
           <p>{e.reason}</p>
           {e.evidence.map((f, j) => (
             <p key={j}>

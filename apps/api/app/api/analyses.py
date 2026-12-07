@@ -10,6 +10,7 @@ from app.models.entities import (
     ChatMessage,
     ChatThread,
     Document,
+    Requirement,
     RoadmapTask,
     Scholarship,
     SimulationRun,
@@ -26,6 +27,14 @@ def create_analysis(db, user_id, scholarship_id):
     scholarship = owned(db, Scholarship, scholarship_id, user_id)
     if scholarship.status != "Ready" or not scholarship.active:
         raise HTTPException(409, "Scholarship must be active and fully processed")
+    if not db.scalar(select(Requirement.id).where(Requirement.scholarship_id == scholarship.id)):
+        report = (scholarship.data or {}).get("extraction") or {}
+        raise HTTPException(
+            409,
+            report.get("message")
+            or "No requirements were found in this scholarship's source. Add the official "
+            "eligibility page or PDF, or paste the official requirements, before analysing.",
+        )
     pending = db.scalar(
         select(Document.id).where(
             Document.user_id == user_id, Document.status.in_(["Uploaded", "Processing"])

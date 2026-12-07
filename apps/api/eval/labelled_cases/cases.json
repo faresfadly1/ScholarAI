@@ -1,0 +1,1159 @@
+{
+ "_note": "Hand-labelled before the evaluation was run. CVs are synthetic; scholarship texts are synthetic or adapted (shortened) from the official page named in 'url'. Each requirement label is what a careful human reviewer would decide from the CV alone, following ScholarAI's published rules: unknown is never failed, self-reported language levels are not certificates, 'related field' and residence history are human decisions. Fit values were worked out by hand with the published formula (see README).",
+ "as_of": "2026-12-07",
+ "uploaded_documents": [
+  "CV"
+ ],
+ "cvs": {
+  "C1": {
+   "text": "Amina Hassan\nCairo, Egypt\nNationality: Egyptian\nAge: 27\nEducation\nB.Sc. in Computer Science, Cairo University, 2017-2021\nGPA: 3.6 / 4.0\nExperience\nSoftware Engineer, Valeo Egypt, July 2021 - June 2025\nLanguages\nArabic (native), English (IELTS 7.0)\n",
+   "facts": {
+    "name": "Amina Hassan",
+    "location_country": "Egypt",
+    "nationality": "Egypt",
+    "age": 27,
+    "degree": "Bachelor",
+    "degree_status": "completed",
+    "field_of_study": "Computer Science",
+    "gpa": 3.6,
+    "ielts": 7.0,
+    "work_experience_months": 48,
+    "language_level:arabic": "NATIVE"
+   }
+  },
+  "C2": {
+   "text": "Bruno Silva\nSao Paulo, Brazil\nNationality: Brazilian\nAge: 22\nEducation\nB.Sc. in Electrical Engineering, University of Sao Paulo, 2022 - Present\nExperience\nEngineering Intern, Siemens, January 2025 - June 2025\nLanguages\nPortuguese (native), English (B2)\n",
+   "facts": {
+    "name": "Bruno Silva",
+    "location_country": "Brazil",
+    "nationality": "Brazil",
+    "age": 22,
+    "degree": "Bachelor",
+    "degree_status": "in_progress",
+    "field_of_study": "Electrical Engineering",
+    "work_experience_months": 6,
+    "language_level:portuguese": "NATIVE",
+    "language_level:english": "B2"
+   }
+  },
+  "C3": {
+   "text": "Chen Wei\nBerlin, Germany\nNationality: Chinese\nAge: 31\nEducation\nM.Sc. in Computer Science, TU Berlin University, 2017-2019\nB.Sc. in Software Engineering, Zhejiang University, 2013-2017\nTOEFL iBT: 85\nExperience\nData Engineer, Zalando, January 2020 - December 2025\nLanguages\nChinese (native), German (C1), English (C1)\n",
+   "facts": {
+    "name": "Chen Wei",
+    "location_country": "Germany",
+    "nationality": "China",
+    "age": 31,
+    "degree": "Master",
+    "degree_status": "completed",
+    "field_of_study": "Computer Science",
+    "toefl": 85,
+    "work_experience_months": 72,
+    "language_level:chinese": "NATIVE",
+    "language_level:german": "C1",
+    "language_level:english": "C1"
+   }
+  },
+  "C4": {
+   "text": "Dana Otieno\nNairobi, Kenya\nNationality: Kenyan\nAge: 24\nEducation\nB.Sc. in Biology, University of Nairobi, 2019-2023\nGPA: 2.8 / 4.0\nExperience\nLab Technician, KEMRI, March 2024 - February 2025\nLanguages\nSwahili (native), English (IELTS 6.0)\n",
+   "facts": {
+    "name": "Dana Otieno",
+    "location_country": "Kenya",
+    "nationality": "Kenya",
+    "age": 24,
+    "degree": "Bachelor",
+    "degree_status": "completed",
+    "field_of_study": "Biology",
+    "gpa": 2.8,
+    "ielts": 6.0,
+    "work_experience_months": 12,
+    "language_level:swahili": "NATIVE"
+   }
+  },
+  "C5": {
+   "text": "Eli Novak\nSkills\nPython, SQL\n",
+   "facts": {
+    "name": "Eli Novak"
+   }
+  },
+  "C6": {
+   "text": "Farah Khalil\nAmman, Jordan\nNationality: Jordanian\nAge: 28\nEducation\nB.Sc. in Software Engineering, University of Jordan, 2017-2021\nExperience\nBackend Developer, Aramex, September 2021 - August 2025\nLanguages\nArabic (native), English (C1), German (A1)\n",
+   "facts": {
+    "name": "Farah Khalil",
+    "location_country": "Jordan",
+    "nationality": "Jordan",
+    "age": 28,
+    "degree": "Bachelor",
+    "degree_status": "completed",
+    "field_of_study": "Software Engineering",
+    "work_experience_months": 48,
+    "language_level:arabic": "NATIVE",
+    "language_level:english": "C1",
+    "language_level:german": "A1"
+   }
+  },
+  "C7": {
+   "text": "Goran Petrovic\nBelgrade, Serbia\nNationality: Serbian\nAge: 34\nEducation\nB.Sc. in Computer Engineering, University of Belgrade, 2012-2016\nTOEFL iBT: 100\nExperience\nSoftware Engineer, Nordeus, January 2017 - December 2024\nLanguages\nSerbian (native), English (C2)\n",
+   "facts": {
+    "name": "Goran Petrovic",
+    "location_country": "Serbia",
+    "nationality": "Serbia",
+    "age": 34,
+    "degree": "Bachelor",
+    "degree_status": "completed",
+    "field_of_study": "Computer Engineering",
+    "toefl": 100,
+    "work_experience_months": 96,
+    "language_level:serbian": "NATIVE",
+    "language_level:english": "C2"
+   }
+  },
+  "C8": {
+   "text": "Hana Nguyen\nHanoi, Vietnam\nNationality: Vietnamese\nAge: 26\nEducation\nB.Sc. in Mechanical Engineering, Hanoi University of Science and Technology, 2018-2022\nExperience\nMechanical Engineer, VinFast, July 2022 - June 2024\nLanguages\nVietnamese (native), English (IELTS 7.5)\n",
+   "facts": {
+    "name": "Hana Nguyen",
+    "location_country": "Vietnam",
+    "nationality": "Vietnam",
+    "age": 26,
+    "degree": "Bachelor",
+    "degree_status": "completed",
+    "field_of_study": "Mechanical Engineering",
+    "ielts": 7.5,
+    "work_experience_months": 24,
+    "language_level:vietnamese": "NATIVE"
+   }
+  }
+ },
+ "scholarships": {
+  "P1": {
+   "origin": "adapted",
+   "url": "https://chevening.org/resource-hub/guidance/eligibility/",
+   "deadline": "2027-10-07",
+   "text": "## To be eligible for a Chevening Scholarship you must:\n- Have at least two years' work experience, acquired after completing your undergraduate degree, equivalent to 2,800 hours.\n- Hold an undergraduate degree that qualifies you for a UK master's programme. You must have finished your undergraduate studies at least two years before our application deadline, even if you have not yet received your certificate.\n## You are not eligible for a Chevening Scholarship if you:\n- Are resident in the UK at the time of application (excluding the British Overseas Territories).\n",
+   "requirements": {
+    "r1": {
+     "key": "work_experience_months",
+     "fit": "experience"
+    },
+    "r2": {
+     "key": "degree",
+     "fit": "academic"
+    },
+    "r3": {
+     "key": "residence",
+     "exclusion": true,
+     "fit": null
+    }
+   }
+  },
+  "P2": {
+   "origin": "adapted",
+   "url": "https://emecs.eit.uni-kl.de/admission",
+   "text": "## Required degree\nThe applicant must hold at least a B.Sc. degree (or equivalent) in Electrical Engineering, Computer Engineering, Computer Science or a related program. At the time of application preliminary transcripts are accepted.\n## English language\nWe normally ask for IELTS 6.5 overall. This corresponds to a TOEFL iBT result with a score of about 95 out of 120.\n## Recomendation letters\nThe application must be supported by two letters of recommendation from university professors or employers.\n",
+   "requirements": {
+    "r1": {
+     "key": "degree",
+     "fit": "academic"
+    },
+    "r2": {
+     "key": "field_of_study",
+     "fit": "academic"
+    },
+    "r3": {
+     "key": "",
+     "category": "language",
+     "fit": "language"
+    },
+    "d1": {
+     "key": "Recommendation letter",
+     "fit": "documents",
+     "document": true
+    }
+   }
+  },
+  "P3": {
+   "origin": "adapted",
+   "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777",
+   "text": "## What requirements must be met?\n- holds a Bachelor's degree (normally four years) in a related subject.\n- has at least two years of related professional experience after the first degree (bachelor) at the time of application.\n- His/her academic degrees should normally not be more than six years old.\nApplicants who have been resident in Germany for longer than 15 months at the application deadline cannot be considered.\n",
+   "requirements": {
+    "r1": {
+     "key": "degree",
+     "fit": "academic"
+    },
+    "r2": {
+     "key": "field_of_study",
+     "fit": "academic"
+    },
+    "r3": {
+     "key": "work_experience_months",
+     "fit": "experience"
+    },
+    "r4": {
+     "key": "years_since_degree",
+     "fit": "academic"
+    },
+    "r5": {
+     "key": "residence",
+     "fit": null
+    }
+   }
+  },
+  "P4": {
+   "origin": "adapted",
+   "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50026200",
+   "text": "## Who can apply?\nYou can apply if you have completed your first degree (e.g. Bachelor's or Diplom) at the latest by the time the funding period begins. The scholarship usually begins on 1 October 2027.\n## What requirements must be met?\n- As a rule, your most recent university degree should not date back more than 6 years at the time of the application deadline.\n## Required documents\n- Full curriculum vitae in tabular form (max. 3 pages)\n- Current overview of grades/ transcript of records with individual grades\n- One recent, supporting letter of recommendation from a university teacher\n",
+   "requirements": {
+    "r1": {
+     "key": "degree",
+     "fit": "academic"
+    },
+    "r2": {
+     "key": "years_since_degree",
+     "fit": "academic"
+    },
+    "d1": {
+     "key": "CV",
+     "fit": "documents",
+     "document": true
+    },
+    "d2": {
+     "key": "Transcript",
+     "fit": "documents",
+     "document": true
+    },
+    "d3": {
+     "key": "Recommendation letter",
+     "fit": "documents",
+     "document": true
+    }
+   }
+  },
+  "P5": {
+   "origin": "synthetic",
+   "text": "Eligibility requirements:\n- Minimum GPA of 3.0 on a 4.0 scale\n- IELTS 6.5 or TOEFL iBT 90\n- Applicants must hold a Bachelor's degree in Computer Science, Software Engineering or Electrical Engineering\n- Applicants must be at least 18 years old\nRequired documents:\n- Transcript\n",
+   "requirements": {
+    "r1": {
+     "key": "gpa",
+     "fit": "academic"
+    },
+    "r2": {
+     "key": "",
+     "category": "language",
+     "fit": "language"
+    },
+    "r3a": {
+     "key": "degree",
+     "fit": "academic"
+    },
+    "r3b": {
+     "key": "field_of_study",
+     "fit": "academic"
+    },
+    "r4": {
+     "key": "age",
+     "fit": null
+    },
+    "d1": {
+     "key": "Transcript",
+     "fit": "documents",
+     "document": true
+    }
+   }
+  },
+  "P6": {
+   "origin": "synthetic",
+   "text": "Eligibility requirements:\n- English language level C1 (CEFR) is required\n- German language level A2 (CEFR) is required\n- Applicants must hold a Master's degree\n",
+   "requirements": {
+    "r1": {
+     "key": "language_level:english",
+     "fit": "language"
+    },
+    "r2": {
+     "key": "language_level:german",
+     "fit": "language"
+    },
+    "r3": {
+     "key": "degree",
+     "fit": "academic"
+    }
+   }
+  },
+  "P7": {
+   "origin": "synthetic",
+   "text": "Eligibility requirements:\n- Applicants must be citizens of Egypt, Kenya, Vietnam, Brazil or Jordan\n- At least one year of professional experience\n- Applicants must hold a Bachelor's degree\n",
+   "requirements": {
+    "r1": {
+     "key": "nationality",
+     "fit": null
+    },
+    "r2": {
+     "key": "work_experience_months",
+     "fit": "experience"
+    },
+    "r3": {
+     "key": "degree",
+     "fit": "academic"
+    }
+   }
+  }
+ },
+ "cases": [
+  {
+   "id": "P1-C1",
+   "scholarship": "P1",
+   "cv": "C1",
+   "statuses": {
+    "r1": "SATISFIED",
+    "r2": "SATISFIED",
+    "r3": "SATISFIED"
+   },
+   "eligibility": "eligible",
+   "fit_value": 100.0
+  },
+  {
+   "id": "P1-C2",
+   "scholarship": "P1",
+   "cv": "C2",
+   "statuses": {
+    "r1": "NOT_SATISFIED",
+    "r2": "NOT_SATISFIED",
+    "r3": "SATISFIED"
+   },
+   "eligibility": "not_eligible",
+   "fit_value": 0.0
+  },
+  {
+   "id": "P1-C3",
+   "scholarship": "P1",
+   "cv": "C3",
+   "statuses": {
+    "r1": "SATISFIED",
+    "r2": "SATISFIED",
+    "r3": "SATISFIED"
+   },
+   "eligibility": "eligible",
+   "fit_value": 100.0
+  },
+  {
+   "id": "P1-C4",
+   "scholarship": "P1",
+   "cv": "C4",
+   "statuses": {
+    "r1": "NOT_SATISFIED",
+    "r2": "SATISFIED",
+    "r3": "SATISFIED"
+   },
+   "eligibility": "not_eligible",
+   "fit_value": 71.4
+  },
+  {
+   "id": "P1-C5",
+   "scholarship": "P1",
+   "cv": "C5",
+   "statuses": {
+    "r1": "MISSING_EVIDENCE",
+    "r2": "MISSING_EVIDENCE",
+    "r3": "MANUAL_REVIEW"
+   },
+   "eligibility": "missing_evidence",
+   "fit_value": null
+  },
+  {
+   "id": "P1-C6",
+   "scholarship": "P1",
+   "cv": "C6",
+   "statuses": {
+    "r1": "SATISFIED",
+    "r2": "SATISFIED",
+    "r3": "SATISFIED"
+   },
+   "eligibility": "eligible",
+   "fit_value": 100.0
+  },
+  {
+   "id": "P1-C7",
+   "scholarship": "P1",
+   "cv": "C7",
+   "statuses": {
+    "r1": "SATISFIED",
+    "r2": "SATISFIED",
+    "r3": "SATISFIED"
+   },
+   "eligibility": "eligible",
+   "fit_value": 100.0
+  },
+  {
+   "id": "P1-C8",
+   "scholarship": "P1",
+   "cv": "C8",
+   "statuses": {
+    "r1": "MANUAL_REVIEW",
+    "r2": "SATISFIED",
+    "r3": "SATISFIED"
+   },
+   "eligibility": "manual_review",
+   "fit_value": 100.0
+  },
+  {
+   "id": "P2-C1",
+   "scholarship": "P2",
+   "cv": "C1",
+   "statuses": {
+    "r1": "SATISFIED",
+    "r2": "SATISFIED",
+    "r3": "SATISFIED",
+    "d1": "MISSING_EVIDENCE"
+   },
+   "eligibility": "missing_evidence",
+   "fit_value": 80.0
+  },
+  {
+   "id": "P2-C2",
+   "scholarship": "P2",
+   "cv": "C2",
+   "statuses": {
+    "r1": "SATISFIED",
+    "r2": "SATISFIED",
+    "r3": "MISSING_EVIDENCE",
+    "d1": "MISSING_EVIDENCE"
+   },
+   "eligibility": "missing_evidence",
+   "fit_value": 71.4
+  },
+  {
+   "id": "P2-C3",
+   "scholarship": "P2",
+   "cv": "C3",
+   "statuses": {
+    "r1": "SATISFIED",
+    "r2": "SATISFIED",
+    "r3": "MISSING_EVIDENCE",
+    "d1": "MISSING_EVIDENCE"
+   },
+   "eligibility": "missing_evidence",
+   "fit_value": 71.4
+  },
+  {
+   "id": "P2-C4",
+   "scholarship": "P2",
+   "cv": "C4",
+   "statuses": {
+    "r1": "SATISFIED",
+    "r2": "MANUAL_REVIEW",
+    "r3": "MISSING_EVIDENCE",
+    "d1": "MISSING_EVIDENCE"
+   },
+   "eligibility": "manual_review",
+   "fit_value": 71.4
+  },
+  {
+   "id": "P2-C5",
+   "scholarship": "P2",
+   "cv": "C5",
+   "statuses": {
+    "r1": "MISSING_EVIDENCE",
+    "r2": "MISSING_EVIDENCE",
+    "r3": "MISSING_EVIDENCE",
+    "d1": "MISSING_EVIDENCE"
+   },
+   "eligibility": "missing_evidence",
+   "fit_value": null
+  },
+  {
+   "id": "P2-C6",
+   "scholarship": "P2",
+   "cv": "C6",
+   "statuses": {
+    "r1": "SATISFIED",
+    "r2": "MANUAL_REVIEW",
+    "r3": "MISSING_EVIDENCE",
+    "d1": "MISSING_EVIDENCE"
+   },
+   "eligibility": "manual_review",
+   "fit_value": 71.4
+  },
+  {
+   "id": "P2-C7",
+   "scholarship": "P2",
+   "cv": "C7",
+   "statuses": {
+    "r1": "SATISFIED",
+    "r2": "SATISFIED",
+    "r3": "SATISFIED",
+    "d1": "MISSING_EVIDENCE"
+   },
+   "eligibility": "missing_evidence",
+   "fit_value": 80.0
+  },
+  {
+   "id": "P2-C8",
+   "scholarship": "P2",
+   "cv": "C8",
+   "statuses": {
+    "r1": "SATISFIED",
+    "r2": "MANUAL_REVIEW",
+    "r3": "SATISFIED",
+    "d1": "MISSING_EVIDENCE"
+   },
+   "eligibility": "manual_review",
+   "fit_value": 80.0
+  },
+  {
+   "id": "P3-C1",
+   "scholarship": "P3",
+   "cv": "C1",
+   "statuses": {
+    "r1": "SATISFIED",
+    "r2": "MANUAL_REVIEW",
+    "r3": "SATISFIED",
+    "r4": "SATISFIED",
+    "r5": "MANUAL_REVIEW"
+   },
+   "eligibility": "manual_review",
+   "fit_value": 100.0
+  },
+  {
+   "id": "P3-C2",
+   "scholarship": "P3",
+   "cv": "C2",
+   "statuses": {
+    "r1": "MISSING_EVIDENCE",
+    "r2": "MANUAL_REVIEW",
+    "r3": "NOT_SATISFIED",
+    "r4": "SATISFIED",
+    "r5": "MANUAL_REVIEW"
+   },
+   "eligibility": "not_eligible",
+   "fit_value": 71.4
+  },
+  {
+   "id": "P3-C3",
+   "scholarship": "P3",
+   "cv": "C3",
+   "statuses": {
+    "r1": "SATISFIED",
+    "r2": "MANUAL_REVIEW",
+    "r3": "SATISFIED",
+    "r4": "NOT_SATISFIED",
+    "r5": "MANUAL_REVIEW"
+   },
+   "eligibility": "not_eligible",
+   "fit_value": 64.3
+  },
+  {
+   "id": "P3-C4",
+   "scholarship": "P3",
+   "cv": "C4",
+   "statuses": {
+    "r1": "SATISFIED",
+    "r2": "MANUAL_REVIEW",
+    "r3": "NOT_SATISFIED",
+    "r4": "SATISFIED",
+    "r5": "MANUAL_REVIEW"
+   },
+   "eligibility": "not_eligible",
+   "fit_value": 71.4
+  },
+  {
+   "id": "P3-C5",
+   "scholarship": "P3",
+   "cv": "C5",
+   "statuses": {
+    "r1": "MISSING_EVIDENCE",
+    "r2": "MISSING_EVIDENCE",
+    "r3": "MISSING_EVIDENCE",
+    "r4": "MISSING_EVIDENCE",
+    "r5": "MANUAL_REVIEW"
+   },
+   "eligibility": "missing_evidence",
+   "fit_value": null
+  },
+  {
+   "id": "P3-C6",
+   "scholarship": "P3",
+   "cv": "C6",
+   "statuses": {
+    "r1": "SATISFIED",
+    "r2": "MANUAL_REVIEW",
+    "r3": "SATISFIED",
+    "r4": "SATISFIED",
+    "r5": "MANUAL_REVIEW"
+   },
+   "eligibility": "manual_review",
+   "fit_value": 100.0
+  },
+  {
+   "id": "P3-C7",
+   "scholarship": "P3",
+   "cv": "C7",
+   "statuses": {
+    "r1": "SATISFIED",
+    "r2": "MANUAL_REVIEW",
+    "r3": "SATISFIED",
+    "r4": "NOT_SATISFIED",
+    "r5": "MANUAL_REVIEW"
+   },
+   "eligibility": "not_eligible",
+   "fit_value": 64.3
+  },
+  {
+   "id": "P3-C8",
+   "scholarship": "P3",
+   "cv": "C8",
+   "statuses": {
+    "r1": "SATISFIED",
+    "r2": "MANUAL_REVIEW",
+    "r3": "MANUAL_REVIEW",
+    "r4": "SATISFIED",
+    "r5": "MANUAL_REVIEW"
+   },
+   "eligibility": "manual_review",
+   "fit_value": 100.0
+  },
+  {
+   "id": "P4-C1",
+   "scholarship": "P4",
+   "cv": "C1",
+   "statuses": {
+    "r1": "SATISFIED",
+    "r2": "SATISFIED",
+    "d1": "SATISFIED",
+    "d2": "MISSING_EVIDENCE",
+    "d3": "MISSING_EVIDENCE"
+   },
+   "eligibility": "missing_evidence",
+   "fit_value": 81.0
+  },
+  {
+   "id": "P4-C2",
+   "scholarship": "P4",
+   "cv": "C2",
+   "statuses": {
+    "r1": "MISSING_EVIDENCE",
+    "r2": "SATISFIED",
+    "d1": "SATISFIED",
+    "d2": "MISSING_EVIDENCE",
+    "d3": "MISSING_EVIDENCE"
+   },
+   "eligibility": "missing_evidence",
+   "fit_value": 81.0
+  },
+  {
+   "id": "P4-C3",
+   "scholarship": "P4",
+   "cv": "C3",
+   "statuses": {
+    "r1": "SATISFIED",
+    "r2": "NOT_SATISFIED",
+    "d1": "SATISFIED",
+    "d2": "MISSING_EVIDENCE",
+    "d3": "MISSING_EVIDENCE"
+   },
+   "eligibility": "not_eligible",
+   "fit_value": 45.2
+  },
+  {
+   "id": "P4-C4",
+   "scholarship": "P4",
+   "cv": "C4",
+   "statuses": {
+    "r1": "SATISFIED",
+    "r2": "SATISFIED",
+    "d1": "SATISFIED",
+    "d2": "MISSING_EVIDENCE",
+    "d3": "MISSING_EVIDENCE"
+   },
+   "eligibility": "missing_evidence",
+   "fit_value": 81.0
+  },
+  {
+   "id": "P4-C5",
+   "scholarship": "P4",
+   "cv": "C5",
+   "statuses": {
+    "r1": "MISSING_EVIDENCE",
+    "r2": "MISSING_EVIDENCE",
+    "d1": "SATISFIED",
+    "d2": "MISSING_EVIDENCE",
+    "d3": "MISSING_EVIDENCE"
+   },
+   "eligibility": "missing_evidence",
+   "fit_value": null
+  },
+  {
+   "id": "P4-C6",
+   "scholarship": "P4",
+   "cv": "C6",
+   "statuses": {
+    "r1": "SATISFIED",
+    "r2": "SATISFIED",
+    "d1": "SATISFIED",
+    "d2": "MISSING_EVIDENCE",
+    "d3": "MISSING_EVIDENCE"
+   },
+   "eligibility": "missing_evidence",
+   "fit_value": 81.0
+  },
+  {
+   "id": "P4-C7",
+   "scholarship": "P4",
+   "cv": "C7",
+   "statuses": {
+    "r1": "SATISFIED",
+    "r2": "NOT_SATISFIED",
+    "d1": "SATISFIED",
+    "d2": "MISSING_EVIDENCE",
+    "d3": "MISSING_EVIDENCE"
+   },
+   "eligibility": "not_eligible",
+   "fit_value": 45.2
+  },
+  {
+   "id": "P4-C8",
+   "scholarship": "P4",
+   "cv": "C8",
+   "statuses": {
+    "r1": "SATISFIED",
+    "r2": "SATISFIED",
+    "d1": "SATISFIED",
+    "d2": "MISSING_EVIDENCE",
+    "d3": "MISSING_EVIDENCE"
+   },
+   "eligibility": "missing_evidence",
+   "fit_value": 81.0
+  },
+  {
+   "id": "P5-C1",
+   "scholarship": "P5",
+   "cv": "C1",
+   "statuses": {
+    "r1": "SATISFIED",
+    "r2": "SATISFIED",
+    "r3a": "SATISFIED",
+    "r3b": "SATISFIED",
+    "r4": "SATISFIED",
+    "d1": "MISSING_EVIDENCE"
+   },
+   "eligibility": "missing_evidence",
+   "fit_value": 80.0
+  },
+  {
+   "id": "P5-C2",
+   "scholarship": "P5",
+   "cv": "C2",
+   "statuses": {
+    "r1": "MISSING_EVIDENCE",
+    "r2": "MISSING_EVIDENCE",
+    "r3a": "MISSING_EVIDENCE",
+    "r3b": "SATISFIED",
+    "r4": "SATISFIED",
+    "d1": "MISSING_EVIDENCE"
+   },
+   "eligibility": "missing_evidence",
+   "fit_value": 71.4
+  },
+  {
+   "id": "P5-C3",
+   "scholarship": "P5",
+   "cv": "C3",
+   "statuses": {
+    "r1": "MISSING_EVIDENCE",
+    "r2": "MISSING_EVIDENCE",
+    "r3a": "SATISFIED",
+    "r3b": "SATISFIED",
+    "r4": "SATISFIED",
+    "d1": "MISSING_EVIDENCE"
+   },
+   "eligibility": "missing_evidence",
+   "fit_value": 71.4
+  },
+  {
+   "id": "P5-C4",
+   "scholarship": "P5",
+   "cv": "C4",
+   "statuses": {
+    "r1": "NOT_SATISFIED",
+    "r2": "MISSING_EVIDENCE",
+    "r3a": "SATISFIED",
+    "r3b": "NOT_SATISFIED",
+    "r4": "SATISFIED",
+    "d1": "MISSING_EVIDENCE"
+   },
+   "eligibility": "not_eligible",
+   "fit_value": 23.8
+  },
+  {
+   "id": "P5-C5",
+   "scholarship": "P5",
+   "cv": "C5",
+   "statuses": {
+    "r1": "MISSING_EVIDENCE",
+    "r2": "MISSING_EVIDENCE",
+    "r3a": "MISSING_EVIDENCE",
+    "r3b": "MISSING_EVIDENCE",
+    "r4": "MISSING_EVIDENCE",
+    "d1": "MISSING_EVIDENCE"
+   },
+   "eligibility": "missing_evidence",
+   "fit_value": null
+  },
+  {
+   "id": "P5-C6",
+   "scholarship": "P5",
+   "cv": "C6",
+   "statuses": {
+    "r1": "MISSING_EVIDENCE",
+    "r2": "MISSING_EVIDENCE",
+    "r3a": "SATISFIED",
+    "r3b": "SATISFIED",
+    "r4": "SATISFIED",
+    "d1": "MISSING_EVIDENCE"
+   },
+   "eligibility": "missing_evidence",
+   "fit_value": 71.4
+  },
+  {
+   "id": "P5-C7",
+   "scholarship": "P5",
+   "cv": "C7",
+   "statuses": {
+    "r1": "MISSING_EVIDENCE",
+    "r2": "SATISFIED",
+    "r3a": "SATISFIED",
+    "r3b": "NOT_SATISFIED",
+    "r4": "SATISFIED",
+    "d1": "MISSING_EVIDENCE"
+   },
+   "eligibility": "not_eligible",
+   "fit_value": 55.0
+  },
+  {
+   "id": "P5-C8",
+   "scholarship": "P5",
+   "cv": "C8",
+   "statuses": {
+    "r1": "MISSING_EVIDENCE",
+    "r2": "SATISFIED",
+    "r3a": "SATISFIED",
+    "r3b": "NOT_SATISFIED",
+    "r4": "SATISFIED",
+    "d1": "MISSING_EVIDENCE"
+   },
+   "eligibility": "not_eligible",
+   "fit_value": 55.0
+  },
+  {
+   "id": "P6-C1",
+   "scholarship": "P6",
+   "cv": "C1",
+   "statuses": {
+    "r1": "MISSING_EVIDENCE",
+    "r2": "MISSING_EVIDENCE",
+    "r3": "NOT_SATISFIED"
+   },
+   "eligibility": "not_eligible",
+   "fit_value": 0.0
+  },
+  {
+   "id": "P6-C2",
+   "scholarship": "P6",
+   "cv": "C2",
+   "statuses": {
+    "r1": "NOT_SATISFIED",
+    "r2": "MISSING_EVIDENCE",
+    "r3": "NOT_SATISFIED"
+   },
+   "eligibility": "not_eligible",
+   "fit_value": 0.0
+  },
+  {
+   "id": "P6-C3",
+   "scholarship": "P6",
+   "cv": "C3",
+   "statuses": {
+    "r1": "MISSING_EVIDENCE",
+    "r2": "MISSING_EVIDENCE",
+    "r3": "SATISFIED"
+   },
+   "eligibility": "missing_evidence",
+   "fit_value": 100.0
+  },
+  {
+   "id": "P6-C4",
+   "scholarship": "P6",
+   "cv": "C4",
+   "statuses": {
+    "r1": "MISSING_EVIDENCE",
+    "r2": "MISSING_EVIDENCE",
+    "r3": "NOT_SATISFIED"
+   },
+   "eligibility": "not_eligible",
+   "fit_value": 0.0
+  },
+  {
+   "id": "P6-C5",
+   "scholarship": "P6",
+   "cv": "C5",
+   "statuses": {
+    "r1": "MISSING_EVIDENCE",
+    "r2": "MISSING_EVIDENCE",
+    "r3": "MISSING_EVIDENCE"
+   },
+   "eligibility": "missing_evidence",
+   "fit_value": null
+  },
+  {
+   "id": "P6-C6",
+   "scholarship": "P6",
+   "cv": "C6",
+   "statuses": {
+    "r1": "MISSING_EVIDENCE",
+    "r2": "NOT_SATISFIED",
+    "r3": "NOT_SATISFIED"
+   },
+   "eligibility": "not_eligible",
+   "fit_value": 0.0
+  },
+  {
+   "id": "P6-C7",
+   "scholarship": "P6",
+   "cv": "C7",
+   "statuses": {
+    "r1": "MISSING_EVIDENCE",
+    "r2": "MISSING_EVIDENCE",
+    "r3": "NOT_SATISFIED"
+   },
+   "eligibility": "not_eligible",
+   "fit_value": 0.0
+  },
+  {
+   "id": "P6-C8",
+   "scholarship": "P6",
+   "cv": "C8",
+   "statuses": {
+    "r1": "MISSING_EVIDENCE",
+    "r2": "MISSING_EVIDENCE",
+    "r3": "NOT_SATISFIED"
+   },
+   "eligibility": "not_eligible",
+   "fit_value": 0.0
+  },
+  {
+   "id": "P7-C1",
+   "scholarship": "P7",
+   "cv": "C1",
+   "statuses": {
+    "r1": "SATISFIED",
+    "r2": "SATISFIED",
+    "r3": "SATISFIED"
+   },
+   "eligibility": "eligible",
+   "fit_value": 100.0
+  },
+  {
+   "id": "P7-C2",
+   "scholarship": "P7",
+   "cv": "C2",
+   "statuses": {
+    "r1": "SATISFIED",
+    "r2": "NOT_SATISFIED",
+    "r3": "MISSING_EVIDENCE"
+   },
+   "eligibility": "not_eligible",
+   "fit_value": 0.0
+  },
+  {
+   "id": "P7-C3",
+   "scholarship": "P7",
+   "cv": "C3",
+   "statuses": {
+    "r1": "NOT_SATISFIED",
+    "r2": "SATISFIED",
+    "r3": "SATISFIED"
+   },
+   "eligibility": "not_eligible",
+   "fit_value": 100.0
+  },
+  {
+   "id": "P7-C4",
+   "scholarship": "P7",
+   "cv": "C4",
+   "statuses": {
+    "r1": "SATISFIED",
+    "r2": "SATISFIED",
+    "r3": "SATISFIED"
+   },
+   "eligibility": "eligible",
+   "fit_value": 100.0
+  },
+  {
+   "id": "P7-C5",
+   "scholarship": "P7",
+   "cv": "C5",
+   "statuses": {
+    "r1": "MISSING_EVIDENCE",
+    "r2": "MISSING_EVIDENCE",
+    "r3": "MISSING_EVIDENCE"
+   },
+   "eligibility": "missing_evidence",
+   "fit_value": null
+  },
+  {
+   "id": "P7-C6",
+   "scholarship": "P7",
+   "cv": "C6",
+   "statuses": {
+    "r1": "SATISFIED",
+    "r2": "SATISFIED",
+    "r3": "SATISFIED"
+   },
+   "eligibility": "eligible",
+   "fit_value": 100.0
+  },
+  {
+   "id": "P7-C7",
+   "scholarship": "P7",
+   "cv": "C7",
+   "statuses": {
+    "r1": "NOT_SATISFIED",
+    "r2": "SATISFIED",
+    "r3": "SATISFIED"
+   },
+   "eligibility": "not_eligible",
+   "fit_value": 100.0
+  },
+  {
+   "id": "P7-C8",
+   "scholarship": "P7",
+   "cv": "C8",
+   "statuses": {
+    "r1": "SATISFIED",
+    "r2": "SATISFIED",
+    "r3": "SATISFIED"
+   },
+   "eligibility": "eligible",
+   "fit_value": 100.0
+  }
+ ],
+ "label_corrections": {
+  "_note": "Made after the first (blind) run, after reviewing each disagreement. Each one is a labelling error by the annotator, not a change made to match the program; the blind-run metrics are reported in the README.",
+  "excerpt": "P4: restored the '## Who can apply?' heading that the official page places before the degree sentence (the adapted excerpt had dropped it).",
+  "labels": [
+   {
+    "case": "P1-C8",
+    "requirement": "r1",
+    "from": "SATISFIED",
+    "to": "MANUAL_REVIEW",
+    "reason": "Graduation month unknown (year only); the job started in the graduation year, so whether 24 months fall after the degree cannot be decided from the CV.",
+    "eligibility": [
+     "eligible",
+     "manual_review"
+    ]
+   },
+   {
+    "case": "P3-C8",
+    "requirement": "r3",
+    "from": "SATISFIED",
+    "to": "MANUAL_REVIEW",
+    "reason": "Graduation month unknown (year only); the job started in the graduation year, so whether 24 months fall after the degree cannot be decided from the CV."
+   },
+   {
+    "case": "P3-C1",
+    "requirement": "r5",
+    "from": "SATISFIED",
+    "to": "MANUAL_REVIEW",
+    "reason": "'Resident in Germany for longer than 15 months' concerns residence history, which the CV does not state; the pre-registered real-source ground truth (S1/S2) already labels this rule Manual review. Current location alone does not decide it."
+   },
+   {
+    "case": "P3-C2",
+    "requirement": "r5",
+    "from": "SATISFIED",
+    "to": "MANUAL_REVIEW",
+    "reason": "'Resident in Germany for longer than 15 months' concerns residence history, which the CV does not state; the pre-registered real-source ground truth (S1/S2) already labels this rule Manual review. Current location alone does not decide it."
+   },
+   {
+    "case": "P3-C4",
+    "requirement": "r5",
+    "from": "SATISFIED",
+    "to": "MANUAL_REVIEW",
+    "reason": "'Resident in Germany for longer than 15 months' concerns residence history, which the CV does not state; the pre-registered real-source ground truth (S1/S2) already labels this rule Manual review. Current location alone does not decide it."
+   },
+   {
+    "case": "P3-C6",
+    "requirement": "r5",
+    "from": "SATISFIED",
+    "to": "MANUAL_REVIEW",
+    "reason": "'Resident in Germany for longer than 15 months' concerns residence history, which the CV does not state; the pre-registered real-source ground truth (S1/S2) already labels this rule Manual review. Current location alone does not decide it."
+   },
+   {
+    "case": "P3-C7",
+    "requirement": "r5",
+    "from": "SATISFIED",
+    "to": "MANUAL_REVIEW",
+    "reason": "'Resident in Germany for longer than 15 months' concerns residence history, which the CV does not state; the pre-registered real-source ground truth (S1/S2) already labels this rule Manual review. Current location alone does not decide it."
+   },
+   {
+    "case": "P3-C8",
+    "requirement": "r5",
+    "from": "SATISFIED",
+    "to": "MANUAL_REVIEW",
+    "reason": "'Resident in Germany for longer than 15 months' concerns residence history, which the CV does not state; the pre-registered real-source ground truth (S1/S2) already labels this rule Manual review. Current location alone does not decide it."
+   },
+   {
+    "case": "P2-C3",
+    "requirement": "r3",
+    "from": "NOT_SATISFIED",
+    "to": "MISSING_EVIDENCE",
+    "reason": "Alternatives (IELTS or TOEFL): the stated score fails one route but the other route is unknown, so the requirement stays open (missing evidence) rather than failed; unknown is never treated as failed.",
+    "eligibility": [
+     "not_eligible",
+     "missing_evidence"
+    ],
+    "fit_value": [
+     50.0,
+     71.4
+    ]
+   },
+   {
+    "case": "P2-C4",
+    "requirement": "r3",
+    "from": "NOT_SATISFIED",
+    "to": "MISSING_EVIDENCE",
+    "reason": "Alternatives (IELTS or TOEFL): the stated score fails one route but the other route is unknown, so the requirement stays open (missing evidence) rather than failed; unknown is never treated as failed.",
+    "eligibility": [
+     "not_eligible",
+     "manual_review"
+    ],
+    "fit_value": [
+     50.0,
+     71.4
+    ]
+   },
+   {
+    "case": "P5-C3",
+    "requirement": "r2",
+    "from": "NOT_SATISFIED",
+    "to": "MISSING_EVIDENCE",
+    "reason": "Alternatives (IELTS or TOEFL): the stated score fails one route but the other route is unknown, so the requirement stays open (missing evidence) rather than failed; unknown is never treated as failed.",
+    "eligibility": [
+     "not_eligible",
+     "missing_evidence"
+    ],
+    "fit_value": [
+     50.0,
+     71.4
+    ]
+   },
+   {
+    "case": "P5-C4",
+    "requirement": "r2",
+    "from": "NOT_SATISFIED",
+    "to": "MISSING_EVIDENCE",
+    "reason": "Alternatives (IELTS or TOEFL): the stated score fails one route but the other route is unknown, so the requirement stays open (missing evidence) rather than failed; unknown is never treated as failed.",
+    "fit_value": [
+     16.7,
+     23.8
+    ]
+   }
+  ]
+ }
+}

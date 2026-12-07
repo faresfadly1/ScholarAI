@@ -1,0 +1,112 @@
+{
+  "_note": "Labelled by hand from the official pages before the v2.0.3 extractor was run against them (see docs). Each requirement matcher names the criterion key (and optionally category, type, exclusion flag or a regex on the cited sentence). Requirements are mandatory eligibility rules; documents are mandatory application documents.",
+  "as_of": "2026-12-07",
+  "sources": [
+    {
+      "id": "S1", "name": "DAAD Study Scholarships - Master Studies for All Academic Disciplines",
+      "scenario": "suitable programme, additional evidence needed",
+      "urls": ["https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50026200"],
+      "page_type": "scholarship_requirements",
+      "requirements": [
+        {"label": "First degree completed by the start of funding", "key": "degree"},
+        {"label": "Most recent degree not older than 6 years", "key": "years_since_degree"},
+        {"label": "Not resident in Germany for more than 15 months", "key": "residence"},
+        {"label": "Proof of proficiency in the language of instruction", "key": "language_proof"}
+      ],
+      "documents": ["CV", "Statement of Purpose", "Transcript", "Language certificate", "Recommendation letter"],
+      "metadata": {"country": "Germany", "deadline": null, "stipend": 992}
+    },
+    {
+      "id": "S2", "name": "DAAD Development-Related Postgraduate Courses (EPOS)",
+      "scenario": "mandatory requirement not met",
+      "urls": ["https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777"],
+      "page_type": "scholarship_requirements",
+      "requirements": [
+        {"label": "Two years of professional experience after the first degree", "key": "work_experience_months"},
+        {"label": "Citizen of a country on DAAD's separate list", "key": "nationality"},
+        {"label": "Bachelor's degree", "key": "degree"},
+        {"label": "Degree in a related subject", "key": "field_of_study"},
+        {"label": "Far above average results (upper third)", "key": "academic_standing"},
+        {"label": "Degrees not older than six years", "key": "years_since_degree"},
+        {"label": "Not resident in Germany for more than 15 months", "key": "residence"},
+        {"label": "Proof of English for English-taught courses", "key": "language_proof"},
+        {"label": "Works for a public authority or company in a developing country", "key": "", "category": "other", "pattern": "public authority"}
+      ],
+      "documents": ["CV", "Statement of Purpose", "Recommendation letter", "Employment certificate", "Language certificate", "Diploma", "Transcript"],
+      "metadata": {"country": "Germany", "deadline": null, "stipend": 992}
+    },
+    {
+      "id": "S3", "name": "EMECS - European Master in Embedded Computing Systems (Erasmus Mundus)",
+      "scenario": "partially suitable (related field needs review)",
+      "urls": ["https://emecs.eit.uni-kl.de/admission"],
+      "page_type": "scholarship_requirements",
+      "requirements": [
+        {"label": "B.Sc. degree (preliminary transcripts accepted)", "key": "degree"},
+        {"label": "Field: EE, CE, CS or a related programme", "key": "field_of_study"},
+        {"label": "Grade average B or better (ECTS)", "key": "academic_standing"},
+        {"label": "IELTS 6.5 or TOEFL iBT about 95", "category": "language", "type": "any_of"}
+      ],
+      "documents": ["Statement of Purpose", "Recommendation letter"],
+      "metadata": {"country": null, "deadline": "2024-01-31", "stipend": 1000}
+    },
+    {
+      "id": "S4", "name": "Stipendium Hungaricum 2026/27 (apply page + Call for Applications + documents list)",
+      "scenario": "fully funded, requirements split across a page and two PDFs",
+      "urls": [
+        "https://stipendiumhungaricum.hu/apply/",
+        "https://stipendiumhungaricum.hu/wp-content/uploads/2025/10/BA_MA_OTM_Call_for_Applications_2026_27.pdf",
+        "https://stipendiumhungaricum.hu/wp-content/uploads/2025/10/document-for-applicants-ba-ma-otm_26.pdf"
+      ],
+      "page_type": "scholarship_requirements",
+      "requirements": [
+        {"label": "Citizen of an eligible Sending Partner", "key": "nationality", "type": "one_of"},
+        {"label": "Excluded: Hungarian citizens, stateless persons, refugees", "key": "nationality", "exclusion": true, "pattern": "Hungarian citizens"},
+        {"label": "Excluded: citizenship different from the sending country", "key": "nationality", "exclusion": true, "pattern": "citizenship different"},
+        {"label": "At least 18 on 31 August 2026", "key": "age"},
+        {"label": "Excluded: doctoral SH application in the same round", "key": "exclusion", "pattern": "doctoral"},
+        {"label": "Excluded: self-financed Hungarian students applying for a lower level", "key": "exclusion", "pattern": "self-financed"},
+        {"label": "Excluded: former SH holders (full degree) re-applying", "key": "exclusion", "pattern": "full degree studies"},
+        {"label": "Excluded: former SH holders (partial studies) re-applying", "key": "exclusion", "pattern": "partial \\(exchange\\) studies and who"},
+        {"label": "Excluded: former SH holders who did not start their studies", "key": "exclusion", "pattern": "did not travel"},
+        {"label": "Language proficiency required by the host institution", "key": "language_proof"}
+      ],
+      "documents": ["Statement of Purpose", "Language certificate", "Diploma", "Transcript", "Passport"],
+      "metadata": {"country": "Hungary", "deadline": "2026-01-15", "funding_type": "Fully funded"}
+    },
+    {
+      "id": "S5", "name": "DAAD - Who we are (organisation page)",
+      "scenario": "organisation page without requirements",
+      "urls": ["https://www.daad.de/en/the-daad/who-we-are/"],
+      "page_type": "organization",
+      "requirements": [], "documents": [], "metadata": {}
+    },
+    {
+      "id": "S6", "name": "Chevening - Who can apply (hub page)",
+      "scenario": "programme page that only links to the requirements",
+      "urls": ["https://www.chevening.org/scholarships/who-can-apply/"],
+      "page_type": null,
+      "requirements": [], "documents": [], "metadata": {}
+    },
+    {
+      "id": "S7", "name": "Chevening Scholarships (eligibility page + work-experience page)",
+      "scenario": "mandatory requirements not met; requirements split across two pages",
+      "urls": ["https://chevening.org/resource-hub/guidance/eligibility/", "https://chevening.org/scholarships/who-can-apply/work-experience/"],
+      "page_type": "scholarship_requirements",
+      "requirements": [
+        {"label": "Citizen of a Chevening-eligible country", "key": "nationality"},
+        {"label": "Resident in an ODA-eligible country (if applying from one)", "key": "residence", "pattern": "ODA"},
+        {"label": "Commit to returning home for two years", "key": "", "category": "other", "pattern": "Commit to returning"},
+        {"label": "Two years / 2,800 hours of work experience after the degree", "key": "work_experience_months"},
+        {"label": "Undergraduate degree finished two years before the deadline (by October 2024)", "key": "degree"},
+        {"label": "Apply to three eligible UK courses", "key": "", "category": "other", "pattern": "three different"},
+        {"label": "Excluded: British or dual British citizenship", "key": "nationality", "exclusion": true},
+        {"label": "Excluded: refugee status in a non-eligible country", "key": "exclusion", "pattern": "refugee"},
+        {"label": "Excluded: resident in the UK at application", "key": "residence", "exclusion": true},
+        {"label": "Excluded: employee or relative of UK government bodies", "key": "exclusion", "pattern": "employee"},
+        {"label": "Excluded: previous UK government-funded scholarship", "key": "exclusion", "pattern": "previously studied"}
+      ],
+      "documents": ["Letter of admission"],
+      "metadata": {"country": "United Kingdom", "deadline": null}
+    }
+  ]
+}

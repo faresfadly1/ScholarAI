@@ -65,6 +65,14 @@ def test_groups(kind, status):
     assert evaluate(r, {"toefl": evidence(80), "ielts": evidence(7)})["status"] == status
 
 
+def test_group_reason_not_repeated():
+    """Alternatives that fail for the same reason are explained once, not "X OR X"."""
+    r = rule("any_of", children=[rule(), rule(key="ielts", value=6.5)])
+    result = evaluate(r, {})
+    assert result["status"] == "MISSING_EVIDENCE"
+    assert " OR " not in result["reason"]
+
+
 def test_conflicting_values():
     assert evaluate(rule(), {"toefl": evidence(96) + evidence(80)})["status"] == "UNCERTAIN"
 
@@ -81,7 +89,8 @@ def test_weight_and_simulation_immutability():
         "as_of": "2026-09-30",
         "scholarship": {},
     }
-    assert analyze(snapshot)["overall_score"] == 88.9
+    # A threshold is met or not met: 80 < 90 is a decided "Not met", so language scores 0.
+    assert analyze(snapshot)["overall_score"] == 0
     result = simulate(snapshot, {"toefl": 100})
     assert result["simulated_score"] == 100
     assert snapshot["facts"]["toefl"][0]["value"] == 80

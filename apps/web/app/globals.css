@@ -942,9 +942,11 @@ small {
 .chart-axis {
   display: flex;
   justify-content: space-between;
-  margin: 0 85px 20px 184px;
   font-size: 12px;
   color: #71766e;
+}
+.chart-axis-row {
+  margin-top: -8px;
 }
 .disclaimer {
   display: flex;
@@ -1162,6 +1164,7 @@ small {
 }
 .split {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
@@ -1779,7 +1782,8 @@ summary::-webkit-details-marker {
 }
 .category-row {
   display: grid;
-  grid-template-columns: 80px 1fr 30px 56px;
+  /* The score column fits its text ("Not scored" must not run into "Why?"). */
+  grid-template-columns: 80px minmax(0, 1fr) max-content max-content;
   gap: 13px;
   align-items: center;
   margin: 15px 0;
@@ -1792,6 +1796,7 @@ summary::-webkit-details-marker {
   font-size: 12px;
   color: #52743e;
   text-align: right;
+  white-space: nowrap;
 }
 .why-button {
   font-size: 12px;
@@ -2893,10 +2898,6 @@ summary::-webkit-details-marker {
     grid-template-columns: 100px 1fr 40px;
     gap: 10px;
   }
-  .chart-axis {
-    margin-left: 133px;
-    margin-right: 65px;
-  }
   .trust-row > span:last-child {
     display: none;
   }
@@ -2948,7 +2949,7 @@ summary::-webkit-details-marker {
     gap: 14px;
   }
   .category-row {
-    grid-template-columns: 65px 1fr 25px 45px;
+    grid-template-columns: 65px minmax(0, 1fr) max-content max-content;
     gap: 8px;
   }
   .evidence-title {
@@ -2992,7 +2993,8 @@ summary::-webkit-details-marker {
     display: none;
   }
   .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
+    /* Two cards per row when they fit, one when they don't (never wider than the screen). */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
   }
   .stat-card {
     padding: 18px;
@@ -3016,7 +3018,7 @@ summary::-webkit-details-marker {
     display: none;
   }
   .profile-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .profile-nav {
     flex-direction: row;
@@ -3033,7 +3035,7 @@ summary::-webkit-details-marker {
     display: none;
   }
   .analysis-columns {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .analysis-stats {
     grid-template-columns: 1fr 1fr;
@@ -3062,7 +3064,7 @@ summary::-webkit-details-marker {
   }
   .settings-grid,
   .simulation-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .roadmap-progress-bar {
     width: 150px;
@@ -3077,7 +3079,7 @@ summary::-webkit-details-marker {
     margin-left: 39px;
   }
   .compare-select {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .page-heading {
     flex-wrap: wrap;
@@ -3111,7 +3113,7 @@ summary::-webkit-details-marker {
     font-size: 19px;
   }
   .landing-features {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 45px;
   }
   .landing-footer {
@@ -3290,10 +3292,6 @@ summary::-webkit-details-marker {
   .fit-bar-row {
     grid-template-columns: 120px 1fr 43px;
   }
-  .chart-axis {
-    margin-left: 148px;
-    margin-right: 72px;
-  }
   .application-row {
     padding: 18px 16px;
   }
@@ -3336,7 +3334,7 @@ summary::-webkit-details-marker {
     gap: 8px;
   }
   .form-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .profile-nav {
     margin-bottom: 0;
@@ -3385,7 +3383,7 @@ summary::-webkit-details-marker {
   }
   .scholarship-grid,
   .analysis-card-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .list-toolbar {
     flex-wrap: wrap;
@@ -3467,7 +3465,7 @@ summary::-webkit-details-marker {
     font-size: 12px;
   }
   .evidence-body {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
   .evaluation-reason {
@@ -3499,7 +3497,7 @@ summary::-webkit-details-marker {
     line-height: 1.5;
   }
   .question-suggestions {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .question-suggestions button {
     font-size: 12px;
@@ -3597,7 +3595,7 @@ summary::-webkit-details-marker {
     font-size: 23px;
   }
   .hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 45px 25px 60px;
     gap: 50px;
   }
@@ -3831,7 +3829,7 @@ summary::-webkit-details-marker {
 }
 @media (max-width: 720px) {
   .dashboard-secondary {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .fit-bar-row {
     grid-template-columns: 115px 1fr 49px;
@@ -4369,7 +4367,7 @@ summary::-webkit-details-marker {
   .trace-steps,
   .compare-columns,
   .health-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -4398,4 +4396,197 @@ summary::-webkit-details-marker {
 }
 .opportunity-list p {
   margin: 6px 0;
+}
+
+/* ---- v2.0.3: evidence-aware Fit Score, eligibility and official sources ---- */
+.eligibility-banner.not-eligible {
+  background: #fbefec;
+  border-color: #f1d9d3;
+  color: #8a3b2c;
+}
+.eligibility-banner .eyebrow {
+  display: block;
+  margin-bottom: 2px;
+}
+.eligibility-banner strong,
+.overall-fit h2,
+.open-requirements li,
+.source-list strong {
+  overflow-wrap: anywhere;
+}
+.score-ring.provisional span {
+  color: var(--amber);
+}
+.fit-summary-text {
+  min-width: 0;
+}
+.fit-status {
+  color: var(--amber);
+}
+.fit-complete .fit-status {
+  color: var(--green);
+}
+.fit-range {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.fit-warning {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #faf6eb;
+  color: #7a6432;
+  font-size: 12px;
+}
+.fit-warning svg {
+  flex: none;
+  margin-top: 2px;
+}
+.bar-track.unscored {
+  background: repeating-linear-gradient(135deg, #eef2ef 0 6px, #f7f9f7 6px 12px);
+}
+.chart-note {
+  padding: 16px 22px;
+}
+.open-requirements ul,
+.source-list,
+.linked-documents ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.open-requirements ul {
+  padding: 0 22px 18px;
+}
+.open-requirements li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 0;
+  border-top: 1px solid #eef2ef;
+  font-size: 13px;
+}
+.open-requirements li .muted {
+  font-size: 12px;
+}
+.fit-maths {
+  display: grid;
+  gap: 10px;
+}
+.maths-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  min-width: 420px;
+}
+.maths-table th,
+.maths-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #eef2ef;
+  text-align: left;
+}
+.maths-formula {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.compare-fit-note {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.sources-panel {
+  margin-bottom: 22px;
+  display: grid;
+  gap: 14px;
+  padding-bottom: 20px;
+}
+/* Everything below the heading uses the heading's side padding instead of touching the border. */
+.sources-panel > :not(.panel-heading) {
+  margin-inline: 22px;
+}
+@media (max-width: 720px) {
+  .sources-panel > :not(.panel-heading) {
+    margin-inline: 18px;
+  }
+}
+/* Too narrow for five labels: keep 0, 50 and 100. */
+@media (max-width: 480px) {
+  .chart-axis .axis-minor {
+    display: none;
+  }
+}
+.source-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  border: 1px solid #eef2ef;
+  border-radius: 8px;
+}
+.source-list li > div {
+  min-width: 0;
+  flex: 1 1 220px;
+  display: grid;
+  gap: 2px;
+}
+.source-list li.source-failed {
+  border-color: #f1d9d3;
+  background: #fdf7f5;
+}
+.source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-width: 100%;
+}
+.linked-documents {
+  display: grid;
+  gap: 6px;
+}
+.linked-documents h3 {
+  font-size: 14px;
+}
+.linked-documents li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.linked-documents li > span {
+  min-width: 0;
+  flex: 1 1 200px;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.add-source {
+  border-top: 1px solid #eef2ef;
+  padding-top: 14px;
+}
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font-size: 13px;
+}
+.segmented label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }

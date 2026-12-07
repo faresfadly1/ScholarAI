@@ -10,7 +10,6 @@ import {
   Printer,
   RefreshCw,
   FlaskConical,
-  ShieldCheck,
   FileCheck2,
   Flag,
   CheckCircle2,
@@ -27,19 +26,26 @@ import { formatDate, label } from "@/lib/utils";
 import type { Analysis, Category, Evaluation } from "@/types";
 import { Button } from "./ui/button";
 import { Badge, Disclaimer, Empty, ErrorState, Loading, Modal, PageHeader } from "./ui/common";
-import { ScoreRing } from "./dashboard";
 import { Assistant } from "./assistant";
+import { EligibilityBanner, FitMaths, FitSummary, OpenRequirements } from "./fit";
+import { categoryOf, fitOf, statusLabel } from "@/lib/fit";
 export function AlignmentChart({ categories }: { categories: Record<string, Category> }) {
-  const data = Object.entries(categories).map(([name, c]) => ({
-    category: label(name),
-    score: c.score ?? 0,
-  }));
+  // Only scored categories are drawn: an unscored category is unknown, not zero.
+  const data = Object.entries(categories)
+    .filter(([, c]) => c.score !== null)
+    .map(([name, c]) => ({ category: label(name), score: c.score ?? 0 }));
+  if (data.length < 3)
+    return (
+      <p className="muted chart-note">
+        The chart needs at least three scored categories; see the category list below.
+      </p>
+    );
   return (
     <div
       className="radar-chart"
       role="img"
       aria-label={Object.entries(categories)
-        .map(([k, c]) => `${k}: ${c.score ?? "not evaluated"}`)
+        .map(([k, c]) => `${k}: ${c.score === null ? "not scored" : Math.round(c.score)}`)
         .join(", ")}
     >
       <ResponsiveContainer width="100%" height={280}>
@@ -99,16 +105,8 @@ export function AnalysisPage({ id }: { id: string }) {
     );
   const r = a.result,
     s = a.snapshot.scholarship;
-  const evaluations = why
-    ? r.evaluations.filter(
-        (e) =>
-          e.criterion.category === why ||
-          (why === "academic" &&
-            ["degree", "field_of_study", "graduation", "age", "nationality", "other"].includes(
-              e.criterion.category,
-            )),
-      )
-    : [];
+  const fit = fitOf(r);
+  const evaluations = why ? r.evaluations.filter((e) => categoryOf(e) === why) : [];
   return (
     <>
       <PageHeader
@@ -150,25 +148,9 @@ export function AnalysisPage({ id }: { id: string }) {
         <span>Profile v{a.snapshot.profile_version}</span>
       </div>
       {rerun.error && <p className="error-message">{rerun.error.message}</p>}
-      <div
-        className={`eligibility-banner ${r.eligibility.startsWith("Eligible ") ? "eligible" : ""}`}
-      >
-        <ShieldCheck size={23} />
-        <div>
-          <strong>{r.eligibility}</strong>
-          <p>Hard eligibility is evaluated separately from your application fit.</p>
-        </div>
-        <span className="tiny-tag">EVIDENCE-BASED</span>
-      </div>
+      <EligibilityBanner result={r} />
       <div className="analysis-stats">
-        <div className="panel overall-fit">
-          <ScoreRing score={r.overall_score} size={98} />
-          <div>
-            <span className="eyebrow">OVERALL FIT SCORE</span>
-            <h2>Your application alignment</h2>
-            <p>Based on {r.evaluations.length} published requirements</p>
-          </div>
-        </div>
+        <FitSummary result={r} />
         <div className="panel compact-stat">
           <FileCheck2 size={22} />
           <strong>
@@ -179,8 +161,8 @@ export function AnalysisPage({ id }: { id: string }) {
         </div>
         <div className="panel compact-stat">
           <Flag size={22} />
-          <strong>{r.critical_gaps.toString().padStart(2, "0")}</strong>
-          <span>Critical gaps</span>
+          <strong>{r.critical_gaps}</strong>
+          <span>Mandatory requirements not met</span>
         </div>
       </div>
       <Disclaimer />
@@ -210,10 +192,14 @@ export function AnalysisPage({ id }: { id: string }) {
               {Object.entries(r.categories).map(([key, c]) => (
                 <div className="category-row" key={key}>
                   <span>{label(key)}</span>
-                  <div className="bar-track">
+                  <div className={`bar-track${c.score === null ? " unscored" : ""}`}>
                     <div style={{ width: `${c.score || 0}%` }} />
                   </div>
-                  <strong>{c.score === null ? "N/A" : Math.round(c.score)}</strong>
+                  <strong
+                    title={c.score === null ? "No decided requirement in this category" : undefined}
+                  >
+                    {c.score === null ? "Not scored" : Math.round(c.score)}
+                  </strong>
                   <button className="why-button" onClick={() => setWhy(key)}>
                     Why? <HelpCircle size={13} />
                   </button>
@@ -224,18 +210,11 @@ export function AnalysisPage({ id }: { id: string }) {
               <summary>
                 How this score is calculated <ChevronDown size={14} />
               </summary>
-              <p>{r.score_method}</p>
-              <p>
-                Available scoring coverage: {r.scoring_coverage}% of configured category weights.
-              </p>
-              {Object.entries(r.categories).map(([key, c]) => (
-                <p key={key}>
-                  {label(key)}: {c.weight}% weight · {c.method}
-                </p>
-              ))}
+              <FitMaths result={r} />
             </details>
           </section>
           <div className="stack">
+            <OpenRequirements result={r} />
             <section className="panel">
               <div className="panel-heading">
                 <h2>
@@ -299,7 +278,14 @@ export function AnalysisPage({ id }: { id: string }) {
           <div className="panel-heading">
             <div>
               <h2>Every decision, explained</h2>
-              <p>Requirement → evidence → deterministic evaluation.</p>
+              <p>
+                Requirement → evidence → deterministic evaluation.{" "}
+                {r.status_counts &&
+                  Object.entries(r.status_counts)
+                    .filter(([, n]) => n)
+                    .map(([k, n]) => `${n} ${k}`)
+                    .join(" · ")}
+              </p>
             </div>
             <span className="tiny-tag">{s.source_type}</span>
           </div>
@@ -352,7 +338,7 @@ export function AnalysisPage({ id }: { id: string }) {
       {tab === "assistant" && <Assistant analysisId={id} />}
       <div className="analysis-bottom">
         <span>
-          Snapshot preserved · Scoring v1.0 ·{" "}
+          Snapshot preserved · Scoring v{r.scoring_version || "1.0"} ·{" "}
           {a.snapshot.model_metadata.provider === "mock"
             ? "Local deterministic mode"
             : "AI-assisted extraction"}
@@ -365,7 +351,11 @@ export function AnalysisPage({ id }: { id: string }) {
         open={!!why}
         onOpenChange={(v) => !v && setWhy(null)}
         title={`${label(why || "")} alignment`}
-        description="Scores come from the requirement evaluations below. Missing evidence contributes zero."
+        description={
+          fit.legacy
+            ? "Scores come from the requirement evaluations below (earlier scoring method)."
+            : "Only Met and Not met decisions are scored. Missing evidence and review items are not counted as failures."
+        }
       >
         {evaluations.length ? (
           evaluations.map((e, i) => <EvidenceRow evaluation={e} key={i} />)
@@ -397,7 +387,7 @@ export function EvidenceRow({ evaluation: e }: { evaluation: Evaluation }) {
           <span className="tiny-tag">{e.criterion.mandatory ? "REQUIRED" : "PREFERRED"}</span>
           <strong>{e.criterion.title}</strong>
         </span>
-        <Badge status={e.status} />
+        <Badge status={e.status}>{statusLabel(e)}</Badge>
         <ChevronDown size={16} />
       </summary>
       <div className="evidence-body">
@@ -406,7 +396,7 @@ export function EvidenceRow({ evaluation: e }: { evaluation: Evaluation }) {
           <blockquote>{e.criterion.source_text}</blockquote>
           {e.criterion.source_url && (
             <a href={e.criterion.source_url} target="_blank" rel="noreferrer" className="text-link">
-              Official source <ExternalLink size={13} />
+              Official source: {sourceHost(e.criterion.source_url)} <ExternalLink size={13} />
             </a>
           )}
         </div>
@@ -431,11 +421,21 @@ export function EvidenceRow({ evaluation: e }: { evaluation: Evaluation }) {
           <strong>Reason</strong>
           <p>{e.reason}</p>
           <span>
-            {Math.round(e.confidence * 100)}% evidence confidence · Criterion score{" "}
-            {Math.round(e.score)}/100
+            {Math.round(e.confidence * 100)}% evidence confidence ·{" "}
+            {e.counted_in_score === false || e.score === null
+              ? "Not counted in the Fit Score"
+              : `Criterion score ${Math.round(e.score)}/100`}
           </span>
         </div>
       </div>
     </details>
   );
+}
+function sourceHost(url: string) {
+  try {
+    const u = new URL(url);
+    return u.hostname.replace(/^www\./, "") + (/\.pdf$/i.test(u.pathname) ? " (PDF)" : "");
+  } catch {
+    return "link";
+  }
 }

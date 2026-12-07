@@ -1,3 +1,5 @@
+from urllib.parse import urlsplit
+
 from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -6,7 +8,13 @@ from app.auth.security import admin_user, current_user
 from app.core.limits import limit
 from app.db.session import get_db
 from app.models.entities import AuditLog, Document, Requirement, Scholarship
-from app.schemas.contracts import Criterion, ScholarshipInput, ScholarshipUpdate, UrlInput
+from app.schemas.contracts import (
+    Criterion,
+    ScholarshipInput,
+    ScholarshipUpdate,
+    SourceInput,
+    UrlInput,
+)
 from app.services.repository import owned, serialize
 from app.services.url_fetcher import validate_url
 from app.tasks.queue import enqueue
@@ -36,7 +44,10 @@ def manual(
             user_id=user.id,
             name=body.name,
             source_text=body.text,
-            data=body.model_dump(mode="json", exclude={"text", "name"}),
+            data={
+                **body.model_dump(mode="json", exclude={"text", "name"}),
+                "pasted_text": body.text,
+            },
         ),
     )
 
@@ -46,20 +57,86 @@ def from_url(
     body: UrlInput, request: Request, user=Depends(current_user), db: Session = Depends(get_db)
 ):
     limit(request, "scholarship", 10, user.id)
+    url = body.url.strip()
     try:
-        validate_url(body.url)
+        for address in [url, *body.extra_urls]:
+            validate_url(address.strip())
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
+    name = body.name.strip()
+    from_source = not name or name == url or name == "Imported scholarship"
     return submit(
         db,
         Scholarship(
             user_id=user.id,
-            name=body.name,
-            source_url=body.url,
+            name=(urlsplit(url).hostname or "Imported scholarship")[:250] if from_source else name,
+            source_url=url,
             source_text="",
             source_type="Unverified public webpage",
+            data={
+                "name_from_source": from_source,
+                "extra_sources": [
+                    {"url": u.strip(), "label": "Additional source"}
+                    for u in body.extra_urls
+                    if u.strip()
+                ],
+            },
         ),
     )
+
+
+def reprocess(db, item):
+    item.status = "Processing"
+    item.error = None
+    item.version += 1
+    db.commit()
+    enqueue("scholarship", item.id)
+    db.refresh(item)
+    return serialize(item)
+
+
+@router.post("/scholarships/{scholarship_id}/sources", status_code=202)
+def add_source(
+    scholarship_id: str,
+    body: SourceInput,
+    request: Request,
+    user=Depends(current_user),
+    db: Session = Depends(get_db),
+):
+    """Add another official page, PDF or pasted text, e.g. a separate eligibility page."""
+    limit(request, "scholarship", 10, user.id)
+    item = owned(db, Scholarship, scholarship_id, user.id)
+    if item.status == "Processing":
+        raise HTTPException(409, "Scholarship is already processing")
+    extra = list(item.data.get("extra_sources") or [])
+    if len(extra) >= 4:
+        raise HTTPException(422, "A scholarship can have at most five sources")
+    entry = {"label": body.label.strip() or ("Additional source" if body.url else "Pasted text")}
+    if body.url.strip():
+        try:
+            validate_url(body.url.strip())
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        entry["url"] = body.url.strip()
+    else:
+        entry["text"] = body.text
+    item.data = {**item.data, "extra_sources": [*extra, entry]}
+    return reprocess(db, item)
+
+
+@router.delete("/scholarships/{scholarship_id}/sources/{index}")
+def remove_source(
+    scholarship_id: str, index: int, user=Depends(current_user), db: Session = Depends(get_db)
+):
+    item = owned(db, Scholarship, scholarship_id, user.id)
+    extra = list(item.data.get("extra_sources") or [])
+    if not 0 <= index < len(extra):
+        raise HTTPException(404, "Source not found")
+    if item.status == "Processing":
+        raise HTTPException(409, "Scholarship is already processing")
+    extra.pop(index)
+    item.data = {**item.data, "extra_sources": extra}
+    return reprocess(db, item)
 
 
 @router.post("/scholarships/from-document", status_code=202)

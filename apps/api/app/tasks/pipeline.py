@@ -22,14 +22,14 @@ from app.models.entities import (
     ScholarshipSource,
 )
 from app.parsers.documents import extract_facts, parse_pages
-from app.parsers.metadata import extract_metadata
+from app.parsers.metadata import merge_source_metadata
 from app.parsers.quality import quality_warnings
-from app.parsers.requirements import extract_requirements
+from app.parsers.requirements import extract_source, reflow_document_text
 from app.schemas.contracts import DocumentExtractionSchema, ScholarshipExtractionSchema
 from app.scoring.engine import analyze
 from app.services.preferences import external_ai_allowed
 from app.services.storage import storage
-from app.services.url_fetcher import fetch_public_page
+from app.services.url_fetcher import fetch_public_source
 
 logger = logging.getLogger(__name__)
 
@@ -112,7 +112,9 @@ def chunks_for_pages(db, user_id, pages, document_id=None, scholarship_id=None):
 
 
 def process_document(db, item):
-    pages = parse_pages(storage.get(item.storage_key), item.mime_type)
+    pages = parse_pages(
+        storage.get(item.storage_key), item.mime_type, columns=item.document_type == "CV"
+    )
     item.progress = 35
     db.commit()
     extraction = extract_facts(pages, item.document_type)
@@ -173,10 +175,38 @@ def process_document(db, item):
     item.progress, item.status, item.error = 100, "Processed", None
 
 
-def process_scholarship(db, item):
+MAX_SOURCES = 5
+
+
+def source_from_url(url, label="Official page"):
+    from app.services.url_fetcher import FetchError
+
+    try:
+        fetched = fetch_public_source(url)
+    except FetchError as exc:
+        return {"label": label, "url": url, "status": "failed", "error": str(exc), "text": ""}
+    text = fetched["text"]
+    if fetched.get("kind") in {"pdf", "docx"}:
+        text = reflow_document_text(text)
+    return {
+        "label": label,
+        "url": fetched.get("final_url") or url,
+        "requested_url": url,
+        "kind": fetched.get("kind", "html"),
+        "title": fetched.get("title", ""),
+        "status": "ok",
+        "text": text,
+        "links": fetched.get("links", [])[:15],
+    }
+
+
+def gather_sources(db, item):
+    """The scholarship's official sources, in order: the main URL, uploaded guide or pasted text,
+    then any sources the user added later."""
+    sources = []
     if item.source_url:
-        item.source_text = fetch_public_page(item.source_url)
-    if item.source_document_id:
+        sources.append(source_from_url(item.source_url))
+    elif item.source_document_id:
         doc = db.scalar(
             select(Document).where(
                 Document.id == item.source_document_id, Document.user_id == item.user_id
@@ -184,61 +214,149 @@ def process_scholarship(db, item):
         )
         if not doc or doc.status != "Processed":
             raise ValueError("Scholarship document is not processed yet")
-        item.source_text = doc.parsed_text
+        pages = db.scalars(
+            select(DocumentPage)
+            .where(DocumentPage.document_id == doc.id, DocumentPage.user_id == item.user_id)
+            .order_by(DocumentPage.page)
+        ).all()
+        text = (
+            reflow_document_text("\n".join(f"[[page {p.page}]]\n{p.text}" for p in pages))
+            if pages
+            else doc.parsed_text
+        )
+        sources.append(
+            {
+                "label": doc.filename,
+                "kind": "document",
+                "status": "ok",
+                "text": text,
+                "title": "",
+                "url": None,
+            }  # fmt: skip
+        )
+    else:
+        text = item.data.get("pasted_text") or item.source_text
+        sources.append(
+            {
+                "label": "Pasted requirements",
+                "kind": "text",
+                "status": "ok",
+                "text": text,
+                "title": "",
+                "url": None,
+            }  # fmt: skip
+        )
+    for extra in (item.data.get("extra_sources") or [])[: MAX_SOURCES - 1]:
+        if extra.get("url"):
+            sources.append(source_from_url(extra["url"], extra.get("label") or "Additional source"))
+        elif extra.get("text"):
+            sources.append(
+                {
+                    "label": extra.get("label") or "Pasted requirements",
+                    "kind": "text",
+                    "status": "ok",
+                    "text": extra["text"],
+                    "title": "",
+                    "url": None,
+                }  # fmt: skip
+            )
+    return sources
+
+
+def combine_sources(sources):
+    usable = [s for s in sources if s["status"] == "ok" and s["text"].strip()]
+    if len(usable) == 1:
+        return usable[0]["text"], usable
+    parts = []
+    for index, source in enumerate(usable, start=1):
+        name = source.get("url") or source["label"]
+        parts.append(f"[[source {index}: {name}]]\n{source['text']}")
+    return "\n".join(parts), usable
+
+
+def process_scholarship(db, item):
+    sources = gather_sources(db, item)
+    failed = [s for s in sources if s["status"] != "ok"]
+    text, usable = combine_sources(sources)
+    if not usable:
+        raise ValueError(failed[0]["error"] if failed else "No readable scholarship text.")
+    item.source_text = text
+    title = next((s["title"] for s in usable if s.get("title")), "")
+    if item.data.get("name_from_source") and title:
+        item.name = title[:250]
     item.data = {
-        **extract_metadata(item.source_text),
+        **merge_source_metadata(usable),
         **{k: v for k, v in item.data.items() if v not in (None, "", "Not specified")},
     }
-    criteria = extract_requirements(item.source_text)
-    if settings.llm_provider != "mock" and external_ai_allowed(db, item.user_id):
+    extraction = extract_source(text, title=title)
+    criteria, report = extraction["criteria"], extraction["report"]
+    if (
+        report["status"] == "insufficient"
+        and settings.llm_provider != "mock"
+        and external_ai_allowed(db, item.user_id)
+    ):
+        # A model may only suggest requirements the rules missed. Its suggestions are grounded in
+        # the source text and always need human review; they never decide eligibility.
         extracted = get_provider().generate_structured_output(
-            "Extract requirements. Every source_text must be an exact excerpt. Use manual_review for ambiguous requirements. Never assume a minimum or invent a missing criterion.\n"
-            + item.source_text,
+            "Extract requirements. Every source_text must be an exact excerpt. Use manual_review "
+            "for ambiguous requirements. Never assume a minimum or invent a missing criterion.\n"
+            + text,
             ScholarshipExtractionSchema,
         )
-        criteria = extracted.requirements
+        criteria = [
+            c.model_copy(
+                update={
+                    "criterion_type": "manual_review",
+                    "confidence": 0.5,
+                    "conditions": {**c.conditions, "ai_suggested": True},
+                }  # fmt: skip
+            )
+            for c in extracted.requirements
+            if c.source_text.strip() and c.source_text in text
+        ]
     db.execute(delete(Requirement).where(Requirement.scholarship_id == item.id))
     db.execute(delete(DocumentChunk).where(DocumentChunk.scholarship_id == item.id))
 
     def validate_source(criterion):
-        if not criterion.source_text.strip() or criterion.source_text not in item.source_text:
+        if not criterion.source_text.strip() or criterion.source_text not in text:
             raise ValueError("Requirement is not grounded in the supplied source")
         for child in criterion.children:
             validate_source(child)
 
     for criterion in criteria:
         validate_source(criterion)
-        criterion.source_url = item.source_url
-        if item.source_document_id:
-            for page in db.scalars(
-                select(DocumentPage).where(
-                    DocumentPage.document_id == item.source_document_id,
-                    DocumentPage.user_id == item.user_id,
-                )
-            ):
-                if criterion.source_text in page.text:
-                    criterion.source_page = page.page
-                    break
+        index = (criterion.conditions or {}).get("source_index")
+        origin = usable[index - 1] if index and index <= len(usable) else usable[0]
+        criterion.source_url = origin.get("url") or item.source_url
         db.add(
             Requirement(
                 user_id=item.user_id, scholarship_id=item.id, data=criterion.model_dump(mode="json")
             )
         )
+    summary = [
+        {
+            key: source.get(key)
+            for key in ("label", "url", "requested_url", "kind", "title", "status", "error")
+            if source.get(key) is not None
+        }
+        | {"characters": len(source.get("text", "")), "linked_documents": source.get("links", [])}
+        for source in sources
+    ]
+    item.data = {**item.data, "extraction": {**report, "sources": summary}}
     db.add(
         ScholarshipSource(
             user_id=item.user_id,
             scholarship_id=item.id,
             data={
-                "source_text": item.source_text,
+                "source_text": text,
                 "source_url": item.source_url,
                 "type": item.source_type,
                 "version": item.version,
+                "sources": summary,
             },
         )
     )
-    chunks_for_pages(
-        db, item.user_id, [{"page": 1, "text": item.source_text}], scholarship_id=item.id
-    )
+    chunks_for_pages(db, item.user_id, [{"page": 1, "text": text}], scholarship_id=item.id)
     item.status, item.error = "Ready", None
 
 

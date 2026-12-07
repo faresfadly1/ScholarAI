@@ -189,10 +189,17 @@ def simulate(snapshot, changes):
         "changes": changes,
         "current_score": current["overall_score"],
         "simulated_score": simulated["overall_score"],
-        "difference": round(simulated["overall_score"] - current["overall_score"], 1),
+        "current_fit": current["fit"],
+        "simulated_fit": simulated["fit"],
+        "difference": (
+            round(simulated["overall_score"] - current["overall_score"], 1)
+            if simulated["overall_score"] is not None and current["overall_score"] is not None
+            else None
+        ),
         "categories": simulated["categories"],
         "current_categories": current["categories"],
         "eligibility": simulated["eligibility"],
+        "current_eligibility": current["eligibility"],
         "evaluations": simulated["evaluations"],
         "disclaimer": current["disclaimer"],
     }
