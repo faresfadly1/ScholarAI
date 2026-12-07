@@ -35,7 +35,7 @@ backup and rollback runbooks and acceptance evidence (`08-deployment/`).
 - [x] Work on `generative-ai-final-project`; merged into `main` (merge commit, no force push) after the owner approved the cutover.
 - [x] No secrets in the tree or history (20 secret values and key patterns searched: 0 hits; `testing-report-2.0.md` §6).
 - [x] README links every document above.
-- [x] Release: pull request merged into `main` with a merge commit, all checks green, tag `v2.0.0` (`docs/deployment/cutover-2.0.md`); fix release `v2.0.1` (account emails, PR #3, `testing-report-2.0.md` §9); fix release `v2.0.2` (CV-vs-scholarship analysis score, PR #5, §10).
+- [x] Release: pull request merged into `main` with a merge commit, all checks green, tag `v2.0.0` (`docs/deployment/cutover-2.0.md`); fix release `v2.0.1` (account emails, PR #3, `testing-report-2.0.md` §9); fix release `v2.0.2` (CV-vs-scholarship analysis score, PR #5, §10); release `v2.0.3` (accurate extraction, evidence-aware Fit Score, mobile layout, PR #7, §11).
 
 ## Results integrity
 

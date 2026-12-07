@@ -1,8 +1,8 @@
 {
   "base": "https://scholarai-git-fix-v203-accuracy-mobile-scholar-ai3.vercel.app",
-  "started": "2026-12-07T09:37:59+00:00",
-  "finished": "2026-12-07T09:54:21+00:00",
-  "account": "acceptance-20261207093805@example.com",
+  "started": "2026-12-07T10:35:46+00:00",
+  "finished": "2026-12-07T10:44:16+00:00",
+  "account": "acceptance-20261207103551@example.com",
   "checks": 53,
   "failed_required": 0,
   "results": [
@@ -16,63 +16,63 @@
         "ai_provider": "gemini",
         "email_provider": "brevo"
       },
-      "ms": 1478
+      "ms": 794
     },
     {
       "check": "page / served",
       "pass": true,
       "required": true,
       "value": 200,
-      "ms": 558
+      "ms": 511
     },
     {
       "check": "page /login served",
       "pass": true,
       "required": true,
       "value": 200,
-      "ms": 76
+      "ms": 510
     },
     {
       "check": "page /register served",
       "pass": true,
       "required": true,
       "value": 200,
-      "ms": 447
+      "ms": 311
     },
     {
       "check": "page /discover served",
       "pass": true,
       "required": true,
       "value": 200,
-      "ms": 311
+      "ms": 304
     },
     {
       "check": "page /assistant served",
       "pass": true,
       "required": true,
       "value": 200,
-      "ms": 295
+      "ms": 303
     },
     {
       "check": "page /lab served",
       "pass": true,
       "required": true,
       "value": 200,
-      "ms": 408
+      "ms": 305
     },
     {
       "check": "page /tracker served",
       "pass": true,
       "required": true,
       "value": 200,
-      "ms": 328
+      "ms": 300
     },
     {
       "check": "page /dashboard served",
       "pass": true,
       "required": true,
       "value": 200,
-      "ms": 307
+      "ms": 90
     },
     {
       "check": "CSP forbids framing",
@@ -93,42 +93,42 @@
       "pass": true,
       "required": true,
       "value": 401,
-      "ms": 381
+      "ms": 592
     },
     {
       "check": "unauthenticated /tracker refused",
       "pass": true,
       "required": true,
       "value": 401,
-      "ms": 291
+      "ms": 294
     },
     {
       "check": "unauthenticated /lab/health refused",
       "pass": true,
       "required": true,
       "value": 401,
-      "ms": 323
+      "ms": 487
     },
     {
       "check": "unauthenticated /assistant/history refused",
       "pass": true,
       "required": true,
       "value": 401,
-      "ms": 296
+      "ms": 290
     },
     {
       "check": "unauthenticated assistant refused",
       "pass": true,
       "required": true,
       "value": 401,
-      "ms": 319
+      "ms": 315
     },
     {
       "check": "register synthetic account",
       "pass": true,
       "required": true,
       "value": 201,
-      "ms": 1850
+      "ms": 1734
     },
     {
       "check": "session cookie Secure/HttpOnly",
@@ -142,21 +142,21 @@
       "pass": true,
       "required": true,
       "value": 200,
-      "ms": 487
+      "ms": 556
     },
     {
       "check": "login again",
       "pass": true,
       "required": true,
       "value": 200,
-      "ms": 1908
+      "ms": 1610
     },
     {
       "check": "session restored",
       "pass": true,
       "required": true,
       "value": 200,
-      "ms": 297
+      "ms": 289
     },
     {
       "check": "CSRF: wrong token rejected",
@@ -170,49 +170,49 @@
       "pass": true,
       "required": true,
       "value": 4,
-      "ms": 412
+      "ms": 366
     },
     {
       "check": "opportunity watch",
       "pass": true,
       "required": true,
       "value": 200,
-      "ms": 406
+      "ms": 349
     },
     {
       "check": "scholarship detail with quoted requirements",
       "pass": true,
       "required": true,
       "value": 16,
-      "ms": 352
+      "ms": 338
     },
     {
       "check": "deterministic eligibility check",
       "pass": true,
       "required": true,
       "value": "needs_information",
-      "ms": 300
+      "ms": 297
     },
     {
       "check": "tracker add and list",
       "pass": true,
       "required": true,
       "value": 200,
-      "ms": 310
+      "ms": 304
     },
     {
       "check": "Frankfurter exchange rates (external API)",
       "pass": true,
       "required": true,
       "value": 200,
-      "ms": 426
+      "ms": 288
     },
     {
       "check": "ROR + OpenAlex lookup (external API)",
       "pass": true,
       "required": true,
       "value": 200,
-      "ms": 313
+      "ms": 291
     },
     {
       "check": "Lab health",
@@ -224,7 +224,7 @@
         "finetuned_online": null,
         "finetuned_available": true
       },
-      "ms": 336
+      "ms": 313
     },
     {
       "check": "base model server online",
@@ -245,28 +245,28 @@
       "pass": true,
       "required": true,
       "value": 200,
-      "ms": 368
+      "ms": 362
     },
     {
       "check": "Lab evaluation results",
       "pass": true,
       "required": true,
       "value": 200,
-      "ms": 493
+      "ms": 598
     },
     {
       "check": "Lab fine-tuning view",
       "pass": true,
       "required": true,
       "value": 200,
-      "ms": 303
+      "ms": 323
     },
     {
       "check": "RAG inspector: hybrid retrieval + rerank + CRAG",
       "pass": true,
       "required": true,
       "value": 7,
-      "ms": 10584
+      "ms": 10800
     },
     {
       "check": "assistant (base model) answers with citations",
@@ -279,7 +279,7 @@
         ],
         "provider": "WebLLM on WebGPU in the user's browser (q4f16_1)"
       },
-      "ms": 651455
+      "ms": 116370
     },
     {
       "check": "assistant (fine-tuned model) answers",
@@ -292,14 +292,14 @@
           "S2"
         ]
       },
-      "ms": 29678
+      "ms": 91661
     },
     {
       "check": "out-of-scope question abstains (no prediction)",
       "pass": true,
       "required": true,
       "value": "crag_abstain",
-      "ms": 12889
+      "ms": 15355
     },
     {
       "check": "Lab live comparison base vs fine-tuned",
@@ -310,14 +310,14 @@
         "advanced|base": "ok",
         "advanced|finetuned": "ok"
       },
-      "ms": 199216
+      "ms": 196856
     },
     {
       "check": "assistant history persisted for the user",
       "pass": true,
       "required": true,
       "value": 200,
-      "ms": 587
+      "ms": 378
     },
     {
       "check": "profile read and update persisted",
@@ -328,21 +328,21 @@
         200,
         200
       ],
-      "ms": 502
+      "ms": 459
     },
     {
       "check": "private document upload (PDF)",
       "pass": true,
       "required": true,
       "value": 202,
-      "ms": 609
+      "ms": 749
     },
     {
       "check": "document detail for its owner",
       "pass": true,
       "required": true,
       "value": 200,
-      "ms": 482
+      "ms": 477
     },
     {
       "check": "document download returns the same bytes (signed private link)",
@@ -352,7 +352,7 @@
         "status": 307,
         "bytes": 1122
       },
-      "ms": 302
+      "ms": 614
     },
     {
       "check": "second synthetic account",
@@ -384,7 +384,7 @@
       "pass": true,
       "required": true,
       "value": 200,
-      "ms": 1204
+      "ms": 979
     },
     {
       "check": "document deletion",
@@ -394,7 +394,7 @@
         200,
         404
       ],
-      "ms": 691
+      "ms": 553
     },
     {
       "check": "6 parallel RAG inspections (retrieval + rerank)",
@@ -409,9 +409,9 @@
           200,
           200
         ],
-        "max_ms": 50390
+        "max_ms": 51051
       },
-      "ms": 50398
+      "ms": 51056
     },
     {
       "check": "delete second synthetic account",
@@ -421,7 +421,7 @@
         200,
         401
       ],
-      "ms": 542
+      "ms": 707
     },
     {
       "check": "delete first synthetic account",
@@ -431,7 +431,7 @@
         200,
         401
       ],
-      "ms": 321
+      "ms": 317
     }
   ]
 }

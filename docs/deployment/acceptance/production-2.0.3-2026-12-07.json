@@ -1,0 +1,437 @@
+{
+  "base": "https://scholarai-indol.vercel.app",
+  "started": "2026-12-07T11:06:04+00:00",
+  "finished": "2026-12-07T11:14:37+00:00",
+  "account": "acceptance-20261207110609@example.com",
+  "checks": 53,
+  "failed_required": 0,
+  "results": [
+    {
+      "check": "API ready through the web proxy",
+      "pass": true,
+      "required": true,
+      "value": {
+        "status": "ready",
+        "task_mode": "local",
+        "ai_provider": "gemini",
+        "email_provider": "brevo"
+      },
+      "ms": 994
+    },
+    {
+      "check": "page / served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 186
+    },
+    {
+      "check": "page /login served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 354
+    },
+    {
+      "check": "page /register served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 313
+    },
+    {
+      "check": "page /discover served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 404
+    },
+    {
+      "check": "page /assistant served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 303
+    },
+    {
+      "check": "page /lab served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 310
+    },
+    {
+      "check": "page /tracker served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 309
+    },
+    {
+      "check": "page /dashboard served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 308
+    },
+    {
+      "check": "CSP forbids framing",
+      "pass": true,
+      "required": true,
+      "value": true,
+      "ms": null
+    },
+    {
+      "check": "HSTS header",
+      "pass": true,
+      "required": true,
+      "value": "max-age=63072000; includeSubDomains; preload",
+      "ms": null
+    },
+    {
+      "check": "unauthenticated /auth/me refused",
+      "pass": true,
+      "required": true,
+      "value": 401,
+      "ms": 468
+    },
+    {
+      "check": "unauthenticated /tracker refused",
+      "pass": true,
+      "required": true,
+      "value": 401,
+      "ms": 371
+    },
+    {
+      "check": "unauthenticated /lab/health refused",
+      "pass": true,
+      "required": true,
+      "value": 401,
+      "ms": 321
+    },
+    {
+      "check": "unauthenticated /assistant/history refused",
+      "pass": true,
+      "required": true,
+      "value": 401,
+      "ms": 497
+    },
+    {
+      "check": "unauthenticated assistant refused",
+      "pass": true,
+      "required": true,
+      "value": 401,
+      "ms": 413
+    },
+    {
+      "check": "register synthetic account",
+      "pass": true,
+      "required": true,
+      "value": 201,
+      "ms": 1807
+    },
+    {
+      "check": "session cookie Secure/HttpOnly",
+      "pass": true,
+      "required": true,
+      "value": 1,
+      "ms": null
+    },
+    {
+      "check": "logout",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 566
+    },
+    {
+      "check": "login again",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 1906
+    },
+    {
+      "check": "session restored",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 323
+    },
+    {
+      "check": "CSRF: wrong token rejected",
+      "pass": true,
+      "required": true,
+      "value": 403,
+      "ms": null
+    },
+    {
+      "check": "catalog lists verified scholarships",
+      "pass": true,
+      "required": true,
+      "value": 4,
+      "ms": 391
+    },
+    {
+      "check": "opportunity watch",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 372
+    },
+    {
+      "check": "scholarship detail with quoted requirements",
+      "pass": true,
+      "required": true,
+      "value": 16,
+      "ms": 410
+    },
+    {
+      "check": "deterministic eligibility check",
+      "pass": true,
+      "required": true,
+      "value": "needs_information",
+      "ms": 328
+    },
+    {
+      "check": "tracker add and list",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 351
+    },
+    {
+      "check": "Frankfurter exchange rates (external API)",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 1309
+    },
+    {
+      "check": "ROR + OpenAlex lookup (external API)",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 325
+    },
+    {
+      "check": "Lab health",
+      "pass": true,
+      "required": true,
+      "value": {
+        "backend": "browser",
+        "server_online": true,
+        "finetuned_online": null,
+        "finetuned_available": true
+      },
+      "ms": 509
+    },
+    {
+      "check": "base model server online",
+      "pass": true,
+      "required": true,
+      "value": "WebLLM on WebGPU in the user's browser (q4f16_1)",
+      "ms": null
+    },
+    {
+      "check": "fine-tuned model available",
+      "pass": true,
+      "required": true,
+      "value": "scholarai-qlora-checkpoint-500 (fused, WebLLM q4f16_1)",
+      "ms": null
+    },
+    {
+      "check": "Lab documents (knowledge base present)",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 890
+    },
+    {
+      "check": "Lab evaluation results",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 651
+    },
+    {
+      "check": "Lab fine-tuning view",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 402
+    },
+    {
+      "check": "RAG inspector: hybrid retrieval + rerank + CRAG",
+      "pass": true,
+      "required": true,
+      "value": 7,
+      "ms": 12609
+    },
+    {
+      "check": "assistant (base model) answers with citations",
+      "pass": true,
+      "required": true,
+      "value": {
+        "http": 200,
+        "citations": [
+          "S2"
+        ],
+        "provider": "WebLLM on WebGPU in the user's browser (q4f16_1)"
+      },
+      "ms": 116116
+    },
+    {
+      "check": "assistant (fine-tuned model) answers",
+      "pass": true,
+      "required": true,
+      "value": {
+        "http": 200,
+        "adapter": "scholarai-qlora-checkpoint-500 (fused, WebLLM q4f16_1)",
+        "citations": [
+          "S2"
+        ]
+      },
+      "ms": 93612
+    },
+    {
+      "check": "out-of-scope question abstains (no prediction)",
+      "pass": true,
+      "required": true,
+      "value": "crag_abstain",
+      "ms": 13099
+    },
+    {
+      "check": "Lab live comparison base vs fine-tuned",
+      "pass": true,
+      "required": true,
+      "value": {
+        "http": 200,
+        "advanced|base": "ok",
+        "advanced|finetuned": "ok"
+      },
+      "ms": 199563
+    },
+    {
+      "check": "assistant history persisted for the user",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 647
+    },
+    {
+      "check": "profile read and update persisted",
+      "pass": true,
+      "required": true,
+      "value": [
+        200,
+        200,
+        200
+      ],
+      "ms": 573
+    },
+    {
+      "check": "private document upload (PDF)",
+      "pass": true,
+      "required": true,
+      "value": 202,
+      "ms": 813
+    },
+    {
+      "check": "document detail for its owner",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 616
+    },
+    {
+      "check": "document download returns the same bytes (signed private link)",
+      "pass": true,
+      "required": true,
+      "value": {
+        "status": 307,
+        "bytes": 1122
+      },
+      "ms": 440
+    },
+    {
+      "check": "second synthetic account",
+      "pass": true,
+      "required": true,
+      "value": 201,
+      "ms": null
+    },
+    {
+      "check": "isolation: another account cannot read, download or delete the document",
+      "pass": true,
+      "required": true,
+      "value": [
+        404,
+        404,
+        404
+      ],
+      "ms": null
+    },
+    {
+      "check": "isolation: another account does not see the first account's tracker",
+      "pass": true,
+      "required": true,
+      "value": 0,
+      "ms": null
+    },
+    {
+      "check": "account data export",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 924
+    },
+    {
+      "check": "document deletion",
+      "pass": true,
+      "required": true,
+      "value": [
+        200,
+        404
+      ],
+      "ms": 505
+    },
+    {
+      "check": "6 parallel RAG inspections (retrieval + rerank)",
+      "pass": true,
+      "required": true,
+      "value": {
+        "status": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "max_ms": 47851
+      },
+      "ms": 47858
+    },
+    {
+      "check": "delete second synthetic account",
+      "pass": true,
+      "required": true,
+      "value": [
+        200,
+        401
+      ],
+      "ms": 578
+    },
+    {
+      "check": "delete first synthetic account",
+      "pass": true,
+      "required": true,
+      "value": [
+        200,
+        401
+      ],
+      "ms": 410
+    }
+  ]
+}
