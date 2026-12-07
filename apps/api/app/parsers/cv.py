@@ -24,6 +24,35 @@ DEMONYMS = {
     "saudi": "Saudi Arabia", "emirati": "United Arab Emirates", "kazakh": "Kazakhstan",
     "azerbaijani": "Azerbaijan", "ukrainian": "Ukraine", "filipino": "Philippines",
     "malaysian": "Malaysia",
+    "afghan": "Afghanistan", "albanian": "Albania", "argentine": "Argentina",
+    "argentinian": "Argentina", "armenian": "Armenia", "australian": "Australia",
+    "austrian": "Austria", "belarusian": "Belarus", "belgian": "Belgium", "bolivian": "Bolivia",
+    "bosnian": "Bosnia and Herzegovina", "bulgarian": "Bulgaria", "burmese": "Myanmar",
+    "cambodian": "Cambodia", "cameroonian": "Cameroon", "canadian": "Canada", "chilean": "Chile",
+    "colombian": "Colombia", "congolese": "Congo", "croatian": "Croatia", "cuban": "Cuba",
+    "czech": "Czech Republic", "danish": "Denmark", "dutch": "Netherlands",
+    "ecuadorian": "Ecuador", "eritrean": "Eritrea", "estonian": "Estonia", "finnish": "Finland",
+    "georgian": "Georgia", "greek": "Greece", "guatemalan": "Guatemala", "irish": "Ireland",
+    "israeli": "Israel", "ivorian": "Côte d'Ivoire", "kuwaiti": "Kuwait", "kyrgyz": "Kyrgyzstan",
+    "latvian": "Latvia", "lithuanian": "Lithuania", "macedonian": "North Macedonia",
+    "malawian": "Malawi", "malian": "Mali", "mauritanian": "Mauritania", "moldovan": "Moldova",
+    "mongolian": "Mongolia", "montenegrin": "Montenegro", "mozambican": "Mozambique",
+    "namibian": "Namibia", "nepalese": "Nepal", "nepali": "Nepal", "nicaraguan": "Nicaragua",
+    "nigerien": "Niger", "norwegian": "Norway", "paraguayan": "Paraguay", "peruvian": "Peru",
+    "polish": "Poland", "portuguese": "Portugal", "qatari": "Qatar", "romanian": "Romania",
+    "russian": "Russia", "rwandan": "Rwanda", "senegalese": "Senegal", "serbian": "Serbia",
+    "slovak": "Slovakia", "slovenian": "Slovenia", "somali": "Somalia",
+    "south african": "South Africa", "sri lankan": "Sri Lanka", "swedish": "Sweden",
+    "swiss": "Switzerland", "tajik": "Tajikistan", "tanzanian": "Tanzania", "thai": "Thailand",
+    "turkmen": "Turkmenistan", "ugandan": "Uganda", "uruguayan": "Uruguay", "uzbek": "Uzbekistan",
+    "venezuelan": "Venezuela", "zambian": "Zambia", "zimbabwean": "Zimbabwe",
+    "bahraini": "Bahrain", "beninese": "Benin", "botswanan": "Botswana", "gambian": "Gambia",
+    "guinean": "Guinea", "haitian": "Haiti", "honduran": "Honduras", "jamaican": "Jamaica",
+    "kosovar": "Kosovo", "laotian": "Laos", "liberian": "Liberia", "malagasy": "Madagascar",
+    "salvadoran": "El Salvador", "sierra leonean": "Sierra Leone", "south sudanese": "South Sudan",
+    "togolese": "Togo", "burkinabe": "Burkina Faso", "chadian": "Chad", "costa rican": "Costa Rica",
+    "dominican": "Dominican Republic", "fijian": "Fiji", "panamanian": "Panama",
+    "new zealander": "New Zealand", "singaporean": "Singapore", "taiwanese": "Taiwan",
 }  # fmt: skip
 COUNTRY_NAMES = {v.lower(): v for v in DEMONYMS.values()} | {
     "türkiye": "Turkey", "turkiye": "Turkey", "uk": "United Kingdom", "usa": "United States",
@@ -31,6 +60,12 @@ COUNTRY_NAMES = {v.lower(): v for v in DEMONYMS.values()} | {
 LANGUAGE_NAMES = [
     "Arabic", "English", "Turkish", "German", "French", "Spanish", "Italian", "Hungarian",
     "Russian", "Chinese", "Japanese", "Korean", "Persian", "Urdu", "Hindi", "Portuguese", "Dutch",
+    "Swahili", "Serbian", "Croatian", "Bosnian", "Vietnamese", "Indonesian", "Malay", "Thai",
+    "Polish", "Ukrainian", "Romanian", "Greek", "Bengali", "Punjabi", "Tamil", "Amharic", "Hausa",
+    "Yoruba", "Igbo", "Somali", "Kurdish", "Pashto", "Dari", "Farsi", "Hebrew", "Swedish",
+    "Norwegian", "Danish", "Finnish", "Czech", "Slovak", "Bulgarian", "Albanian", "Georgian",
+    "Armenian", "Azerbaijani", "Kazakh", "Uzbek", "Mongolian", "Nepali", "Sinhala", "Tagalog",
+    "Filipino", "Mandarin", "Cantonese", "Berber", "Tigrinya", "Wolof", "Zulu", "Afrikaans",
 ]  # fmt: skip
 CEFR = r"\b([ABC][12])\b"
 SECTIONS = {
@@ -203,7 +238,7 @@ def cv_facts(pages, today=None):
             "",
         )
         field = ""
-        after = line[level.end() :]
+        after = line[level.end() :].lstrip(".")
         field_match = re.match(
             r"\s*(?:of science|of engineering|of arts)?\s*(?:,|in|-|–)\s*([^,|(]+)", after, re.I
         )
@@ -228,12 +263,14 @@ def cv_facts(pages, today=None):
             and status != "completed"
         ):
             status = "in_progress"
-        facts.append(fact("degree", degree, page, line, 0.9))
-        if field:
+        first = not extras["education"]
+        if first:
+            facts.append(fact("degree", degree, page, line, 0.9))
+        if first and field:
             facts.append(fact("field_of_study", field, page, line, 0.9))
-        if institution:
+        if first and institution:
             facts.append(fact("institution", institution, page, line, 0.9))
-        if status:
+        if first and status:
             snippet = dates.group(0) if dates else line
             evidence_line = next(
                 (ln for _, ln in education[index : index + 3] if snippet in ln), line
@@ -247,14 +284,30 @@ def cv_facts(pages, today=None):
                 "dates": dates.group(0) if dates else "",
                 "status": status,
                 "source_page": page,
+                "end_year": int(dates.group("y2")) if dates and dates.group("y2") else None,
+                "end_month": month_number(dates.group("m2"))
+                if dates and dates.group("y2")
+                else None,
+                "line": line,
             }
         )
-        break  # the most recent (first listed) degree is the one requirements refer to
+    # The most recent (first listed) degree is the one level/field/status requirements refer to;
+    # later degrees only add graduation years.
+    reference = None
+    for entry in extras["education"]:
+        if reference is None:
+            reference = entry
+        elif entry["degree"]:
+            facts.append(fact("degree", entry["degree"], entry["source_page"], entry["line"], 0.9))
+        if entry["status"] == "completed" and entry["end_year"]:
+            facts.append(fact("graduation_year", entry["end_year"], entry["source_page"],
+                              entry["dates"] or entry["line"], 0.85))  # fmt: skip
 
     experience_lines = [(p, ln) for s, p, ln in entries if s == "experience"]
     total_months = 0
+    spans = []  # (first month index, month index after the last month)
     for index, (page, line) in enumerate(experience_lines):
-        role = re.match(r"([^,|]{2,60}?(?:intern|engineer|developer|assistant|analyst|manager|"
+        role = re.match(r"([^,|]{0,60}?(?:intern|engineer|developer|assistant|analyst|manager|"
                         r"consultant|specialist|officer|researcher|technician|administrator|"
                         r"lead|designer|scientist|teacher|tutor)\w*)(?:\s+(?:at|@)\s+[^,|]{2,60}?)?\s*[,|–-]",
                         line, re.I)  # fmt: skip
@@ -274,6 +327,7 @@ def cv_facts(pages, today=None):
                 end, inclusive = (int(span.group("y2")), month_number(span.group("m2")) or 12), 1
             months = max(0, (end[0] - start[0]) * 12 + end[1] - start[1] + inclusive)
             total_months += months
+            spans.append((start[0] * 12 + start[1] - 1, end[0] * 12 + end[1] - 1 + inclusive))
         internship = bool(re.search(r"\bintern(?:ship)?\b", line, re.I))
         facts.append(fact("experience", line, page, line, 0.9))
         extras["experience"].append(
@@ -297,6 +351,25 @@ def cv_facts(pages, today=None):
                 0.85,
             )
         )
+
+    # Experience after the first degree. With only a graduation year, the lower bound counts from
+    # the end of that year and the upper bound from its start; requirements are decided only when
+    # both bounds agree.
+    completed = [e for e in extras["education"] if e["status"] == "completed" and e["end_year"]]
+    if spans and completed:
+        first_degree = min(completed, key=lambda e: (e["end_year"], e["end_month"] or 12))
+        year, month = first_degree["end_year"], first_degree["end_month"]
+        lower_from = year * 12 + month if month else (year + 1) * 12
+        upper_from = year * 12 + month - 1 if month else year * 12
+
+        def after(start_index):
+            return sum(max(0, end - max(begin, start_index)) for begin, end in spans)
+
+        evidence = first_degree["dates"] or first_degree["line"]
+        facts.append(fact("work_experience_months_after_degree", after(lower_from),
+                          first_degree["source_page"], evidence, 0.8))  # fmt: skip
+        facts.append(fact("work_experience_months_after_degree_max", after(upper_from),
+                          first_degree["source_page"], evidence, 0.8))  # fmt: skip
 
     for section, page, line in entries:
         if section == "projects":

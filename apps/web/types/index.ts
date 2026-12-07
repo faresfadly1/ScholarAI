@@ -38,13 +38,44 @@ export type Criterion = {
 };
 export type Evaluation = {
   criterion: Criterion;
-  status: "SATISFIED" | "NOT_SATISFIED" | "MISSING_EVIDENCE" | "UNCERTAIN" | "NOT_APPLICABLE";
+  status:
+    | "SATISFIED"
+    | "NOT_SATISFIED"
+    | "MISSING_EVIDENCE"
+    | "UNCERTAIN"
+    | "MANUAL_REVIEW"
+    | "NOT_APPLICABLE";
   reason: string;
   evidence: Evidence[];
   confidence: number;
-  score: number;
+  score: number | null;
+  /** v2.0.3+: plain-language status, fit category and whether it counts in the score. */
+  status_label?: string;
+  fit_category?: string | null;
+  counted_in_score?: boolean;
 };
-export type Category = { score: number | null; weight: number; evaluated: number; method: string };
+export type Category = {
+  score: number | null;
+  raw_score?: number | null;
+  weight: number;
+  evaluated: number;
+  met?: number;
+  not_met?: number;
+  open?: number;
+  method: string;
+};
+export type FitStatus = "complete" | "provisional" | "insufficient";
+export type Fit = {
+  status: FitStatus;
+  value: number | null;
+  provisional_value: number | null;
+  range: { min: number; max: number } | null;
+  coverage: number;
+  decided: number;
+  applicable: number;
+  open_requirements: { title: string; status: string; category: string | null }[];
+  message: string;
+};
 export type Action = {
   title: string;
   description: string;
@@ -61,7 +92,14 @@ export type Action = {
 };
 export type Result = {
   eligibility: string;
-  overall_score: number;
+  /** Absent in analyses created before v2.0.3. */
+  eligibility_status?:
+    "eligible" | "missing_evidence" | "manual_review" | "not_eligible" | "insufficient";
+  /** null when no requirement can be decided (v2.0.3+). */
+  overall_score: number | null;
+  fit?: Fit;
+  status_counts?: Record<string, number>;
+  scoring_version?: string;
   categories: Record<string, Category>;
   evaluations: Evaluation[];
   strengths: Action[];
@@ -86,6 +124,11 @@ export type Scholarship = {
     field?: string;
     deadline?: string;
     funding_type?: string;
+    stipend?: string;
+    funding_summary?: string;
+    tuition_covered?: boolean;
+    extra_sources?: { url?: string; text?: string; label: string }[];
+    extraction?: Extraction;
   };
   source_text: string;
   source_url: string | null;
@@ -199,12 +242,34 @@ export type Simulation = {
   qualitative_method?: string;
   label: string;
   changes: Record<string, unknown>;
-  current_score: number;
-  simulated_score: number;
-  difference: number;
+  current_score: number | null;
+  simulated_score: number | null;
+  current_fit?: Fit;
+  simulated_fit?: Fit;
+  current_eligibility?: string;
+  difference: number | null;
   categories: Record<string, Category>;
   current_categories: Record<string, Category>;
   eligibility: string;
   evaluations: Evaluation[];
   disclaimer: string;
+};
+export type ExtractionSource = {
+  label: string;
+  url?: string;
+  kind?: string;
+  status: string;
+  error?: string;
+  title?: string;
+  linked_documents?: { text: string; href: string }[];
+};
+export type Extraction = {
+  status: "ok" | "partial" | "insufficient";
+  page_type: string;
+  message?: string;
+  requirement_count: number;
+  document_count: number;
+  preference_count?: number;
+  sections?: { title: string; mode: string }[];
+  sources?: ExtractionSource[];
 };

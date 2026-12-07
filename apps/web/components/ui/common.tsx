@@ -12,8 +12,8 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Button } from "./button";
 import { label } from "@/lib/utils";
 export function Badge({ status, children }: { status?: string; children?: React.ReactNode }) {
-  const good = ["SATISFIED", "Processed", "Ready", "Completed"].includes(status || "");
-  const bad = ["NOT_SATISFIED", "Failed", "Critical"].includes(status || "");
+  const good = ["SATISFIED", "Processed", "Ready", "Completed", "eligible"].includes(status || "");
+  const bad = ["NOT_SATISFIED", "Failed", "Critical", "not_eligible"].includes(status || "");
   return (
     <span className={`badge ${good ? "badge-green" : bad ? "badge-red" : "badge-amber"}`}>
       {good ? <Check size={12} /> : bad ? <AlertCircle size={12} /> : <CircleHelp size={12} />}{" "}

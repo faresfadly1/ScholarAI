@@ -427,7 +427,10 @@ class Extractor:
         if level:
             lang = (level.group(1) or level.group(4)).lower()
             cefr = (level.group(2) or level.group(3)).upper()
-            if lang != "english" and not APPLICANT_MODAL.search(s):
+            if lang != "english" and not (
+                APPLICANT_MODAL.search(s)
+                or re.search(r"\b(?:is|are) (?:required|mandatory)\b", low)
+            ):
                 # e.g. "applicants with at least B2 Hungarian" describes one study track only.
                 self.add(s, "other", "manual_review", mandatory=False, confidence=0.5,
                          conditions={**extra, "conditional": True},
@@ -633,8 +636,18 @@ class Extractor:
             }
         )
         if len(countries) >= 3 and not extra.get("exclusion"):
+            # "citizens of A, B, C or D" names every eligible country in the sentence itself; a
+            # sentence that points elsewhere ("such as", "the following countries") does not.
+            complete = bool(
+                re.search(r"(?:citizens?|nationals?) of [a-z ,'-]+\b(?:or|and) [a-z'-]+", low)
+                and not re.search(
+                    r"such as|e\.g\.|for example|including|among others|"
+                    r"following countries|list of|countries listed",
+                    low,
+                )
+            )
             self.add(s, "nationality", "one_of", "nationality", countries, mandatory=mandatory,
-                     conditions={**extra, "list_complete": False},
+                     conditions={**extra, "list_complete": complete},
                      title="Citizenship of a listed eligible country")  # fmt: skip
         else:
             title = (

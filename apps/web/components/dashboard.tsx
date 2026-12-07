@@ -19,23 +19,41 @@ import {
 } from "lucide-react";
 import { api } from "@/lib/api";
 import { formatDate } from "@/lib/utils";
+import { fitOf, fitStatusLabel, scoreText } from "@/lib/fit";
 import type { Analysis, Auth, Document, Scholarship, Task } from "@/types";
 import { Button } from "./ui/button";
 import { Badge, Disclaimer, Empty, ErrorState, Loading } from "./ui/common";
 const colors = ["#257959", "#b7cba6", "#d9c693", "#87a8b3"];
-export function ScoreRing({ score, size = 64 }: { score: number; size?: number }) {
+export function ScoreRing({
+  score,
+  size = 64,
+  provisional = false,
+}: {
+  score: number | null;
+  size?: number;
+  provisional?: boolean;
+}) {
+  const known = typeof score === "number";
   return (
     <div
-      className="score-ring"
+      className={`score-ring${provisional ? " provisional" : ""}`}
+      role="img"
+      aria-label={
+        known
+          ? `Fit Score ${Math.round(score)} out of 100${provisional ? ", provisional" : ""}`
+          : "Fit Score unavailable"
+      }
       style={{
         width: size,
         height: size,
-        background: `conic-gradient(var(--green) ${score * 3.6}deg, #e8eee9 0deg)`,
+        background: known
+          ? `conic-gradient(${provisional ? "var(--amber, #b7791f)" : "var(--green)"} ${score * 3.6}deg, #e8eee9 0deg)`
+          : "#e8eee9",
       }}
     >
-      <span style={{ fontSize: size > 80 ? "2.6rem" : "1.15rem" }}>
-        {Math.round(score)}
-        {size > 80 && <small>/ 100</small>}
+      <span aria-hidden="true" style={{ fontSize: size > 80 ? "2.6rem" : "1.15rem" }}>
+        {known ? Math.round(score) : "—"}
+        {size > 80 && known && <small>/ 100</small>}
       </span>
     </div>
   );
@@ -175,10 +193,8 @@ export function Dashboard() {
                         {a.snapshot.scholarship.country || "Country not specified"}
                       </p>
                       <div className="application-meta">
-                        <Badge status={a.result.critical_gaps ? "MISSING_EVIDENCE" : "SATISFIED"}>
-                          {a.result.critical_gaps
-                            ? `${a.result.critical_gaps} requirements to review`
-                            : "Requirements satisfied"}
+                        <Badge status={eligibilityBadge(a.result)}>
+                          {eligibilityShort(a.result)}
                         </Badge>
                         <span>
                           <CalendarDays size={12} />
@@ -187,8 +203,13 @@ export function Dashboard() {
                       </div>
                     </div>
                     <div className="fit-mini">
-                      <ScoreRing score={a.result.overall_score} />
-                      <span>Fit Score</span>
+                      <ScoreRing
+                        score={fitOf(a.result).value}
+                        provisional={fitOf(a.result).status === "provisional"}
+                      />
+                      <span>
+                        {fitOf(a.result).status === "provisional" ? "Provisional fit" : "Fit Score"}
+                      </span>
                     </div>
                     <ChevronRight size={16} className="muted" />
                   </Link>
@@ -226,12 +247,14 @@ export function Dashboard() {
                       <span title={a.snapshot.scholarship.name}>{a.snapshot.scholarship.name}</span>
                       <div className="bar-track">
                         <div
-                          style={{ width: `${a.result.overall_score}%`, background: colors[i] }}
+                          style={{ width: `${fitOf(a.result).value ?? 0}%`, background: colors[i] }}
                         />
                       </div>
                       <strong>
-                        {Math.round(a.result.overall_score)}
-                        <small> /100</small>
+                        {scoreText(fitOf(a.result))}
+                        <small>
+                          {fitOf(a.result).status === "provisional" ? " /100*" : " /100"}
+                        </small>
                       </strong>
                     </div>
                   ))}
@@ -387,10 +410,14 @@ export function AnalysesList() {
               <p>{a.snapshot.scholarship.university || "Scholarship application"}</p>
               {a.status === "Completed" && (
                 <div className="analysis-card-score">
-                  <ScoreRing score={a.result.overall_score} size={80} />
+                  <ScoreRing
+                    score={fitOf(a.result).value}
+                    size={80}
+                    provisional={fitOf(a.result).status === "provisional"}
+                  />
                   <div>
-                    <strong>Overall Fit Score</strong>
-                    <p>{a.result.critical_gaps} critical requirements to review</p>
+                    <strong>Fit Score · {fitStatusLabel(fitOf(a.result))}</strong>
+                    <p>{eligibilityShort(a.result)}</p>
                   </div>
                 </div>
               )}
@@ -416,4 +443,28 @@ export function AnalysesList() {
       <Disclaimer />
     </>
   );
+}
+export function eligibilityShort(result: Analysis["result"]) {
+  switch (result.eligibility_status) {
+    case "eligible":
+      return "Eligible on available evidence";
+    case "not_eligible":
+      return `${result.critical_gaps} mandatory requirement${result.critical_gaps === 1 ? "" : "s"} not met`;
+    case "manual_review":
+      return "Manual review required";
+    case "missing_evidence":
+      return "Evidence missing";
+    case "insufficient":
+      return "Insufficient information";
+    default:
+      return result.critical_gaps
+        ? `${result.critical_gaps} requirements to review`
+        : "Requirements satisfied";
+  }
+}
+function eligibilityBadge(result: Analysis["result"]) {
+  if (result.eligibility_status === "eligible") return "SATISFIED";
+  if (result.eligibility_status === "not_eligible") return "NOT_SATISFIED";
+  if (result.eligibility_status) return "MISSING_EVIDENCE";
+  return result.critical_gaps ? "MISSING_EVIDENCE" : "SATISFIED";
 }

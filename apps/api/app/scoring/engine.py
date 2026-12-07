@@ -450,6 +450,13 @@ def degree_requirement(criterion, facts, finish, result, today, scholarship):
                 "Yours is in progress and the deadline is not stated, so check the dates.",
                 confidence=0.5,
             )
+        if conditions.get("in_progress_allowed") and not conditions.get("completed_by"):
+            return finish(
+                SAT,
+                f"Your {name} is in progress, and the source accepts applicants who have not yet "
+                "graduated (the final certificate is needed later).",
+                confidence=0.8,
+            )
         allowed = conditions.get("completed_by") or conditions.get("in_progress_allowed")
         when = f" (expected {graduation})" if graduation else ""
         return finish(
@@ -486,6 +493,27 @@ def degree_age(criterion, facts, finish, result, today):
             SAT if years <= limit else FAIL,
             f"Your degree is {years:.1f} years old (limit {limit:g}).",
         )
+    years_known = [int(v) for v in (e.get("value") for e in facts.get("graduation_year", []))
+                   if str(v).isdigit()]  # fmt: skip
+    if years_known:
+        # Only the year is known: the degree is at least (today - 31 Dec) and at most
+        # (today - 1 Jan) of that year old. Decide only when both bounds agree.
+        year = max(years_known)  # the most recent degree
+        result["evidence"] = facts.get("graduation_year", [])
+        oldest = (today - date(year, 1, 1)).days / 365.25
+        newest = (today - date(year, 12, 31)).days / 365.25
+        if oldest <= limit:
+            return finish(SAT, f"Your most recent degree ({year}) is within {limit:g} years.")
+        if newest > limit:
+            return finish(
+                FAIL, f"Your most recent degree ({year}) is more than {limit:g} years old."
+            )
+        return finish(
+            MANUAL,
+            f"Your most recent degree was completed in {year}; whether that is within {limit:g} "
+            "years depends on the exact graduation date.",
+            confidence=0.5,
+        )
     return finish(MISSING, "Your graduation date is not stated.", confidence=0)
 
 
@@ -497,18 +525,32 @@ def work_experience(criterion, facts, finish, result):
     if conditions.get("after_degree"):
         status = str(first_value(facts, "degree_status") or "").lower()
         after = facts.get("work_experience_months_after_degree", [])
-        if status == "in_progress":
+        if status == "in_progress" and not after:
             return finish(
                 FAIL,
                 "Experience must be gained after the first degree; your degree is still in "
                 f"progress, so none counts yet ({needed:g} months required).",
             )
         if after:
+            # The CV gives a lower bound (counting from the end of the graduation year) and, when
+            # only the year is known, an upper bound (counting from its start).
             months = float(after[0]["value"])
+            most = facts.get("work_experience_months_after_degree_max", [])
+            upper = float(most[0]["value"]) if most else months
             result["evidence"] = after
+            if months >= needed:
+                return finish(
+                    SAT, f"At least {months:g} months after the degree; {needed:g} required."
+                )
+            if upper < needed:
+                return finish(
+                    FAIL, f"At most {upper:g} months after the degree; {needed:g} required."
+                )
             return finish(
-                SAT if months >= needed else FAIL,
-                f"{months:g} months after the degree; {needed:g} required.",
+                MANUAL,
+                f"Between {months:g} and {upper:g} months after the degree ({needed:g} required); "
+                "it depends on your exact graduation date.",
+                confidence=0.5,
             )
         if total and float(total[0]["value"]) < needed:
             return finish(

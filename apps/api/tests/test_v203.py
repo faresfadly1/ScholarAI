@@ -335,3 +335,65 @@ def test_url_scholarship_combines_pages_and_takes_the_official_title(signed_in, 
     by_key = {r["data"]["key"]: r["data"] for r in detail["requirements"]}
     assert by_key["gpa"]["source_url"] == "https://example.org/programme"
     assert by_key["Transcript"]["source_url"] == "https://example.org/documents"
+
+
+# ---------------------------------------------------------------- year-only dates and lists
+
+
+def test_degree_age_with_only_a_graduation_year():
+    rule = Criterion(category="graduation", title="Degree not older than 6 years",
+                     criterion_type="numeric_max", key="years_since_degree", required_value=6,
+                     operator="<=", source_text="not more than six years old")  # fmt: skip
+
+    def status(year):
+        facts = {"graduation_year": [{"value": year, "confidence": 0.85}],
+                 "degree_status": [{"value": "completed", "confidence": 0.85}]}  # fmt: skip
+        return evaluate(rule, facts, as_of="2026-12-07")["status"]
+
+    assert status(2021) == "SATISFIED"  # at most 5.9 years
+    assert status(2019) == "NOT_SATISFIED"  # at least 6.9 years
+    assert status(2020) == "MANUAL_REVIEW"  # 5.9 to 6.9 years: depends on the month
+
+
+def test_experience_after_degree_uses_both_bounds():
+    facts = facts_from(
+        "Jane Doe\nEducation\nB.Sc. in Physics, Example University, 2018-2022\n"
+        "Experience\nEngineer, Example Ltd, July 2022 - June 2024\n"
+    )
+    # Graduated sometime in 2022: between 18 (from Jan 2023) and 24 (from Jan 2022) months after.
+    assert facts["work_experience_months_after_degree"][0]["value"] == 18
+    assert facts["work_experience_months_after_degree_max"][0]["value"] == 24
+    text = "Eligibility requirements:\n- At least two years of professional experience after the first degree\n"
+    assert status_of(run(text, facts), "work_experience_months") == "MANUAL_REVIEW"
+    one_year = "Eligibility requirements:\n- At least one year of professional experience after the first degree\n"
+    assert status_of(run(one_year, facts), "work_experience_months") == "SATISFIED"
+
+
+def test_preliminary_transcripts_accept_a_degree_in_progress():
+    text = ("## Required degree\nThe applicant must hold at least a B.Sc. degree in Computer "
+            "Science. At the time of application preliminary transcripts are accepted.\n")  # fmt: skip
+    facts = facts_from(
+        "Jane Doe\nEducation\nB.Sc. in Computer Science, Example University, 2023 - Present\n"
+    )
+    assert status_of(run(text, facts), "degree") == "SATISFIED"
+
+
+def test_an_enumerated_citizenship_list_is_complete():
+    text = "Eligibility requirements:\n- Applicants must be citizens of Egypt, Kenya, Vietnam, Brazil or Jordan\n"
+    [criterion] = extract_source(text)["criteria"]
+    assert criterion.conditions["list_complete"] is True
+    other = facts_from("Jane Doe\nNationality: Serbian\n")
+    assert status_of(run(text, other), "nationality") == "NOT_SATISFIED"
+    linked = "Eligibility requirements:\n- Applicants must be citizens of the following countries: Egypt, Kenya, Vietnam\n"
+    assert extract_source(linked)["criteria"][0].conditions["list_complete"] is False
+
+
+def test_required_non_english_level_is_a_requirement():
+    [criterion] = extract_source(
+        "Eligibility requirements:\n- German language level A2 (CEFR) is required\n"
+    )["criteria"]
+    assert (criterion.key, criterion.required_value, criterion.mandatory) == (
+        "language_level:german",
+        "A2",
+        True,
+    )

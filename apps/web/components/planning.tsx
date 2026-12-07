@@ -14,6 +14,14 @@ import {
 } from "lucide-react";
 import { api } from "@/lib/api";
 import { formatDate, label } from "@/lib/utils";
+import {
+  compareFit,
+  ELIGIBILITY_LABELS,
+  fitOf,
+  fitStatusLabel,
+  scoreText,
+  type FitView,
+} from "@/lib/fit";
 import type { Analysis, Simulation, Task } from "@/types";
 import { Button } from "./ui/button";
 import { Badge, Disclaimer, Empty, ErrorState, Loading, PageHeader } from "./ui/common";
@@ -56,6 +64,12 @@ export function SimulationPage({ id }: { id: string }) {
   if (q.error) return <ErrorState error={q.error} retry={() => q.refetch()} />;
   const a = q.data;
   if (!a) return null;
+  const current: FitView = run.data?.current_fit
+    ? { ...run.data.current_fit, legacy: false }
+    : fitOf(a.result);
+  const simulated: FitView = run.data?.simulated_fit
+    ? { ...run.data.simulated_fit, legacy: false }
+    : current;
   return (
     <>
       <PageHeader
@@ -167,28 +181,52 @@ export function SimulationPage({ id }: { id: string }) {
             <h2>The potential difference</h2>
             <div className="score-comparison">
               <div>
-                <ScoreRing score={a.result.overall_score} size={104} />
-                <span>Current fit</span>
+                <ScoreRing
+                  score={current.value}
+                  size={104}
+                  provisional={current.status === "provisional"}
+                />
+                <span>Current fit · {fitStatusLabel(current)}</span>
               </div>
               <span className="simulation-plus">→</span>
               <div>
-                <ScoreRing score={run.data?.simulated_score ?? a.result.overall_score} size={104} />
-                <span>Simulated fit</span>
+                <ScoreRing
+                  score={simulated.value}
+                  size={104}
+                  provisional={simulated.status === "provisional"}
+                />
+                <span>Simulated fit · {fitStatusLabel(simulated)}</span>
               </div>
             </div>
             {run.data ? (
               <>
                 <div className="score-difference">
-                  {run.data.difference > 0 ? "+" : ""}
-                  {run.data.difference} <small>fit score points</small>
+                  {run.data.difference === null ? (
+                    <small>No comparable score: one side has no decided requirement.</small>
+                  ) : (
+                    <>
+                      {run.data.difference > 0 ? "+" : ""}
+                      {run.data.difference} <small>fit score points</small>
+                    </>
+                  )}
                 </div>
-                <p className="muted">{run.data.eligibility}</p>
+                {simulated.range && simulated.status === "provisional" && (
+                  <p className="muted">
+                    Simulated range {Math.round(simulated.range.min)}–
+                    {Math.round(simulated.range.max)} · evidence coverage {simulated.coverage}%
+                  </p>
+                )}
+                <p className="muted">
+                  Eligibility:{" "}
+                  {run.data.current_eligibility ? `${run.data.current_eligibility} → ` : ""}
+                  {run.data.eligibility}
+                </p>
                 <div className="simulation-categories">
                   {Object.entries(run.data.categories).map(([k, c]) => (
                     <div key={k}>
                       <span>{label(k)}</span>
-                      <span>{run.data.current_categories[k].score ?? "N/A"}</span>
-                      <strong>{c.score ?? "N/A"}</strong>
+                      <span>{fmt(run.data.current_categories[k]?.score)}</span>
+                      <strong>{fmt(c.score)}</strong>
                     </div>
                   ))}
                 </div>
@@ -348,7 +386,7 @@ export function ComparePage() {
   });
   const rows = [...(compare.data || [])].sort((a, b) =>
     sort === "score"
-      ? b.result.overall_score - a.result.overall_score
+      ? compareFit(a.result, b.result)
       : sort === "documents"
         ? (b.result.documents_required
             ? b.result.documents_complete / b.result.documents_required
@@ -401,7 +439,7 @@ export function ComparePage() {
                         Version {a.version} · {formatDate(a.created_at)}
                       </small>
                     </span>
-                    <strong>{Math.round(a.result.overall_score)}</strong>
+                    <strong>{scoreText(fitOf(a.result))}</strong>
                   </label>
                 ))}
             </div>
@@ -449,15 +487,26 @@ export function ComparePage() {
                 <tr>
                   <th>Eligibility</th>
                   {rows.map((a) => (
-                    <td key={a.id}>{a.result.eligibility}</td>
+                    <td key={a.id}>
+                      {(a.result.eligibility_status &&
+                        ELIGIBILITY_LABELS[a.result.eligibility_status]) ||
+                        a.result.eligibility}
+                    </td>
                   ))}
                 </tr>
                 <tr className="comparison-score">
                   <th>Overall Fit Score</th>
                   {rows.map((a) => (
                     <td key={a.id}>
-                      {a.result.overall_score}
+                      {scoreText(fitOf(a.result))}
                       <small>/100</small>
+                      <span className="compare-fit-note">
+                        {fitStatusLabel(fitOf(a.result))}
+                        {fitOf(a.result).range && fitOf(a.result).status === "provisional"
+                          ? ` · range ${Math.round(fitOf(a.result).range!.min)}–${Math.round(fitOf(a.result).range!.max)}`
+                          : ""}
+                        {!fitOf(a.result).legacy ? ` · coverage ${fitOf(a.result).coverage}%` : ""}
+                      </span>
                     </td>
                   ))}
                 </tr>
@@ -466,7 +515,7 @@ export function ComparePage() {
                     <tr key={c}>
                       <th>{label(c)}</th>
                       {rows.map((a) => (
-                        <td key={a.id}>{a.result.categories[c]?.score ?? "Not evaluated"}</td>
+                        <td key={a.id}>{fmt(a.result.categories[c]?.score, "Not scored")}</td>
                       ))}
                     </tr>
                   ),
@@ -493,4 +542,7 @@ export function ComparePage() {
       <Disclaimer />
     </>
   );
+}
+function fmt(value: number | null | undefined, empty = "Not scored") {
+  return value === null || value === undefined ? empty : Math.round(value);
 }

@@ -15,6 +15,7 @@ import {
   Sparkles,
   ExternalLink,
   Settings2,
+  Trash2,
 } from "lucide-react";
 import { api } from "@/lib/api";
 import { uploadDocument } from "@/lib/uploads";
@@ -124,7 +125,15 @@ export function NewScholarship() {
       if (method === "url")
         return api<Scholarship>("/scholarships/from-url", {
           method: "POST",
-          body: JSON.stringify({ name: form.get("name"), url: form.get("url") }),
+          body: JSON.stringify({
+            name: form.get("name") || "",
+            url: form.get("url"),
+            extra_urls: String(form.get("extra_urls") || "")
+              .split(/\s+/)
+              .map((u) => u.trim())
+              .filter(Boolean)
+              .slice(0, 4),
+          }),
         });
       if (method === "pdf") {
         const id = form.get("document_id");
@@ -184,8 +193,12 @@ export function NewScholarship() {
             Scholarship or program name
             <input
               name="name"
-              placeholder="e.g. Global AI Excellence Scholarship"
-              required
+              placeholder={
+                method === "url"
+                  ? "Optional: leave blank to use the official page title"
+                  : "e.g. Global AI Excellence Scholarship"
+              }
+              required={method !== "url"}
               minLength={3}
               maxLength={250}
             />
@@ -254,6 +267,20 @@ export function NewScholarship() {
                   required
                   placeholder="https://university.edu/scholarships/program"
                 />
+              </label>
+              <label>
+                More official pages or PDFs (optional)
+                <textarea
+                  name="extra_urls"
+                  rows={3}
+                  placeholder={
+                    "https://university.edu/scholarships/program/eligibility\nhttps://university.edu/call-for-applications.pdf"
+                  }
+                />
+                <span className="field-hint">
+                  Up to four, one per line — for example a separate eligibility page or the call
+                  PDF. Requirements from all sources are combined, each with its own citation.
+                </span>
               </label>
               <div className="info-box">
                 We read public pages only. If the page is restricted or cannot be retrieved, switch
@@ -357,7 +384,14 @@ export function ScholarshipDetail({ id }: { id: string }) {
           <Settings2 size={16} /> Scoring weights
         </Button>
         <Button
-          disabled={s.status !== "Ready" || !s.active || analysis.isPending}
+          disabled={
+            s.status !== "Ready" || !s.active || analysis.isPending || !s.requirements?.length
+          }
+          title={
+            s.status === "Ready" && !s.requirements?.length
+              ? "No requirements were found yet. Add the official eligibility page, PDF or text first."
+              : undefined
+          }
           onClick={() => analysis.mutate()}
         >
           <Sparkles size={16} />
@@ -389,6 +423,7 @@ export function ScholarshipDetail({ id }: { id: string }) {
           <Link href="/scholarships/new">Paste requirements instead</Link>
         </div>
       )}
+      {s.status !== "Processing" && <SourcesPanel scholarship={s} />}
       {weightsOpen && (
         <form
           className="panel padded form-stack"
@@ -434,6 +469,16 @@ export function ScholarshipDetail({ id }: { id: string }) {
               <div>
                 <h3>{r.data.title}</h3>
                 <blockquote>{r.data.source_text}</blockquote>
+                {r.data.source_url && (
+                  <a
+                    className="text-link source-link"
+                    href={r.data.source_url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {hostOf(r.data.source_url)} <ExternalLink size={12} />
+                  </a>
+                )}
                 <span className="muted">
                   {r.data.category.replaceAll("_", " ")} · {Math.round(r.data.confidence * 100)}%
                   extraction confidence ·{" "}
@@ -452,5 +497,185 @@ export function ScholarshipDetail({ id }: { id: string }) {
         <pre>{s.source_text}</pre>
       </details>
     </>
+  );
+}
+function hostOf(url: string) {
+  try {
+    const u = new URL(url);
+    const file = u.pathname.split("/").pop() || "";
+    return u.hostname.replace(/^www\./, "") + (/\.pdf$/i.test(file) ? ` · ${file}` : "");
+  } catch {
+    return url;
+  }
+}
+const EXTRACTION_TEXT: Record<string, string> = {
+  ok: "Requirements found",
+  partial: "Partly found — check the sources",
+  insufficient: "No eligibility requirements found",
+};
+function SourcesPanel({ scholarship: s }: { scholarship: Scholarship }) {
+  const client = useQueryClient();
+  const [kind, setKind] = useState<"url" | "text">("url");
+  const extraction = s.data.extraction;
+  const extras = s.data.extra_sources || [];
+  const sources = extraction?.sources || [];
+  const refresh = () => client.invalidateQueries({ queryKey: ["scholarship", s.id] });
+  const add = useMutation({
+    mutationFn: (body: { url?: string; text?: string; label?: string }) =>
+      api(`/scholarships/${s.id}/sources`, { method: "POST", body: JSON.stringify(body) }),
+    onSuccess: refresh,
+  });
+  const remove = useMutation({
+    mutationFn: (index: number) =>
+      api(`/scholarships/${s.id}/sources/${index}`, { method: "DELETE" }),
+    onSuccess: refresh,
+  });
+  const known = new Set(
+    [s.source_url, ...extras.map((e) => e.url), ...sources.map((x) => x.url)].filter(Boolean),
+  );
+  const suggestions = sources
+    .flatMap((x) => x.linked_documents || [])
+    .filter((l, i, all) => !known.has(l.href) && all.findIndex((o) => o.href === l.href) === i)
+    .slice(0, 6);
+  const full = extras.length >= 4;
+  return (
+    <section className="panel sources-panel">
+      <div className="panel-heading">
+        <div>
+          <h2>Official sources</h2>
+          <p>
+            Requirements are read from every source below and combined; each one keeps its own
+            citation.
+          </p>
+        </div>
+        {extraction && (
+          <Badge
+            status={
+              extraction.status === "ok"
+                ? "SATISFIED"
+                : extraction.status === "partial"
+                  ? "MISSING_EVIDENCE"
+                  : "NOT_SATISFIED"
+            }
+          >
+            {EXTRACTION_TEXT[extraction.status] || extraction.status}
+          </Badge>
+        )}
+      </div>
+      {extraction?.message && <p className="info-box">{extraction.message}</p>}
+      {extraction && (
+        <p className="muted">
+          {extraction.requirement_count} eligibility requirement
+          {extraction.requirement_count === 1 ? "" : "s"} · {extraction.document_count} document
+          {extraction.document_count === 1 ? "" : "s"}
+          {extraction.preference_count
+            ? ` · ${extraction.preference_count} preferences or conditional items`
+            : ""}
+          {" · page type: "}
+          {extraction.page_type.replaceAll("_", " ")}
+        </p>
+      )}
+      <ol className="source-list">
+        {sources.map((x, i) => (
+          <li key={i} className={x.status === "ok" ? "" : "source-failed"}>
+            <div>
+              <strong>{x.title || x.label}</strong>
+              {x.url ? (
+                <a className="text-link source-link" href={x.url} target="_blank" rel="noreferrer">
+                  {hostOf(x.url)} <ExternalLink size={12} />
+                </a>
+              ) : (
+                <span className="muted">{x.label}</span>
+              )}
+              {x.status !== "ok" && <p className="error-message">{x.error}</p>}
+            </div>
+            {i > 0 && i - 1 < extras.length && (
+              <Button
+                size="sm"
+                variant="ghost"
+                aria-label={`Remove source ${i + 1}`}
+                disabled={remove.isPending}
+                onClick={() => remove.mutate(i - 1)}
+              >
+                <Trash2 size={14} /> Remove
+              </Button>
+            )}
+          </li>
+        ))}
+      </ol>
+      {suggestions.length > 0 && !full && (
+        <div className="linked-documents">
+          <h3>Documents linked from the official page</h3>
+          <p className="muted">
+            Requirements are often in a separate call or guide. Add the ones that apply to you.
+          </p>
+          <ul>
+            {suggestions.map((l) => (
+              <li key={l.href}>
+                <span>
+                  <FileText size={14} /> {l.text || hostOf(l.href)}
+                  <small className="muted"> {hostOf(l.href)}</small>
+                </span>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  disabled={add.isPending}
+                  onClick={() => add.mutate({ url: l.href, label: l.text.slice(0, 120) })}
+                >
+                  <Plus size={14} /> Add
+                </Button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {full ? (
+        <p className="muted">This scholarship already has the maximum of five sources.</p>
+      ) : (
+        <form
+          className="form-stack add-source"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const form = new FormData(e.currentTarget);
+            const value = String(form.get("value") || "").trim();
+            if (!value) return;
+            add.mutate(
+              kind === "url"
+                ? { url: value, label: String(form.get("label") || "") }
+                : { text: value, label: String(form.get("label") || "") },
+              { onSuccess: () => (e.target as HTMLFormElement).reset() },
+            );
+          }}
+        >
+          <fieldset className="segmented" aria-label="Source type">
+            <label>
+              <input type="radio" checked={kind === "url"} onChange={() => setKind("url")} /> Page
+              or PDF link
+            </label>
+            <label>
+              <input type="radio" checked={kind === "text"} onChange={() => setKind("text")} />{" "}
+              Pasted official text
+            </label>
+          </fieldset>
+          <label>
+            {kind === "url" ? "Official URL" : "Official requirements text"}
+            {kind === "url" ? (
+              <input name="value" type="url" required placeholder="https://…/eligibility" />
+            ) : (
+              <textarea name="value" rows={5} required minLength={10} />
+            )}
+          </label>
+          <label>
+            Label (optional)
+            <input name="label" maxLength={120} placeholder="e.g. Eligibility page" />
+          </label>
+          {add.error && <p className="error-message">{add.error.message}</p>}
+          {remove.error && <p className="error-message">{remove.error.message}</p>}
+          <Button disabled={add.isPending} type="submit" variant="outline">
+            <Plus size={15} /> {add.isPending ? "Adding…" : "Add source and re-extract"}
+          </Button>
+        </form>
+      )}
+    </section>
   );
 }
