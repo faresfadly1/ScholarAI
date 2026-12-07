@@ -1,5 +1,4 @@
 import argparse
-import re
 import subprocess
 import tempfile
 from pathlib import Path
@@ -15,58 +14,47 @@ args = parser.parse_args()
 args.output.parent.mkdir(parents=True, exist_ok=True)
 
 css = """
-@page { size: A4; margin: 16mm 16mm 16mm; @top-left { content: "OSTİM TECHNICAL UNIVERSITY · SENG 378"; color: #287257; font-size: 8pt; font-weight: 700; } @bottom-right { content: "SCHOLARAI 2.0   /   " counter(page) " OF " counter(pages); color: #31524b; font-size: 8pt; } }
+@page { size: A4; margin: 15mm 15mm 15mm; @top-left { content: "OSTİM TECHNICAL UNIVERSITY · SENG 378 GENERATIVE AI"; color: #287257; font-size: 7.5pt; font-weight: 700; } @top-right { content: "Fares Fadly · 27 December 2026"; color: #31524b; font-size: 7.5pt; } @bottom-right { content: "SCHOLARAI v2.0.3   /   PAGE " counter(page) " OF " counter(pages); color: #31524b; font-size: 7.5pt; } }
 * { box-sizing: border-box; }
-body { color: #21322d; font: 9.75pt/1.34 'DejaVu Sans', sans-serif; }
-h1 { color: #153d30; font-size: 23pt; line-height: 1.1; margin: 0 0 .45em; }
-h2 { color: #20634a; font-size: 14pt; margin: .75em 0 .3em; }
-h3 { color: #1b5a45; }
-p, ul { margin: .34em 0 .62em; orphans: 3; widows: 3; }
+body { color: #21322d; font: 9.2pt/1.3 'DejaVu Sans', sans-serif; }
+h1 { color: #153d30; font-size: 20pt; line-height: 1.1; margin: 0 0 .35em; }
+h2 { color: #20634a; font-size: 13pt; margin: .7em 0 .28em; break-after: avoid; }
+h3 { color: #1b5a45; font-size: 10.6pt; margin: .6em 0 .25em; break-after: avoid; }
+p, ul, ol { margin: .3em 0 .55em; orphans: 3; widows: 3; }
 a { color: #126447; overflow-wrap: anywhere; }
-li { margin-bottom: .27em; }
-table { width: 100%; border-collapse: collapse; margin: .45em 0 .7em; font-size: 9.15pt; }
-th, td { vertical-align: top; padding: .33em .52em; border-bottom: 1px solid #cddcd5; }
-th { background: #e6f0ec; color: #173f32; }
+li { margin-bottom: .22em; }
+table { width: 100%; border-collapse: collapse; margin: .4em 0 .6em; font-size: 8.5pt; }
+th, td { vertical-align: top; padding: .3em .48em; border-bottom: 1px solid #cddcd5; }
+th { background: #e6f0ec; color: #173f32; text-align: left; }
 thead { display: table-header-group; }
 tr { break-inside: avoid; }
+table.meta { font-size: 8.6pt; margin: .2em 0 .5em; border-top: 2px solid #20634a; border-bottom: 2px solid #20634a; }
+table.meta th { width: 16%; background: #eef5f1; white-space: nowrap; }
 code { font-size: .9em; overflow-wrap: anywhere; }
-figure { margin: .4em 0 .65em; break-inside: avoid; }
-img { display: block; max-width: 100%; max-height: 59mm; margin: auto; }
-figcaption { text-align: center; color: #4d665c; font-size: 8.5pt; margin-top: .4em; }
+figure { margin: .35em 0 .55em; break-inside: avoid; }
+img { display: block; max-width: 100%; max-height: 52mm; margin: auto; }
+img.screens { max-height: 112mm; }
+div.pair { display: flex; gap: 4mm; align-items: flex-start; break-inside: avoid; }
+div.pair figure { flex: 1 1 0; margin: .2em 0 .4em; }
+div.pair img { max-height: 50mm; }
+@page { @top-left { font-family: 'DejaVu Sans', sans-serif; } @top-right { font-family: 'DejaVu Sans', sans-serif; } @bottom-right { font-family: 'DejaVu Sans', sans-serif; } }
+figcaption { text-align: center; color: #4d665c; font-size: 8.2pt; margin-top: .3em; }
+p.formula { break-before: avoid; text-align: center; font-size: 9.6pt; margin: .45em 0; padding: .35em; background: #f1f6f3; }
+div.refs ol { font-size: 7.9pt; line-height: 1.28; padding-left: 1.6em; }
+div.refs li { margin-bottom: .15em; }
 """
+commit = subprocess.run(
+    ["git", "rev-parse", "--short=7", "HEAD"], cwd=ROOT, text=True, capture_output=True, check=True
+).stdout.strip()
 source = (DOCS / "technical-report.md").read_text()
+# The submission commit is the commit being packaged; it cannot be written into its own source.
+source = source.replace("{{commit}}", commit)
 source = source.replace(
     "](takeover-evidence.md)",
-    "](https://github.com/faresfadly1/ScholarAI/blob/generative-ai-final-project/docs/academic/takeover-evidence.md)",
+    "](https://github.com/faresfadly1/ScholarAI/blob/main/docs/academic/takeover-evidence.md)",
 )
-
-
-def picture(name, caption):
-    return f'<figure><img src="{(RESULTS / name).as_uri()}" alt="{caption}"><figcaption>{caption}</figcaption></figure>'
-
-
-source = re.sub(
-    r"```mermaid.*?```",
-    picture("architecture_v2.png", "Figure 1. Local system boundaries and evidence flow."),
-    source,
-    flags=re.DOTALL,
-)
-source = source.replace(
-    "## 6. Evaluation",
-    picture(
-        "finetune_loss.png",
-        "Figure 2. Training windows and validation loss from the observed MLX run.",
-    )
-    + "\n\n## 6. Evaluation",
-)
-source = source.replace(
-    "## 7. Responsible",
-    picture(
-        "e7d_independent.png",
-        "Figure 3. Corrected E7d measurements from 37 paired cases.",
-    )
-    + "\n\n## 7. Responsible",
-)
+# Figures are ordinary Markdown images with repository-relative paths (readable on GitHub too).
+source = source.replace("](../../apps/api/eval/results/charts/", f"]({RESULTS.as_uri()}/")
 with tempfile.TemporaryDirectory() as work:
     cache = Path(work)
     (cache / "report.css").write_text(css)
