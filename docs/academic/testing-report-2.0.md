@@ -217,3 +217,86 @@ through the Render API; rollback target `dep-dcarg08u01pc73e6obhg` (`6074d53`) w
 **Not verified.** With AI extraction enabled in Settings, Gemini extracts the requirements; that
 path was not part of this check.
 
+
+## 11. Version 2.0.3: accurate extraction, evidence-aware Fit Score, mobile layout (7 December 2026)
+
+**Scope (PR #7, merge commit `fb15918`).** Requirement extraction from several official sources
+(web pages and PDFs) with exact citations; completed vs in-progress degrees and conditional graduation;
+official certificates kept apart from self-reported language levels (a CV saying "C1" is not an IELTS
+or TOEFL certificate); a Fit Score computed only from decided evidence, with coverage, a possible range
+and the published formula on the page; mobile layouts from 320 to 1920 px. No migration. The GenAI
+components (retrieval, RAG, prompts, fine-tuned model, evaluation results) are unchanged by this release.
+
+**Fit Score rules.** Only requirements decided as Met / Not met, plus document readiness, are scored.
+Coverage = decided ÷ applicable. Unknown evidence is never scored as a failure: it widens the range
+(open items counted at 0 and at 100). The score is shown as *provisional* while coverage is below 100%,
+and as *insufficient evidence* (no number) only when nothing is decided. Weights are unchanged
+(academic 25, research 20, technical 20, language 15, experience 10, documents 10). A verified
+deterministic eligibility decision is never overridden by a language model.
+
+### 11.1 Accuracy
+
+| Evaluation | Blind run (first run, before fixes) | After general fixes (in-sample) |
+|---|---|---|
+| 56 hand-labelled cases (8 synthetic CVs × 7 texts, 232 requirement labels, 77 CV facts; `apps/api/eval/labelled_cases/`) | status 77.2%, eligibility 75.0%, Fit Score 78.6%, CV extraction 92.2%, requirement recall 93.1%, precision 100% | 100% on every metric; 0 false critical gaps, 0 false "not eligible", 0 open requirements decided as Not met |
+| 7 official sources, live fetch (`apps/api/eval/real_sources/`) | requirement precision 97.4%, recall 100%, metadata 92.9% | requirement precision / recall 100% (38/38), documents 20/20, citations 84/84 exact, metadata 14/14, page type 7/7 |
+| Scoring maths re-implemented independently | 100% | 100% (56/56) |
+
+The 100% figures are measured on the cases that revealed the defects; the blind-run column is the
+honest estimate for unseen texts. Every fix was a general rule (listed in the two READMEs); 12 labels were
+corrected as annotator errors, each with its reason in `cases.json`. CI requires every labelled-case
+metric to stay at 100% and every safety count at 0.
+
+**Owner's real CV (private).** The owner's CV was checked locally against the seven official sources,
+and every decision was compared by hand with the CV. The CV was not committed, uploaded to an external
+AI provider or kept as a fixture, and the temporary copies were deleted. Only aggregate results are
+recorded: 3 provisional scores (each with a range and coverage), 1 complete score, 3 "insufficient
+evidence", 2 sources with a mandatory requirement genuinely Not met. No qualification was invented and
+no weight was changed.
+
+### 11.2 Staging (commit `f2c2c34`, Render staging + Neon, Vercel preview behind a temporary protection bypass)
+
+| Check | Result |
+|---|---|
+| Acceptance (`scripts/acceptance_2_0.py`, `docs/deployment/acceptance/staging-2.0.3-2026-12-07.json`) | **53/53**, including the base model and the fine-tuned model answering on WebGPU |
+| Real analysis flow (synthetic CV, 7 official sources, deployed decisions vs local engine) | **16/16** |
+| Responsive sweep (4 browser configurations × public pages, signed-in pages, provisional Fit Score with an overlap check) | **12/12** |
+| SSRF probe (8 internal or unsafe URLs submitted as scholarship sources) | **8/8 refused** |
+| Account e-mails with a real inbox (auth and e-mail code unchanged since `bece973`) | **38/38** |
+| Synthetic staging accounts | 10 deleted; staging Render service suspended afterwards |
+
+### 11.3 Production (after approval; `fb15918`, Render deploy `dep-dcb93vnlk1mc73cp3ohg`, rollback target `dep-dcat7nu7bikc73dmlhf0` not needed)
+
+| Check | Result |
+|---|---|
+| Acceptance (`docs/deployment/acceptance/production-2.0.3-2026-12-07.json`) | **53/53**: auth, CSRF, upload, scholarships, analysis, export, both synthetic accounts deleted; base model answered with citations (116 s) and fine-tuned model answered (94 s) on WebGPU in the browser |
+| Real analysis flow on production | **16/16**: deployed decisions and Fit Scores equal to the local engine for every source; numerical provisional scores with range and coverage (e.g. 77.1, range 54–84, coverage 67%); Chevening's refusal of automated readers explained to the user, nothing invented |
+| Responsive sweep (`docs/deployment/acceptance/production-responsive-2.0.3-2026-12-07.txt`) | **12/12**: 4 configurations × public pages, signed-in pages and the provisional Fit Score with the overlap check. In the first run three signed-in sweeps exceeded the 10-minute test timeout (about 7 s per page on the free tier, no layout failure); rerun per configuration with a 60-minute timeout, all passed. Every throwaway account deleted (checked: its session returns 401) |
+| SSRF probe | **8/8 refused** |
+| Account e-mails with a real inbox (`docs/deployment/acceptance/production-email-e2e-2.0.3-2026-12-07.txt`) | **36/36**: verification, resend cooldown, superseded and single-use links, no enumeration, reset revokes both sessions, rate limit; test account and inbox deleted |
+| CI | PR #7: 11/11 checks green; `main` at `fb15918`: CI green |
+
+### 11.4 Mobile layout
+
+Fixed: Fit Score category rows overlapped at 320–375 px; chart axis labels collided at small widths;
+padding of the chart note, open-requirements list and sources panel; dashboard and analysis counters
+showed "00" (now plain numbers); the dashboard banner now counts Critical and High items as
+"high-priority items". Overflow is never hidden globally: the sweep fails if `<html>` or
+`<body>` has `overflow-x: hidden`, and only tables and code blocks scroll inside their own container.
+The overlap check measures the rendered text, not the grid cell, and failed on the old CSS.
+
+**Emulation, not real devices.** All mobile results come from Playwright device emulation (Chromium
+and WebKit, iPhone 13 and Pixel 7 profiles). Emulation reproduces layout, not every mobile-browser
+quirk; no physical phone was used.
+
+### 11.5 Limitations
+
+- Accuracy after fixes is in-sample; the blind-run figures are the estimate for unseen texts.
+- Some official sites (e.g. Chevening) refuse automated readers from cloud IPs; the user is asked to paste
+  the requirements or upload the official PDF instead.
+- Residence history, "related field" and declarations are left to a human (Manual review).
+- With only a CV, sources whose requirements are mostly documents or nominations give "insufficient
+  evidence" rather than a number, by design.
+- Generation on the free stack runs in the user's browser (WebGPU); an answer takes about 1.5–2 minutes
+  on the test machine.
+- Scanned CVs without a text layer are not supported.

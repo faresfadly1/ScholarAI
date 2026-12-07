@@ -1,0 +1,37 @@
+Production responsive sweep, https://scholarai-indol.vercel.app, v2.0.3 (fb15918), 7 December 2026
+Playwright device emulation (not physical devices). Widths 320-1920 px; 4 public + 17 signed-in routes.
+
+--- run 1 (all projects; chromium passed, the other three signed-in sweeps hit the 10-minute test timeout, no layout failure) ---
+  ✓   1 [chromium] › tests/e2e/responsive.spec.ts:187:5 › public pages fit every width (18.8s)
+  ✓   2 [chromium] › tests/e2e/responsive.spec.ts:193:5 › signed-in pages fit every width (8.3m)
+  ✓   3 [chromium] › tests/e2e/responsive.spec.ts:203:5 › provisional Fit Score is shown with range, coverage and the maths (1.9s)
+  ✓   4 [webkit] › tests/e2e/responsive.spec.ts:187:5 › public pages fit every width (18.9s)
+  ✘   5 [webkit] › tests/e2e/responsive.spec.ts:193:5 › signed-in pages fit every width (19.3m)
+  ✓   7 [iphone-webkit] › tests/e2e/responsive.spec.ts:187:5 › public pages fit every width (20.2s)
+  ✘   8 [iphone-webkit] › tests/e2e/responsive.spec.ts:193:5 › signed-in pages fit every width (13.9m)
+  ✓  10 [android-chromium] › tests/e2e/responsive.spec.ts:187:5 › public pages fit every width (23.9s)
+  ✘  11 [android-chromium] › tests/e2e/responsive.spec.ts:193:5 › signed-in pages fit every width (19.0m)
+    Test timeout of 600000ms exceeded.
+    "afterAll" hook timeout of 600000ms exceeded.
+    Test timeout of 600000ms exceeded.
+    Test timeout of 600000ms exceeded.
+  3 failed
+  6 passed (1.4h)
+
+--- rerun webkit (timeout 60 min) ---
+  ✓  1 [webkit] › tests/e2e/responsive.spec.ts:187:5 › public pages fit every width (18.9s)
+  ✓  2 [webkit] › tests/e2e/responsive.spec.ts:193:5 › signed-in pages fit every width (3.4m)
+  ✓  3 [webkit] › tests/e2e/responsive.spec.ts:203:5 › provisional Fit Score is shown with range, coverage and the maths (4.7s)
+  3 passed (4.0m)
+
+--- rerun iphone-webkit (timeout 60 min) ---
+  ✓  1 [iphone-webkit] › tests/e2e/responsive.spec.ts:187:5 › public pages fit every width (19.4s)
+  ✓  2 [iphone-webkit] › tests/e2e/responsive.spec.ts:193:5 › signed-in pages fit every width (3.4m)
+  ✓  3 [iphone-webkit] › tests/e2e/responsive.spec.ts:203:5 › provisional Fit Score is shown with range, coverage and the maths (2.6s)
+  3 passed (3.9m)
+
+--- rerun android-chromium (timeout 60 min) ---
+  ✓  1 [android-chromium] › tests/e2e/responsive.spec.ts:187:5 › public pages fit every width (21.3s)
+  ✓  2 [android-chromium] › tests/e2e/responsive.spec.ts:193:5 › signed-in pages fit every width (3.4m)
+  ✓  3 [android-chromium] › tests/e2e/responsive.spec.ts:203:5 › provisional Fit Score is shown with range, coverage and the maths (2.1s)
+  3 passed (3.9m)
