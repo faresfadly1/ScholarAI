@@ -69,7 +69,9 @@ def column_text(page):
         return None
     left_width = max(b[2] for b, _ in left) - min(b[0] for b, _ in left)
     right_width = max(b[2] for b, _ in right) - min(b[0] for b, _ in right)
-    main, sidebar = (right + spanning, left) if right_width >= left_width else (left + spanning, right)
+    main, sidebar = (
+        (right + spanning, left) if right_width >= left_width else (left + spanning, right)
+    )
 
     def ordered(group):
         rows = []

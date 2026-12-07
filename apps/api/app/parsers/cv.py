@@ -65,7 +65,7 @@ OPEN_START = re.compile(
 
 
 def collapse_spacing(line):
-    """'A N K A R A , T U R K E Y' → 'ANKARA, TURKEY' (letter-spaced headings)."""
+    """'L Y O N , F R A N C E' → 'LYON, FRANCE' (letter-spaced headings)."""
     if re.fullmatch(r"(?:\S ){4,}\S", line):
         return re.sub(r"\s*,\s*", ", ", re.sub(r"(?<=\S) (?=\S)", "", line.replace("  ", "\0")))
     return line
@@ -93,13 +93,16 @@ def fact(key, value, page, snippet, confidence=0.9):
 
 def cv_facts(pages, today=None):
     today = today or date.today()
-    facts, extras = [], {
-        "education": [],
-        "experience": [],
-        "projects": [],
-        "certifications": [],
-        "languages": [],
-    }
+    facts, extras = (
+        [],
+        {
+            "education": [],
+            "experience": [],
+            "projects": [],
+            "certifications": [],
+            "languages": [],
+        },
+    )
     lines = [(p["page"], ln.strip()) for p in pages for ln in p["text"].splitlines() if ln.strip()]
     if not lines:
         return facts, extras
@@ -111,6 +114,7 @@ def cv_facts(pages, today=None):
             2 <= len(words) <= 4
             and not re.search(r"[\d@/:|]", line)
             and not heading(line)
+            and not re.fullmatch(r"(?:curriculum vitae|r[ée]sum[ée]|cv)(?: of)?", line, re.I)
             and all(w[:1].isupper() for w in words)
         ):
             facts.append(fact("name", " ".join(w.capitalize() for w in words), page, line, 0.85))
@@ -200,8 +204,12 @@ def cv_facts(pages, today=None):
         )
         field = ""
         after = line[level.end() :]
-        field_match = re.match(r"\s*(?:of science|of engineering|of arts)?\s*(?:,|in|-|–)\s*([^,|(]+)", after, re.I)
-        if field_match and not re.search(r"universit|institute|college", field_match.group(1), re.I):
+        field_match = re.match(
+            r"\s*(?:of science|of engineering|of arts)?\s*(?:,|in|-|–)\s*([^,|(]+)", after, re.I
+        )
+        if field_match and not re.search(
+            r"universit|institute|college", field_match.group(1), re.I
+        ):
             field = field_match.group(1).strip(" .")
         dates_line = " ".join(ln for _, ln in education[index : index + 3])
         dates = DATE_RANGE.search(dates_line)
@@ -210,12 +218,15 @@ def cv_facts(pages, today=None):
             status = "in_progress"
         elif dates and dates.group("y2"):
             status = "completed" if int(dates.group("y2")) <= today.year else "in_progress"
-        if re.search(
-            r"final (?:semester|year)|currently (?:studying|completing|pursuing|enrolled)|"
-            r"expected graduation|graduating in",
-            text_all,
-            re.I,
-        ) and status != "completed":
+        if (
+            re.search(
+                r"final (?:semester|year)|currently (?:studying|completing|pursuing|enrolled)|"
+                r"expected graduation|graduating in",
+                text_all,
+                re.I,
+            )
+            and status != "completed"
+        ):
             status = "in_progress"
         facts.append(fact("degree", degree, page, line, 0.9))
         if field:
@@ -245,7 +256,8 @@ def cv_facts(pages, today=None):
     for index, (page, line) in enumerate(experience_lines):
         role = re.match(r"([^,|]{2,60}?(?:intern|engineer|developer|assistant|analyst|manager|"
                         r"consultant|specialist|officer|researcher|technician|administrator|"
-                        r"lead|designer|scientist|teacher|tutor)\w*)\s*[,|–-]", line, re.I)  # fmt: skip
+                        r"lead|designer|scientist|teacher|tutor)\w*)(?:\s+(?:at|@)\s+[^,|]{2,60}?)?\s*[,|–-]",
+                        line, re.I)  # fmt: skip
         if not role:
             continue
         window = " ".join(ln for _, ln in experience_lines[index : index + 2])
@@ -254,11 +266,13 @@ def cv_facts(pages, today=None):
         if span:
             start_month = month_number(span.group("m1")) or 1
             start = (int(span.group("y1")), start_month)
+            # A closed range runs to the end of its last month (Jan-Dec 2025 = 12 months); an open
+            # range counts the whole months elapsed until today.
             if span.groupdict().get("open"):
-                end = (today.year, today.month)
+                end, inclusive = (today.year, today.month), 0
             else:
-                end = (int(span.group("y2")), month_number(span.group("m2")) or 12)
-            months = max(0, (end[0] - start[0]) * 12 + end[1] - start[1])
+                end, inclusive = (int(span.group("y2")), month_number(span.group("m2")) or 12), 1
+            months = max(0, (end[0] - start[0]) * 12 + end[1] - start[1] + inclusive)
             total_months += months
         internship = bool(re.search(r"\bintern(?:ship)?\b", line, re.I))
         facts.append(fact("experience", line, page, line, 0.9))

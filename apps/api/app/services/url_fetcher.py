@@ -208,7 +208,12 @@ def html_to_text(raw):
         if lines and lines[-1] == line:
             continue
         lines.append(line)
-    return {"title": title, "text": "\n".join(lines)[:150000], "lang": lang[:10], "links": links[:40]}
+    return {
+        "title": title,
+        "text": "\n".join(lines)[:150000],
+        "lang": lang[:10],
+        "links": links[:40],
+    }
 
 
 def document_to_text(body, mime):

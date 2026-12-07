@@ -52,7 +52,6 @@ DOCUMENT_ALIASES = {
     "Diploma": ["Diploma", "Graduation certificate"],
     "Graduation certificate": ["Graduation certificate", "Diploma"],
 }
-MIN_COVERAGE = 0.5
 DISCLAIMER = (
     "Fit Score measures alignment with published requirements. It is not an admission probability."
 )
@@ -64,7 +63,8 @@ SCORE_METHOD = (
     "Coverage. The overall score is the weighted mean of categories with at least one decided "
     "requirement, re-normalised over their weights. Below 100% coverage the score is provisional "
     "and the range shows the result if every open requirement were later Not met (minimum) or Met "
-    "(maximum). Below 50% coverage no score is given. Citizenship, age, residence and exclusion "
+    "(maximum). No score is given only when no qualification requirement can be decided. "
+    "Citizenship, age, residence and exclusion "
     "rules decide eligibility and are not part of the score."
 )
 
@@ -327,8 +327,7 @@ def manual_review(criterion, facts, finish, result):
             )
         return finish(
             MANUAL,
-            "Residence history cannot be verified from your documents. Confirm this rule "
-            "yourself.",
+            "Residence history cannot be verified from your documents. Confirm this rule yourself.",
             confidence=0.5,
         )
     if criterion.key == "nationality":
@@ -358,7 +357,10 @@ def manual_review(criterion, facts, finish, result):
         )
     if conditions.get("exemption"):
         return finish(
-            MANUAL, "An exemption may apply to some applicants; check whether it covers you.", 0, 0.5
+            MANUAL,
+            "An exemption may apply to some applicants; check whether it covers you.",
+            0,
+            0.5,
         )
     return finish(
         MANUAL,
@@ -654,30 +656,40 @@ def category_scores(evaluations, weights, fill=None):
     requirements as 0 or 100 to obtain the lower and upper bound of the range."""
     categories = {}
     for category, weight in weights.items():
-        rows = []
+        rows, counts = [], {"met": 0, "not_met": 0, "open": 0}
         for e in evaluations:
             if fit_category(e["criterion"]) != category or e["status"] == NA:
                 continue
             if is_preference_only(e):
                 continue
+            if category == "documents" and not e["criterion"]["mandatory"]:
+                continue  # optional or later documents do not lower readiness
             if e.get("scored", True):
                 rows.append((e["score"], e["criterion"]["weight"]))
-            elif fill is not None and e["status"] in {MISSING, UNCERTAIN, MANUAL}:
-                rows.append((fill, e["criterion"]["weight"]))
+                counts["met" if e["status"] == SAT else "not_met"] += 1
+            else:
+                counts["open"] += 1
+                if fill is not None and e["status"] in {MISSING, UNCERTAIN, MANUAL}:
+                    rows.append((fill, e["criterion"]["weight"]))
         total = sum(w for _, w in rows)
+        raw = sum(s * w for s, w in rows) / total if total else None
         categories[category] = {
-            "score": round(sum(s * w for s, w in rows) / total, 1) if total else None,
+            "score": round(raw, 1) if raw is not None else None,
+            "raw_score": raw,
             "weight": weight,
             "evaluated": len(rows),
+            **counts,
         }
     return categories
 
 
 def overall(categories):
-    available = sum(c["weight"] for c in categories.values() if c["score"] is not None)
+    available = sum(c["weight"] for c in categories.values() if c["raw_score"] is not None)
     if not available:
         return None, 0
-    total = sum(c["score"] * c["weight"] for c in categories.values() if c["score"] is not None)
+    total = sum(
+        c["raw_score"] * c["weight"] for c in categories.values() if c["raw_score"] is not None
+    )
     return round(total / available, 1), available
 
 
@@ -700,7 +712,9 @@ def analyze(snapshot):
     judgement = [
         e
         for e in mandatory
-        if e["status"] in {MANUAL, UNCERTAIN} and not is_confirmation(e) and not is_preference_only(e)
+        if e["status"] in {MANUAL, UNCERTAIN}
+        and not is_confirmation(e)
+        and not is_preference_only(e)
     ]
     if not requirements:
         eligibility, eligibility_status = "Insufficient information", "insufficient"
@@ -734,7 +748,7 @@ def analyze(snapshot):
     ]
     decided = [e for e in qualification if e.get("scored", True)]
     coverage = len(decided) / len(qualification) if qualification else 0
-    if not decided or coverage < MIN_COVERAGE:
+    if not decided:
         fit_status = "insufficient"
     elif coverage < 1:
         fit_status = "provisional"
@@ -743,7 +757,7 @@ def analyze(snapshot):
     fit = {
         "status": fit_status,
         "value": score if fit_status != "insufficient" else None,
-        "provisional_value": score,
+        "provisional_value": score if fit_status != "insufficient" else None,
         "range": {"min": low, "max": high} if low is not None else None,
         "coverage": round(coverage * 100),
         "decided": len(decided),

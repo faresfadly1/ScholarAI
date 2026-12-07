@@ -19,8 +19,20 @@ WORD_NUMBERS = {
 MONTHS = {
     m: i + 1
     for i, m in enumerate(
-        ["january", "february", "march", "april", "may", "june", "july", "august", "september",
-         "october", "november", "december"]  # fmt: skip
+        [
+            "january",
+            "february",
+            "march",
+            "april",
+            "may",
+            "june",
+            "july",
+            "august",
+            "september",
+            "october",
+            "november",
+            "december",
+        ]  # fmt: skip
     )
 }
 DOC_NAMES = [
@@ -102,7 +114,8 @@ IGNORE_HEADING = re.compile(
 # Duties after an award, and statements about how an application is handled, are not
 # eligibility requirements.
 OBLIGATION = re.compile(
-    r"scholarship holders?\b|during (?:the|their|your) stud|after the award|if (?:you are )?awarded|"
+    r"scholarship holders?\b|\bawardees?\b|nominated (?:applicants|candidates)|"
+    r"during (?:the|their|your) stud|after the award|if (?:you are )?awarded|"
     r"upon arrival|will (?:lose|be reduced)|stipend will|must attend the course|"
     r"minimum credit requirement|during the funding period|lose (?:their|your) scholarship|"
     r"^-?\s*if you have not yet received|selected (?:applicants|candidates) (?:have|will|must)|"
@@ -187,7 +200,11 @@ def sentences(line):
     """Split a source line into sentences that are exact substrings of the line."""
     parts, start = [], 0
     for match in re.finditer(r"(?<=[a-z0-9)’'\"][.;!?])\s+(?=[A-Z(])", line):
-        if re.search(r"\b(?:e\.g|i\.e|etc|approx|incl|max|min|no|vs|cf|ca|resp)\.$", line[: match.start()], re.I):
+        if re.search(
+            r"\b(?:e\.g|i\.e|etc|approx|incl|max|min|no|vs|cf|ca|resp)\.$",
+            line[: match.start()],
+            re.I,
+        ):
             continue
         parts.append(line[start : match.start()])
         start = match.end()
@@ -224,8 +241,10 @@ def reflow_document_text(text):
             else:
                 pending_marker = line
             continue
-        if not line or re.fullmatch(r"page \d+\s*/\s*\d+", line, re.I) or re.fullmatch(
-            r"\d{1,3}", line
+        if (
+            not line
+            or re.fullmatch(r"page \d+\s*/\s*\d+", line, re.I)
+            or re.fullmatch(r"\d{1,3}", line)
         ):
             if not line and paragraph and re.search(r"[.:;!?]$", paragraph):
                 flush()
@@ -281,7 +300,13 @@ def heading_text(line):
         line.strip().endswith(":")
         and not line.startswith("- ")
         and len(bare) <= 70
-        and (re.match(r"(?:required |application )?documents?\b", bare, re.I))
+        and (
+            re.match(r"(?:required |application )?documents?\b", bare, re.I)
+            or (
+                len(bare.split()) <= 6
+                and section_mode(bare) in {"requirements", "exclusion", "selection", "documents"}
+            )
+        )
     ):
         return bare
     return None
@@ -333,11 +358,11 @@ class Extractor:
                     if (value or 1) > (existing.required_value or 1):
                         self.criteria[i] = existing.model_copy(update={"required_value": value})
                     return
-        signature = (category, kind, key, str(value), source[:80])
+        signature = (category, kind, key, str(value), source)
         if signature in self.seen:
             return
         self.seen.add(signature)
-        if key in UNIQUE_KEYS:
+        if key in UNIQUE_KEYS and not exclusion:
             for i, existing in enumerate(self.criteria):
                 if (
                     existing.key == key
@@ -387,8 +412,15 @@ class Extractor:
         if found:
             return True
         level = re.search(
-            r"\b(" + "|".join(LANGUAGES) + r")\b[^.]{0,60}?\b(" + "|".join(CEFR) + r")\b|\b("
-            + "|".join(CEFR) + r")\b[^.]{0,30}?\b(" + "|".join(LANGUAGES) + r")\b",
+            r"\b("
+            + "|".join(LANGUAGES)
+            + r")\b[^.]{0,60}?\b("
+            + "|".join(CEFR)
+            + r")\b|\b("
+            + "|".join(CEFR)
+            + r")\b[^.]{0,30}?\b("
+            + "|".join(LANGUAGES)
+            + r")\b",
             s,
             re.I,
         )
@@ -498,7 +530,8 @@ class Extractor:
             return False
         level = (
             "Master"
-            if re.search(r"master'?’?s degree", low) and not re.search(r"bachelor|undergraduate", low)
+            if re.search(r"master'?’?s degree", low)
+            and not re.search(r"bachelor|undergraduate", low)
             else "Bachelor"
         )
         conditions = dict(extra)
@@ -522,7 +555,9 @@ class Extractor:
         if re.search(
             r"last year|final[- ]year|final semester|preliminary transcripts|expected to graduate",
             low,
-        ) or re.search(r"preliminary transcripts are accepted|final[- ]year students", self.text, re.I):
+        ) or re.search(
+            r"preliminary transcripts are accepted|final[- ]year students", self.text, re.I
+        ):
             conditions["in_progress_allowed"] = True
         title = f"{level}'s degree"
         if conditions.get("completed_by"):
@@ -685,7 +720,9 @@ class Extractor:
             for skill in SKILLS
             if re.search(r"(?<!\w)" + re.escape(skill.lower()) + r"(?!\w)", low)
         ]
-        if skills and re.search(r"knowledge|skills?|experience|proficien|familiar|programming", low):
+        if skills and re.search(
+            r"knowledge|skills?|experience|proficien|familiar|programming", low
+        ):
             self.add(s, "technical", "semantic_match", "skills", skills, mandatory=mandatory,
                      conditions=extra, title="Technical skills: " + ", ".join(skills))  # fmt: skip
             return True
@@ -704,7 +741,9 @@ class Extractor:
 
     @staticmethod
     def heterogeneous_or(low):
-        cleaned = re.sub(r"\bor (?:better|higher|above|equivalent|more)\b|\(or equivalent\)", "", low)
+        cleaned = re.sub(
+            r"\bor (?:better|higher|above|equivalent|more)\b|\(or equivalent\)", "", low
+        )
         return bool(
             re.search(r"\bor\b", cleaned)
             and not ("toefl" in cleaned and "ielts" in cleaned)
@@ -747,6 +786,14 @@ class Extractor:
                 s, low, mandatory, extra
             ):
                 return
+            if LANGUAGE_PROOF.search(s) and re.search(r"english", low):
+                # Proof of the language of instruction is required on every track; the condition
+                # only decides which language. English is the track for an English-taught course.
+                self.add(s, "language", "evidence_review", "language_proof", None,
+                         mandatory=mandatory,
+                         conditions={**extra, "applies_if": body.split(":", 1)[0][:100]},
+                         title="Official proof of English proficiency (English-taught courses)")  # fmt: skip
+                return
             if re.search(r"ielts|toefl|\b[abc][12]\b|language|gpa|grade|experience", low) and (
                 APPLICANT_MODAL.search(s) or re.search(r"\d", s)
             ):
@@ -760,8 +807,10 @@ class Extractor:
             or re.search(r"\d|\brequired\b|\bmandatory\b", s, re.I)
             or long_bullet
         )
-        if not exclusion and requirementish and (
-            AMBIGUOUS.search(low) or self.heterogeneous_or(low)
+        if (
+            not exclusion
+            and requirementish
+            and (AMBIGUOUS.search(low) or self.heterogeneous_or(low))
         ):
             self.add(s, "other", "manual_review", mandatory=mandatory, confidence=0.5,
                      conditions=extra)  # fmt: skip
@@ -774,15 +823,21 @@ class Extractor:
             found = classifier(s, low, mandatory, extra) or found
         if not exclusion and not found:
             found = self.degree(s, low, mandatory, extra)
-        elif not exclusion and re.search(
-            r"undergraduate (?:degree|studies)|bachelor|first degree", low
-        ) and not re.search(r"experience", low):
+        elif (
+            not exclusion
+            and re.search(r"undergraduate (?:degree|studies)|bachelor|first degree", low)
+            and not re.search(r"experience", low)
+        ):
             found = self.degree(s, low, mandatory, extra) or found
         if self.graduation_date(s, low, mandatory, extra) or found:
             return
-        wants_document = APPLICANT_MODAL.search(s) or re.search(
-            r"\b(?:required|mandatory|needed|submit|upload|provide|include|copy of)\b", low
-        ) or (bullet and len(body) < 80)
+        wants_document = (
+            APPLICANT_MODAL.search(s)
+            or re.search(
+                r"\b(?:required|mandatory|needed|submit|upload|provide|include|copy of)\b", low
+            )
+            or (bullet and len(body) < 80)
+        )
         if wants_document and self.documents(s, low, mandatory, extra):
             return
         if self.skills(s, low, mandatory, extra) or self.research(s, low, mandatory, extra):
@@ -828,9 +883,15 @@ class Extractor:
             return
         low = line.lower().replace("’", "'")
         body = line.lstrip("- ").strip()
-        if INFO.search(body) or OBLIGATION.search(line) and not re.search(r"letter|certificate", low):
+        if (
+            INFO.search(body)
+            or OBLIGATION.search(line)
+            and not re.search(r"letter|certificate", low)
+        ):
             return
-        if re.fullmatch(r"(?:optional|if applicable|recommended|additional)[^:]{0,40}:", body, re.I):
+        if re.fullmatch(
+            r"(?:optional|if applicable|recommended|additional)[^:]{0,40}:", body, re.I
+        ):
             self.optional_block = True
             return
         if self.documents(line, low, True, {}):
@@ -898,7 +959,29 @@ class Extractor:
                 else:
                     self.sentence(s, mode, bullet=False, conditional=line_conditional)
         self.merge_language_alternatives()
+        self.drop_redundant_language_proof()
         return self.criteria
+
+    def drop_redundant_language_proof(self):
+        """'Prove sufficient English' next to 'IELTS 6.5 or TOEFL 95' is one requirement: the
+        thresholds already demand an official test result."""
+        thresholds = {
+            (c.conditions.get("source_index"), c.mandatory)
+            for c in self.criteria
+            if c.key in {"toefl", "ielts"}
+            or (
+                c.criterion_type == "any_of"
+                and any(x.key in {"toefl", "ielts"} for x in c.children)
+            )
+        }
+        self.criteria = [
+            c
+            for c in self.criteria
+            if not (
+                c.key == "language_proof"
+                and (c.conditions.get("source_index"), c.mandatory) in thresholds
+            )
+        ]
 
     def merge_language_alternatives(self):
         """IELTS and TOEFL thresholds given in one section are alternatives, not both required."""

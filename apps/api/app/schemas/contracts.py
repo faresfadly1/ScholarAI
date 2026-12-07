@@ -161,7 +161,23 @@ class ScholarshipInput(StrictModel):
 
 class UrlInput(StrictModel):
     url: str = Field(max_length=2000)
-    name: str = Field(default="Imported scholarship", max_length=250)
+    # Optional: when empty (or just the URL) the official page title is used.
+    name: str = Field(default="", max_length=250)
+    extra_urls: list[str] = Field(default_factory=list, max_length=4)
+
+
+class SourceInput(StrictModel):
+    url: str = Field(default="", max_length=2000)
+    text: str = Field(default="", max_length=100000)
+    label: str = Field(default="", max_length=120)
+
+    @model_validator(mode="after")
+    def one_kind(self):
+        if bool(self.url.strip()) == bool(self.text.strip()):
+            raise ValueError("Provide either a URL or pasted text")
+        if self.text and len(self.text.strip()) < 10:
+            raise ValueError("Pasted text is too short")
+        return self
 
 
 class ScholarshipUpdate(StrictModel):
