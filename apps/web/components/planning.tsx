@@ -218,8 +218,12 @@ export function SimulationPage({ id }: { id: string }) {
                 )}
                 <p className="muted">
                   Eligibility:{" "}
-                  {run.data.current_eligibility ? `${run.data.current_eligibility} → ` : ""}
-                  {run.data.eligibility}
+                  {run.data.current_eligibility && (
+                    <>
+                      <span>{run.data.current_eligibility}</span> →{" "}
+                    </>
+                  )}
+                  <strong>{run.data.eligibility}</strong>
                 </p>
                 <div className="simulation-categories">
                   {Object.entries(run.data.categories).map(([k, c]) => (

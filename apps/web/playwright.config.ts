@@ -1,6 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
   testDir: "tests/e2e",
+  // The responsive sweep has its own config and timeout (playwright.responsive.config.ts).
+  testIgnore: /responsive\.spec\.ts/,
   fullyParallel: false,
   workers: 1,
   use: {
