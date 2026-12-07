@@ -942,9 +942,11 @@ small {
 .chart-axis {
   display: flex;
   justify-content: space-between;
-  margin: 0 85px 20px 184px;
   font-size: 12px;
   color: #71766e;
+}
+.chart-axis-row {
+  margin-top: -8px;
 }
 .disclaimer {
   display: flex;
@@ -1780,7 +1782,8 @@ summary::-webkit-details-marker {
 }
 .category-row {
   display: grid;
-  grid-template-columns: 80px 1fr 30px 56px;
+  /* The score column fits its text ("Not scored" must not run into "Why?"). */
+  grid-template-columns: 80px minmax(0, 1fr) max-content max-content;
   gap: 13px;
   align-items: center;
   margin: 15px 0;
@@ -1793,6 +1796,7 @@ summary::-webkit-details-marker {
   font-size: 12px;
   color: #52743e;
   text-align: right;
+  white-space: nowrap;
 }
 .why-button {
   font-size: 12px;
@@ -2894,10 +2898,6 @@ summary::-webkit-details-marker {
     grid-template-columns: 100px 1fr 40px;
     gap: 10px;
   }
-  .chart-axis {
-    margin-left: 133px;
-    margin-right: 65px;
-  }
   .trust-row > span:last-child {
     display: none;
   }
@@ -2949,7 +2949,7 @@ summary::-webkit-details-marker {
     gap: 14px;
   }
   .category-row {
-    grid-template-columns: 65px 1fr 25px 45px;
+    grid-template-columns: 65px minmax(0, 1fr) max-content max-content;
     gap: 8px;
   }
   .evidence-title {
@@ -3291,10 +3291,6 @@ summary::-webkit-details-marker {
   }
   .fit-bar-row {
     grid-template-columns: 120px 1fr 43px;
-  }
-  .chart-axis {
-    margin-left: 148px;
-    margin-right: 72px;
   }
   .application-row {
     padding: 18px 16px;
@@ -4454,7 +4450,7 @@ summary::-webkit-details-marker {
   background: repeating-linear-gradient(135deg, #eef2ef 0 6px, #f7f9f7 6px 12px);
 }
 .chart-note {
-  padding: 16px 0;
+  padding: 16px 22px;
 }
 .open-requirements ul,
 .source-list,
@@ -4464,6 +4460,9 @@ summary::-webkit-details-marker {
   padding: 0;
   display: grid;
   gap: 8px;
+}
+.open-requirements ul {
+  padding: 0 22px 18px;
 }
 .open-requirements li {
   display: flex;
@@ -4507,6 +4506,22 @@ summary::-webkit-details-marker {
   margin-bottom: 22px;
   display: grid;
   gap: 14px;
+  padding-bottom: 20px;
+}
+/* Everything below the heading uses the heading's side padding instead of touching the border. */
+.sources-panel > :not(.panel-heading) {
+  margin-inline: 22px;
+}
+@media (max-width: 720px) {
+  .sources-panel > :not(.panel-heading) {
+    margin-inline: 18px;
+  }
+}
+/* Too narrow for five labels: keep 0, 50 and 100. */
+@media (max-width: 480px) {
+  .chart-axis .axis-minor {
+    display: none;
+  }
 }
 .source-list li {
   display: flex;

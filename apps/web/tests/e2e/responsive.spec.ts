@@ -18,14 +18,34 @@ const outDir = process.env.RESPONSIVE_SHOTS || "test-results/responsive";
 
 let ids: { scholarship: string; analysis: string };
 const baseURL = () => test.info().project.use.baseURL as string;
+/** Contexts are created by hand here, so pass on the project's headers (e.g. a preview bypass). */
+const headers = () => test.info().project.use.extraHTTPHeaders;
 
 test.describe.configure({ mode: "serial" });
 
 test.beforeAll(async ({ browser }) => {
-  const context = await browser.newContext({ baseURL: baseURL() });
+  const context = await browser.newContext({ baseURL: baseURL(), extraHTTPHeaders: headers() });
   const page = await context.newPage();
   ids = await seed(page);
   await context.storageState({ path: path.join(outDir, "state.json") });
+  await context.close();
+});
+
+/** Remove the throwaway account (and its data) so a run against a shared deployment leaves nothing. */
+test.afterAll(async ({ browser }) => {
+  const context = await browser.newContext({
+    baseURL: baseURL(),
+    extraHTTPHeaders: headers(),
+    storageState: path.join(outDir, "state.json"),
+  });
+  const me = await context.request.get("/api/auth/me");
+  if (me.ok()) {
+    const csrf = (await me.json()).csrf_token;
+    const gone = await context.request.delete("/api/account", {
+      headers: { "x-csrf-token": csrf },
+    });
+    expect(gone.status()).toBe(200);
+  }
   await context.close();
 });
 
@@ -165,7 +185,7 @@ async function sweep(page: Page, routes: string[], label: string) {
 }
 
 test("public pages fit every width", async ({ browser }) => {
-  const context = await browser.newContext({ baseURL: baseURL() });
+  const context = await browser.newContext({ baseURL: baseURL(), extraHTTPHeaders: headers() });
   await sweep(await context.newPage(), PUBLIC, "public");
   await context.close();
 });
@@ -173,6 +193,7 @@ test("public pages fit every width", async ({ browser }) => {
 test("signed-in pages fit every width", async ({ browser }) => {
   const context = await browser.newContext({
     baseURL: baseURL(),
+    extraHTTPHeaders: headers(),
     storageState: path.join(outDir, "state.json"),
   });
   await sweep(await context.newPage(), PRIVATE(), "app");
@@ -182,6 +203,7 @@ test("signed-in pages fit every width", async ({ browser }) => {
 test("provisional Fit Score is shown with range, coverage and the maths", async ({ browser }) => {
   const context = await browser.newContext({
     baseURL: baseURL(),
+    extraHTTPHeaders: headers(),
     storageState: path.join(outDir, "state.json"),
   });
   const page = await context.newPage();
@@ -191,6 +213,28 @@ test("provisional Fit Score is shown with range, coverage and the maths", async 
   await expect(page.getByText(/possible range \d+–\d+/)).toBeVisible();
   await expect(page.getByText(/Evidence coverage \d+%/)).toBeVisible();
   await expect(page.getByText("MANDATORY ELIGIBILITY")).toBeVisible();
+  // Overflow checks cannot see overlap: the parts of each category row must sit side by side.
+  for (const width of [320, 375]) {
+    await page.setViewportSize({ width, height: 900 });
+    const overlaps = await page.$$eval(".category-row", (rows) =>
+      rows.flatMap((row) => {
+        const boxes = [...row.children].map((c) => {
+          // Measure the rendered content, not the grid cell: text can spill out of a narrow cell.
+          const range = document.createRange();
+          range.selectNodeContents(c);
+          const r = range.getBoundingClientRect();
+          const cell = c.getBoundingClientRect();
+          return { left: Math.min(r.left, cell.left), right: Math.max(r.right, cell.right) };
+        });
+        return boxes
+          .slice(1)
+          .flatMap((b, i) =>
+            b.left < boxes[i].right - 0.5 ? [`${row.textContent} (part ${i + 2})`] : [],
+          );
+      }),
+    );
+    expect(overlaps, `category rows overlap at ${width}px`).toEqual([]);
+  }
   await page.getByText("How this score is calculated").click();
   await expect(page.getByText(/Fit Score = \(/)).toBeVisible();
   await context.close();

@@ -161,7 +161,7 @@ export function AnalysisPage({ id }: { id: string }) {
         </div>
         <div className="panel compact-stat">
           <Flag size={22} />
-          <strong>{r.critical_gaps.toString().padStart(2, "0")}</strong>
+          <strong>{r.critical_gaps}</strong>
           <span>Mandatory requirements not met</span>
         </div>
       </div>

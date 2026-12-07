@@ -112,7 +112,7 @@ export function Dashboard() {
           <strong>A stronger application starts with knowing where you stand.</strong>
           <p>
             {todo.length
-              ? `You have ${todo.filter((t) => t.data.priority === "Critical").length} priority requirements to work on. Your roadmap will help you take the next step.`
+              ? `You have ${todo.filter((t) => ["Critical", "High"].includes(t.data.priority)).length} high-priority items to work on. Your roadmap will help you take the next step.`
               : "Add your documents and a scholarship to turn your evidence into an application plan."}
           </p>
         </div>
@@ -160,7 +160,7 @@ export function Dashboard() {
                 <stat.icon size={18} />
               </span>
             </div>
-            <strong className="stat-value">{stat.value.toString().padStart(2, "0")}</strong>
+            <strong className="stat-value">{stat.value}</strong>
             <span className="stat-caption">{stat.caption}</span>
           </div>
         ))}
@@ -258,13 +258,18 @@ export function Dashboard() {
                       </strong>
                     </div>
                   ))}
-                </div>
-                <div className="chart-axis">
-                  <span>0</span>
-                  <span>25</span>
-                  <span>50</span>
-                  <span>75</span>
-                  <span>100</span>
+                  {/* The axis shares the bar rows' grid, so it lines up with the bars at every width. */}
+                  <div className="fit-bar-row chart-axis-row" aria-hidden="true">
+                    <span />
+                    <div className="chart-axis">
+                      <span>0</span>
+                      <span className="axis-minor">25</span>
+                      <span>50</span>
+                      <span className="axis-minor">75</span>
+                      <span>100</span>
+                    </div>
+                    <span />
+                  </div>
                 </div>
               </>
             ) : (

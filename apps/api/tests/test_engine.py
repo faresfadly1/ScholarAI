@@ -65,6 +65,14 @@ def test_groups(kind, status):
     assert evaluate(r, {"toefl": evidence(80), "ielts": evidence(7)})["status"] == status
 
 
+def test_group_reason_not_repeated():
+    """Alternatives that fail for the same reason are explained once, not "X OR X"."""
+    r = rule("any_of", children=[rule(), rule(key="ielts", value=6.5)])
+    result = evaluate(r, {})
+    assert result["status"] == "MISSING_EVIDENCE"
+    assert " OR " not in result["reason"]
+
+
 def test_conflicting_values():
     assert evaluate(rule(), {"toefl": evidence(96) + evidence(80)})["status"] == "UNCERTAIN"
 

@@ -136,7 +136,8 @@ def evaluate(
         )
         status = next(s for s in order if s in statuses)
         joiner = " OR " if criterion.criterion_type == "any_of" else " AND "
-        return finish(status, joiner.join(c["reason"] for c in children))
+        # Identical reasons (e.g. both alternatives lack evidence) are stated once.
+        return finish(status, joiner.join(dict.fromkeys(c["reason"] for c in children)))
     if criterion.criterion_type == "manual_review":
         return manual_review(criterion, facts, finish, result)
     if criterion.confidence < 0.8 and not criterion.admin_verified:
