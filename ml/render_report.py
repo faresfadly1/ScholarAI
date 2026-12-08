@@ -16,13 +16,13 @@ args.output.parent.mkdir(parents=True, exist_ok=True)
 css = """
 @page { size: A4; margin: 15mm 15mm 15mm; @top-left { content: "OSTİM TECHNICAL UNIVERSITY · SENG 378 GENERATIVE AI"; color: #287257; font-size: 7.5pt; font-weight: 700; } @top-right { content: "Fares Fadly · 27 December 2026"; color: #31524b; font-size: 7.5pt; } @bottom-right { content: "SCHOLARAI v2.0.3   /   PAGE " counter(page) " OF " counter(pages); color: #31524b; font-size: 7.5pt; } }
 * { box-sizing: border-box; }
-body { color: #21322d; font: 9.2pt/1.3 'DejaVu Sans', sans-serif; }
+body { color: #21322d; font: 9pt/1.29 'DejaVu Sans', sans-serif; }
 h1 { color: #153d30; font-size: 20pt; line-height: 1.1; margin: 0 0 .35em; }
-h2 { color: #20634a; font-size: 13pt; margin: .7em 0 .28em; break-after: avoid; }
+h2 { color: #20634a; font-size: 13pt; margin: .6em 0 .25em; break-after: avoid; }
 h3 { color: #1b5a45; font-size: 10.6pt; margin: .6em 0 .25em; break-after: avoid; }
-p, ul, ol { margin: .3em 0 .55em; orphans: 3; widows: 3; }
+p, ul, ol { margin: .25em 0 .45em; orphans: 2; widows: 2; }
 a { color: #126447; overflow-wrap: anywhere; }
-li { margin-bottom: .22em; }
+li { margin-bottom: .15em; }
 table { width: 100%; border-collapse: collapse; margin: .4em 0 .6em; font-size: 8.5pt; }
 th, td { vertical-align: top; padding: .3em .48em; border-bottom: 1px solid #cddcd5; }
 th { background: #e6f0ec; color: #173f32; text-align: left; }
@@ -33,15 +33,15 @@ table.meta th { width: 16%; background: #eef5f1; white-space: nowrap; }
 code { font-size: .9em; overflow-wrap: anywhere; }
 figure { margin: .35em 0 .55em; break-inside: avoid; }
 img { display: block; max-width: 100%; max-height: 52mm; margin: auto; }
-img.screens { max-height: 112mm; }
+img.screens { max-height: 110mm; }
 div.pair { display: flex; gap: 4mm; align-items: flex-start; break-inside: avoid; }
 div.pair figure { flex: 1 1 0; margin: .2em 0 .4em; }
 div.pair img { max-height: 50mm; }
 @page { @top-left { font-family: 'DejaVu Sans', sans-serif; } @top-right { font-family: 'DejaVu Sans', sans-serif; } @bottom-right { font-family: 'DejaVu Sans', sans-serif; } }
 figcaption { text-align: center; color: #4d665c; font-size: 8.2pt; margin-top: .3em; }
 p.formula { break-before: avoid; text-align: center; font-size: 9.6pt; margin: .45em 0; padding: .35em; background: #f1f6f3; }
-div.refs ol { font-size: 7.9pt; line-height: 1.28; padding-left: 1.6em; }
-div.refs li { margin-bottom: .15em; }
+div.refs ol { font-size: 7.7pt; line-height: 1.22; padding-left: 1.6em; }
+div.refs li { margin-bottom: .1em; }
 """
 commit = subprocess.run(
     ["git", "rev-parse", "--short=7", "HEAD"], cwd=ROOT, text=True, capture_output=True, check=True

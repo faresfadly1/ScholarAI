@@ -4,235 +4,256 @@
 <tr><th>University</th><td>OSTİM Technical University</td><th>Course</th><td>SENG 378 — Generative AI</td></tr>
 <tr><th>Instructor</th><td>Dr. Aytaç Gökçe</td><th>Submission date</th><td>27 December 2026</td></tr>
 <tr><th>Student</th><td>Fares Fadly</td><th>Student ID</th><td>______________________</td></tr>
-<tr><th>Release</th><td colspan="3">ScholarAI <b>v2.0.3</b>, branch <code>main</code> · release merge <code>fb15918</code> (tag <code>v2.0.3</code>) · submission commit <code>{{commit}}</code></td></tr>
+<tr><th>Release</th><td colspan="3"><b>v2.0.3</b>, branch <code>main</code> · release merge <code>fb15918</code> (tag <code>v2.0.3</code>) · submission commit <code>{{commit}}</code></td></tr>
 <tr><th>Live application</th><td colspan="3"><a href="https://scholarai-indol.vercel.app/">https://scholarai-indol.vercel.app/</a> · repository <a href="https://github.com/faresfadly1/ScholarAI">https://github.com/faresfadly1/ScholarAI</a></td></tr>
 </table>
 
 ## 1. Problem and value
 
-International students decide where to apply from long official calls — the 2026 Global Korea
-Scholarship (GKS) graduate guidelines alone are 71 pages — whose rules change every year (the
-monthly allowance, age limit and deadlines differ between the 2025 and 2026 GKS guidelines).
-Typical failure modes are misreading a GPA conversion rule, using last year's figure, or missing a
-deadline. Generic chatbots make this worse: they answer confidently from stale training data and
-cannot cite a page.
+International students choose scholarships from long official calls. For example, the 2026 Global
+Korea Scholarship (GKS) graduate guidelines are 71 pages long, and the rules change every year: the
+monthly allowance, the age limit and the deadlines differ between the 2025 and 2026 versions.
+Students often misread a GPA conversion rule, use last year's figure or miss a deadline. General
+chatbots do not solve this problem, because they answer confidently from old training data and
+cannot show the page they used.
 
-ScholarAI turns official calls into (i) a verified, queryable catalog in which every rule and
-amount carries its page and verbatim quote, (ii) a deterministic eligibility check and an
-evidence-aware Fit Score for the student's own CV against any official scholarship page or PDF,
-and (iii) a grounded assistant that draws on document pages (S#), database records (D#) and dated
-public data (A#). It is designed to refuse admission predictions and abstain when evidence is
-insufficient. The value over a search box is synthesis across sources with verifiable evidence;
-the value over a chatbot is that students can inspect the source behind every cited claim.
+We built ScholarAI to help with three tasks. (i) It turns official calls into a checked catalog in
+which every rule and amount is stored with its page and exact quote. (ii) It compares a student's
+own CV with any official scholarship page or PDF: a rule-based (deterministic) engine decides
+eligibility, and an evidence-aware Fit Score shows how well the CV matches. (iii) A grounded
+assistant answers questions and cites document pages (S#), database records (D#) and dated public
+data from APIs (A#). The assistant refuses admission predictions and says that evidence is
+insufficient instead of guessing. Compared with a search box, ScholarAI combines several sources in
+one answer; compared with a chatbot, students can check the source behind every cited claim.
 
 ## 2. Architecture: local and production
 
 ![Figure 1. Evidence flow of the generative-AI pipeline (local demonstration configuration).](../../apps/api/eval/results/charts/architecture_v2.png)
 
-![Figure 2. Local demonstration versus public production deployment of v2.0.3. Both run the same FastAPI code, including the deterministic eligibility engine.](../../apps/api/eval/results/charts/deployment_v203.png)
+![Figure 2. Local demonstration and public production deployment of v2.0.3. Both run the same FastAPI code, including the deterministic eligibility engine.](../../apps/api/eval/results/charts/deployment_v203.png)
 
-**Local (demonstration and experiments).** Next.js 16/React 19 front end; FastAPI + SQLAlchemy +
-Alembic; PostgreSQL 18 with pgvector 0.8.7; sentence-transformers for the encoders; MLX / mlx-lm
-for QLoRA training and serving Qwen2.5-1.5B (base, with the adapter applied per request) on an
-8 GiB Apple M2. All experiments in §7.1 were run in this configuration.
+**Local version (demonstration and experiments).** The front end uses Next.js 16 and React 19. The
+back end uses FastAPI with SQLAlchemy and Alembic, and PostgreSQL 18 with pgvector 0.8.7 stores both
+the structured data and the vectors. We use sentence-transformers for the encoders and MLX / mlx-lm
+to train and serve Qwen2.5-1.5B on an 8 GiB Apple M2; the base model is loaded once and the
+fine-tuned adapter is applied per request. We ran all experiments in Section 7.1 in this setup.
 
-**Production (public, $0 per month).** The browser loads the Next.js app from **Vercel Hobby**,
-which proxies `/api` to **FastAPI on Render Free** (512 MB, 0.1 CPU) with a shared secret. The API
-retrieves (int8 ONNX encoders, pgvector HNSW), reranks, builds every prompt, runs the
-**deterministic eligibility engine** and the Fit Score, and verifies every answer. Data and private
-files live in **Supabase Free** (PostgreSQL + pgvector, Storage). Text is generated by **WebLLM on
-WebGPU in the visitor's browser** from MLC `q4f16_1` exports of both models, published on **Hugging
-Face** at pinned revisions; the server accepts only outputs for prompts it built (SHA-256 keys).
+**Production version (public, $0 per month).** The browser loads the Next.js app from **Vercel
+Hobby**, which forwards `/api` requests to **FastAPI on Render Free** (512 MB, 0.1 CPU) with a
+shared secret. The API retrieves (int8 ONNX encoders, pgvector HNSW index) and reranks, builds
+every prompt, runs the **deterministic eligibility engine** and the Fit Score, and checks every
+answer. Data and private files are stored in **Supabase Free** (PostgreSQL + pgvector, Storage).
+The free server is too small to run a language model, so text is generated by **WebLLM on WebGPU
+in the visitor's browser**, using MLC `q4f16_1` exports of both models published on **Hugging
+Face** at fixed revisions. The server accepts an answer only for a prompt it built itself (SHA-256
+key).
 
-**Data sources (§3.1).**
+**Data sources (specification Section 3.1).** We combine the three required source types.
 
 | Source | Content | Role in answers |
 |----------|--------------------------------------------------------------|----------------------------|
-| Documents | GKS 2026 graduate guidelines (71 pp.), Stipendium Hungaricum BA/MA call, PhD call, Application Guide, Dissertation call (PDF); GKS 2025 guidelines (DOCX, superseded). 223 pages/sections, **210 meaningful**, of which **162 meaningful PDF pages** | Retrieved passages, cited `title, p. N` |
-| PostgreSQL | 4 scholarships, 27 requirements, 16 funding items, 8 universities — each requirement/funding row has a source page and verbatim quote checked against the ingested text at load time; user tracker rows; RAG traces; evaluation runs | Filtering, aggregation, deterministic eligibility, deadline status, `D#` evidence |
-| External APIs | ROR (organisation registry), OpenAlex (research output), Frankfurter (ECB exchange rates) | University enrichment, stipend conversion, `A#` evidence |
+| Documents | GKS 2026 graduate guidelines (71 pages), Stipendium Hungaricum BA/MA call, PhD call, Application Guide and Dissertation call (PDF); GKS 2025 guidelines (DOCX, older version). 223 pages/sections, **210 meaningful**, of which **162 meaningful PDF pages** | Retrieved passages, cited as `title, p. N` |
+| PostgreSQL | 4 scholarships, 27 requirements, 16 funding items, 8 universities. Each requirement and funding row has a source page and an exact quote, checked against the extracted text at load time. Also user tracker rows, RAG traces and evaluation runs | Filtering, aggregation, deterministic eligibility, deadline status, `D#` evidence |
+| External APIs | ROR (research organisation registry), OpenAlex (research output), Frankfurter (ECB exchange rates) | University details, stipend conversion, `A#` evidence |
 
-**Document processing.** PyMuPDF text extraction in content order (an earlier `sort=True` setting
-interleaved table columns — detected because catalog quotes failed verification), OCR fallback,
-removal of lines repeated on ≥ 40 % of pages, de-hyphenation, whitespace normalisation,
-near-duplicate page detection, DOCX parsing of paragraphs *and* tables split at heading styles.
-Each chunk stores document, programme, version, `is_current`, page range and section.
+**Document processing.** We extract PDF text with PyMuPDF in reading order. An earlier `sort=True`
+setting mixed table columns; we noticed this because catalog quotes failed verification. We also
+use OCR as a fallback, remove lines repeated on ≥ 40 % of pages, join hyphenated words, normalise
+whitespace and detect near-duplicate pages. DOCX files are read as paragraphs *and* tables and split
+at heading styles. Each chunk keeps its document, programme, version, `is_current` flag, page range
+and section.
 
 ## 3. Retrieval
 
-**Chunking (§3.4).** *Fixed*: 256-token windows with 48-token overlap. *Section-aware*: headings
-detected by pattern (numbered, symbol-led, upper-case), recursive splitting on paragraph → line →
-sentence → clause → word boundaries to ≤ 320 tokens, merging fragments < 40 tokens, and a contextual
-header “document › section” prepended for embedding (contextual retrieval [17]). *Semantic*: sentence
-embeddings, breakpoints where adjacent similarity falls below the 20th percentile, ≤ 320 tokens.
-Tokens are counted with the embedding model's own tokenizer.
+**Chunking (specification Section 3.4).** We implemented and compared three strategies. *Fixed*:
+256-token windows with a 48-token overlap. *Section-aware*: headings are detected by pattern
+(numbered, symbol-led or upper-case), text is split recursively on paragraph → line → sentence →
+clause → word boundaries up to 320 tokens, fragments under 40 tokens are merged, and a short header
+"document › section" is added before embedding (contextual retrieval [17]). *Semantic*: a new chunk
+starts where the similarity of neighbouring sentences falls below the 20th percentile (maximum 320
+tokens). Tokens are counted with the embedding model's tokenizer. Semantic chunks gave the best
+recall in E1, so the final system uses them.
 
-**Embeddings (§3.3).** `BAAI/bge-small-en-v1.5` [10] (384-d, 33 M parameters, MIT): strong small
-English retriever with a query instruction suited to asymmetric question → passage search,
-CPU-friendly (the corpus is English). `intfloat/e5-small-v2` [11] is the comparison model.
-Normalised vectors in a pgvector `vector(384)` column with an HNSW cosine index [13]; query
-embeddings are LRU-cached.
+**Embeddings (specification Section 3.3).** We use `BAAI/bge-small-en-v1.5` [10] (384 dimensions,
+33 M parameters, MIT licence). We chose it because the corpus is in English, it is a strong small
+retriever, it supports a query instruction for question-to-passage search, and it runs on a CPU.
+We compared it with `intfloat/e5-small-v2` [11]. Normalised vectors are stored in a pgvector
+`vector(384)` column with an HNSW cosine index [13].
 
-**Sparse + hybrid.** A BM25 index [9] (k1 = 1.5, b = 0.75) with a tokenizer that keeps numbers and
-percentages; dense and BM25 lists (and every query variant) are fused with Reciprocal Rank Fusion
-[8] (k = 60), which needs no score calibration between heterogeneous retrievers.
+**Keyword and hybrid search.** A BM25 index [9] (k1 = 1.5, b = 0.75) uses a tokenizer that keeps
+numbers and percentages. We merge the dense and BM25 result lists (and the lists of every query
+variant) with Reciprocal Rank Fusion (RRF) [8] (k = 60). RRF uses only ranks, so the two kinds of
+scores do not need to be made comparable.
 
-**Reranking (§3.5).** A cross-encoder [12] scores (question, passage) pairs jointly for the top 30
-fused candidates and keeps 5. Two were compared in E2: `BAAI/bge-reranker-base` (278 M parameters,
-multilingual) and `cross-encoder/ms-marco-MiniLM-L-6-v2` (22 M, English); the latter is the default
-(see §7.1). Raw logits are kept and mapped through one sigmoid into a 0–1 relevance used by the
-CRAG gate.
+**Reranking (specification Section 3.5).** A cross-encoder [12] reads each (question, passage) pair
+together, scores the top 30 fused candidates and keeps 5. In E2 we compared `BAAI/bge-reranker-base`
+(278 M parameters, multilingual) with `cross-encoder/ms-marco-MiniLM-L-6-v2` (22 M, English). MiniLM
+is the default: bge-reranker-base reached a slightly higher nDCG (0.538 vs 0.516) but took 4.9
+times as long. A sigmoid turns the raw score into a 0–1 relevance value for the CRAG gate.
 
-**Advanced RAG (§3.6)** [6].
+**Advanced RAG (specification Section 3.6)** [6]. We implemented seven techniques:
 
-| Technique | Why it fits this problem |
+| Technique | Why it fits our problem |
 |----------------------------------|------------------------------------------------------------------|
-| Hybrid BM25 + dense (RRF) | Questions contain exact figures, programme names and test names that lexical matching handles well and embeddings blur |
-| Query rewriting (rules; optional LLM) with a guard that re-inserts protected terms | Students write “GPA cutoff”, “SH”, “KGSP”; documents say “CGPA”, “Stipendium Hungaricum”, “GKS” |
-| Multi-query (LLM sub-queries) | Multi-part questions (e.g. stipend *and* insurance) |
-| Contextual retrieval | Many pages contain generic phrases (“Applicants must…”); the section header disambiguates which programme/section |
-| Adaptive metadata filters | Programme detected from the question; current documents only unless the question asks about changes |
-| Corrective RAG [7] | If the best rerank relevance is below the threshold, one broadened retry; if still weak and no structured record applies, abstain |
-| Answer verification (self-reflective check) | Checks citation IDs and flags numbers absent from supporting text |
+| Hybrid BM25 + dense search (RRF) | Questions contain exact figures, programme names and test names; keyword search finds them, embeddings can blur them |
+| Query rewriting (rules; optional LLM) with a guard that keeps protected terms | Students write "GPA cutoff", "SH", "KGSP"; the documents say "CGPA", "Stipendium Hungaricum", "GKS" |
+| Multi-query (LLM sub-queries) | Some questions have several parts (e.g. stipend *and* insurance) |
+| Contextual retrieval | Many pages share general phrases ("Applicants must…"); the section header shows which programme a chunk is about |
+| Adaptive metadata filters | The programme is detected in the question; only current documents are searched unless the question asks about changes |
+| Corrective RAG (CRAG) [7] | If the best reranked passage is below the threshold, we retry once with a broader search; if it is still weak and no record applies, we abstain |
+| Answer verification (self-reflective check) | Checks citation IDs and flags numbers that do not appear in the cited text |
 
-Calibration of the CRAG threshold (E3b): the gate compares the sigmoid of the best cross-encoder
-logit with a threshold chosen on the SFT validation split (42 in-scope, 8 out-of-scope questions),
-not on the evaluation set. The initial value 0.15 never fired; **0.95** abstained on all 8
-out-of-scope calibration questions with no false abstentions, and on the 56 evaluation cases caught
-4 of 6 out-of-scope questions while wrongly flagging 3 of 50 answerable ones (balanced accuracy
-0.803). The trade-off is explicit: a higher threshold refuses more unsupported questions but also
-more answerable ones (0.99: 24 % false abstentions).
+**CRAG threshold (E3b).** The gate compares the sigmoid of the best cross-encoder score with a
+threshold chosen on the SFT validation split (42 in-scope and 8 out-of-scope questions), not on the
+evaluation set. The first value, 0.15, never triggered. With **0.95** the gate rejected all 8
+out-of-scope calibration questions and no in-scope ones; on the evaluation set its balanced
+accuracy was 0.803 (E3b, Section 7.1). This is a trade-off: a higher threshold refuses more unsupported questions, but also more
+answerable ones (0.99 gave 24 % false abstentions).
 
-## 4. Generation and prompt engineering (§3.2, §3.7)
+## 4. Generation and prompt engineering
 
-Sources are numbered `S#` (document chunks; superseded versions labelled), `D#` (catalog and
-deterministic eligibility records) and `A#` (API records). Two versioned prompt configurations live
-in `app/genai/prompts.yaml`:
+The generator (specification Section 3.2) is Qwen2.5-1.5B-Instruct; Section 6 explains the choice. In the prompt, every source
+has a numbered ID: `S#` for document chunks (older versions are marked), `D#` for catalog and
+eligibility records and `A#` for API records. We compared two versioned prompt configurations
+(specification Section 3.7), stored in `app/genai/prompts.yaml`:
 
-* **basic-v1** — generic assistant instruction, context, question (baseline).
-* **advanced-v1** — role; seven rules (sources only, cite ids, never predict or guarantee admission,
-  prefer current versions and flag superseded ones, report conflicts, list missing information,
-  abstain with `insufficient_evidence`); a strict JSON schema (`answer`, `key_facts[{fact,source}]`,
-  `missing_information`, `conflicts`, `next_steps`, `citations`, `insufficient_evidence`); one
-  few-shot example about a fictional scholarship (so the example cannot leak real facts).
+* **basic-v1** — a general assistant instruction, the context and the question (baseline).
+* **advanced-v1** — a role; seven rules (use only the sources, cite IDs, never predict or guarantee
+  admission, prefer current versions and mark older ones, report conflicts, list missing
+  information, abstain with `insufficient_evidence`); a strict JSON schema (`answer`,
+  `key_facts[{fact,source}]`, `missing_information`, `conflicts`, `next_steps`, `citations`,
+  `insufficient_evidence`); and one few-shot example about a fictional scholarship, so the example
+  cannot leak real facts.
 
-The eligibility verdict is computed deterministically and passed in as a `D#` record; the model is
-instructed to explain it, never to recompute it. Generated answers are checked by `verify_answer`
-and the checks are shown in the UI (Figure 5c).
+The eligibility verdict is computed by rules and given to the model as a `D#` record; the model is
+told to explain it, not to recompute it. After generation, `verify_answer` checks the answer and
+the UI shows the result of these checks (Figure 5c). E4 in Section 7.1 measures the prompt effect.
 
 ## 5. Scholarship analysis and Fit Score (v2.0.3)
 
-A student can analyse their own CV against any scholarship given as one or more official URLs, PDFs
-or pasted text. This path is deterministic: no language model decides a requirement or a score.
+In version 2.0.3 we added an analysis page. A student can compare their CV with any scholarship
+given as official URLs, PDFs or pasted text. This part is rule-based: no language model decides
+a requirement or a score.
 
-**Scholarship extraction.** Each URL passes an SSRF-safe fetcher (public addresses only, every
-redirect re-validated and pinned to the checked IP, size and time limits); PDFs are re-flowed
-column by column. Several sources (e.g. an information page, the call PDF and a document list) are
-combined; metadata — title, country, deadline, funding — is read per source and merged, the first
-source that states a detail winning, and nothing missing is invented. Only text inside eligibility,
-requirement and document sections becomes a requirement; selection criteria become preferences;
-post-award duties, funding and navigation text are ignored. Every requirement keeps the exact source
-excerpt it came from, and ambiguous or conditional wording (e.g. “a related field”, an external
-country list) becomes *manual review* instead of a guessed rule. A page without requirements yields
-none (never a placeholder).
+**Scholarship extraction.** Every URL goes through an SSRF-safe fetcher: only public addresses are
+allowed, each redirect is checked again and pinned to the checked IP, and there are size and time
+limits. PDF text is re-ordered column by column. One scholarship can combine several sources, for
+example an information page, the call PDF and a document list. Title, country, deadline and funding
+are read from each source and merged; the first source that states a detail is used, and missing
+details stay empty. Only text in eligibility, requirement and document sections becomes a
+requirement; selection criteria become preferences; duties after the award, funding and navigation
+text are ignored. Every requirement keeps the exact text it came from. Unclear or conditional
+wording (e.g. "a related field", a country list on another page) becomes *manual review* instead of
+a guessed rule. A page without requirements produces none, never a placeholder.
 
-**CV extraction.** Only explicit statements become facts, each with the line it came from: degrees
-with field, institution and dates (a completed degree is kept apart from one *in progress*, and
-“preliminary transcripts are accepted” lets an in-progress degree satisfy a degree rule), GPA with
-its scale, official test scores (IELTS, TOEFL), jobs with dates and nationality. A self-declared
-level such as “English (C1)” is recorded as self-reported and is never treated as an IELTS or TOEFL
-certificate. Profile values fill only facts that no document supplies.
+**CV extraction.** We store only facts that the CV states explicitly, each with the line it came
+from: degrees (field, institution, dates), GPA with its scale, official test scores (IELTS, TOEFL),
+jobs with dates and nationality. A completed degree is kept apart from one *in progress*; if a call
+accepts "preliminary transcripts", an in-progress degree can satisfy a degree rule. A self-declared
+level such as "English (C1)" is recorded as self-reported and never counts as an IELTS or TOEFL
+certificate. Profile values are used only for facts that no uploaded document provides.
 
-**Decisions.** Each requirement is **Met**, **Not met**, **Missing evidence**, **Unknown**
-(evidence exists but cannot be compared safely, e.g. different GPA scales), **Manual review** or
-**Not applicable**. Mandatory eligibility follows a fixed order: no requirements → *insufficient
-information*; any mandatory Not met → *not eligible*; a mandatory rule needing judgement → *manual
-review*; any missing or unknown evidence → *potentially eligible — missing evidence*; otherwise
-*eligible based on available evidence*. Unknown is never treated as failed, and no AI model can
-change this decision (Figure 5a).
+**Decisions.** Each requirement gets one status: **Met**, **Not met**, **Missing evidence**,
+**Unknown** (evidence exists but cannot be compared safely, e.g. different GPA scales), **Manual
+review** or **Not applicable**. Mandatory eligibility is decided in a fixed order: no requirements
+→ *insufficient information*; any mandatory rule Not met → *not eligible*; a mandatory rule that
+needs human judgement → *manual review*; any missing or unknown evidence → *potentially eligible —
+missing evidence*; otherwise *eligible based on available evidence*. Unknown never counts as a
+failure, and no AI model can change this decision (Figure 5a).
 
-**Fit Score.** Six dimensions with published weights — academic 25, research 20, technical 20,
-language 15, experience 10, documents 10. A category score s<sub>c</sub> is the weighted share of
-its Met requirements among those decided (Met or Not met); documents score readiness (uploaded ÷
-required). The score is the weighted mean over the categories D that have at least one decided
-requirement, re-normalised over their weights w<sub>c</sub>:
+**Fit Score.** The score has six categories with fixed, published weights: academic 25, research
+20, technical 20, language 15, experience 10 and documents 10. For a category c, the score
+s<sub>c</sub> is the weighted share of Met requirements among those that could be decided (Met or
+Not met); for documents it is readiness (uploaded ÷ required). The Fit Score is the weighted mean
+over D, the categories with at least one decided requirement, re-normalised over their weights
+w<sub>c</sub>:
 
 <p class="formula">Fit = Σ<sub>c∈D</sub> w<sub>c</sub>·s<sub>c</sub> ÷ Σ<sub>c∈D</sub> w<sub>c</sub>
 &nbsp;&nbsp;·&nbsp;&nbsp; Evidence coverage = decided ÷ applicable qualification requirements</p>
 
-Below 100 % coverage the score is **provisional** and shown with its **possible range**: the same
-formula with every open requirement counted as Not met (minimum) or Met (maximum). Missing, unknown
-and manual-review items are excluded from the score and lower coverage instead; *insufficient
-evidence* (no number) is shown only when nothing can be decided. Citizenship, age, residence and
-exclusion rules decide eligibility, not fit. Production example (synthetic CV, Figure 5a–b):
-academic 3/3 Met, language and experience open, 0 of 3 documents uploaded →
-Fit = (100 × 25 + 0 × 10) ÷ 35 = **71.4**, range 41.7–83.3, coverage 3/5 = 60 %.
+When coverage is below 100 %, the score is **provisional** and shown with its **possible range**:
+the same formula with every open requirement counted as Not met (minimum) or Met (maximum). Missing,
+unknown and manual-review items are not scored; they lower coverage instead. If nothing can be
+decided, we show *insufficient evidence* and no number. Citizenship, age, residence and exclusion
+rules decide eligibility, not fit.
 
-## 6. Fine-tuning (§3.8)
+**Worked example (production, synthetic CV, Figure 5a–b).** The test scholarship has five
+qualification requirements and three document requirements (transcript, CV and two recommendation
+letters, i.e. 4 documents). The 3 academic requirements are Met; language and experience are open,
+so coverage is 3/5 = 60 %. No document was uploaded, so the page shows 0/4 documents and the
+documents score is 0. Research and technical have no requirements and are not scored. Fit =
+(100 × 25 + 0 × 10) ÷ (25 + 10) = **71.4**, shown rounded as 71. The range is 41.7–83.3 (shown as
+42–83): open requirements all Not met give 2500 ÷ 60, all Met give (2500 + 1500 + 1000) ÷ 60.
 
-Details and full results: `fine-tuning-report.md`.
+## 6. Fine-tuning (specification Section 3.8)
 
-* **Base model:** Qwen2.5-1.5B-Instruct [2, 3] (decoder-only transformer, 28 layers, grouped-query
-  attention, Apache-2.0), 4-bit MLX weights. Chosen because it is an instruction model we could
-  train (QLoRA) and serve on 8 GB unified memory with headroom for 3 k-token prompts, and it already
-  follows JSON-format instructions. A 3 B model was not attempted: its 4-bit weights plus training
-  activations would leave little memory for the OS, the database and the encoders during the demo.
-* **Task:** given the advanced prompt with retrieved sources, produce the grounded JSON answer —
-  exact figures with correct source ids, abstention for out-of-scope programmes, refusal to predict
-  admission, conflict reporting between 2025 and 2026 documents, and missing-information lists for
-  eligibility questions.
-* **Data:** 619 examples (468 train / 50 validation / 101 test) generated programmatically from the
-  verified catalog and real retrieved chunks; target records can be traced to the evidence.
+Full details and results are in `fine-tuning-report.md`.
+
+* **Base model:** Qwen2.5-1.5B-Instruct [2, 3], a decoder-only transformer (28 layers,
+  grouped-query attention, Apache-2.0), with 4-bit MLX weights. We chose it because it already
+  follows JSON instructions and because we could both train it (QLoRA) and serve it in 8 GB of
+  unified memory, with room for 3k-token prompts. We did not try a 3B model: its 4-bit weights plus
+  training activations would leave too little memory for the OS, the database and the encoders.
+* **Task:** given the advanced prompt and the retrieved sources, produce the grounded JSON answer:
+  exact figures with the correct source IDs, abstention for programmes outside the corpus, refusal
+  to predict admission, conflicts between the 2025 and 2026 documents, and missing-information
+  lists for eligibility questions.
+* **Data:** 619 examples (468 training / 50 validation / 101 test), generated by a program from the
+  verified catalog and real retrieved chunks, so every target can be traced to its evidence.
   Leakage controls: test-only question templates, 20 % test-only facts, 4 test-only out-of-scope
-  programmes, independent seeds, cross-split de-duplication.
-* **Method:** QLoRA [4, 5] — LoRA rank 16, scale 10, dropout 0.05 on all attention and MLP
-  projections of the top 16 layers (10.55 M trainable parameters, 0.68 %); Adam, learning rate 1e-4
-  with 30-update warm-up; batch 1 with 8-step gradient accumulation; 900 planned iterations; prompt
-  tokens masked; gradient checkpointing; seed 13.
-* **Results:** the run stopped after iteration 670. Validation loss fell from 1.174 before the
-  first update to 0.009 at 500 and 600. Because the SFT validation split proved contaminated (46/50
-  near-duplicates of training), checkpoints 300–600 were re-compared on an isolated 20-case pack of
-  two unseen Erasmus Mundus programmes: 300 6/20, 400 3/20, **500 10/20**, 600 6/20 (base 10/20).
-  Checkpoint 500 was confirmed; training was not restarted.
+  programmes, separate seeds and de-duplication across splits.
+* **Method:** QLoRA [4, 5]; LoRA rank 16, scale 10, dropout 0.05 on all attention and MLP projections
+  of the top 16 layers (10.55 M trainable parameters, 0.68 %); Adam, learning rate 1e-4 with a
+  30-update warm-up; batch size 1 with 8-step gradient accumulation; 900 planned iterations; prompt
+  tokens masked from the loss; gradient checkpointing; seed 13.
+* **Training results:** the run stopped after iteration 670. Validation loss fell from 1.174 before
+  the first update to 0.009 at iterations 500 and 600 (Figure 3). We then found that the validation
+  split was contaminated (46 of 50 examples were near-duplicates of training examples), so we
+  compared checkpoints 300–600 again on a separate 20-case pack from two unseen Erasmus Mundus
+  programmes: 300 6/20, 400 3/20, **500 10/20**, 600 6/20 (base 10/20). We kept checkpoint 500 and
+  did not restart training.
 * **Integration:** locally, `mlx_lm.server` [15] loads the base model once and applies the adapter
-  per request; in production both are WebLLM exports [14]. The Assistant's model selector and the AI
-  Lab comparison use them. After E8 (§7.1) the **base model is the default** and the fine-tuned
-  adapter remains a working, selectable option.
-* **Export:** the adapter was fused into the dequantized base and converted with llama.cpp
-  (b12977) to GGUF F16 (3.09 GB) and Q4_K_M (0.99 GB). On 12 independent prompts the F16 file was
-  byte-identical to MLX + adapter in 11/12 outputs (same citations 12/12, never equal to base);
-  Q4_K_M on Metal kept the scored quality; Q4_K_M CPU-only lowered citation F1 (0.31 vs 0.56).
+  per request; in production both models run as WebLLM exports [14]. Users can choose either model
+  in the Assistant, and the AI Lab compares them. After E8 (Section 7.1) **the base model is the
+  default**, and the fine-tuned model remains a working option.
+* **Export:** we merged the adapter into the de-quantised base and converted it with llama.cpp
+  (b12977) to GGUF F16 (3.09 GB) and Q4_K_M (0.99 GB). On 12 independent prompts the F16 file gave
+  byte-identical output to MLX + adapter in 11/12 cases (same citations 12/12, never equal to the
+  base). Q4_K_M on Metal kept the scored quality; Q4_K_M on CPU only lowered citation F1 (0.31 vs 0.56).
 
-## 7. Evaluation (§4)
+## 7. Evaluation (specification Section 4)
 
-Two separate datasets are used and must not be confused. **§7.1** evaluates the generative-AI
-pipeline (retrieval, prompts, fine-tuning) on hand-built *question–answer* cases over the document
-corpus. **§7.2** evaluates the v2.0.3 *scholarship analysis* (requirement extraction, eligibility,
-Fit Score) on hand-labelled *CV–scholarship* pairs and live official sources.
+We use two separate datasets. Section 7.1 evaluates the generative-AI pipeline (retrieval, prompts,
+fine-tuning) on hand-written *question–answer* cases over the documents. Section 7.2 evaluates the
+v2.0.3 *scholarship analysis* (requirement extraction, eligibility, Fit Score) on hand-labelled
+*CV–scholarship* pairs and live official sources.
 
 ### 7.1 Generative-AI pipeline (original RAG dataset)
 
-Full tables, per-case files and examples: `evaluation-report.md`; raw results in
-`apps/api/eval/results/`. The evaluation set has 56 hand-built cases (types: numeric, factual,
-conflict, multi-document, multi-source, eligibility, missing information, unanswerable; three
-difficulty levels), each with page-level relevance labels, answer keys and the expected behaviour.
-Significance uses McNemar's test [16].
+The **development set (Dev)** has 56 hand-written cases of eight types (numeric, factual, conflict,
+multi-document, multi-source, eligibility, missing information, unanswerable) at three difficulty
+levels, each with page-level relevance labels, an answer key and the expected behaviour. We used it
+while building the system, so its results are development results. **Independent (Indep.)** sets
+were frozen before use and never used for design decisions: 30 held-out questions written from
+randomly sampled pages (retrieval test and E8c) and the 37-case E7d test. Some fine-tuning checks
+use the SFT test split, which overlaps the training data. Significance uses McNemar's test [16].
+Full tables and examples: `evaluation-report.md`; raw results: `apps/api/eval/results/`.
 
-| Experiment | Observed result |
-|-------------------|---------------------------------------------------------------------------------|
-| E1, 50 cases | BGE dense recall@5: fixed 0.267, section 0.512, semantic 0.543. Semantic hybrid with MiniLM reranking reached 0.641. |
-| E2, 50 cases | Semantic hybrid recall@5 0.597 → 0.641, MRR 0.456 → 0.511, corrected nDCG 0.465 → 0.516 with MiniLM (bge-reranker-base 0.538 at 4.9× the latency). Mean latency 21 → 541 ms. |
-| E3, 50 cases | Each technique alone moved recall@5 by at most ±0.07 from dense 0.543; the full pipeline (hybrid + rules rewrite + filters + rerank) reached 0.718 recall, 0.82 hit, 0.621 nDCG at 525 ms. LLM rewriting lowered recall (0.718 → 0.691 in the full pipeline). |
-| Independent retrieval, 30 cases | Selected recall@5 0.650 versus hybrid 0.727. MRR 0.648 vs 0.644. Re-scored nDCG 0.570 vs 0.584. |
-| E3b, 56 cases | At threshold 0.95, 4/6 out-of-scope cases were rejected and 3/50 answerable cases were incorrectly rejected. |
-| E4, 56 cases | Basic vs advanced prompt, identical context: 62% vs 64% answer correctness (50 answerable), 0/56 vs 50/56 valid JSON. Manual abstention/refusal review: 4/6 vs 1/6 in the answer text. |
-| E5/E6, 56 cases | Correctness: basic RAG 0.40, advanced + base 0.60, advanced + fine-tuned 0.42. Advanced vs basic McNemar p = 0.012; fine-tuned vs base p = 0.29 (n.s.). Fine-tuned: abstention 6/6, hallucination 0/6, JSON 0.96, citation precision 0.55 (base 3/6, 0.40). |
-| E7, 101 cases | Task success 16/101 → 76/101. Removing identical targets: 10/69 → 48/69. The split still shares facts and templates with training. |
-| E7b, 92 cases | Semantic-chunk contexts: task success 0.185 → 0.707 (p < 10⁻¹²) — the chunking mismatch does not explain the end-to-end loss. |
-| E7c, 60 cases | Training probe 0.883: generalisation gradient 0.88 (train) → 0.75 (overlapping test) → 0.46 (independent). |
-| E7d, 37 cases | Corrected task success 4/37 base vs 17/37 adapted. Citation F1 0.221 vs 0.721. Exact gold-quote hit rate 4/20 vs 3/20, and key-term coverage dropped 16/20 to 8/20. |
-| E8b, 56 dev cases | After the A# provenance fix: correctness base 0.60, fine-tuned 0.48, routed 0.56; abstention on unanswerable 0.67 / 1.00 / 0.83. |
-| **E8c, 30 held-out** | **Correctness base 17/30, fine-tuned 11/30 (McNemar p = 0.031), routed 17/30 (= base).** Citation precision 0.48 vs 0.54; JSON 0.97 vs 0.93. |
+| Experiment | Set | Observed result |
+|------------|-----------|----------------------------------------------------------------------------------|
+| E1 chunking | Dev, 50 | Dense BGE recall@5: fixed 0.267, section-aware 0.512, semantic 0.543. Semantic chunks with hybrid search and MiniLM reranking reached 0.641. |
+| E2 reranking | Dev, 50 | Semantic hybrid before → after MiniLM: recall@5 0.597 → 0.641, MRR 0.456 → 0.511, corrected nDCG 0.465 → 0.516; mean latency 21 → 541 ms. bge-reranker-base: nDCG 0.538 at 4.9× the latency. |
+| E3 advanced RAG | Dev, 50 | Each technique alone moved recall@5 by at most ±0.07 from dense 0.543. The full pipeline (hybrid + rule rewriting + filters + rerank) reached recall 0.718, hit 0.82, nDCG 0.621 at 525 ms. LLM rewriting lowered recall (0.718 → 0.691). |
+| Retrieval test | Indep., 30 | Selected pipeline vs plain hybrid: recall@5 0.650 vs 0.727, MRR 0.648 vs 0.644, re-scored nDCG 0.570 vs 0.584. |
+| E3b CRAG | Dev, 56 | At threshold 0.95, 4/6 out-of-scope cases were rejected and 3/50 answerable cases were wrongly rejected. |
+| E4 prompts | Dev, 56 | Basic vs advanced prompt, same context: answer correctness 62 % vs 64 % (50 answerable), valid JSON 0/56 vs 50/56. Manual abstention/refusal review: 4/6 vs 1/6 in the answer text. |
+| E5/E6 | Dev, 56 | Correctness: basic RAG 0.40, advanced + base 0.60, advanced + fine-tuned 0.42. Advanced vs basic McNemar p = 0.012; fine-tuned vs base p = 0.29 (not significant). Fine-tuned: abstention 6/6, hallucination 0/6, JSON 0.96, citation precision 0.55 (base: 3/6, 0.40). |
+| E7 | SFT test, 101 | Task success 16/101 → 76/101 (base → fine-tuned); without identical targets 10/69 → 48/69. The split still shares facts and templates with training. |
+| E7b | SFT test, 92 | With semantic-chunk contexts: task success 0.185 → 0.707 (p < 10⁻¹²), so the chunking mismatch does not explain the end-to-end loss. |
+| E7c | Training, 60 | Training probe 0.883. Generalisation gradient: 0.88 (training) → 0.75 (overlapping test) → 0.46 (independent). |
+| E7d | Indep., 37 | Corrected task success 4/37 base vs 17/37 fine-tuned; citation F1 0.221 vs 0.721. Exact gold-quote hits 4/20 vs 3/20; key-term coverage dropped from 16/20 to 8/20. |
+| E8b | Dev, 56 | After the A# provenance fix: correctness base 0.60, fine-tuned 0.48, routed 0.56; abstention on unanswerable 0.67 / 1.00 / 0.83. |
+| **E8c** | **Indep., 30** | **Correctness base 17/30, fine-tuned 11/30 (McNemar p = 0.031), routed 17/30 (= base).** Citation precision 0.48 vs 0.54; JSON 0.97 vs 0.93. |
 
 <div class="pair">
 
@@ -242,32 +263,33 @@ Significance uses McNemar's test [16].
 
 </div>
 
-**Why the fine-tuned model lost factual accuracy end to end.** 240 of 468 training targets share one
-quote template, which the adapter applied to 37/46 answerable questions, often quoting a
-neighbouring record (the PhD instead of the master's stipend); training prompts never contained
-API records (A#) and rarely catalog records (D#); and it learned the refusal sentence "ScholarAI's
-documents cover GKS and SH", abstaining wrongly on 4/16 answerable questions about unseen
-programmes. A provenance bug in converted amounts was fixed (0.42 → 0.48), but not the gap.
+**Why the fine-tuned model lost factual accuracy.** We found three causes. First, 240 of the 468
+training targets share one quote template; the adapter used it for 37 of 46 answerable questions
+and often quoted a neighbouring record (e.g. the PhD stipend instead of the master's stipend).
+Second, training prompts never contained API records (A#) and rarely catalog records (D#). Third,
+the model learned the refusal sentence "ScholarAI's documents cover GKS and SH" and wrongly
+abstained on 4 of 16 answerable questions about unseen programmes. A provenance fix for converted
+amounts helped (0.42 → 0.48) but did not close the gap.
 
-**Model choice.** Task-aware routing was derived from the uncontaminated pack only (out-of-scope
-questions → fine-tuned; everything else → base), frozen and committed, and then evaluated once on
-the held-out set. It tied the base model, so by the pre-registered rule it was not adopted, and
-the base model is the default. Eligibility verdicts are deterministic in every configuration; a
-post-generation check flags any narrative that contradicts them. The preserved historical ranking
-files use a duplicate-sensitive nDCG whose per-case values can exceed 1; re-scoring awards gain for
-new relevant pages only and preserves the recorded retrieval order, recall and MRR.
+**Model choice.** We built a task-aware routing rule from the uncontaminated 20-case pack only
+(out-of-scope questions → fine-tuned model, everything else → base model), froze and committed it,
+and evaluated it once on the held-out set. It only tied the base model, so by our pre-registered
+rule we did not adopt it, and the base model is the default. Eligibility verdicts are rule-based in
+every configuration, and a check after generation flags answers that contradict them. "Corrected"
+and "re-scored" nDCG give gain only for new relevant pages; the original files used a
+duplicate-sensitive nDCG that could exceed 1 (recorded order, recall and MRR are unchanged).
 
 ### 7.2 Scholarship analysis (v2.0.3 dataset)
 
-*Labelled cases* (`apps/api/eval/labelled_cases/`): 56 pairs = 8 fictional CVs × 7 scholarship texts
-(five shortened from official Chevening, EMECS Erasmus Mundus, DAAD EPOS and DAAD Master pages, two
-synthetic), with 77 CV facts, 232 requirement statuses, the eligibility outcome and a hand-computed
-Fit Score, all labelled before the first run. *Real sources* (`apps/api/eval/real_sources/`): seven
-official sources (11 URLs: DAAD, DAAD EPOS, EMECS, Stipendium Hungaricum page + two PDFs, a DAAD
-organisation page, Chevening pages), labelled from the official pages before the extractor ran.
+*Labelled cases* (`apps/api/eval/labelled_cases/`): 56 pairs = 8 fictional CVs × 7 scholarship
+texts (five shortened from the official Chevening, EMECS Erasmus Mundus, DAAD EPOS and DAAD Master
+pages, two synthetic), with 77 CV facts, 232 requirement statuses, the eligibility outcome and a
+hand-computed Fit Score, all labelled before the first run. *Real sources*
+(`apps/api/eval/real_sources/`): seven official sources (11 pages and PDFs from DAAD,
+EMECS, Stipendium Hungaricum and Chevening), labelled in advance.
 
-| Metric | Blind first run | After general fixes |
-|----------------------------------------------------|------------------------|------------------------|
+| Metric | First (blind) run | After fixes (in-sample) |
+|----------------------------------------------------|---------------------|---------------------------|
 | CV extraction accuracy (77 facts) | 92.2 % | 100 % |
 | Requirement precision / recall (labelled cases) | 100 % / 93.1 % | 100 % / 100 % |
 | Requirement status accuracy (232) | 77.2 % | 100 % |
@@ -278,92 +300,105 @@ organisation page, Chevening pages), labelled from the official pages before the
 | Real sources: citations exact / metadata / page type | 85/85 · 13/14 · 7/7 | 84/84 · 14/14 · 7/7 |
 | Open requirements decided as Not met · false "not eligible" | 0 · 0 | 0 · 0 |
 
-**Disclosure.** The 100 % post-fix figures were measured **on the same labelled cases and sources
-that revealed the defects**, not on an independently held-out dataset; they show that the fixes
-work on these cases, not real-world accuracy. The blind-run column is the honest estimate for
-unseen scholarships. All fixes were general rules (e.g. broader nationality vocabulary, post-degree
-experience bounded from both ends of the graduation year, post-award duties skipped); 12 labels were
-corrected as annotator errors with written reasons. CI requires the labelled-case metrics to stay
-at 100 % and every safety count at 0. The author's real CV was also checked privately against the
-seven sources (decisions compared by hand; nothing stored or sent to an external AI provider):
-3 provisional scores, 1 complete, 3 *insufficient evidence*; no qualification was invented.
+**How to read these results.** The first run is a **limited baseline measurement** on a small set
+(56 labelled pairs and 7 sources). It shows where the first version failed; it is not an estimate
+of accuracy for scholarships in general. The 100 % figures were measured **on the same cases and
+sources that revealed the defects**, not on an independent held-out set, so they show that the fixes
+work on these cases, not real-world accuracy. All fixes were general rules (e.g. a wider nationality
+vocabulary, post-degree experience bounded at both ends of the graduation year, skipping duties
+after the award). We also corrected 12 labels that were annotator errors, each with a written
+reason. CI requires these metrics to stay at 100 % and every safety count at 0. The author's real
+CV was also checked privately against the seven sources, with decisions compared by hand (nothing
+was stored or sent to an external AI provider): 3 provisional scores, 1 complete score and 3
+*insufficient evidence* results; no qualification was invented.
 
 ## 8. Production deployment and results (v2.0.3)
 
-| Check on https://scholarai-indol.vercel.app (7 Dec 2026) | Result |
+| Check on the public site (7 December 2026) | Result |
 |----------------------------------------------------|------------------------------------------------|
-| Acceptance (auth, CSRF, upload, scholarships, analysis, export, deletion, RAG, both models) | **53/53**; base and fine-tuned models answered with citations on WebGPU |
-| Scholarship analysis on 7 official sources (deployed vs tested engine) | **16/16**: identical decisions and Fit Scores; refusal of an automated reader explained, nothing invented |
-| Account e-mails, real inbox (verification, reset, revocation, rate limit) | **36/36** |
-| Responsive layout, 21 routes × 10 widths (320–1920 px) × 4 browser configurations | **12/12** (Chromium/WebKit emulation, not physical phones) |
+| Acceptance test: sign-up, CSRF, upload, scholarships, analysis, export, deletion, RAG, both models | **53/53**; both models answered with citations on WebGPU |
+| Scholarship analysis on 7 official sources (deployed vs tested engine) | **16/16**: same decisions and Fit Scores; a site that blocks automated readers was explained, nothing invented |
+| Account e-mails in a real inbox (verification, reset, revocation, rate limit) | **36/36** |
+| Responsive layout: 21 routes × 10 widths (320–1920 px) × 4 browser configurations | **12/12** (Chromium/WebKit emulation, not physical phones) |
 | SSRF probe: internal or unsafe URLs submitted as sources | **8/8 refused** |
-| CI (API 138 tests, web, e2e, Docker, Compose) · staging before release | all green · acceptance 53/53, analysis 16/16 |
+| CI (138 API tests, web, e2e, Docker, Compose) · staging before release | all passed · acceptance 53/53, analysis 16/16 |
 
-**Measured limits.** The free API sleeps after 15 idle minutes: the first request waited **138 s**
-(the client waits up to about 3 minutes). Generated answers need WebGPU with 16-bit shaders and a
-one-time ≈ 0.9 GB download per model; other devices keep retrieval, evidence, eligibility and the
-Fit Score. A full Assistant answer took **116 s** (base, which can repeat until the 600-token cap)
-and **94 s** (fine-tuned) in the v2.0.3 production check; earlier measurements gave 13–14 tokens/s
-on the test laptop. Peak API memory was 428–458 MB of 512 MB, and requests queue on 0.1 CPU (six in
-parallel: slowest 47–53 s). Some official sites (e.g. Chevening) refuse automated readers from
-cloud addresses; the user is asked to paste the text or upload the PDF. Free-tier limits: Render's
-750 instance-hours per month are shared by the workspace, Supabase pauses after 7 inactive days
-(prevented by a scheduled keep-alive), Brevo sends 300 e-mails per day. No payment card, trial or
-paid API is used.
+**Measured limits.** The free API sleeps after 15 idle minutes; the first request then waited
+**138 s** (the client waits up to about 3 minutes). Generated answers need WebGPU with 16-bit
+shaders and a one-time download of about 0.9 GB per model; on other devices retrieval, evidence,
+eligibility and the Fit Score still work. In the v2.0.3 production check a full Assistant answer
+took **116 s** with the base model (which can repeat itself until the 600-token limit) and **94 s**
+with the fine-tuned model; earlier measurements on the test laptop gave 13–14 tokens/s. Peak API
+memory was 428–458 MB of 512 MB, and requests queue on 0.1 CPU (six in parallel: slowest 47–53 s).
+Some official sites (e.g. Chevening) block automated readers from cloud addresses; the user is then
+asked to paste the text or upload the PDF. Free-tier limits: Render's 750 instance-hours per month
+are shared by the workspace, Supabase pauses after 7 inactive days (a scheduled keep-alive prevents
+this) and Brevo sends 300 e-mails per day. We use no payment card, trial or paid API.
 
-![Figure 5. v2.0.3 application screenshots, synthetic accounts only: (a) analysis with deterministic eligibility and provisional Fit Score, production; (b) the same at 375 px; (c) grounded Assistant answer with citation and verification checks; (d) AI Lab.](../../apps/api/eval/results/charts/screens_v203.png){.screens}
+![Figure 5. v2.0.3 application screenshots, synthetic accounts only: (a) analysis in production with rule-based eligibility and a provisional Fit Score of 71.4 (shown as 71); (b) the same at 375 px; (c) grounded Assistant answer with citation and verification checks; (d) AI Lab.](../../apps/api/eval/results/charts/screens_v203.png){.screens}
 
 ## 9. Responsible AI, privacy and security
 
-* The prompt and UI prohibit admission predictions, but a small language model can violate
-  the instruction. The adapted model correctly refused 3 of 4 independent prediction cases. The Fit
-  Score is labelled as alignment with published requirements, not an admission probability.
-* Eligibility is rule-based and cited; uncertainty is explicit (`unknown` instead of a guess;
-  partial nationality lists are never treated as exclusions); no model can override a decision.
-* Profile use is opt-in per question; only rule-relevant fields are mapped; generation is local or
-  in the visitor's browser, so no student data reaches a third-party AI provider. External APIs only
-  receive institution names and currency codes. Users can export or delete all their data.
-* Existing controls retained: session cookies + CSRF + origin checks, strict request schemas, rate
-  limits, owner-scoped rows (tested), SSRF-safe fetching of scholarship URLs, private file storage
-  with signed links. The AI Lab has no data-changing operations; on the public site it is open to
-  signed-in users (`LAB_OPEN_TO_ALL`, the owner's choice).
-* Reproducibility: pinned document hashes, committed configs, seeds, data hashes per training run,
-  and scripts that regenerate every number in this report.
+* **Admission predictions.** The prompt and the UI forbid them, but a small language model can still
+  break the instruction; the fine-tuned model correctly refused 3 of 4 independent prediction cases.
+  The Fit Score is labelled as a match with published requirements, not as a chance of admission.
+* **Decisions.** Eligibility is rule-based and cited. Uncertainty is shown (`unknown` instead of a
+  guess), partial nationality lists are never treated as exclusions, and no model can override a
+  decision.
+* **Privacy.** Profile use is opt-in for each question, and only rule-relevant fields are used. Text
+  is generated locally or in the visitor's browser, so no student data reaches a third-party AI
+  provider. External APIs receive only institution names and currency codes. Users can export or
+  delete all their data.
+* **Security.** Session cookies with CSRF and origin checks, strict request schemas, rate limits,
+  owner-scoped rows (tested), SSRF-safe fetching of scholarship URLs, and private file storage with
+  signed links. The AI Lab cannot change data; on the public site it is open to signed-in users
+  (`LAB_OPEN_TO_ALL`, the owner's choice).
+* **Reproducibility.** Pinned document hashes, committed configurations and seeds, data hashes per
+  training run, and scripts that regenerate every number in this report.
+* **Use of AI tools.** The specification allows AI-assisted coding with full student
+  responsibility. We used AI coding assistants (Anthropic Claude Code and OpenAI Codex) for much of
+  the implementation, the experiment scripts and the documentation, including drafts of this
+  report. We defined the requirements and constraints, checked the results and approved each
+  release, and we take responsibility for the work. All numbers come from committed result files.
 
 ## 10. Limitations and future work
 
-The original test split overlaps training targets (32 of 101), and 5 questions appear in both
-splits. The initial validation split reuses 41 of 50 training questions exactly (46/50 are
-near-duplicates), so checkpoint selection used a separate 20-case pack of two unseen programmes
-instead. Some duplicated targets are fixed refusal templates. The separate 37-case test was frozen
-and reserved for assessment. The model improved response structure and citation alignment, while
-exact quotation and key-term coverage on novel factual cases declined. Generated eligibility
-narratives can contradict the rule engine (seen with both models in browser acceptance); the
-contradiction check flags them but is pattern-based. The supported-number check also marked a cited
-page number in a correctly sourced answer. These checks are proxies for faithfulness.
+**Fine-tuning.** The original test split overlaps the training targets (32 of 101), and 5 questions
+appear in both splits. The first validation split reuses 41 of 50 training questions exactly (46/50
+are near-duplicates), so we selected the checkpoint on a separate 20-case pack from two unseen
+programmes. Some duplicated targets are fixed refusal templates. We froze the separate 37-case test
+and kept it only for assessment. The fine-tuned model improved answer structure and citation
+alignment, but exact quotation and key-term coverage on new factual cases declined. It is
+significantly less accurate on held-out factual questions (11/30 vs 17/30) and partly abstains
+because it memorised the scope of the corpus; its strengths are structure, citation precision and
+abstention.
 
-The fine-tuned model is significantly less accurate on held-out factual questions (11/30 vs 17/30)
-and partly abstains from a memorised corpus-scope prior; its strengths are structure, citation
-precision and abstention. Routing was evaluated on very small validation categories (4 cases each),
-and the family detector misses programme names such as "Dissertation Scholarship". The frozen
-independent retrieval test showed a real recall and latency cost from reranking and version
-selection. For the scholarship analysis, the post-fix accuracy is in-sample (§7.2); a held-out set
-of new scholarships and real, consented CVs is the next step. Residence history, "related field"
-and declarations are left to a human; scanned CVs without a text layer are not supported; with only
-a CV, sources whose requirements are mostly documents or nominations give *insufficient evidence*.
-Mobile layouts were verified by emulation, not on physical devices.
+**Checks and routing.** Generated eligibility explanations can contradict the rule engine (seen with
+both models in the browser acceptance test). Our contradiction check flags them, but it is
+pattern-based, and the supported-number check once flagged a cited page number in a correctly
+sourced answer. These checks only approximate faithfulness. Routing was evaluated on very small
+validation categories (4 cases each), and the programme detector misses names such as "Dissertation
+Scholarship". The frozen independent retrieval test showed a real recall and latency cost from
+reranking and version selection.
+
+**Scholarship analysis.** The post-fix accuracy is in-sample (Section 7.2); the next step is a
+held-out set of new scholarships and real CVs collected with consent. Residence history, "related
+field" and declarations are left to a human. Scanned CVs without a text layer are not supported.
+With only a CV, sources whose requirements are mostly documents or nominations give *insufficient
+evidence*. Mobile layouts were tested by emulation, not on physical devices.
 
 ## 11. Conclusion
 
-ScholarAI combines searchable evidence with rule-based checks and local or in-browser generative
-synthesis, deployed publicly at zero cost. Advanced RAG significantly improved end-to-end
-correctness over basic RAG (0.60 vs 0.40, p = 0.012). QLoRA fine-tuning taught the target behaviour
-— valid JSON, precise citations, abstention and refusal — but over-fitted templates and lost factual
-accuracy on independent questions, so the evidence-based choice is the base model as default with
-the adapter available for comparison. Version 2.0.3 adds a deterministic, cited scholarship
-analysis whose Fit Score never counts unknown evidence as failure and always shows its coverage and
-range. Every result, including the negative ones, was measured on frozen data with pre-registered
-rules, and in-sample figures are reported as such.
+We built ScholarAI as one application that combines searchable evidence, rule-based checks and
+local or in-browser text generation, deployed publicly at zero cost. On the development set,
+advanced RAG significantly improved end-to-end correctness over basic RAG (0.60 vs 0.40,
+p = 0.012). QLoRA fine-tuning taught the target behaviour (valid JSON, precise citations,
+abstention, refusal) but over-fitted templates and lost factual accuracy on independent questions,
+so the base model is the default and the fine-tuned model stays available for comparison. Version
+2.0.3 adds a rule-based, cited scholarship analysis whose Fit Score never counts unknown evidence as
+a failure and always shows its coverage and range. The independent sets (retrieval, E7d, E8c) and
+the routing rule were frozen before use. The scholarship-analysis labels were written before the
+first run, but 12 were corrected afterwards, so its post-fix results are in-sample.
 
 ## References
 
@@ -388,6 +423,6 @@ rules, and in-sample figures are reported as such.
 17. Anthropic (2024). Introducing contextual retrieval. <https://www.anthropic.com/news/contextual-retrieval>
 18. Official sources: NIIED (2026), *GKS graduate application guidelines* <https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf>; Tempus Public Foundation, *Stipendium Hungaricum — Apply* <https://stipendiumhungaricum.hu/apply/>; DAAD scholarship database <https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/>; EMECS admission <https://emecs.eit.uni-kl.de/admission>; Chevening eligibility <https://www.chevening.org/resource-hub/guidance/eligibility/>.
 19. Data APIs: ROR <https://ror.org>; OpenAlex <https://openalex.org>; Frankfurter <https://frankfurter.dev>.
-20. Project evidence: evaluation, fine-tuning and testing reports, acceptance records and the [takeover evidence ledger](takeover-evidence.md) in the repository.
+20. Project evidence in the repository: evaluation, fine-tuning and testing reports, acceptance records, [takeover evidence ledger](takeover-evidence.md).
 
 </div>
