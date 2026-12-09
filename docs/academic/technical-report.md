@@ -3,9 +3,14 @@
 <table class="meta">
 <tr><th>University</th><td>OSTİM Technical University</td><th>Course</th><td>SENG 378 — Generative AI</td></tr>
 <tr><th>Instructor</th><td>Dr. Aytaç Gökçe</td><th>Submission date</th><td>27 December 2026</td></tr>
-<tr><th>Student</th><td>Fares Fadly</td><th>Student ID</th><td>______________________</td></tr>
 <tr><th>Release</th><td colspan="3"><b>v2.0.3</b>, branch <code>main</code> · release merge <code>fb15918</code> (tag <code>v2.0.3</code>) · submission commit <code>{{commit}}</code></td></tr>
 <tr><th>Live application</th><td colspan="3"><a href="https://scholarai-indol.vercel.app/">https://scholarai-indol.vercel.app/</a> · repository <a href="https://github.com/faresfadly1/ScholarAI">https://github.com/faresfadly1/ScholarAI</a></td></tr>
+</table>
+
+<table class="team">
+<tr><th rowspan="3">Project Team<br>Members</th><td>Fares Ahmed Fouad Aly Aly Fadly</td><td class="id">220208757</td><td>Darin Osama Milegy</td><td class="id">220208762</td></tr>
+<tr><td>Salma Essam Abdelrahman</td><td class="id">220208770</td><td>Masa Zahra</td><td class="id">240208607</td></tr>
+<tr><td>Ahmed Abdelsalam</td><td class="id">220208749</td><td></td><td></td></tr>
 </table>
 
 ## 1. Problem and value
@@ -307,8 +312,8 @@ sources that revealed the defects**, not on an independent held-out set, so they
 work on these cases, not real-world accuracy. All fixes were general rules (e.g. a wider nationality
 vocabulary, post-degree experience bounded at both ends of the graduation year, skipping duties
 after the award). We also corrected 12 labels that were annotator errors, each with a written
-reason. CI requires these metrics to stay at 100 % and every safety count at 0. The author's real
-CV was also checked privately against the seven sources, with decisions compared by hand (nothing
+reason. CI requires these metrics to stay at 100 % and every safety count at 0. One team member's
+real CV was also checked privately against the seven sources, with decisions compared by hand (nothing
 was stored or sent to an external AI provider): 3 provisional scores, 1 complete score and 3
 *insufficient evidence* results; no qualification was invented.
 
@@ -394,7 +399,7 @@ local or in-browser text generation, deployed publicly at zero cost. On the deve
 advanced RAG significantly improved end-to-end correctness over basic RAG (0.60 vs 0.40,
 p = 0.012). QLoRA fine-tuning taught the target behaviour (valid JSON, precise citations,
 abstention, refusal) but over-fitted templates and lost factual accuracy on independent questions,
-so the base model is the default and the fine-tuned model stays available for comparison. Version
+so the base model is the default and the fine-tuned model remains selectable. Version
 2.0.3 adds a rule-based, cited scholarship analysis whose Fit Score never counts unknown evidence as
 a failure and always shows its coverage and range. The independent sets (retrieval, E7d, E8c) and
 the routing rule were frozen before use. The scholarship-analysis labels were written before the
@@ -423,6 +428,6 @@ first run, but 12 were corrected afterwards, so its post-fix results are in-samp
 17. Anthropic (2024). Introducing contextual retrieval. <https://www.anthropic.com/news/contextual-retrieval>
 18. Official sources: NIIED (2026), *GKS graduate application guidelines* <https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf>; Tempus Public Foundation, *Stipendium Hungaricum — Apply* <https://stipendiumhungaricum.hu/apply/>; DAAD scholarship database <https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/>; EMECS admission <https://emecs.eit.uni-kl.de/admission>; Chevening eligibility <https://www.chevening.org/resource-hub/guidance/eligibility/>.
 19. Data APIs: ROR <https://ror.org>; OpenAlex <https://openalex.org>; Frankfurter <https://frankfurter.dev>.
-20. Project evidence in the repository: evaluation, fine-tuning and testing reports, acceptance records, [takeover evidence ledger](takeover-evidence.md).
+20. Repository evidence: evaluation, fine-tuning and testing reports; [takeover evidence ledger](takeover-evidence.md).
 
 </div>
