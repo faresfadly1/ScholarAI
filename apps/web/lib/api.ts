@@ -8,7 +8,9 @@ const authFormPaths = new Set([
   "/auth/reset-password",
   "/auth/verify-email",
 ]);
-const startupAttempts = 4;
+// A cold start of the free API was measured at 110-120 s (Render Free, 0.1 CPU). Keep checking for
+// well over that, so a slower start still signs the visitor in instead of giving up.
+const startupBudgetMs = 330_000;
 const startupRequestTimeoutMs = 45_000;
 const startupRetryDelayMs = 2_000;
 export class ApiError extends Error {
@@ -21,7 +23,8 @@ export class ApiError extends Error {
 }
 
 export async function waitForAuthServer(): Promise<void> {
-  for (let attempt = 0; attempt < startupAttempts; attempt += 1) {
+  const deadline = Date.now() + startupBudgetMs;
+  while (true) {
     try {
       const response = await fetch("/api/ready", {
         cache: "no-store",
@@ -48,9 +51,8 @@ export async function waitForAuthServer(): Promise<void> {
       // A network interruption or timeout during cold start can be retried safely:
       // the account-changing POST has not been sent yet.
     }
-    if (attempt + 1 < startupAttempts) {
-      await new Promise((resolve) => setTimeout(resolve, startupRetryDelayMs));
-    }
+    if (Date.now() + startupRetryDelayMs >= deadline) break;
+    await new Promise((resolve) => setTimeout(resolve, startupRetryDelayMs));
   }
   throw new ApiError(
     503,

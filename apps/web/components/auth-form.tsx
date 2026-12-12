@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
@@ -84,6 +84,20 @@ export function AuthForm({
       }
     },
   });
+  // Show that the page is still working while the free server wakes up (about two minutes).
+  const [waitedSeconds, setWaitedSeconds] = useState(0);
+  useEffect(() => {
+    if (!mutation.isPending) return;
+    const started = Date.now();
+    const timer = setInterval(
+      () => setWaitedSeconds(Math.floor((Date.now() - started) / 1000)),
+      1000,
+    );
+    return () => {
+      clearInterval(timer);
+      setWaitedSeconds(0);
+    };
+  }, [mutation.isPending]);
   const titles = {
     login: "Good to have you back.",
     register: "Your next chapter starts here.",
@@ -213,8 +227,9 @@ export function AuthForm({
                 </Button>
                 {mutation.isPending && (
                   <p className="auth-privacy" role="status">
-                    Connecting to ScholarAI. The free server may take a few minutes to start; please
-                    keep this page open. Your request will continue automatically.
+                    {waitedSeconds < 5
+                      ? "Connecting to ScholarAI…"
+                      : `Waking up ScholarAI's free server… ${waitedSeconds} s. After a quiet period this takes about 2 minutes. Please keep this page open; your request will continue automatically.`}
                   </p>
                 )}
                 {demoRequested && (
