@@ -321,7 +321,8 @@ invented.
 | CI (138 API tests, web, e2e, Docker, Compose) · staging before release | all passed · acceptance 53/53, analysis 16/16 |
 
 **Measured limits.** Running for free costs speed. The free API sleeps after 15 idle minutes, and
-the first request after that waited **138 s** (the client waits up to about 3 minutes). Generated
+the first request after that waited **138 s**; a start-up fix after v2.0.3 (16 December) cut this to
+about **36 s** (one measurement). Generated
 answers need WebGPU with 16-bit shaders and a one-time download of about 0.9 GB per model; on other
 devices retrieval, evidence, eligibility and the Fit Score still work. In the v2.0.3 production
 check a full Assistant answer took **116 s** with the base model (which can repeat itself until the

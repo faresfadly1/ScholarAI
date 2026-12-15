@@ -95,7 +95,8 @@ Assessment: the stack can stay up through 5 January 2027 **at no cost** with the
 uninterrupted availability **cannot be guaranteed**:
 
 * Render may restart or briefly suspend free services; the first request after 15 idle minutes waits
-  2–3 minutes (138 s measured; the UI waits and retries, then shows a cold-start message).
+  about 36 s (one measurement on 16 December 2026; 138 s before the start-up fix). The UI waits,
+  retries and shows the seconds waited.
 * If the other free services in the same Render workspace use most of the 750 hours, Render would
   suspend all of them, including ScholarAI, until 1 January (and again in January). The owner can
   check usage on the Render dashboard → Billing → Free usage.
