@@ -8,8 +8,8 @@ const authFormPaths = new Set([
   "/auth/reset-password",
   "/auth/verify-email",
 ]);
-// A cold start of the free API was measured at 110-120 s (Render Free, 0.1 CPU). Keep checking for
-// well over that, so a slower start still signs the visitor in instead of giving up.
+// The free API sleeps when idle and has taken up to 138 s to wake. Keep checking for well over that,
+// so a slow start still signs the visitor in instead of giving up.
 const startupBudgetMs = 330_000;
 const startupRequestTimeoutMs = 45_000;
 const startupRetryDelayMs = 2_000;

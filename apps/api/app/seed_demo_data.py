@@ -67,8 +67,8 @@ def main():
         raise ValueError("Set DEMO_PASSWORD to at least 12 characters")
     demo_password = settings.demo_password or secrets.token_urlsafe(32)
     with SessionLocal() as db:
-        # This runs on every start of the free API. Check with one query before importing the
-        # document pipeline: on a 0.1-CPU instance those imports add about 35 s to a cold start.
+        # This runs on every start of the free API (0.1 CPU), so check with one query before
+        # importing the document pipeline.
         exists = db.execute(
             sql_text("SELECT 1 FROM users WHERE email = :email"), {"email": DEMO_EMAIL}
         ).first()

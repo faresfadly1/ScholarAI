@@ -84,7 +84,7 @@ export function AuthForm({
       }
     },
   });
-  // Show that the page is still working while the free server wakes up (about two minutes).
+  // Show that the page is still working while the free server wakes up.
   const [waitedSeconds, setWaitedSeconds] = useState(0);
   useEffect(() => {
     if (!mutation.isPending) return;
@@ -229,7 +229,7 @@ export function AuthForm({
                   <p className="auth-privacy" role="status">
                     {waitedSeconds < 5
                       ? "Connecting to ScholarAI…"
-                      : `Waking up ScholarAI's free server… ${waitedSeconds} s. After a quiet period this takes about 2 minutes. Please keep this page open; your request will continue automatically.`}
+                      : `Waking up ScholarAI's free server… ${waitedSeconds} s. It sleeps after a quiet period. Please keep this page open; your request will continue automatically.`}
                   </p>
                 )}
                 {demoRequested && (
