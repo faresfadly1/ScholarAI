@@ -3,16 +3,12 @@
 import secrets
 from datetime import date, timedelta
 
-import fitz
-from sqlalchemy import select
+from sqlalchemy import text as sql_text
 
-from app.auth.security import hasher
 from app.core.config import settings
 from app.db.session import SessionLocal
-from app.models.entities import Analysis, Document, Profile, Scholarship, User, uid
-from app.services.analysis import build_snapshot
-from app.services.storage import storage
-from app.tasks.pipeline import process
+
+DEMO_EMAIL = "alex@scholarai.demo"
 
 SAMPLES = {
     "alex-cv.pdf": (
@@ -51,6 +47,8 @@ Internship experience preferred"""
 
 
 def create_sample_pdf(text):
+    import fitz
+
     pdf = fitz.open()
     page = pdf.new_page()
     page.insert_textbox(
@@ -69,12 +67,24 @@ def main():
         raise ValueError("Set DEMO_PASSWORD to at least 12 characters")
     demo_password = settings.demo_password or secrets.token_urlsafe(32)
     with SessionLocal() as db:
-        if db.scalar(select(User).where(User.email == "alex@scholarai.demo")):
+        # This runs on every start of the free API (0.1 CPU), so check with one query before
+        # importing the document pipeline.
+        exists = db.execute(
+            sql_text("SELECT 1 FROM users WHERE email = :email"), {"email": DEMO_EMAIL}
+        ).first()
+        if exists:
             print("Demo already exists. No existing data changed.")
             return
+
+        from app.auth.security import hasher
+        from app.models.entities import Analysis, Document, Profile, Scholarship, User, uid
+        from app.services.analysis import build_snapshot
+        from app.services.storage import storage
+        from app.tasks.pipeline import process
+
         user = User(
             name="Alex Morgan",
-            email="alex@scholarai.demo",
+            email=DEMO_EMAIL,
             password_hash=hasher.hash(demo_password),
             email_verified=True,
         )

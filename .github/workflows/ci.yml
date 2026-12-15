@@ -79,6 +79,12 @@ jobs:
       - uses: actions/checkout@v4
       - run: docker build -f infra/docker/api.Dockerfile -t scholarai-api .
       - run: docker build -f infra/docker/web.Dockerfile -t scholarai-web .
+      - name: The API image starts from precompiled Python
+        run: |
+          # "code object from x.py" means Python had to compile the file again at start-up.
+          recompiled=$(docker run --rm scholarai-api python -v -c 'import app.main' 2>&1 | grep -cE '^# code object from .*\.py$' || true)
+          echo "modules compiled at start-up: $recompiled"
+          test "$recompiled" -eq 0
       - name: Verify the production images and runtime API connection
         run: |
           docker network create scholarai-test

@@ -41,6 +41,30 @@ describe("authentication while the free server starts", () => {
     ]);
   });
 
+  it("keeps waiting through a slow cold start before signing in", async () => {
+    // Measured on Render Free: no answer for about two minutes, so the first readiness checks
+    // time out. The sign-in must still be sent once the server is ready.
+    vi.useFakeTimers();
+    const fetcher = vi.fn(async (input: string) => {
+      if (input === "/api/ready") {
+        const checks = fetcher.mock.calls.filter(([url]) => url === "/api/ready").length;
+        if (checks <= 5) throw new DOMException("The operation timed out.", "TimeoutError");
+        return Response.json({ status: "ready" });
+      }
+      return Response.json({ user: { name: "Test" } }, { status: 200 });
+    });
+    vi.stubGlobal("fetch", fetcher);
+
+    const result = api<{ user: { name: string } }>("/auth/login", {
+      method: "POST",
+      body: JSON.stringify({ email: "test@example.com", password: "strong-password" }),
+    });
+    await vi.runAllTimersAsync();
+
+    await expect(result).resolves.toEqual({ user: { name: "Test" } });
+    expect(fetcher.mock.calls.filter(([url]) => url === "/api/auth/login")).toHaveLength(1);
+  });
+
   it("does not repeat registration if its response is interrupted", async () => {
     const fetcher = vi.fn(async (input: string) =>
       input === "/api/ready"
