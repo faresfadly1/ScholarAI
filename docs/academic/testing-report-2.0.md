@@ -94,7 +94,7 @@ demo password is configured).
 | Rollback (Render, staging) | previous deploy live in 156 s and forward again in 171 s, healthy both times (`/health`, `/ready` 200) |
 | Backup and restore | staging dump + private files restored into a temporary database: 39/39 tables, identical row counts |
 | Restart (Render) | no observed downtime; data persisted (login and tracker item after restart); first RAG request after restart 11.7 s (encoders load) |
-| Cold start after 17 idle minutes | API asleep → first `/health` 200 after **138.5 s**; the next `/api/ready` through Vercel 1.3 s. The web client waits up to ~3 min (4 × 45 s) on sign-in/registration and the proxy allows 300 s, so the wake-up is covered; the first RAG request then loads the encoders (≈ 12 s) |
+| Cold start after 17 idle minutes | API asleep → first `/health` 200 after **138.5 s**; the next `/api/ready` through Vercel 1.3 s. The web client waits up to ~3 min (4 × 45 s) on sign-in/registration and the proxy allows 300 s, so the wake-up is covered (superseded on 16 December: see §12); the first RAG request then loads the encoders (≈ 12 s) |
 
 ## 6. Security and privacy
 
@@ -300,3 +300,25 @@ quirk; no physical phone was used.
 - Generation on the free stack runs in the user's browser (WebGPU); an answer takes about 1.5–2 minutes
   on the test machine.
 - Scanned CVs without a text layer are not supported.
+
+## 12. Start-up fix after v2.0.3 (16 December 2026, PR #14)
+
+**Problem.** Signing in after the API had slept took almost two minutes, and some visitors left before
+the login was sent: the API log showed readiness checks arriving after a wake-up but no login.
+
+**Cause.** The API image contained no Python bytecode, so every start compiled about 1,700 modules
+again, in three separate processes, on 0.1 CPU.
+
+**Fix.** The image is compiled at build time, the demo-account check runs one query before loading the
+document pipeline, and the sign-in page waits up to 330 s and shows the seconds waited. No model,
+prompt, retrieval, scoring or database change.
+
+| Measured on the public site | Before (12 Dec) | After (16 Dec) |
+|---|---|---|
+| API start-up, from the first migration log line to ready | 108 s | 26 s |
+| Sign-in on a sleeping API, from the click to the dashboard | 109 s | 28 s |
+
+Each value is one measurement with the shared demo account in a desktop browser. After the fix the page
+had been open for 9 s before the click, and opening it already wakes the API, so the whole wake-up took
+about 36 s. CI now fails if the image compiles any application module at start-up (0 found). The full
+acceptance run of §11 was not repeated after this change.
