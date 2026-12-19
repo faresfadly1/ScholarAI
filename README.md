@@ -52,6 +52,24 @@ results and reproduction commands. Continue held-out and generation experiments 
 with `ml/run_evals_after_training.sh`, using the selected checkpoint. The selected adapter is a
 separate submission archive. Verify its checksum before loading it.
 
+### Reproducibility record
+
+Every setting below is read from the committed code or configuration; the files named are the source
+of truth.
+
+| Item | Setting | Where |
+|---|---|---|
+| Dependencies | API: Python 3.12, pinned by `apps/api/uv.lock`; training: MLX 0.32.5 and mlx-lm 0.32.2, pinned by `ml/uv.lock`; web: `package-lock.json` (Node 24 in the Docker image) | lock files, `ml/runs/20261205-214928/environment.txt` |
+| Documents | 6 official files, each pinned by SHA-256 (retrieved 2026-12-05); `python -m app.genai.ingest --fetch` refuses a file whose hash differs | `apps/api/knowledge/sources.yaml`, `catalog.yaml` |
+| Chunking | fixed: 256 tokens, 48 overlap, minimum 24; section-aware: up to 320 tokens, minimum 40, contextual header; semantic (default): break below the 20th percentile of neighbour similarity, up to 320 tokens; tokens counted with the embedding model's tokenizer | `app/genai/chunking.py` |
+| Embeddings | `BAAI/bge-small-en-v1.5`, 384 dimensions, normalised, with its query instruction; `intfloat/e5-small-v2` for comparison; production uses int8 ONNX exports at revision `9fbfcfe2d82c9777a9a0f59e91ae975329de5c30` of `faresfadly/scholarai-onnx-int8-encoders` | `app/genai/embeddings.py`, `app/core/config.py` |
+| Vector index | pgvector `vector(384)`, HNSW with `vector_cosine_ops` (pgvector default build parameters) | `alembic/versions/0002_knowledge_base.py` |
+| Retrieval | BM25 k1 = 1.5, b = 0.75; RRF k = 60; 30 candidates reranked by `cross-encoder/ms-marco-MiniLM-L-6-v2` to 5 context passages; CRAG threshold 0.95 | `app/genai/sparse.py`, `retrieval.py`, `pipeline.py`, `app/core/config.py` |
+| Generator | `mlx-community/Qwen2.5-1.5B-Instruct-4bit` locally; WebLLM exports on the public site: base `faresfadly/scholarai-qwen2.5-1.5b-base-q4f16_1-MLC` at `7e9156b324dad5b20b27dbfeea210b98709012c8`, fine-tuned `faresfadly/scholarai-qwen2.5-1.5b-ckpt500-q4f16_1-MLC` at `b3b5033267da072fbe63d05fada7ef1050c635e0` | `app/core/config.py`, `scripts/build_submission.py` |
+| Fine-tuning data | 619 examples (468 / 50 / 101), generated with seed 13; split files pinned by SHA-256 | `app/genai/sft_dataset.py --seed 13`, `ml/runs/20261205-214928/data.sha256`, `dataset_card.json` |
+| Fine-tuning run | QLoRA, seed 13, LoRA rank 16, scale 10, dropout 0.05, top 16 of 28 layers, learning rate 1e-4 with 30 warm-up updates, batch 1 × 8 accumulation, 900 planned iterations; checkpoint 500 selected | `ml/config/qlora_qwen2.5_1.5b.yaml`, `ml/runs/20261205-214928/` |
+| Evaluation | 56 development cases, 30 held-out retrieval questions; results include recall, MRR, nDCG and p95 latency | `apps/api/eval/questions.yaml`, `retrieval_test.yaml`, `apps/api/eval/results/` |
+
 Academic documents: [requirements matrix](docs/academic/requirements-matrix.md),
 [technical report](docs/academic/technical-report.md),
 [testing report](docs/academic/testing-report-2.0.md),
