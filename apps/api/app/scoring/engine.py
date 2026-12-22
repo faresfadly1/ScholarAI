@@ -74,6 +74,9 @@ DOCUMENT_ALIASES = {
     "Diploma": ["Diploma", "Graduation certificate"],
     "Graduation certificate": ["Graduation certificate", "Diploma"],
 }
+OTHER_TESTS_REASON = (
+    "{} The source also accepts other English tests; upload one of those results if you have it."
+)
 DISCLAIMER = (
     "Fit Score measures alignment with published requirements. It is not an admission probability."
 )
@@ -157,6 +160,8 @@ def evaluate(
             else [FAIL, UNCERTAIN, MANUAL, MISSING, SAT]
         )
         status = next(s for s in order if s in statuses)
+        if status == FAIL and conditions.get("other_tests"):
+            return finish(MISSING, OTHER_TESTS_REASON.format(children[0]["reason"]), confidence=0.5)
         joiner = " OR " if criterion.criterion_type == "any_of" else " AND "
         # Identical reasons (e.g. both alternatives lack evidence) are stated once.
         return finish(status, joiner.join(dict.fromkeys(c["reason"] for c in children)))
@@ -179,6 +184,8 @@ def evaluate(
         return evidence_review(criterion, facts, finish, result)
     if key == "work_experience_months":
         return work_experience(criterion, facts, finish, result)
+    if key == "gpa" and criterion.unit == "%":
+        return gpa_share(criterion, facts, finish, result)
     if key == "years_since_degree":
         return degree_age(criterion, facts, finish, result, today)
     if key == "nationality" and criterion.criterion_type == "one_of":
@@ -327,8 +334,12 @@ def evaluate(
                 passed = verdict
             shown = ", ".join(str(e["value"]) for e in entries)
             reason = f"Evidence: {shown}. Accepted: {', '.join(map(str, options))}."
-            related = conditions.get("related_accepted") or re.search(
-                r"\brelated\b|\bequivalent\b|\bsimilar\b", criterion.source_text, re.I
+            related = (
+                conditions["related_accepted"]  # the extractor read the sentence
+                if "related_accepted" in conditions
+                else re.search(
+                    r"\brelated\b|\bequivalent\b|\bsimilar\b", criterion.source_text, re.I
+                )
             )
             if not passed and key == "field_of_study" and related:
                 return finish(
@@ -337,6 +348,8 @@ def evaluate(
                     "a decision for the programme, not an automatic match.",
                     confidence=0.5,
                 )
+        if not passed and conditions.get("other_tests"):
+            return finish(MISSING, OTHER_TESTS_REASON.format(reason), confidence=0.5)
         return finish(
             SAT if passed else FAIL, reason, confidence=min(e.get("confidence", 1) for e in entries)
         )
@@ -560,6 +573,27 @@ def degree_requirement(criterion, facts, finish, result, today, scholarship):
         + (f" completed on {graduation}." if graduation else ".")
         + ("" if status == "completed" else " Completion status was not stated."),
         confidence=min(e.get("confidence", 1) for e in entries),
+    )
+
+
+def gpa_share(criterion, facts, finish, result):
+    """'At least 75% of the scale maximum' compares the grade with its own stated scale."""
+    grades, scales = facts.get("gpa", []), facts.get("gpa_scale", [])
+    result["evidence"] = grades + scales
+    if not grades:
+        return finish(MISSING, "No GPA is stated.", confidence=0)
+    if (
+        len({float(e["value"]) for e in grades}) > 1
+        or len({float(e["value"]) for e in scales}) != 1
+    ):
+        return finish(UNCERTAIN, "Your GPA and its scale are not stated clearly.", confidence=0.5)
+    value, scale = float(grades[0]["value"]), float(scales[0]["value"])
+    if not 0 < value <= scale:
+        return finish(UNCERTAIN, "GPA evidence is outside its stated scale.")
+    share, needed = value / scale * 100, float(criterion.required_value)
+    return finish(
+        SAT if share >= needed else FAIL,
+        f"{value:g} of {scale:g} is {share:.1f}% of the scale; {needed:g}% is required.",
     )
 
 

@@ -449,5 +449,76 @@
       "murcs/K eligibility: expected not_eligible, got open",
       "murcs/K fit: from hand labels 71.4, engine None"
     ]
+  },
+  "set_2_after_fixes": {
+    "scholarships": 6,
+    "cvs": 5,
+    "pairs": 30,
+    "cv_facts": {
+      "correct": 27,
+      "of": 27,
+      "percent": 100.0
+    },
+    "requirements_found": {
+      "correct": 25,
+      "of": 26,
+      "percent": 96.2
+    },
+    "exact_citations": {
+      "correct": 31,
+      "of": 31,
+      "percent": 100.0
+    },
+    "requirement_decisions": {
+      "correct": 125,
+      "of": 130,
+      "percent": 96.2
+    },
+    "eligibility": {
+      "correct": 28,
+      "of": 30,
+      "percent": 93.3
+    },
+    "open_decided_as_not_met": {
+      "count": 0,
+      "of": 80
+    },
+    "false_not_eligible": 0,
+    "false_eligible": 0,
+    "fit_arithmetic": {
+      "correct": 30,
+      "of": 30,
+      "percent": 100.0
+    },
+    "fit_equals_hand_labels": {
+      "correct": 21,
+      "of": 30,
+      "percent": 70.0
+    },
+    "confusion": {
+      "met -> met": 44,
+      "not_met -> not_met": 6,
+      "open -> not_found": 5,
+      "open -> open": 75
+    },
+    "errors": [
+      "greenano/G fit: from hand labels 100.0, engine 80.0",
+      "greenano/H fit: from hand labels 100.0, engine 71.4",
+      "greenano/I fit: from hand labels 100.0, engine 71.4",
+      "greenano/J fit: from hand labels 100.0, engine 71.4",
+      "greenano/K fit: from hand labels 100.0, engine 71.4",
+      "islands: requirement grades was not found",
+      "islands/G grades: expected open, got not_found",
+      "islands/H grades: expected open, got not_found",
+      "islands/I grades: expected open, got not_found",
+      "islands/J grades: expected open, got not_found",
+      "islands/K grades: expected open, got not_found",
+      "resco/G eligibility: expected eligible, got open",
+      "resco/G fit: from hand labels 100.0, engine 80.0",
+      "resco/H eligibility: expected eligible, got open",
+      "resco/H fit: from hand labels 100.0, engine 80.0",
+      "resco/I fit: from hand labels 100.0, engine 71.4",
+      "resco/K fit: from hand labels 100.0, engine 71.4"
+    ]
   }
 }

@@ -283,9 +283,9 @@ def cv_facts(pages, today=None):
             field_match.group(1).strip(),
             re.I,
         ):
-            field = re.split(r"\s+(?:at|from)\s+|\s[-–—]\s", field_match.group(1))[0].strip(
-                " .:-–—"
-            )
+            field = re.split(r"\s+(?:at|from)\s+|\s[-–—]\s", field_match.group(1))[0]
+            # "Bachelor of Technology in Mechanical Engineering": the subject follows "in".
+            field = re.split(r"\bin\s+", field)[-1].strip(" .:-–—")
         dates_line = " ".join(ln for _, ln in education[index : index + 3])
         dates = DATE_RANGE.search(dates_line)
         status = None

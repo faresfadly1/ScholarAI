@@ -108,7 +108,9 @@ UNIQUE_KEYS = {
 
 REQUIREMENT_HEADING = re.compile(
     r"eligib|requirement|who can apply|who may apply|qualifications?\b|admission|prerequisite|"
-    r"entry criteria|criteria for applicants|language skills|language of stud|english language|"
+    r"entry criteria|criteria for applicants|previous education|academic background|"
+    r"educational background|required education|language tests?\b|english proficiency|"
+    r"english test|\bgrades?\b|language skills|language of stud|english language|"
     r"language proficiency|required degree|applicant profile|conditions of application|"
     r"you must|work experience|voraussetzung",
     re.I,
@@ -147,9 +149,10 @@ INFO = re.compile(
     r"^(?:-\s*)?(?:please (?:note|read|check|refer|see|visit|also)|for (?:further|more|detailed) "
     r"(?:information|details)|further information|more information|in the section|"
     r"you can find|see also|note:|important:|for information on)|"
-    r"must meet (?:our|the|all(?: of)?(?: the)?|these)? ?(?:eligibility|following|criteria)|"
+    r"must meet (?:our|the|all(?: of)?(?: the)?|these)? ?(?:eligibility|following|criteria|"
+    r"admission requirements|entry requirements)|"
     r"the following certificates|certificates can be submitted|are usually eligible|"
-    r"incomplete applications|complete applications|the application has no additional costs|"
+    r"incomplete applications|complete applications|ineligible applications|the application has no additional costs|"
     r"you (?:yourself )?are responsible for|apply (?:to the study programmes )?(?:directly )?"
     r"(?:in|through|via) the online|online application system",
     re.I,
@@ -175,7 +178,7 @@ APPLICANT_MODAL = re.compile(
     r"\b(?:you|applicants?|candidates?|students?|the applicant)\b[^.]{0,40}\b(?:must|should|shall|"
     r"need to|needs to|are required|is required|have to|has to)\b|"
     r"\bmust (?:have|hold|be|provide|submit|show|prove)\b|\bcannot be considered\b|"
-    r"\bnot eligible\b|\bto be eligible\b|\bis a requirement\b",
+    r"\bnot eligible\b|\bineligible\b|\bis (?:required|mandatory)\b|\bto be eligible\b|\bis a requirement\b",
     re.I,
 )
 STRONG_SECTION = re.compile(r"must|eligib|requirement|who can apply|not eligible", re.I)
@@ -192,24 +195,68 @@ LANGUAGE_PROOF = re.compile(
 
 SECTION_MINIMUM = re.compile(
     r"\b(?:no|each|every|all|any|individual|per)\s+(?:\w+\s+){0,3}?(?:band|section|component|"
-    r"sub-?\s?(?:score|test|section|band)|score|part|skill|module|element)s?\b|\bminimum sub-?",
+    r"sub-?\s?(?:score|test|section|band)|score|part|skill|module|element)s?\b|\bminimum sub-?|"
+    r"\b(?:listen|read|writ|speak)(?:ing|e)?\b[^.\n]{0,12}\d",
     re.I,
 )
+
+
+OTHER_TEST = re.compile(
+    r"\b(?:PTE|Pearson|Duolingo|Cambridge|TOEIC|Linguaskill|LanguageCert|CAE|CPE|OLS|"
+    r"medium of instruction)\b",
+    re.I,
+)
+# Plausible minimum scores. A TOEFL number under 40 is a section score, a date or the 1-6 scale;
+# one above 120 belongs to the old paper or computer based test.
+TEST_RANGE = {"toefl": (40, 120), "ielts": (4, 9)}
+
+
+def test_score(sentence, test, lowest, highest):
+    """The overall minimum given for a test, with the text before it (comparison words) and after
+    it (section minimums), or (None, "", "")."""
+    names = r"TOEFL|IELTS|" + OTHER_TEST.pattern
+    for name in re.finditer(test, sentence, re.I):
+        rest = sentence[name.end() :]
+        other = next(
+            (m for m in re.finditer(names, rest, re.I) if m.group(0).lower() != test), None
+        )
+        segment = rest[: other.start()] if other else rest
+        for number_match in re.finditer(
+            r"(?<![\d/])(?<!\d[.,])\d{1,3}(?:[.,]\d)?(?![\d/]|[.,]\d)", segment[:160]
+        ):
+            value = float(number_match.group(0).replace(",", "."))
+            near = segment[number_match.end() :][:12]
+            if (
+                lowest <= value <= highest
+                and (test == "ielts" or value == int(value))
+                and not re.match(r"\s*(?:" + "|".join(m[:3] for m in MONTHS) + r"|years?|months?|%)", near, re.I)
+                and not re.search(r"(?:" + "|".join(m[:3] for m in MONTHS) + r")[a-z]*\.?\s*$",
+                                  segment[: number_match.start()], re.I)
+            ):  # fmt: skip
+                return value, segment[: number_match.start()], segment[number_match.end() :][:160]
+    return None, "", ""
 
 
 def field_list(sentence):
     """Subjects named after 'in' ('in computer science, software engineering or equivalent').
     Returns [] unless the phrase really is a list of subjects."""
-    for match in re.finditer(r"\bin\s+(?:the (?:fields?|areas?) of\s+)?", sentence):
+    for match in re.finditer(
+        r"\bin\s+(?:(?:the |one of the )?(?:following )?(?:fields?|areas?|subjects?|disciplines?)"
+        r"(?:\s+(?:of|such as|like|including)\s+|\s*:\s*))?",
+        sentence,
+    ):
         phrase = re.split(
             r"[.;:]|\s\(|\b(?:with|from|at|before|by|obtained|awarded|is|are|must|who|that|which|"
-            r"earned|issued|equivalent to)\b",
+            r"earned|issued|received|awarded|equivalent to)\b",
             sentence[match.end() :],
             maxsplit=1,
         )[0]
+        # "environmental science/engineering" and "urban/regional planning" share a word.
+        phrase = re.sub(r"\b(\w+) (\w+)/\s?(engineering|sciences?)\b", r"\1 \2, \1 \3", phrase)
+        phrase = re.sub(r"(?<!\w )\b(\w+)/\s?(\w+) (\w+)", r"\1 \3, \2 \3", phrase)
         names = []
-        for part in re.split(r",|/|\bor\b|\band\b", phrase):
-            name = re.sub(r"^(?:an?|the|any)\s+", "", part.strip(), flags=re.I)
+        for part in re.split(r",|/|\n|\bor\b|\band\b", phrase):
+            name = re.sub(r"^(?:an?|the|any)\s+", "", part.strip(" -"), flags=re.I)
             if (
                 2 < len(name) < 60
                 and len(name.split()) <= 5
@@ -255,7 +302,7 @@ def month_end(month, year):
 def sentences(line):
     """Split a source line into sentences that are exact substrings of the line."""
     parts, start = [], 0
-    for match in re.finditer(r"(?<=[a-z0-9)’'\"][.;!?])\s+(?=[A-Z(])", line):
+    for match in re.finditer(r"(?<=[a-z0-9)%’'\"][.;!?])\s+(?=[A-Z(])", line):
         if re.search(
             r"\b(?:e\.g|i\.e|etc|approx|incl|max|min|no|vs|cf|ca|resp)\.$",
             line[: match.start()],
@@ -397,6 +444,7 @@ class Extractor:
         self.page = None
         self.strong = False
         self.optional_block = False
+        self.section_text = {}
 
     # ------------------------------------------------------------------ recording
     def add(self, source, category, kind, key="", value=None, *, mandatory=True, **kw):
@@ -454,32 +502,20 @@ class Extractor:
     # ------------------------------------------------------------------ classifiers
     def language(self, s, low, mandatory, extra):
         found = False
-        for test, pattern in [
-            ("toefl", r"TOEFL(?:\s+iBT)?[^\d\n]{0,45}?(\d{2,3})\b"),
-            ("ielts", r"IELTS[^\d\n]{0,45}?(\d(?:[.,]\d)?)\b"),
-        ]:
-            match = re.search(pattern, s, re.I)
-            if match and test == "toefl" and int(match.group(1)) > 120:
-                # A paper or computer based score comes first; only the internet test has 0-120.
-                match = re.search(
-                    r"TOEFL[^\n]*?(?:internet|\biBT\b)[^\d\n]{0,45}?(\d{2,3})\b", s, re.I
-                )
-                if match and int(match.group(1)) > 120:
-                    match = None
-            if match:
-                value = float(match.group(1).replace(",", "."))
-                before = s[match.start() : match.start(1)]
-                kind, operator = numeric_comparison(before)
-                rest = re.split(r"TOEFL|IELTS|PTE|Duolingo|Cambridge", s[match.end() :], flags=re.I)
-                conditions = dict(extra)
-                if SECTION_MINIMUM.search(rest[0][:160]):
-                    conditions["section_minimum"] = True
-                self.add(s, "language", kind, test, value, operator=operator,
-                         mandatory=mandatory, conditions=conditions,
-                         title=f"{test.upper()} {operator} {value:g}"
-                         + (" and a minimum in each section" if len(conditions) > len(extra)
-                            else ""))  # fmt: skip
-                found = True
+        for test, (low_bound, high_bound) in TEST_RANGE.items():
+            value, before, after = test_score(s, test, low_bound, high_bound)
+            if value is None:
+                continue
+            kind, operator = numeric_comparison(re.sub(r"\([^)]*\)", "", before))
+            conditions = dict(extra)
+            if SECTION_MINIMUM.search(after):
+                conditions["section_minimum"] = True
+            self.add(s, "language", kind, test, value, operator=operator,
+                     mandatory=mandatory, conditions=conditions,
+                     title=f"{test.upper()} {operator} {value:g}"
+                     + (" and a minimum in each section" if "section_minimum" in conditions
+                        else ""))  # fmt: skip
+            found = True
         if found:
             return True
         level = re.search(
@@ -532,6 +568,16 @@ class Extractor:
         return False
 
     def gpa(self, s, low, mandatory, extra):
+        share = re.search(
+            r"(?:GPA|grade point average)[^.%]{0,60}?(\d{2,3})\s?% of (?:the )?(?:scale|maximum)",
+            s,
+            re.I,
+        )
+        if share:
+            self.add(s, "academic", "numeric_min", "gpa", float(share.group(1)), unit="%",
+                     operator=">=", mandatory=mandatory, conditions=extra,
+                     title=f"GPA of at least {share.group(1)}% of the scale maximum")  # fmt: skip
+            return True
         match = re.search(
             r"(?:GPA|grade point average|CGPA)[^\d\n]{0,30}(\d+(?:\.\d+)?)"
             r"(?:\s*(?:/|out of)\s*(\d+(?:\.\d+)?)|\s+(?:on|in)\s+an?\s+(\d+(?:\.\d+)?)"
@@ -568,6 +614,12 @@ class Extractor:
             r"(?:experience|employment)",
             low,
         )
+        if not match:  # "working experience equivalent to two years full-time after your degree"
+            match = re.search(
+                r"(?:work(?:ing)?|professional) experience (?:equivalent to |of )?(?:at least |"
+                r"a minimum of )?(\d+(?:\.\d+)?|one|two|three|four|five|six) years?",
+                low,
+            )
         hours = re.search(r"(\d[\d,]*)\s*hours of (?:\w+ )?(?:work|professional) experience", low)
         if not match and not hours:
             return False
@@ -619,7 +671,8 @@ class Extractor:
         if not degree or not re.search(
             r"\bhold|\bhave\b|\bhas\b|completed?|obtained|finished|graduat|degree in|holder|"
             r"applicants? with|must|require|eligible|earned|"
-            r"degree \([^)]*\) in|^-?\s*an? (?:bachelor|master)'?s?\b(?: or [\w ]+)? degree",
+            r"degree \([^)]*\) in|^-?\s*(?:an? )?(?:bachelor|master)'?s?\b(?: or [\w ]+)? degree|"
+            r"(?:bachelor|master)'?s? students? in\b",
             low,
         ):
             return False
@@ -643,6 +696,8 @@ class Extractor:
         )
         if years_before and number(years_before.group(1)):
             conditions["completed_years_before_deadline"] = number(years_before.group(1))
+        if re.search(r"bachelor'?s? students? in\b", low):
+            conditions["in_progress_allowed"] = True
         by_month = re.search(
             r"(?:completed|finished|obtained)[^.]{0,60}\bby (" + "|".join(MONTHS) + r") (\d{4})",
             low,
@@ -656,7 +711,10 @@ class Extractor:
             r"in (?:the )?process (?:of|to)\b|about to (?:complete|obtain|graduate)",
             low,
         ) or re.search(
-            r"preliminary transcripts are accepted|final[- ]year students", self.text, re.I
+            r"preliminary transcripts are accepted|final[- ]year students|"
+            r"students in their (?:last|final) year",
+            self.text,
+            re.I,
         ):
             conditions["in_progress_allowed"] = True
         title = f"{level}'s degree"
@@ -677,7 +735,11 @@ class Extractor:
             s,
         )
         related = bool(
-            re.search(r"related|similar|equivalent|appropriate|relevant (?:subject|field)", low)
+            re.search(
+                r"related|similar|appropriate|relevant (?:subject|field)|fields such as|"
+                r"equivalent(?! \(?(?:to|in|degree|of)\b)(?!\))",
+                low,
+            )
         )
         if fields:
             names = [
@@ -686,7 +748,7 @@ class Extractor:
                 if f.strip() and not re.match(r"(?:an?\s+)?related", f.strip(), re.I)
             ]
             names = [n for n in names if 2 < len(n) < 60]
-            names = names if not (listed := field_list(s)) or len(names) >= len(listed) else listed
+            names = field_list(s) or names
             if names:
                 self.add(s, "field_of_study", "one_of", "field_of_study", names,
                          conditions={**extra, "related_accepted": related}, mandatory=mandatory,
@@ -699,7 +761,7 @@ class Extractor:
                      + (" or a related field" if related else ""))  # fmt: skip
         elif re.search(
             r"(?:related|appropriate|relevant) (?:subject|field|discipline|program)|"
-            r"\b(?:subject|field|discipline|area)s? (?:that (?:is|are) )?(?:related|relevant|"
+            r"\b(?:subject|field|discipline|area)s? (?:that (?:is|are) )?(?:related|relating|relevant|"
             r"appropriate)\b",
             low,
         ):
@@ -790,6 +852,9 @@ class Extractor:
             r"maximum age[^\d]{0,10}(\d{2})|(?:at least|minimum age (?:of )?)\s*(\d{2})\s*years",
             low,
         )
+        # "no subscore below 22" and "under 6.5" are test scores, not ages.
+        if match and not re.search(r"\bage|\bold(?:er)?\b|\byounger\b|\byears\b", low):
+            return False
         if not match or "no upper age limit" in low:
             return False
         if match.group(3):
@@ -1058,8 +1123,13 @@ class Extractor:
         ):
             mode = "documents"
         conditional_block = False
-        for raw in lines:
+        list_block = None
+        skip = 0
+        for index, raw in enumerate(lines):
             line = raw.strip()
+            if skip:
+                skip -= 1
+                continue
             marker = re.fullmatch(r"\[\[page (\d+)\]\]", line)
             if marker:
                 self.page = int(marker.group(1))
@@ -1070,7 +1140,10 @@ class Extractor:
                 mode, self.page = "intro", None
                 continue
             title = heading_text(line)
+            if title is not None and re.fullmatch(r"[\d.)\s]+", title):
+                continue  # "## 1." numbers the parts of one section
             if title is not None:
+                list_block = None
                 mode = section_mode(title)
                 self.section_index += 1
                 self.strong = bool(STRONG_SECTION.search(title))
@@ -1080,9 +1153,42 @@ class Extractor:
                 continue
             if len(line) < 4 or mode == "ignore":
                 continue
+            self.section_text[self.section_index] = (
+                self.section_text.get(self.section_index, "") + "\n" + line
+            )
+            line = re.sub(r"^[–—•·]\s+", "- ", line) if line not in self.text else line
             bullet = line.startswith("- ")
             if not bullet:
                 conditional_block = False
+                list_block = None
+                if line.endswith(":") and re.search(r"preferred|desirable|recommended", line, re.I):
+                    list_block = "preferred"
+                elif re.search(r"degrees? include:$", line, re.I):
+                    list_block = "examples"
+                elif re.search(
+                    r"following (?:fields?|subjects?|disciplines?|areas?)[^:]{0,20}:$", line
+                ):
+                    # "... in one of the following fields:" and its items are one requirement.
+                    items = []
+                    for following in lines[index + 1 :]:
+                        if not following.strip().startswith("- ") or len(following.strip()) > 80:
+                            break
+                        items.append(following)
+                    whole = "\n".join([raw, *items]).strip()
+                    if items and whole in self.text and mode in {"requirements", "other", "intro"}:
+                        self.sentence(whole, "requirements")
+                        skip = len(items)
+                        continue
+            elif list_block == "examples":
+                continue
+            elif list_block == "preferred":
+                for s in sentences(line):
+                    self.add(s, "other", "manual_review", mandatory=False, confidence=0.5,
+                             conditions={"preference": True, "conditional": True},
+                             title="Preferred: " + s.lstrip("- ")[:120])  # fmt: skip
+                continue
+            if bullet and OTHER_TEST.search(line) and not re.search(r"IELTS|TOEFL", line, re.I):
+                continue  # one more accepted certificate, not a separate requirement
             line_conditional = bool(CONDITIONAL.search(line)) or conditional_block
             if line.endswith(":") and CONDITIONAL.search(line):
                 conditional_block = True
@@ -1107,12 +1213,13 @@ class Extractor:
                 else:
                     self.sentence(s, mode, bullet=False, conditional=line_conditional)
         self.merge_language_alternatives()
+        self.note_other_tests()
         self.drop_redundant_language_proof()
         return self.criteria
 
     def drop_redundant_language_proof(self):
-        """'Prove sufficient English' next to 'IELTS 6.5 or TOEFL 95' is one requirement: the
-        thresholds already demand an official test result."""
+        """'Prove sufficient English' or 'English at B2' next to 'IELTS 6.5 or TOEFL 95' is one
+        requirement: the thresholds already demand an official test result."""
         thresholds = {
             (c.conditions.get("source_index"), c.mandatory)
             for c in self.criteria
@@ -1126,10 +1233,25 @@ class Extractor:
             c
             for c in self.criteria
             if not (
-                c.key == "language_proof"
+                c.key in {"language_proof", "language_level:english", "language_ability:english"}
                 and (c.conditions.get("source_index"), c.mandatory) in thresholds
             )
         ]
+
+    def note_other_tests(self):
+        """A page that also accepts Cambridge, PTE or a new TOEFL scale gives applicants another
+        way to prove their English, so one low score never decides the requirement alone."""
+        for i, c in enumerate(self.criteria):
+            keys = {c.key} | {child.key for child in c.children}
+            section = c.conditions.get("section")
+            text = self.section_text.get(section, "")
+            if not keys & {"toefl", "ielts"}:
+                continue
+            missing = {"toefl", "ielts"} - keys
+            if OTHER_TEST.search(text) or any(re.search(name, text, re.I) for name in missing):
+                self.criteria[i] = c.model_copy(
+                    update={"conditions": {**c.conditions, "other_tests": True}}
+                )
 
     def merge_language_alternatives(self):
         """IELTS and TOEFL thresholds given in one section are alternatives, not both required."""

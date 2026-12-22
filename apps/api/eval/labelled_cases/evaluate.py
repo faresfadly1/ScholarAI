@@ -89,7 +89,7 @@ def reference_fit(evaluations, weights):
     def counted(e):
         cond = e["criterion"].get("conditions") or {}
         return e.get("fit_category") and not (
-            cond.get("preference") or cond.get("selection") or cond.get("conditional")
+            cond.get("selection") or cond.get("conditional")
             or cond.get("exemption")
         ) and e["status"] != "NOT_APPLICABLE" and not (
             e.get("fit_category") == "documents" and not e["criterion"]["mandatory"]
