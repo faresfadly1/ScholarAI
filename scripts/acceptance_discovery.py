@@ -386,6 +386,9 @@ def import_checks(run) -> None:
         "https://localhost/",
     ):
         r, body, _ = run.call("POST", "/scholarships/from-url", json={"url": url})
+        if r.status_code == 429:  # the import limit answered first; ask again in the next window
+            time.sleep(62)
+            r, body, _ = run.call("POST", "/scholarships/from-url", json={"url": url})
         if r.status_code == 202:  # accepted for background work: it must fail there
             done = wait_for(
                 run, f"/scholarships/{body['id']}", lambda b: b["status"] != "Processing", 60
