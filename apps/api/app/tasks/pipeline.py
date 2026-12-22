@@ -274,8 +274,35 @@ def combine_sources(sources):
     return "\n".join(parts), usable
 
 
+def quoted_requirements(item):
+    """Catalog entries carry requirements quoted from the official page, with the page's address.
+    They are read only when the live page is unavailable or lists no requirements."""
+    quotes = [q for q in item.data.get("verified_requirements") or [] if q.get("text")]
+    by_url = {}
+    for quote in quotes:
+        by_url.setdefault(quote.get("url") or item.source_url, []).append(quote["text"].strip())
+    checked = item.data.get("last_verified") or "the last check"
+    return [
+        {
+            "label": f"Quoted from the official page on {checked}",
+            "kind": "quote",
+            "status": "ok",
+            # Under a heading the extractor recognises, so preferences and duties stay separate.
+            "text": "## Eligibility requirements\n" + "\n".join(f"- {text}" for text in texts),
+            "title": "",
+            "url": url,
+        }
+        for url, texts in by_url.items()
+    ]
+
+
 def process_scholarship(db, item):
     sources = gather_sources(db, item)
+    quoted = quoted_requirements(item)
+    if quoted:
+        text, usable = combine_sources(sources)
+        if not usable or extract_source(text)["report"]["status"] == "insufficient":
+            sources += quoted
     failed = [s for s in sources if s["status"] != "ok"]
     text, usable = combine_sources(sources)
     if not usable:

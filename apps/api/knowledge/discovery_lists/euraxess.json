@@ -1,0 +1,359 @@
+{
+ "fetched": "2026-12-22",
+ "items": [
+  {
+   "slug": "euraxess-universidade-europeia-challengeeu-phd-2027",
+   "source_key": "euraxess",
+   "source_url": "https://euraxess.ec.europa.eu/jobs/funding/ii-call-applications-7-phd-studentships-2027-fct-universidade-europeia-challengeeu",
+   "official_url": "https://euraxess.ec.europa.eu/jobs/funding/ii-call-applications-7-phd-studentships-2027-fct-universidade-europeia-challengeeu",
+   "requirements_url": "https://euraxess.ec.europa.eu/jobs/funding/ii-call-applications-7-phd-studentships-2027-fct-universidade-europeia-challengeeu",
+   "degree_levels": [
+    "doctoral"
+   ],
+   "duration_months": [],
+   "cycle": "2027/28",
+   "opens": "2027-01-04",
+   "deadline": "2027-02-28",
+   "deadline_note": "5 p.m. Lisbon time.",
+   "declared_status": "Unknown",
+   "funding_type": "full",
+   "funding_summary": "Monthly maintenance allowance; FCT pays registration, enrollment and tuition fees.",
+   "last_verified": "2026-12-22",
+   "name": "FCT PhD Studentships at Universidade Europeia (ChallengeEU)",
+   "provider": "Universidade Europeia, FCT",
+   "countries": [
+    "PT"
+   ],
+   "universities": [
+    "Universidade Europeia"
+   ],
+   "fields": [
+    "business",
+    "arts",
+    "social"
+   ],
+   "summary": "Seven doctoral studentships carried out partly in Portugal and partly at partner universities abroad.",
+   "evidence": [
+    {
+     "supports": "opens",
+     "quote": "Applications open on January 4, 2027, and close at 5:00 p.m. (Lisbon time) on February 28, 2027.",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/ii-call-applications-7-phd-studentships-2027-fct-universidade-europeia-challengeeu"
+    },
+    {
+     "supports": "deadline",
+     "quote": "Applications open on January 4, 2027, and close at 5:00 p.m. (Lisbon time) on February 28, 2027.",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/ii-call-applications-7-phd-studentships-2027-fct-universidade-europeia-challengeeu"
+    },
+    {
+     "supports": "funding",
+     "quote": "The monthly maintenance allowance is paid on the first working day of each month. FCT pays registration, enrollment, and tuition fees directly to the Portuguese institution",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/ii-call-applications-7-phd-studentships-2027-fct-universidade-europeia-challengeeu"
+    },
+    {
+     "supports": "eligibility",
+     "quote": "Hold a master’s degree in a field relevant to the chosen doctoral program and the research areas covered by this call.",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/ii-call-applications-7-phd-studentships-2027-fct-universidade-europeia-challengeeu"
+    },
+    {
+     "supports": "eligibility",
+     "quote": "Be permanent and habitual residents of Portugal on the studentship start date",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/ii-call-applications-7-phd-studentships-2027-fct-universidade-europeia-challengeeu"
+    },
+    {
+     "supports": "eligibility",
+     "quote": "Not hold a doctoral degree.",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/ii-call-applications-7-phd-studentships-2027-fct-universidade-europeia-challengeeu"
+    },
+    {
+     "supports": "eligibility",
+     "quote": "applicants must demonstrate at least CEFR B1 English proficiency",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/ii-call-applications-7-phd-studentships-2027-fct-universidade-europeia-challengeeu"
+    }
+   ],
+   "eligibility": [
+    {
+     "text": "Hold a master’s degree in a field relevant to the chosen doctoral program and the research areas covered by this call.",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/ii-call-applications-7-phd-studentships-2027-fct-universidade-europeia-challengeeu"
+    },
+    {
+     "text": "Be permanent and habitual residents of Portugal on the studentship start date",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/ii-call-applications-7-phd-studentships-2027-fct-universidade-europeia-challengeeu"
+    },
+    {
+     "text": "Not hold a doctoral degree.",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/ii-call-applications-7-phd-studentships-2027-fct-universidade-europeia-challengeeu"
+    },
+    {
+     "text": "applicants must demonstrate at least CEFR B1 English proficiency",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/ii-call-applications-7-phd-studentships-2027-fct-universidade-europeia-challengeeu"
+    }
+   ]
+  },
+  {
+   "slug": "euraxess-hannover-hbrs-phd-2027",
+   "source_key": "euraxess",
+   "source_url": "https://euraxess.ec.europa.eu/jobs/funding/phd-opportunities-hannover-biomedical-research-school",
+   "official_url": "https://euraxess.ec.europa.eu/jobs/funding/phd-opportunities-hannover-biomedical-research-school",
+   "requirements_url": "https://euraxess.ec.europa.eu/jobs/funding/phd-opportunities-hannover-biomedical-research-school",
+   "degree_levels": [
+    "doctoral"
+   ],
+   "duration_months": [
+    36,
+    48
+   ],
+   "cycle": "2027/28",
+   "opens": "2026-12-01",
+   "deadline": "2027-03-01",
+   "deadline_note": null,
+   "declared_status": "Unknown",
+   "funding_type": "full",
+   "funding_summary": "Fully funded scholarship for 3 to 4 years.",
+   "last_verified": "2026-12-22",
+   "name": "Hannover Biomedical Research School PhD Scholarships",
+   "provider": "Hannover Medical School (MHH)",
+   "countries": [
+    "DE"
+   ],
+   "universities": [
+    "Hannover Medical School"
+   ],
+   "fields": [
+    "health",
+    "life_sciences"
+   ],
+   "summary": "Three doctoral programmes: Infection Biology, Molecular Medicine and Regenerative Sciences, starting in October 2027.",
+   "evidence": [
+    {
+     "supports": "opens",
+     "quote": "Application period: 1st December 2026 – 1st March 2027",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/phd-opportunities-hannover-biomedical-research-school"
+    },
+    {
+     "supports": "deadline",
+     "quote": "Application period: 1st December 2026 – 1st March 2027",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/phd-opportunities-hannover-biomedical-research-school"
+    },
+    {
+     "supports": "funding",
+     "quote": "All programs offer a 3-4-year, fully funded scholarship",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/phd-opportunities-hannover-biomedical-research-school"
+    },
+    {
+     "supports": "eligibility",
+     "quote": "A Master’s degree (or equivalent) in Medicine, Veterinary Medicine, Life Sciences, or Natural/ Materials Sciences (for Regenerative Sciences)",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/phd-opportunities-hannover-biomedical-research-school"
+    },
+    {
+     "supports": "eligibility",
+     "quote": "A strong academic record and passion for research (wet lab research experience required!)",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/phd-opportunities-hannover-biomedical-research-school"
+    },
+    {
+     "supports": "eligibility",
+     "quote": "Excellent written and spoken English",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/phd-opportunities-hannover-biomedical-research-school"
+    }
+   ],
+   "eligibility": [
+    {
+     "text": "A Master’s degree (or equivalent) in Medicine, Veterinary Medicine, Life Sciences, or Natural/ Materials Sciences (for Regenerative Sciences)",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/phd-opportunities-hannover-biomedical-research-school"
+    },
+    {
+     "text": "A strong academic record and passion for research (wet lab research experience required!)",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/phd-opportunities-hannover-biomedical-research-school"
+    },
+    {
+     "text": "Excellent written and spoken English",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/phd-opportunities-hannover-biomedical-research-school"
+    }
+   ]
+  },
+  {
+   "slug": "euraxess-ucd-mathematical-optics-phd-2027",
+   "source_key": "euraxess",
+   "source_url": "https://euraxess.ec.europa.eu/jobs/funding/phd-scholarship-opportunity-mathematical-optics-and-computational-imaging",
+   "official_url": "https://euraxess.ec.europa.eu/jobs/funding/phd-scholarship-opportunity-mathematical-optics-and-computational-imaging",
+   "requirements_url": "https://euraxess.ec.europa.eu/jobs/funding/phd-scholarship-opportunity-mathematical-optics-and-computational-imaging",
+   "degree_levels": [
+    "doctoral"
+   ],
+   "duration_months": [
+    48
+   ],
+   "cycle": "2027/28",
+   "opens": null,
+   "deadline": "2027-01-08",
+   "deadline_note": "For expressions of interest. The scholarship itself is a competition, and the page says funding is not guaranteed.",
+   "declared_status": "Open",
+   "funding_type": "partial",
+   "funding_summary": "€25,000 a year, up to €5,750 a year towards tuition, and research expenses, if the scholarship is won.",
+   "last_verified": "2026-12-22",
+   "name": "UCD Empower PhD Scholarship in Mathematical Optics and Computational Imaging",
+   "provider": "University College Dublin",
+   "countries": [
+    "IE"
+   ],
+   "universities": [
+    "University College Dublin"
+   ],
+   "fields": [
+    "maths",
+    "physics_chemistry",
+    "engineering"
+   ],
+   "summary": "A supervisor is looking for one candidate to prepare a joint scholarship application.",
+   "evidence": [
+    {
+     "supports": "status",
+     "quote": "Deadline for expressions of interest: 8 January 2027.",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/phd-scholarship-opportunity-mathematical-optics-and-computational-imaging"
+    },
+    {
+     "supports": "deadline",
+     "quote": "Deadline for expressions of interest: 8 January 2027.",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/phd-scholarship-opportunity-mathematical-optics-and-computational-imaging"
+    },
+    {
+     "supports": "funding",
+     "quote": "An annual stipend of €25,000.",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/phd-scholarship-opportunity-mathematical-optics-and-computational-imaging"
+    },
+    {
+     "supports": "eligibility",
+     "quote": "Masters degree in suitable field. English language proficiency.",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/phd-scholarship-opportunity-mathematical-optics-and-computational-imaging"
+    }
+   ],
+   "eligibility": [
+    {
+     "text": "Masters degree in suitable field. English language proficiency.",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/phd-scholarship-opportunity-mathematical-optics-and-computational-imaging"
+    }
+   ]
+  },
+  {
+   "slug": "euraxess-maynooth-nursing-phd-prize-2027",
+   "source_key": "euraxess",
+   "source_url": "https://euraxess.ec.europa.eu/jobs/funding/maynooth-university-school-nursing-phd-doctoral-prize-part-time",
+   "official_url": "https://euraxess.ec.europa.eu/jobs/funding/maynooth-university-school-nursing-phd-doctoral-prize-part-time",
+   "requirements_url": "https://euraxess.ec.europa.eu/jobs/funding/maynooth-university-school-nursing-phd-doctoral-prize-part-time",
+   "degree_levels": [
+    "doctoral"
+   ],
+   "duration_months": [
+    72
+   ],
+   "cycle": "2027/28",
+   "opens": null,
+   "deadline": "2027-03-31",
+   "deadline_note": null,
+   "declared_status": "Open",
+   "funding_type": "partial",
+   "funding_summary": "Part-time EU fees for up to six years. No living allowance.",
+   "last_verified": "2026-12-22",
+   "name": "Maynooth University PhD Doctoral Prize in Nursing (part-time)",
+   "provider": "Maynooth University",
+   "countries": [
+    "IE"
+   ],
+   "universities": [
+    "Maynooth University"
+   ],
+   "fields": [
+    "health"
+   ],
+   "summary": "A fees-only prize for a part-time PhD in Nursing from September 2027.",
+   "evidence": [
+    {
+     "supports": "status",
+     "quote": "Please apply by 5pm on 31st of March 2027 for September 2027 start.",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/maynooth-university-school-nursing-phd-doctoral-prize-part-time"
+    },
+    {
+     "supports": "deadline",
+     "quote": "Please apply by 5pm on 31st of March 2027 for September 2027 start.",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/maynooth-university-school-nursing-phd-doctoral-prize-part-time"
+    },
+    {
+     "supports": "funding",
+     "quote": "This is a fees-only prize that will support an individual to undertake their PhD in Nursing on a part-time basis",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/maynooth-university-school-nursing-phd-doctoral-prize-part-time"
+    },
+    {
+     "supports": "eligibility",
+     "quote": "Applicants must have a recognised primary degree which is considered equivalent to Irish university primary degree level.",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/maynooth-university-school-nursing-phd-doctoral-prize-part-time"
+    },
+    {
+     "supports": "eligibility",
+     "quote": "Applicants must have received a commitment from a member of School of Nursing staff who has agreed to provide supervision prior to making their application.",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/maynooth-university-school-nursing-phd-doctoral-prize-part-time"
+    }
+   ],
+   "eligibility": [
+    {
+     "text": "Applicants must have a recognised primary degree which is considered equivalent to Irish university primary degree level.",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/maynooth-university-school-nursing-phd-doctoral-prize-part-time"
+    },
+    {
+     "text": "Applicants must have received a commitment from a member of School of Nursing staff who has agreed to provide supervision prior to making their application.",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/maynooth-university-school-nursing-phd-doctoral-prize-part-time"
+    }
+   ]
+  },
+  {
+   "slug": "euraxess-esade-mres-phd-2027",
+   "source_key": "euraxess",
+   "source_url": "https://euraxess.ec.europa.eu/jobs/funding/call-applications-2027-mres-phd-program-management-sciences",
+   "official_url": "https://euraxess.ec.europa.eu/jobs/funding/call-applications-2027-mres-phd-program-management-sciences",
+   "requirements_url": "https://euraxess.ec.europa.eu/jobs/funding/call-applications-2027-mres-phd-program-management-sciences",
+   "degree_levels": [
+    "master",
+    "doctoral"
+   ],
+   "duration_months": [
+    60
+   ],
+   "cycle": "2027/28",
+   "opens": null,
+   "deadline": "2027-01-22",
+   "deadline_note": null,
+   "declared_status": "Open",
+   "funding_type": "full",
+   "funding_summary": "Full tuition waiver and a living stipend of €17,406 to €20,365 a year.",
+   "last_verified": "2026-12-22",
+   "name": "Esade MRes and PhD Scholarships in Management Sciences",
+   "provider": "Esade, Universitat Ramon Llull",
+   "countries": [
+    "ES"
+   ],
+   "universities": [
+    "Esade"
+   ],
+   "fields": [
+    "business"
+   ],
+   "summary": "Twelve scholarships for a two-year Master of Research followed by a three-year PhD.",
+   "evidence": [
+    {
+     "supports": "status",
+     "quote": "Applicants can submit their application through the Application Portal.",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/call-applications-2027-mres-phd-program-management-sciences"
+    },
+    {
+     "supports": "deadline",
+     "quote": "22 January 2027",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/call-applications-2027-mres-phd-program-management-sciences"
+    },
+    {
+     "supports": "funding",
+     "quote": "Esade provides 12 scholarships that cover 100% tuition waiver and living expenses.",
+     "url": "https://euraxess.ec.europa.eu/jobs/funding/call-applications-2027-mres-phd-program-management-sciences"
+    }
+   ],
+   "eligibility": []
+  }
+ ]
+}

@@ -7,5 +7,5 @@ if ! alembic upgrade head; then
   exit 1
 fi
 echo "Database migrations completed"
-python -m app.seed_demo_data
+python -m app.startup_data
 exec uvicorn app.main:app --host 0.0.0.0 --port "${PORT:-8000}"

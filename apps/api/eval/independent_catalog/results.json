@@ -196,6 +196,11 @@
       "of": 27,
       "percent": 100.0
     },
+    "requirements_found_or_shown_for_manual_reading": {
+      "correct": 27,
+      "of": 27,
+      "percent": 100.0
+    },
     "exact_citations": {
       "correct": 29,
       "of": 29,
@@ -464,9 +469,14 @@
       "of": 26,
       "percent": 96.2
     },
+    "requirements_found_or_shown_for_manual_reading": {
+      "correct": 26,
+      "of": 26,
+      "percent": 100.0
+    },
     "exact_citations": {
-      "correct": 31,
-      "of": 31,
+      "correct": 48,
+      "of": 48,
       "percent": 100.0
     },
     "requirement_decisions": {
@@ -632,6 +642,103 @@
       "promise/M maths: expected open, got not_found",
       "promise/M english: expected open, got met",
       "promise/M fit: from hand labels 100.0, engine 80.0",
+      "promise/N field: expected open, got met",
+      "promise/N maths: expected open, got not_found",
+      "promise/N english: expected met, got open",
+      "promise/N fit: from hand labels 100.0, engine 71.4",
+      "promise/O field: expected open, got met",
+      "promise/O maths: expected open, got not_found",
+      "promise/O fit: from hand labels 100.0, engine 71.4",
+      "epico/M field: expected met, got open",
+      "epico/M eligibility: expected eligible, got open"
+    ]
+  },
+  "set_3_after_fixes": {
+    "scholarships": 5,
+    "cvs": 4,
+    "pairs": 20,
+    "cv_facts": {
+      "correct": 20,
+      "of": 20,
+      "percent": 100.0
+    },
+    "requirements_found": {
+      "correct": 17,
+      "of": 19,
+      "percent": 89.5
+    },
+    "requirements_found_or_shown_for_manual_reading": {
+      "correct": 19,
+      "of": 19,
+      "percent": 100.0
+    },
+    "exact_citations": {
+      "correct": 45,
+      "of": 45,
+      "percent": 100.0
+    },
+    "requirement_decisions": {
+      "correct": 52,
+      "of": 76,
+      "percent": 68.4
+    },
+    "eligibility": {
+      "correct": 19,
+      "of": 20,
+      "percent": 95.0
+    },
+    "open_decided_as_not_met": {
+      "count": 0,
+      "of": 42
+    },
+    "false_not_eligible": 0,
+    "false_eligible": 0,
+    "fit_arithmetic": {
+      "correct": 20,
+      "of": 20,
+      "percent": 100.0
+    },
+    "fit_equals_hand_labels": {
+      "correct": 10,
+      "of": 20,
+      "percent": 50.0
+    },
+    "confusion": {
+      "met -> met": 23,
+      "met -> open": 11,
+      "open -> met": 5,
+      "open -> not_found": 8,
+      "open -> open": 29
+    },
+    "errors": [
+      "neurasmus/N english: expected met, got open",
+      "eminent: requirement grade was not found",
+      "eminent/L grade: expected open, got not_found",
+      "eminent/L fit: from hand labels 100.0, engine 71.4",
+      "eminent/M field: expected met, got open",
+      "eminent/M grade: expected open, got not_found",
+      "eminent/M english: expected met, got open",
+      "eminent/M fit: from hand labels 100.0, engine 71.4",
+      "eminent/N grade: expected open, got not_found",
+      "eminent/N english: expected met, got open",
+      "eminent/N fit: from hand labels 100.0, engine 71.4",
+      "eminent/O grade: expected open, got not_found",
+      "eminent/O fit: from hand labels 100.0, engine 71.4",
+      "fameais/L degree: expected met, got open",
+      "fameais/L english: expected open, got met",
+      "fameais/M degree: expected met, got open",
+      "fameais/M fit: from hand labels 100.0, engine None",
+      "fameais/N degree: expected met, got open",
+      "fameais/N field: expected met, got open",
+      "fameais/O degree: expected met, got open",
+      "fameais/O fit: from hand labels 100.0, engine None",
+      "promise/L field: expected open, got met",
+      "promise: requirement maths was not found",
+      "promise/L maths: expected open, got not_found",
+      "promise/L fit: from hand labels 100.0, engine 71.4",
+      "promise/M field: expected open, got met",
+      "promise/M maths: expected open, got not_found",
+      "promise/M fit: from hand labels 100.0, engine 71.4",
       "promise/N field: expected open, got met",
       "promise/N maths: expected open, got not_found",
       "promise/N english: expected met, got open",

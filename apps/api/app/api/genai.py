@@ -182,6 +182,9 @@ def tracker(user=Depends(current_user), db: Session = Depends(get_db)):
     for saved, s in rows:
         info = catalog_service.serialize_scholarship(db, s)
         items.append({**info, "tracking": _tracking(saved)})
+    from app.api.discovery import tracking_rows
+
+    items += tracking_rows(db, user.id)
     items.sort(key=lambda x: x.get("application_deadline") or "9999")
     return {"items": items, "statuses": TRACK_STATUSES}
 

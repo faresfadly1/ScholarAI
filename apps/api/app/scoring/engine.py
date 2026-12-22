@@ -383,6 +383,13 @@ def _same_country(value, country):
 
 def manual_review(criterion, facts, finish, result):
     conditions = criterion.conditions or {}
+    if conditions.get("unread"):
+        return finish(
+            MANUAL,
+            "ScholarAI could not turn this sentence into a rule, so it is not part of the score. "
+            "Read it and check it yourself.",
+            confidence=0.5,
+        )
     if criterion.key == "residence":
         country = str(conditions.get("country") or "").lower()
         location = facts.get("location_country", [])
@@ -936,7 +943,7 @@ def analyze(snapshot):
     elif FAIL in statuses:
         eligibility = "Not eligible — a mandatory requirement is not met"
         eligibility_status = "not_eligible"
-    elif judgement:
+    elif judgement or any((c.conditions or {}).get("unread") for c in requirements):
         eligibility, eligibility_status = "Manual review required", "manual_review"
     elif statuses & {MISSING, MANUAL, UNCERTAIN}:
         eligibility = "Potentially eligible — missing evidence"

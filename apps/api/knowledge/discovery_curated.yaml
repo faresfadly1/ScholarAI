@@ -1,0 +1,785 @@
+# Hand-verified scholarships for the discovery catalog (government and university programmes).
+#
+# Rules, enforced by scripts/build_discovery.py:
+#   * every quote below must appear on the official page it names, or the build fails;
+#   * dates, status and funding type each need a quote; what the page does not state stays empty;
+#   * "full" means the source says it covers tuition AND pays a living allowance (or calls itself
+#     fully funded). Anything less is "partial".
+# This file is separate from catalog.yaml, sources.yaml and the evaluation datasets.
+# Official pages quoted below (short name: address).
+pages:
+  bristol: "https://www.bristol.ac.uk/students/support/finances/scholarships/think-big-scholarships/"
+  chalmers: "https://www.chalmers.se/en/education/application-and-admission/scholarships-for-fee-paying-students/"
+  chevening: "https://www.chevening.org/scholarships/application-timeline/"
+  chevening_el: "https://www.chevening.org/resource-hub/guidance/eligibility/"
+  csc_m: "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/"
+  csc_p: "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/"
+  csc_s: "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/"
+  daad: "https://www.daad-interim.de/en/"
+  eiffel: "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program"
+  eiffel_reg: "https://www.campusfrance.org/system/files/medias/documents/2026-10/reglementation_bourse_eiffel_2027_EN.pdf"
+  ens: "https://www.ens.psl.eu/en/une-formation-d-exception/admissions/international/international-selection"
+  eth: "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html"
+  gates: "https://www.gatescambridge.org/apply/timeline/"
+  gates_el: "https://www.gatescambridge.org/apply/eligibility/"
+  gks: "https://www.studyinkorea.go.kr/en/plan/scholarship.do?tab=gks-tab1"
+  helsinki: "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme"
+  hkpfs: "https://cerg1.ugc.edu.hk/hkpfs/index.html"
+  irish: "https://research.ie/funding/goipg/"
+  jjwbgsp: "https://www.worldbank.org/en/programs/scholarships/jj-wbgsp"
+  kth: "https://www.kth.se/en/studies/master/admissions/scholarships/kth-scholarship-1.72827"
+  leiden: "https://www.universiteitleiden.nl/en/scholarships/sea/leiden-university-excellence-scholarship-lexs"
+  lund: "https://www.lunduniversity.lu.se/study/admission-degree-studies/scholarships-and-awards/lund-university-global-scholarship"
+  maastricht: "https://www.maastrichtuniversity.nl/studeren/toelating-inschrijving/financing-your-studies/scholarships/maastricht-university-nl-high"
+  mext: "https://www.studyinjapan.go.jp/en/smap-stopj-applications-research.html"
+  padova: "https://www.unipd.it/en/padua-international-excellence-scholarship-programme"
+  polimi: "https://www.polimi.it/en/prospective-students/how-much-does-it-cost/scholarships"
+  radboud: "https://www.ru.nl/en/education/scholarships/radboud-scholarship-programme"
+  rhodes: "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/"
+  saclay: "https://www.universite-paris-saclay.fr/en/admission/bourses-et-aides-financieres/international-masters-scholarships-program"
+  schwarzman: "https://www.schwarzmanscholars.org/admissions/"
+  sh_about: "https://stipendiumhungaricum.hu/about/"
+  sh_call: "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf"
+  sh_home: "https://stipendiumhungaricum.hu/"
+  sh_phd: "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf"
+  si: "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/"
+  sissa: "https://www.sissa.it/en/phd-admissions"
+  slovak: "https://www.scholarships.sk/en/"
+  swiss: "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships"
+  swiss_ge: "https://www.epfl.ch/education/master/master-excellence-fellowships/"
+  toronto: "https://future.utoronto.ca/pearson-scholarships"
+  tudelft: "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/scholarships"
+  turkiye: "https://www.turkiyeburslari.gov.tr/calendar"
+  turkiye_home: "https://www.turkiyeburslari.gov.tr/"
+  twente: "https://www.utwente.nl/en/education/scholarship-finder/"
+  ubc: "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/"
+  visegrad: "https://www.visegradfund.org/scholarships"
+  warwick: "https://warwick.ac.uk/services/dc/schols_fund/applicants/competitions/"
+  westminster: "https://www.westminster.ac.uk/study/fees-and-funding/scholarships"
+items:
+  - slug: stipendium-hungaricum-2027-28
+    name: "Stipendium Hungaricum (bachelor's, master's, one-tier master's)"
+    provider: "Government of Hungary, Tempus Public Foundation"
+    countries: [HU]
+    degree_levels: [bachelor, master]
+    cycle: "2027/28"
+    official_url: "https://stipendiumhungaricum.hu/apply/"
+    requirements_url: "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf"
+    summary: "Hungarian government scholarship for full degrees in all fields. Applicants must also be nominated by their home country's responsible authority."
+    funding_type: full
+    funding_summary: "Tuition-free, HUF 43,700 a month, dormitory place or HUF 40,000 a month towards housing, medical insurance. The programme says this does not cover all living costs."
+    deadline: 2027-01-15
+    deadline_note: "2 p.m. Central European Time. Nomination by the sending partner is also required."
+    declared_status: Open
+    quotes:
+      - [status, sh_home, "Applications are now open for the 2027/28 Stipendium Hungaricum Scholarship Programme."]
+      - [deadline, sh_call, "15 January 2027, 2 p.m. (Central European Time)"]
+      - [funding, sh_about, "Monthly stipend – non-degree, bachelor’s, master’s and one-tier master’s level: monthly amount of HUF 43,700 (cca EUR 120) contribution to the living expenses in Hungary"]
+      - [eligibility, sh_call, "Applications will be considered eligible only if the responsible authorities of the Sending Partner nominate the applicant."]
+  - slug: stipendium-hungaricum-phd-2027-28
+    name: "Stipendium Hungaricum Doctoral Scholarship"
+    provider: "Government of Hungary, Tempus Public Foundation"
+    countries: [HU]
+    degree_levels: [doctoral]
+    cycle: "2027/28"
+    official_url: "https://stipendiumhungaricum.hu/apply/"
+    requirements_url: "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf"
+    dedupe_hint: "phd"
+    summary: "Hungarian government scholarship for doctoral programmes. Applicants must also be nominated by their home country's responsible authority."
+    funding_type: full
+    funding_summary: "Tuition-free, HUF 140,000 a month in the first four semesters and HUF 180,000 in the next four, housing contribution and medical insurance."
+    deadline: 2027-01-15
+    declared_status: Open
+    quotes:
+      - [status, sh_home, "Applications are now open for the 2027/28 Stipendium Hungaricum Scholarship Programme."]
+      - [deadline, sh_phd, "15 January 2027, 2 p.m."]
+      - [funding, sh_about, "the monthly amount of scholarship is HUF 140,000"]
+  - slug: turkiye-scholarships
+    name: "Türkiye Scholarships (Türkiye Bursları)"
+    provider: "Presidency for Turks Abroad and Related Communities (YTB)"
+    countries: [TR]
+    degree_levels: [bachelor, master, doctoral]
+    official_url: "https://www.turkiyeburslari.gov.tr/"
+    requirements_url: "https://www.turkiyeburslari.gov.tr/calendar"
+    summary: "Turkish government scholarship for international students at bachelor's, master's and PhD level."
+    deadline_note: "The official calendar gives a yearly general application period of January 10 – February 20 without naming a year, so no date is shown as confirmed."
+    quotes:
+      - [note, turkiye, "January 10 – February 20"]
+      - [note, turkiye_home, "Offers a wide range of programs across social sciences, humanities, natural sciences and engineering at Master’s and PhD levels."]
+  - slug: global-korea-scholarship
+    name: "Global Korea Scholarship (GKS)"
+    provider: "NIIED, Ministry of Education, Republic of Korea"
+    countries: [KR]
+    degree_levels: [bachelor, master, doctoral]
+    official_url: "https://www.studyinkorea.go.kr/en/plan/scholarship.do?tab=gks-tab1"
+    summary: "Korean government scholarship for undergraduate and graduate degrees. The verified 2026 graduate guidelines are in Discover."
+    deadline_note: "No 2027 graduate guidelines were published on the official page when we checked. The 2026 graduate cycle closed on 25 February 2026."
+    quotes:
+      - [note, gks, "Global Korea Scholarship"]
+  - slug: chevening-scholarships-2027-28
+    name: "Chevening Scholarships"
+    provider: "UK Foreign, Commonwealth & Development Office"
+    countries: [GB]
+    degree_levels: [master]
+    duration_months: [12]
+    cycle: "2027/28"
+    official_url: "https://www.chevening.org/scholarships/application-timeline/"
+    requirements_url: "https://www.chevening.org/resource-hub/guidance/eligibility/"
+    summary: "UK government scholarship for one-year master's degrees at UK universities."
+    declared_status: Closed
+    deadline_note: "Applications for 2027/28 closed in October 2026; the exact date depends on the country."
+    quotes:
+      - [status, chevening, "You will not be able to access the online application system after this date."]
+      - [eligibility, chevening_el, "Be a citizen of a Chevening-eligible country or territory."]
+      - [eligibility, chevening_el, "Commit to returning to your home country (country of award) for at least two years after your scholarship ends."]
+      - [eligibility, chevening_el, "Have at least two years’ work experience, acquired after completing your undergraduate degree, equivalent to 2,800 hours."]
+      - [eligibility, chevening_el, "Hold an undergraduate degree that qualifies you for a UK master’s programme."]
+      - [eligibility, chevening_el, "Apply to three different and eligible UK university courses."]
+  - slug: france-excellence-eiffel-2027
+    name: "France Excellence Eiffel Scholarship"
+    provider: "French Ministry for Europe and Foreign Affairs, Campus France"
+    countries: [FR]
+    degree_levels: [master, doctoral]
+    cycle: "2027/28"
+    official_url: "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program"
+    summary: "Students cannot apply directly: a French higher education institution nominates them, so contact the institution well before the deadline."
+    funding_type: partial
+    funding_summary: "€1,200 a month (master's) or €2,000 a month (PhD), international travel and insurance. The programme itself does not pay tuition."
+    declared_status: Open
+    deadline: 2027-01-06
+    deadline_note: "This is the deadline for institutions. Each institution sets an earlier one for students."
+    quotes:
+      - [status, eiffel, "Call for application 2027 is open."]
+      - [deadline, eiffel, "Deadline for the reception of applications by Campus France: January 6, 2027 included."]
+      - [funding, eiffel_reg, "Tuition and fees are not paid by the Eiffel program at either the master’s or the doctoral level."]
+      - [eligibility, eiffel, "applicants from foreign countries up to 29 years old at master’s level, and applicants up to 35 years old at PhD level."]
+      - [eligibility, eiffel, "Only applications submitted by French higher education institutions are accepted."]
+  - slug: swiss-government-excellence-2027-28
+    name: "Swiss Government Excellence Scholarships"
+    provider: "Swiss Confederation, Federal Commission for Scholarships"
+    countries: [CH]
+    degree_levels: [master, doctoral]
+    cycle: "2027/28"
+    official_url: "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships"
+    summary: "Mainly for early-career researchers who already have a master's degree; art scholarships support a first master's in an artistic field."
+    funding_type: partial
+    funding_summary: "CHF 2,450 a month for research scholarships."
+    deadline_note: "Deadlines differ by country of origin and are published on the official page."
+    quotes:
+      - [funding, swiss, "(max. age: 35 / funding: CHF 2450.--/month)"]
+      - [eligibility, swiss, "Prerequisite: the scholarship application must be backed by an academic supervisor in Switzerland who is willing to direct and guide the applicant’s proposed research."]
+      - [eligibility, swiss, "Swiss Government Excellence Scholarships are mainly intended for talented early career researchers (ECRs) from abroad who have already completed their Master's degree."]
+  - slug: commonwealth-masters-2027-28
+    name: "Commonwealth Master's Scholarships"
+    provider: "Commonwealth Scholarship Commission in the UK"
+    countries: [GB]
+    degree_levels: [master]
+    cycle: "2027/28"
+    official_url: "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/"
+    summary: "Full-time taught master's study in the UK for candidates from eligible low and middle income Commonwealth countries."
+    deadline: 2026-10-20
+    declared_status: Closed
+    quotes:
+      - [status, csc_m, "Applications for Commonwealth Master’s Scholarships for the 2027/28 academic year are now closed."]
+      - [deadline, csc_m, "The closing date for applications was 16:00 BST on Tuesday 20 October."]
+      - [eligibility, csc_m, "By September 2027, hold a first degree of at least upper second-class (2:1) honours standard, or a lower second-class degree and a relevant postgraduate qualification (usually a Master’s degree)"]
+      - [eligibility, csc_m, "Be available to start academic studies in the UK by the start of the UK academic year in September 2027."]
+  - slug: commonwealth-phd-2027-28
+    name: "Commonwealth PhD Scholarships"
+    provider: "Commonwealth Scholarship Commission in the UK"
+    countries: [GB]
+    degree_levels: [doctoral]
+    cycle: "2027/28"
+    official_url: "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/"
+    summary: "Full-time doctoral study at a UK university for applicants from least developed countries and vulnerable states in the Commonwealth."
+    deadline: 2026-10-20
+    declared_status: Closed
+    quotes:
+      - [status, csc_p, "Applications for Commonwealth PhD Scholarships for the 2027/28 academic year are now closed."]
+      - [deadline, csc_p, "The closing date for applications was 16:00 BST on Tuesday 20 October."]
+      - [eligibility, csc_p, "Be available to start academic studies in the UK by the start of the UK academic year in September 2027."]
+  - slug: commonwealth-shared-2027-28
+    name: "Commonwealth Shared Scholarships"
+    provider: "Commonwealth Scholarship Commission in the UK"
+    countries: [GB]
+    degree_levels: [master]
+    duration_months: [12]
+    cycle: "2027/28"
+    official_url: "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/"
+    summary: "Master's scholarships jointly supported by UK universities for postgraduate students from least developed and middle-income countries."
+    deadline: 2026-12-10
+    declared_status: Closed
+    quotes:
+      - [status, csc_s, "Applications for Commonwealth Shared Scholarships for the 2027/28 academic year are now closed."]
+      - [deadline, csc_s, "The closing date for applications was 16:00 GMT on Thursday 10 December 2026."]
+      - [eligibility, csc_s, "By September 2027, hold a first degree of at least upper second-class (2:1) honours standard, or a lower second-class degree and a relevant postgraduate qualification (usually a Master’s degree)."]
+  - slug: gates-cambridge-2027-28
+    name: "Gates Cambridge Scholarship"
+    provider: "Gates Cambridge Trust, University of Cambridge"
+    countries: [GB]
+    universities: ["University of Cambridge"]
+    degree_levels: [master, doctoral]
+    cycle: "2027/28"
+    official_url: "https://www.gatescambridge.org/apply/timeline/"
+    requirements_url: "https://www.gatescambridge.org/apply/eligibility/"
+    summary: "Postgraduate study at Cambridge for citizens of any country outside the United Kingdom."
+    opens: 2026-09-11
+    deadline: 2027-01-06
+    deadline_note: "Depending on the course, the deadline was 8 December 2026 or is 6 January 2027; check the Cambridge course directory. US citizens living in the US had an earlier round."
+    quotes:
+      - [opens, gates, "11th September 2026"]
+      - [deadline, gates, "usually either Tuesday 8th December 2026 or Wednesday 6th January 2027"]
+      - [eligibility, gates_el, "a citizen of any country outside the United Kingdom"]
+      - [eligibility, gates_el, "applying to pursue one of the following courses at the University of Cambridge:"]
+  - slug: si-global-professionals-2027
+    name: "Swedish Institute Scholarship for Global Professionals"
+    provider: "Swedish Institute"
+    countries: [SE]
+    degree_levels: [master]
+    duration_months: [12, 24]
+    fields: [health, engineering, computing, social, business]
+    cycle: "2027/28"
+    official_url: "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/"
+    summary: "Fully funded master's studies in Sweden for citizens of 34 countries. Apply for the master's programme itself by 15 January 2027 first."
+    funding_type: full
+    funding_summary: "Full tuition, SEK 12,000 a month and a travel grant of SEK 15,000."
+    opens: 2027-02-08
+    deadline: 2027-02-24
+    quotes:
+      - [opens, si, "Submit your SI Scholarship application here between 8-24 February 2027."]
+      - [deadline, si, "8-24 February 2027: Application portal for the SI Scholarships is open for two weeks."]
+      - [funding, si, "The Scholarship for Global Professionals is a competitive fully-funded scholarship that includes:"]
+      - [eligibility, si, "Be a citizen of one of the 34 eligible countries for the SI Scholarship for Global Professionals;"]
+      - [eligibility, si, "Apply for a master’s programme that is eligible for the SI scholarship;"]
+      - [eligibility, si, "Have demonstrated work experience;"]
+      - [eligibility, si, "Have demonstrated leadership experience from a current or previous employer, entrepreneurship or from civil society engagement."]
+  - slug: kth-scholarship-2027
+    name: "KTH Scholarship"
+    provider: "KTH Royal Institute of Technology"
+    countries: [SE]
+    universities: ["KTH Royal Institute of Technology"]
+    degree_levels: [master]
+    duration_months: [12, 24]
+    fields: [engineering, computing]
+    cycle: "2027/28"
+    official_url: "https://www.kth.se/en/studies/master/admissions/scholarships/kth-scholarship-1.72827"
+    summary: "Covers tuition for a one or two year master's programme at KTH for fee-paying students."
+    funding_type: partial
+    funding_summary: "Full tuition fee. Living costs are not included."
+    opens: 2026-12-01
+    deadline: 2027-01-15
+    quotes:
+      - [opens, kth, "1 December 2026: Application opens"]
+      - [deadline, kth, "15 January 2027: Application closes"]
+      - [funding, kth, "The scholarship does not include living costs."]
+      - [eligibility, kth, "To be eligible for the scholarship you must be a fee-paying student and have applied for a master’s programme at KTH as your first priority and paid the application fee."]
+  - slug: chalmers-scholarships
+    name: "Chalmers Scholarships for Fee-Paying Master's Students"
+    provider: "Chalmers University of Technology"
+    countries: [SE]
+    universities: ["Chalmers University of Technology"]
+    degree_levels: [master]
+    duration_months: [24]
+    fields: [engineering, computing]
+    official_url: "https://www.chalmers.se/en/education/application-and-admission/scholarships-for-fee-paying-students/"
+    summary: "One application portal for the scholarships that Chalmers administers for prospective fee-paying master's students."
+    deadline_note: "The official page says the application period is open from mid December until 1 February, without naming the year."
+    quotes:
+      - [note, chalmers, "The application period is open from mid December until 1 February."]
+      - [eligibility, chalmers, "The scholarships listed below are for prospective students only, they are not open to current students."]
+  - slug: lund-global-scholarship
+    name: "Lund University Global Scholarship"
+    provider: "Lund University"
+    countries: [SE]
+    universities: ["Lund University"]
+    degree_levels: [bachelor, master]
+    official_url: "https://www.lunduniversity.lu.se/study/admission-degree-studies/scholarships-and-awards/lund-university-global-scholarship"
+    summary: "Merit-based tuition grants for students from outside the EU/EEA."
+    funding_type: partial
+    funding_summary: "Part or all of the tuition fees. Living costs are not included."
+    deadline: 2026-02-16
+    deadline_note: "The last round closed on 16 February 2026. The university says applications usually open in early February every year."
+    quotes:
+      - [deadline, lund, "The deadline to apply was 16 February 2026."]
+      - [funding, lund, "Scholarships cover tuition fees only – living costs are not included."]
+      - [eligibility, lund, "You must be a citizen of a country from outside the EU/EEA (and Switzerland) and be required to pay tuition fees."]
+  - slug: helsinki-scholarship-programme
+    name: "University of Helsinki Scholarship Programme"
+    provider: "University of Helsinki"
+    countries: [FI]
+    universities: ["University of Helsinki"]
+    degree_levels: [master]
+    duration_months: [24]
+    cycle: "2027/28"
+    official_url: "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme"
+    summary: "Tuition fee waivers of 50% or 100% for master's students from outside the EU/EEA and Switzerland. Applied for together with the programme."
+    funding_type: partial
+    funding_summary: "Waiver of 50% or 100% of the tuition fee; no living allowance."
+    quotes:
+      - [funding, helsinki, "Please note that university of Helsinki does not offer scholarships to cover living expenses."]
+      - [eligibility, helsinki, "Scholarships are intended for excellent tuition fee-liable students from outside the EU/EEA and Switzerland who want to complete a Master's programme at the University of Helsinki."]
+  - slug: leiden-excellence-scholarship-2027
+    name: "Leiden University Excellence Scholarship (LExS)"
+    provider: "Leiden University"
+    countries: [NL]
+    universities: ["Leiden University"]
+    degree_levels: [master]
+    cycle: "2027/28"
+    official_url: "https://www.universiteitleiden.nl/en/scholarships/sea/leiden-university-excellence-scholarship-lexs"
+    summary: "Tuition reduction for excellent non-EEA/non-EFTA master's students."
+    funding_type: partial
+    funding_summary: "€10,000 to €19,000 of the tuition fee."
+    deadline: 2026-12-01
+    quotes:
+      - [deadline, leiden, "1 December 2026"]
+      - [funding, leiden, "The LExS is not a full scholarship and does not cover the full cost of your studies."]
+      - [eligibility, leiden, "Students must have achieved excellent academic results in their previous study programme(s), which must be relevant to the Master's programme for which they are applying."]
+  - slug: van-effen-excellence-2027
+    name: "Justus & Louise van Effen Excellence Scholarship"
+    provider: "Delft University of Technology"
+    countries: [NL]
+    universities: ["Delft University of Technology"]
+    degree_levels: [master]
+    duration_months: [24]
+    fields: [engineering, computing, architecture]
+    cycle: "2027/28"
+    official_url: "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/scholarships"
+    summary: "Full scholarships for excellent international applicants to regular two-year TU Delft MSc programmes."
+    funding_type: full
+    funding_summary: "Full tuition fees and a contribution to living expenses (€14,200 in 2026–2027)."
+    deadline: 2026-12-01
+    quotes:
+      - [deadline, tudelft, "1 December 2026 (23:59 CET)"]
+      - [funding, tudelft, "Awarded students will receive full tuition fees per year for a TU Delft MSc programme based on the Statutory or Institutional rate, according to the registered nationality, AND contribution for the living expenses."]
+      - [eligibility, tudelft, "You are an excellent international applicant (conditionally) admitted to one of the 2-year regular TU Delft MSc programmes (not an International Joint Education Programme)."]
+      - [eligibility, tudelft, "You have submitted a complete MSc application before the scholarship deadline."]
+  - slug: maastricht-nl-high-potential-2027
+    name: "Maastricht University NL-High Potential Scholarship"
+    provider: "Maastricht University"
+    countries: [NL]
+    universities: ["Maastricht University"]
+    degree_levels: [master]
+    duration_months: [13, 25]
+    cycle: "2027/28"
+    official_url: "https://www.maastrichtuniversity.nl/studeren/toelating-inschrijving/financing-your-studies/scholarships/maastricht-university-nl-high"
+    summary: "18 full scholarships for students from outside the EU/EEA admitted to a participating master's programme. The programme application had to be complete before 10 December 2026."
+    funding_type: full
+    funding_summary: "Tuition fee waiver, €20,150 (13 months) or €38,750 (25 months) for living expenses, insurance and visa costs."
+    opens: 2026-10-01
+    deadline: 2027-02-01
+    deadline_note: "Only for candidates who submitted their complete admission file before 10 December 2026."
+    quotes:
+      - [opens, maastricht, "Applications are open from 1 October 2026 until 1 February 2027 23:59 CET."]
+      - [deadline, maastricht, "Applications are open from 1 October 2026 until 1 February 2027 23:59 CET."]
+      - [funding, maastricht, "offers 18 full scholarships, including tuition fee waiver and monthly stipend"]
+      - [eligibility, maastricht, "You are not older than 35 years of age on 1 September 2027."]
+      - [eligibility, maastricht, "You have never participated in a degree-seeking higher education programme in the Netherlands."]
+      - [eligibility, maastricht, "You have obtained excellent results during your prior education programmes, as demonstrated by your latest grade transcript showing a GPA of 7.5 out of 10 or higher."]
+      - [eligibility, maastricht, "You do not have dual nationality from an EU/EEA country or Switzerland."]
+  - slug: radboud-scholarship-2027
+    name: "Radboud Scholarship Programme"
+    provider: "Radboud University"
+    countries: [NL]
+    universities: ["Radboud University"]
+    degree_levels: [master]
+    cycle: "2027/28"
+    official_url: "https://www.ru.nl/en/education/scholarships/radboud-scholarship-programme"
+    summary: "Reduces the tuition fee for talented non-EEA master's students and covers visa and insurance costs."
+    funding_type: partial
+    funding_summary: "Tuition reduced to €2,771 (amount to be confirmed), plus visa, residence permit and insurance costs."
+    deadline: 2027-01-31
+    quotes:
+      - [deadline, radboud, "You must have submitted your application in the online OSIRIS Application system on 31 January 2027 23:59 CET at the latest."]
+      - [funding, radboud, "Partial scholarship"]
+      - [eligibility, radboud, "hold a non-EU/non-EEA passport."]
+      - [eligibility, radboud, "meet the English language proficiency requirement for the Master's programme of your choice."]
+      - [eligibility, radboud, "have been fully admitted to the English-taught Master's programme starting 1 September 2027 as stated in the formal letter of admission."]
+  - slug: twente-itc-excellence-2027
+    name: "ITC Excellence Scholarship Programme"
+    provider: "University of Twente"
+    countries: [NL]
+    universities: ["University of Twente"]
+    degree_levels: [master]
+    fields: [environment, computing]
+    cycle: "2027/28"
+    official_url: "https://www.utwente.nl/en/education/scholarship-finder/"
+    dedupe_hint: "itc excellence"
+    summary: "Partial scholarships for applicants with a very good academic record to the geo-information master's programmes."
+    funding_type: partial
+    funding_summary: "Partial scholarship; the amount is on the official page."
+    deadline: 2027-03-01
+    declared_status: Open
+    quotes:
+      - [status, twente, "Open until 1 March 2027"]
+      - [deadline, twente, "Open until 1 March 2027"]
+      - [funding, twente, "is pleased to announce the offer of partial scholarships to a limited number of applicants with a very good academic track record."]
+  - slug: twente-onassis-2027
+    name: "Onassis Foundation Scholarship at the University of Twente"
+    provider: "Onassis Foundation, University of Twente"
+    countries: [NL]
+    universities: ["University of Twente"]
+    degree_levels: [master]
+    cycle: "2027/28"
+    official_url: "https://www.utwente.nl/en/education/scholarship-finder/"
+    dedupe_hint: "onassis"
+    summary: "For candidates with Greek citizenship, or graduates of a Greek university with a Greek high school diploma."
+    deadline: 2027-03-01
+    declared_status: Open
+    quotes:
+      - [status, twente, "Open until 1 March 2027"]
+      - [deadline, twente, "Open until 1 March 2027"]
+      - [eligibility, twente, "The Onassis Foundation Scholarship is for candidates who have Greek citizenship and/or nationality, or to candidates who have graduated from a Greek university and hold a High School diploma from Greece"]
+  - slug: eth-excellence-esop-2027
+    name: "ETH Zurich Excellence Scholarship & Opportunity Programme (ESOP)"
+    provider: "ETH Zurich"
+    countries: [CH]
+    universities: ["ETH Zurich"]
+    degree_levels: [master]
+    fields: [engineering, computing, maths, physics_chemistry]
+    cycle: "2027/28"
+    official_url: "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html"
+    summary: "Covers the full study and living costs of a master's degree for students in the top 10% of their bachelor's programme."
+    funding_type: full
+    funding_summary: "Tuition fee waiver and CHF 13,500 per semester from autumn 2027."
+    opens: 2026-11-01
+    deadline: 2026-11-30
+    quotes:
+      - [opens, eth, "The next application window is open Nov, 1 - Nov, 30 2026"]
+      - [deadline, eth, "The next application window is open Nov, 1 - Nov, 30 2026"]
+      - [funding, eth, "The scholarship covers the full study and living costs during the Master’s degree course."]
+      - [eligibility, eth, "Very good result in Bachelor’s degree programme (top 10% of Bachelor’s degree programme = grade A; this is based on self-assessment)."]
+      - [eligibility, eth, "If you are already enrolled in a Master's degree programme, or hold a Master degree, you are not eligible for ESOP."]
+  - slug: epfl-excellence-2027
+    name: "EPFL Master Excellence Fellowships"
+    provider: "EPFL"
+    countries: [CH]
+    universities: ["EPFL"]
+    degree_levels: [master]
+    fields: [engineering, computing, maths, physics_chemistry, life_sciences]
+    cycle: "2027/28"
+    official_url: "https://www.epfl.ch/education/master/master-excellence-fellowships/"
+    summary: "Fellowships with guaranteed housing for outstanding students starting a master's at EPFL."
+    funding_type: partial
+    funding_summary: "CHF 10,000 per semester and guaranteed housing."
+    deadline: 2026-12-15
+    deadline_note: "31 January for EPFL students applying for a consecutive master's degree."
+    quotes:
+      - [deadline, swiss_ge, "December 15 for applications submitted via IS-Academia."]
+      - [funding, swiss_ge, "These fellowships, worth CHF 10,000 per semester, are available to students who have obtained their Bachelor’s degree at EPFL, as well as to those who have begun their university studies at another institution."]
+  - slug: paris-saclay-international-masters
+    name: "Paris-Saclay International Master's Scholarships"
+    provider: "Université Paris-Saclay"
+    countries: [FR]
+    universities: ["Université Paris-Saclay"]
+    degree_levels: [master]
+    official_url: "https://www.universite-paris-saclay.fr/en/admission/bourses-et-aides-financieres/international-masters-scholarships-program"
+    summary: "Course coordinators select admitted master's students, who are then invited to apply."
+    funding_type: partial
+    funding_summary: "€10,000 a year and up to €900 for travel and visa costs."
+    deadline: 2026-03-31
+    deadline_note: "Dates of the last published round. The next round's dates were not on the page when we checked."
+    quotes:
+      - [deadline, saclay, "Tuesday 31 March 2026, 11:59pm"]
+      - [funding, saclay, "The international master’s scholarship is 10 000 euros per year."]
+      - [eligibility, saclay, "Under 30 years of age during the year of application"]
+      - [eligibility, saclay, "First-time enrolment in France"]
+  - slug: ens-international-selection-2027
+    name: "ENS-PSL International Selection"
+    provider: "École normale supérieure – PSL"
+    countries: [FR]
+    universities: ["École normale supérieure – PSL"]
+    degree_levels: [bachelor, master]
+    fields: [arts, humanities, social, business, maths, physics_chemistry, life_sciences]
+    cycle: "2027/28"
+    official_url: "https://www.ens.psl.eu/en/une-formation-d-exception/admissions/international/international-selection"
+    summary: "Competitive selection of international students for the final bachelor's year or first master's year at ENS."
+    opens: 2026-10-16
+    deadline: 2026-12-15
+    quotes:
+      - [opens, ens, "Application : From 16 October 2026 (14.00, Paris time) to 15 December 2026 (14.00, Paris time)"]
+      - [deadline, ens, "Application : From 16 October 2026 (14.00, Paris time) to 15 December 2026 (14.00, Paris time)"]
+      - [eligibility, ens, "Be no older than 25 years of age as of the application opening date (must not have turned 26)"]
+  - slug: polimi-merit-2027
+    name: "Politecnico di Milano Merit-Based International Scholarships"
+    provider: "Politecnico di Milano"
+    countries: [IT]
+    universities: ["Politecnico di Milano"]
+    degree_levels: [master]
+    fields: [engineering, architecture, computing]
+    cycle: "2027/28"
+    official_url: "https://www.polimi.it/en/prospective-students/how-much-does-it-cost/scholarships"
+    summary: "For international applicants who submitted their admission application in the early bird period."
+    funding_type: partial
+    funding_summary: "Full tuition-fee waiver; some also give up to €10,000 a year."
+    opens: 2026-10-01
+    deadline: 2026-12-01
+    deadline_note: "This was the period in which the admission application had to be submitted."
+    quotes:
+      - [opens, polimi, "paying the application fee between October 1st 2026 and December 1st 2026, are eligible to participate in this Call."]
+      - [deadline, polimi, "paying the application fee between October 1st 2026 and December 1st 2026, are eligible to participate in this Call."]
+      - [funding, polimi, "All scholarships include a full tuition-fee waiver, some of them will provide also an additional gross allowance up to 10,000€/year."]
+      - [eligibility, polimi, "A valid certificate of English language proficiency must be submitted within March 4th, 2027 to be considered for a scholarship."]
+  - slug: padua-international-excellence
+    name: "Padua International Excellence Scholarship Programme"
+    provider: "University of Padua"
+    countries: [IT]
+    universities: ["University of Padua"]
+    degree_levels: [bachelor, master]
+    duration_months: [24, 36]
+    official_url: "https://www.unipd.it/en/padua-international-excellence-scholarship-programme"
+    summary: "Up to 73 scholarships. No separate application: eligible applicants to an English-taught programme are considered automatically."
+    funding_type: full
+    funding_summary: "€8,000 gross a year and exemption from student fees."
+    deadline_note: "Apply for the degree programme within its own deadlines; the page does not give a date."
+    quotes:
+      - [funding, padova, "Scholarship amount: €8.000,00 (gross) + exemption from student fees for each academic year."]
+      - [eligibility, padova, "not hold Italian citizenship (unless they have dual citizenship);"]
+      - [eligibility, padova, "not already be resident in Italy;"]
+      - [eligibility, padova, "apply for a Degree Programme taught in English at the University of Padua within the stated deadlines."]
+  - slug: sissa-phd-geometry-2027
+    name: "SISSA PhD Fellowships in Geometry and Mathematical Physics"
+    provider: "SISSA, International School for Advanced Studies"
+    countries: [IT]
+    universities: ["SISSA"]
+    degree_levels: [doctoral]
+    fields: [maths, physics_chemistry]
+    cycle: "2027/28"
+    official_url: "https://www.sissa.it/en/phd-admissions"
+    dedupe_hint: "geometry"
+    summary: "Nine PhD fellowships; candidates from outside the EU are welcome to apply."
+    deadline: 2027-01-25
+    quotes:
+      - [deadline, sissa, "Deadline for application: 25 January 2027"]
+      - [note, sissa, "9 Fellowships available"]
+  - slug: sissa-phd-analysis-2027
+    name: "SISSA PhD Fellowships in Mathematical Analysis, Modelling and Applications"
+    provider: "SISSA, International School for Advanced Studies"
+    countries: [IT]
+    universities: ["SISSA"]
+    degree_levels: [doctoral]
+    fields: [maths]
+    cycle: "2027/28"
+    official_url: "https://www.sissa.it/en/phd-admissions"
+    dedupe_hint: "analysis"
+    summary: "Eight PhD fellowships; candidates from outside the EU are welcome to apply."
+    deadline: 2027-01-25
+    quotes:
+      - [deadline, sissa, "Deadline for application: 25 January 2027"]
+      - [note, sissa, "8 Fellowships available"]
+  - slug: bristol-think-big-2027
+    name: "Think Big Scholarships"
+    provider: "University of Bristol"
+    countries: [GB]
+    universities: ["University of Bristol"]
+    degree_levels: [bachelor, master]
+    cycle: "2027/28"
+    official_url: "https://www.bristol.ac.uk/students/support/finances/scholarships/think-big-scholarships/"
+    summary: "Tuition support for international undergraduate and one-year postgraduate students. You can apply before receiving an offer."
+    funding_type: partial
+    funding_summary: "Funding towards tuition fees."
+    deadline: 2027-03-19
+    declared_status: Open
+    quotes:
+      - [status, bristol, "Think Big Scholarship applications for September 2027 entry are now open."]
+      - [deadline, bristol, "The application deadline is 19 March 2027 at 1 pm UK time."]
+      - [funding, bristol, "providing funding towards tuition fees for international students studying eligible undergraduate or postgraduate courses."]
+      - [eligibility, bristol, "have already applied to start an eligible course in September 2027"]
+      - [eligibility, bristol, "and you are classed as an overseas student for fee purposes."]
+  - slug: warwick-pgr-2027
+    name: "Warwick Postgraduate Research Scholarships"
+    provider: "University of Warwick"
+    countries: [GB]
+    universities: ["University of Warwick"]
+    degree_levels: [doctoral]
+    duration_months: [42]
+    cycle: "2027/28"
+    official_url: "https://warwick.ac.uk/services/dc/schols_fund/applicants/competitions/"
+    summary: "One application for several PhD scholarship streams at Warwick."
+    funding_type: full
+    funding_summary: "Academic fees (UK or international) and a tax-free maintenance stipend."
+    deadline: 2026-12-10
+    declared_status: Closed
+    quotes:
+      - [status, warwick, "The call for applications is now closed"]
+      - [deadline, warwick, "10 December 2026"]
+      - [funding, warwick, "Full payment of your academic fees (UK or international)."]
+      - [eligibility, warwick, "Be starting in academic year 2027/28"]
+  - slug: westminster-great-2027
+    name: "University of Westminster GREAT Scholarships"
+    provider: "University of Westminster, British Council"
+    countries: [GB]
+    universities: ["University of Westminster"]
+    degree_levels: [master]
+    duration_months: [12]
+    cycle: "2027/28"
+    official_url: "https://www.westminster.ac.uk/study/fees-and-funding/scholarships"
+    dedupe_hint: "great"
+    summary: "Two scholarships for students from India and Vietnam starting a one-year master's in September 2027."
+    funding_type: partial
+    funding_summary: "£10,000 towards tuition fees."
+    deadline: 2027-06-28
+    quotes:
+      - [deadline, westminster, "Deadline: 28 June 2027"]
+      - [funding, westminster, "We are offering two £10,000 scholarships towards tuition fees for a September 2027 one-year master’s programme to students from India and Vietnam."]
+      - [eligibility, westminster, "We are offering two £10,000 scholarships towards tuition fees for a September 2027 one-year master’s programme to students from India and Vietnam."]
+  - slug: rhodes-scholarship-2028
+    name: "Rhodes Scholarship"
+    provider: "Rhodes Trust, University of Oxford"
+    countries: [GB]
+    universities: ["University of Oxford"]
+    degree_levels: [master, doctoral]
+    official_url: "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/"
+    summary: "Postgraduate study at the University of Oxford."
+    declared_status: Closed
+    deadline_note: "Applications reopen in 2027 for entry in 2028."
+    quotes:
+      - [status, rhodes, "Applications for the Rhodes Scholarship are now closed."]
+  - slug: pearson-toronto-2027
+    name: "Lester B. Pearson International Student Scholarships"
+    provider: "University of Toronto"
+    countries: [CA]
+    universities: ["University of Toronto"]
+    degree_levels: [bachelor]
+    duration_months: [48]
+    cycle: "2027/28"
+    official_url: "https://future.utoronto.ca/pearson-scholarships"
+    summary: "Your high school must nominate you; each school can nominate one student a year."
+    funding_type: full
+    funding_summary: "Tuition, books, incidental fees and full residence support for four years."
+    deadline: 2026-10-09
+    deadline_note: "Deadline for the school's nomination."
+    quotes:
+      - [deadline, toronto, "The deadline to nominate a student is October 9, 2026."]
+      - [funding, toronto, "the Pearson Scholarships cover tuition, books, incidental fees, and full residence support for four years."]
+      - [eligibility, toronto, "an international student (i.e. a non-Canadian requiring a study permit);"]
+      - [eligibility, toronto, "enrolled in your final year of senior secondary school in 2026/2027 or have graduated no earlier than June 2026; and"]
+  - slug: ubc-international-scholars-2027
+    name: "UBC International Scholars Program"
+    provider: "University of British Columbia"
+    countries: [CA]
+    universities: ["University of British Columbia"]
+    degree_levels: [bachelor]
+    cycle: "2027/28"
+    official_url: "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/"
+    summary: "Need- and merit-based support for international students starting their first undergraduate degree."
+    declared_status: Closed
+    quotes:
+      - [status, ubc, "Applications for September 2027 are now closed."]
+      - [eligibility, ubc, "You are an international student who will be studying in Canada on a Canadian study permit."]
+      - [eligibility, ubc, "You are applying for your first undergraduate degree."]
+      - [eligibility, ubc, "Applicants for 2027 Winter session must have graduated from high school no earlier than June 2026."]
+  - slug: schwarzman-scholars-2028
+    name: "Schwarzman Scholars"
+    provider: "Schwarzman Scholars, Tsinghua University"
+    countries: [CN]
+    universities: ["Tsinghua University"]
+    degree_levels: [master]
+    cycle: "2028/29"
+    official_url: "https://www.schwarzmanscholars.org/admissions/"
+    summary: "Leadership-focused master's programme in Beijing. The next application round for US and global applicants runs from April to September 2027."
+    declared_status: Upcoming
+    deadline_note: "April 2027 to September 2027; exact days are not published yet."
+    quotes:
+      - [status, schwarzman, "The U.S. and Global application for the class of 2028-2029 will be open from April 2027 to September 2027."]
+      - [eligibility, schwarzman, "Candidates must be at least 18 but not yet 29 years of age as of August 1 of their Schwarzman Scholars enrollment year (for the Class of 2028-2029, as of August 1, 2028)."]
+  - slug: hong-kong-phd-fellowship-2027
+    name: "Hong Kong PhD Fellowship Scheme (HKPFS)"
+    provider: "Research Grants Council of Hong Kong"
+    countries: [HK]
+    universities: ["The University of Hong Kong", "The Chinese University of Hong Kong", "The Hong Kong University of Science and Technology", "City University of Hong Kong", "The Hong Kong Polytechnic University", "Hong Kong Baptist University", "Lingnan University", "The Education University of Hong Kong"]
+    degree_levels: [doctoral]
+    duration_months: [36]
+    cycle: "2027/28"
+    official_url: "https://cerg1.ugc.edu.hk/hkpfs/index.html"
+    summary: "400 PhD fellowships in 2027/28 at eight universities, for candidates of any nationality."
+    funding_type: partial
+    funding_summary: "HK$344,400 a year and HK$14,400 a year for conferences and research travel, for up to three years (2026/27 amounts)."
+    quotes:
+      - [funding, hkpfs, "the Fellowship provides an annual stipend of HK$344,400"]
+      - [eligibility, hkpfs, "Candidates who are seeking admission as new full time PhD students in the following eight universities, irrespective of their country of origin,"]
+  - slug: mext-research-2027
+    name: "MEXT Scholarship, Research Students (Embassy Recommendation)"
+    provider: "Government of Japan, MEXT"
+    countries: [JP]
+    degree_levels: [master, doctoral]
+    cycle: "2027"
+    official_url: "https://www.studyinjapan.go.jp/en/smap-stopj-applications-research.html"
+    summary: "Japanese government scholarship applied for through the Japanese embassy in your country."
+    deadline_note: "Recruitment for arrival in 2027 took place between April and May 2026. Dates differ by country."
+    quotes:
+      - [note, mext, "Recruitment for those arriving in Japan in April 2027 or September/October 2027 is made between April and May of the previous year."]
+  - slug: world-bank-jjwbgsp-2027
+    name: "Joint Japan/World Bank Graduate Scholarship Program (Window 1)"
+    provider: "World Bank Group, Government of Japan"
+    countries: []
+    degree_levels: [master]
+    fields: [business, social, environment]
+    cycle: "2027"
+    official_url: "https://www.worldbank.org/en/programs/scholarships/jj-wbgsp"
+    summary: "For developing-country professionals admitted to one of 44 participating master's programmes in the US, Europe, Africa, Oceania and Japan. A second window runs from 29 March to 21 May 2027."
+    funding_type: full
+    funding_summary: "Tuition, monthly living stipend, round-trip airfare, health insurance and travel allowance."
+    opens: 2027-01-18
+    deadline: 2027-02-26
+    quotes:
+      - [opens, jjwbgsp, "Application Window #1 from January 18 to February 26, 2027"]
+      - [deadline, jjwbgsp, "Application Window #1 from January 18 to February 26, 2027"]
+      - [funding, jjwbgsp, "A JJ/WBGSP scholarship provides tuition, a monthly living stipend, round-trip airfare, health insurance, and travel allowance."]
+      - [eligibility, jjwbgsp, "Be a national of a World Bank member developing country on this list;"]
+      - [eligibility, jjwbgsp, "Not hold dual citizenship of any developed country;"]
+      - [eligibility, jjwbgsp, "Hold a bachelor’s (or equivalent) degree earned at least 3 years prior to the Application Deadline date;"]
+      - [eligibility, jjwbgsp, "Be employed in development-related work in a paid full- time position at the time of submitting the scholarship application."]
+  - slug: visegrad-scholarship-2027
+    name: "Visegrad Scholarship Program"
+    provider: "International Visegrad Fund"
+    countries: [CZ, HU, PL, SK]
+    degree_levels: [master, doctoral]
+    official_url: "https://www.visegradfund.org/scholarships"
+    summary: "Up to two semesters at institutions in Central and Eastern Europe for master's and post-master's students and researchers."
+    opens: 2027-03-01
+    quotes:
+      - [opens, visegrad, "Opens Mar 1, 2027"]
+  - slug: slovak-national-scholarship
+    name: "National Scholarship Programme of the Slovak Republic"
+    provider: "Government of the Slovak Republic, SAIA"
+    countries: [SK]
+    degree_levels: [master, doctoral]
+    official_url: "https://www.scholarships.sk/en/"
+    summary: "Study and research stays in Slovakia."
+    deadline: 2026-10-31
+    quotes:
+      - [deadline, slovak, "Call for applications – deadline 31.10.2026 – is closed"]
+  - slug: ireland-goipg
+    name: "Government of Ireland Postgraduate Scholarship Programme"
+    provider: "Research Ireland"
+    countries: [IE]
+    degree_levels: [master, doctoral]
+    official_url: "https://research.ie/funding/goipg/"
+    summary: "Individual awards for research master's and PhD degrees across all disciplines."
+    declared_status: Closed
+    quotes:
+      - [status, irish, "CURRENT CALL CLOSED"]
+  - slug: daad-study-scholarships-master
+    name: "DAAD Study Scholarships, Master Studies for All Academic Disciplines"
+    provider: "German Academic Exchange Service (DAAD)"
+    countries: [DE]
+    degree_levels: [master]
+    official_url: "https://www.daad-interim.de/en/"
+    dedupe_hint: "study scholarships"
+    summary: "German scholarship for master's studies. DAAD's website and application portal are offline after a cyberattack on 17 December 2026."
+    status_note: "DAAD says no applications can be submitted at the moment and that deadlines before 10 January will be extended. Check its notice for updates."
+    deadline_note: "Not available while DAAD's scholarship database is offline."
+    quotes:
+      - [note, daad, "This means that currently, no applications can be submitted. Application deadlines falling before January 10 will be extended."]
+  - slug: daad-epos
+    name: "DAAD Development-Related Postgraduate Courses (EPOS)"
+    provider: "German Academic Exchange Service (DAAD)"
+    countries: [DE]
+    degree_levels: [master, doctoral]
+    official_url: "https://www.daad-interim.de/en/"
+    dedupe_hint: "epos"
+    summary: "Development-related postgraduate courses for professionals. DAAD's website and application portal are offline after a cyberattack on 17 December 2026."
+    status_note: "DAAD says no applications can be submitted at the moment and that deadlines before 10 January will be extended. Check its notice for updates."
+    deadline_note: "Not available while DAAD's scholarship database is offline."
+    quotes:
+      - [note, daad, "This means that currently, no applications can be submitted. Application deadlines falling before January 10 will be extended."]

@@ -95,7 +95,7 @@ def run(cases="cases.json"):
     data = json.loads((HERE / cases).read_text())
     today = date.fromisoformat(data["as_of"])
     n = dict.fromkeys(
-        "facts facts_ok reqs reqs_found cites cites_ok decisions decisions_ok open open_failed "
+        "facts facts_ok reqs reqs_found reqs_shown cites cites_ok decisions decisions_ok open open_failed "
         "pairs elig_ok false_not_eligible false_eligible maths_ok fit_ok".split(),
         0,
     )
@@ -135,6 +135,9 @@ def run(cases="cases.json"):
                 if cid == next(iter(data["cvs"])):  # once per scholarship
                     n["reqs"] += 1
                     n["reqs_found"] += bool(rows)
+                    n["reqs_shown"] += bool(rows) or any(
+                        re.search(spec["pattern"], c["source_text"], re.I) for c in criteria
+                    )
                     if not rows:
                         errors.append(f"{sid}: requirement {rid} was not found")
                 got = combine(rows, spec.get("alternatives")) if rows else "not_found"
@@ -185,6 +188,7 @@ def run(cases="cases.json"):
         "pairs": n["pairs"],
         "cv_facts": share("facts_ok", "facts"),
         "requirements_found": share("reqs_found", "reqs"),
+        "requirements_found_or_shown_for_manual_reading": share("reqs_shown", "reqs"),
         "exact_citations": share("cites_ok", "cites"),
         "requirement_decisions": share("decisions_ok", "decisions"),
         "eligibility": share("elig_ok", "pairs"),

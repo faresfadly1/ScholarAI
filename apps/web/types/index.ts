@@ -273,3 +273,56 @@ export type Extraction = {
   sections?: { title: string; mode: string }[];
   sources?: ExtractionSource[];
 };
+export type DiscoveryFacet = { value: string; label: string; count: number };
+export type DiscoveryItem = {
+  slug: string;
+  name: string;
+  provider: string;
+  summary?: string | null;
+  source_key: string;
+  countries: string[];
+  country_names: string[];
+  universities: string[];
+  degree_levels: string[];
+  field_names: string[];
+  duration_months: number[];
+  cycle: string | null;
+  funding_type: "full" | "partial" | "unknown";
+  funding_summary?: string | null;
+  opens: string | null;
+  deadline: string | null;
+  deadline_note?: string | null;
+  status: "Open" | "Upcoming" | "Closed" | "Unknown";
+  label: string;
+  status_note?: string | null;
+  change_note?: string | null;
+  days_left: number | null;
+  stale: boolean;
+  verification_age_days: number;
+  eligibility: { text: string; url: string }[];
+  official_url: string;
+  source: { key: string; name: string; url: string };
+  last_verified: string;
+  scholarship_id: string | null;
+  tracking: string | null;
+};
+export type DiscoveryResult = {
+  items: DiscoveryItem[];
+  total: number;
+  page: number;
+  pages: number;
+  page_size: number;
+  catalog_total: number;
+  facets: Record<
+    | "status"
+    | "level"
+    | "funding"
+    | "country"
+    | "field"
+    | "university"
+    | "duration"
+    | "year"
+    | "source",
+    DiscoveryFacet[]
+  >;
+};

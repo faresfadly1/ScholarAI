@@ -109,7 +109,8 @@ UNIQUE_KEYS = {
 REQUIREMENT_HEADING = re.compile(
     r"eligib|requirement|who can apply|who may apply|qualifications?\b|admission|prerequisite|"
     r"entry criteria|criteria for applicants|previous education|academic background|"
-    r"educational background|required education|language tests?\b|english proficiency|"
+    r"educational background|required education|^bachelor|^(?:first |university )?degree$|"
+    r"academic excellence|academic level|english skills|language tests?\b|english proficiency|"
     r"english test|\bgrades?\b|language skills|language of stud|english language|"
     r"language proficiency|required degree|applicant profile|conditions of application|"
     r"you must|work experience|voraussetzung",
@@ -157,7 +158,11 @@ INFO = re.compile(
     r"(?:in|through|via) the online|online application system",
     re.I,
 )
-EXEMPTION = re.compile(r"\bwaived?\b|\bexempt(?:ed|ion)?\b", re.I)
+EXEMPTION = re.compile(
+    r"\bwaived?\b|\bexempt(?:ed|ion)?\b|\bdo(?:es)? not (?:require|need) (?:an? |any |to )|"
+    r"\bis (?:also )?not required\b",
+    re.I,
+)
 AMBIGUOUS = re.compile(
     r"\bunless\b|\bexcept\b|not required|not mandatory|at most|no more than|"
     r"maximum.*(?:gpa|toefl|ielts)",
@@ -193,17 +198,25 @@ LANGUAGE_PROOF = re.compile(
 )
 
 
+CONDITION_WORDS = re.compile(
+    r"\bdegree|bachelor|master'?’?s\b|diploma|\bgpa\b|\bgrades?\b|\bects\b|credits|\bexperience|"
+    r"proficien|nationalit|citizen|resident|\bage\b|years? old|\brequired\b|requires?\b|compulsory|"
+    r"mandatory|\bminimum\b|at least|\bmust\b|\bshould\b|\bneed to\b|have to\b|eligible|"
+    r"ielts|toefl",
+    re.I,
+)
 SECTION_MINIMUM = re.compile(
     r"\b(?:no|each|every|all|any|individual|per)\s+(?:\w+\s+){0,3}?(?:band|section|component|"
     r"sub-?\s?(?:score|test|section|band)|score|part|skill|module|element)s?\b|\bminimum sub-?|"
-    r"\b(?:listen|read|writ|speak)(?:ing|e)?\b[^.\n]{0,12}\d",
+    r"\b(?:listen|read|writ|speak)(?:ing|e)?\b[^.\n]{0,12}\d|"
+    r"\d (?:points )?in (?:listening|reading|writing|speaking)\b",
     re.I,
 )
 
 
 OTHER_TEST = re.compile(
     r"\b(?:PTE|Pearson|Duolingo|Cambridge|TOEIC|Linguaskill|LanguageCert|CAE|CPE|OLS|"
-    r"medium of instruction)\b",
+    r"medium of instruction|Certificate of (?:Advanced|Proficiency in) English)\b",
     re.I,
 )
 # Plausible minimum scores. A TOEFL number under 40 is a section score, a date or the 1-6 scale;
@@ -445,9 +458,12 @@ class Extractor:
         self.strong = False
         self.optional_block = False
         self.section_text = {}
+        self.understood = False
+        self.unread = 0  # sentences shown for manual reading
 
     # ------------------------------------------------------------------ recording
     def add(self, source, category, kind, key="", value=None, *, mandatory=True, **kw):
+        self.understood = True
         conditions = dict(kw.pop("conditions", {}))
         if self.source_index:
             conditions["source_index"] = self.source_index
@@ -671,7 +687,7 @@ class Extractor:
         if not degree or not re.search(
             r"\bhold|\bhave\b|\bhas\b|completed?|obtained|finished|graduat|degree in|holder|"
             r"applicants? with|must|require|eligible|earned|"
-            r"degree \([^)]*\) in|^-?\s*(?:an? )?(?:bachelor|master)'?s?\b(?: or [\w ]+)? degree|"
+            r"\bholding\b|degree \([^)]*\) in|^-?\s*(?:an? )?(?:bachelor|master)'?s?\b(?: or [\w ]+)? degree|"
             r"(?:bachelor|master)'?s? students? in\b",
             low,
         ):
@@ -748,7 +764,8 @@ class Extractor:
                 if f.strip() and not re.match(r"(?:an?\s+)?related", f.strip(), re.I)
             ]
             names = [n for n in names if 2 < len(n) < 60]
-            names = field_list(s) or names
+            # "a degree in Australia, Canada or Ireland" names places, not subjects.
+            names = field_list(s) or (names if SUBJECT.search(" ".join(names)) else [])
             if names:
                 self.add(s, "field_of_study", "one_of", "field_of_study", names,
                          conditions={**extra, "related_accepted": related}, mandatory=mandatory,
@@ -963,6 +980,29 @@ class Extractor:
         )
 
     # ------------------------------------------------------------------ driver
+    def read(self, s, mode, *, bullet=False, conditional=False):
+        """Read one sentence. A sentence that states a condition but matches no rule is kept and
+        shown as "not read automatically": nothing the source asks for is dropped silently."""
+        self.understood = False
+        self.sentence(s, mode, bullet=bullet, conditional=conditional)
+        body = s.lstrip("- ").strip()
+        if (
+            self.understood
+            or mode != "requirements"
+            or conditional
+            or not 20 <= len(body) <= 600
+            or body.endswith(":")
+            or not CONDITION_WORDS.search(body)
+            or INFO.search(body)
+            or OBLIGATION.search(s)
+            or self.unread >= 12
+        ):
+            return
+        self.unread += 1
+        self.add(s, "other", "manual_review", mandatory=False, confidence=0.5,
+                 conditions={"conditional": True, "unread": True},
+                 title="Not read automatically: " + body[:120])  # fmt: skip
+
     def sentence(self, s, mode, *, bullet=False, conditional=False):
         low = s.lower().replace("’", "'")
         body = s.lstrip("- ").strip()
@@ -1176,7 +1216,7 @@ class Extractor:
                         items.append(following)
                     whole = "\n".join([raw, *items]).strip()
                     if items and whole in self.text and mode in {"requirements", "other", "intro"}:
-                        self.sentence(whole, "requirements")
+                        self.read(whole, "requirements")
                         skip = len(items)
                         continue
             elif list_block == "examples":
@@ -1187,6 +1227,21 @@ class Extractor:
                              conditions={"preference": True, "conditional": True},
                              title="Preferred: " + s.lstrip("- ")[:120])  # fmt: skip
                 continue
+            if re.fullmatch(r"(?:- )?(?:IELTS|TOEFL)[^\d\n]{0,80}", line):
+                # The test name on one line and its scores on the next ones.
+                items = []
+                for following in lines[index + 1 : index + 4]:
+                    short = following.strip()
+                    if not re.search(r"\d", short) or len(short) > 80 or OTHER_TEST.search(short):
+                        break
+                    if re.search(r"IELTS|TOEFL", short):
+                        break
+                    items.append(following)
+                whole = "\n".join([raw, *items]).strip()
+                if items and whole in self.text:
+                    self.read(whole, "requirements")
+                    skip = len(items)
+                    continue
             if bullet and OTHER_TEST.search(line) and not re.search(r"IELTS|TOEFL", line, re.I):
                 continue  # one more accepted certificate, not a separate requirement
             line_conditional = bool(CONDITIONAL.search(line)) or conditional_block
@@ -1201,17 +1256,23 @@ class Extractor:
                 if not (
                     re.search(r"ielts|toefl|\bgpa\b", low)
                     and re.search(r"\d", low)
-                    or re.search(r"(?:you|applicants?|candidates?) must|to be eligible", low)
+                    or re.search(
+                        r"(?:you|applicants?|candidates?) must|to be eligible|"
+                        r"(?:applicants?|candidates?) (?:should|need to|have to|are required to) "
+                        r"(?:hold|have|be|possess|demonstrate|prove)|"
+                        r"open to (?:students|applicants|candidates|graduates)|graduates in ",
+                        low,
+                    )
                 ):
                     continue
                 for s in sentences(line):
-                    self.sentence(s, "requirements", conditional=line_conditional)
+                    self.read(s, "requirements", conditional=line_conditional)
                 continue
             for s in sentences(line):
                 if s.startswith("- ") or not bullet:
-                    self.sentence(s, mode, bullet=bullet, conditional=line_conditional)
+                    self.read(s, mode, bullet=bullet, conditional=line_conditional)
                 else:
-                    self.sentence(s, mode, bullet=False, conditional=line_conditional)
+                    self.read(s, mode, bullet=False, conditional=line_conditional)
         self.merge_language_alternatives()
         self.note_other_tests()
         self.drop_redundant_language_proof()
