@@ -3076,6 +3076,10 @@ summary::-webkit-details-marker {
   .roadmap-task {
     flex-wrap: wrap;
   }
+  /* Fill the row beside the 21px icon, so the status menu wraps below instead of squeezing it. */
+  .roadmap-task-body {
+    flex-basis: calc(100% - 39px);
+  }
   .roadmap-task > select {
     margin-left: 39px;
   }
@@ -3535,6 +3539,9 @@ summary::-webkit-details-marker {
   .roadmap-task {
     padding: 19px;
     gap: 13px;
+  }
+  .roadmap-task-body {
+    flex-basis: calc(100% - 34px);
   }
   .roadmap-task-body h3 {
     font-size: 13px;

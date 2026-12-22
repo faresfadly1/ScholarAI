@@ -63,6 +63,7 @@ jobs:
           exit $status
         env:
           API_INTERNAL_URL: http://127.0.0.1:8000
+          LAB_OPEN_TO_ALL: 'true' # as on the public site, so the AI Lab pages are measured too
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
@@ -85,6 +86,15 @@ jobs:
           recompiled=$(docker run --rm scholarai-api python -v -c 'import app.main' 2>&1 | grep -cE '^# code object from .*\.py$' || true)
           echo "modules compiled at start-up: $recompiled"
           test "$recompiled" -eq 0
+      - name: The API image contains the files the AI Lab reads
+        run: |
+          docker run --rm scholarai-api python -c "
+          from app.api.genai import ML_ROOT
+          run = [p for p in (ML_ROOT / 'runs').glob('*') if (p / 'metrics.json').is_file()]
+          assert run, 'no training run in the image'
+          for name in ('config/qlora_qwen2.5_1.5b.yaml', 'data/dataset_card.json', 'data/test.jsonl'):
+              assert (ML_ROOT / name).is_file(), name
+          "
       - name: Verify the production images and runtime API connection
         run: |
           docker network create scholarai-test

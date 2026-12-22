@@ -109,8 +109,9 @@ async function seed(page: Page) {
   return { scholarship: scholarship.id as string, analysis: analysis.id as string };
 }
 
-const PUBLIC = ["/", "/login", "/register", "/forgot-password"];
+const PUBLIC = ["/", "/login", "/register", "/forgot-password", "/reset-password", "/verify-email"];
 const PRIVATE = () => [
+  "/onboarding",
   "/dashboard",
   "/scholarships",
   "/scholarships/new",
@@ -212,6 +213,119 @@ test("signed-in pages fit every width", async ({ browser }) => {
     storageState: path.join(outDir, "state.json"),
   });
   await sweep(await context.newPage(), PRIVATE(), "app");
+  await context.close();
+});
+
+test("every AI Lab tab fits every width", async ({ browser }) => {
+  const context = await browser.newContext({
+    baseURL: baseURL(),
+    extraHTTPHeaders: headers(),
+    storageState: path.join(outDir, "state.json"),
+  });
+  const page = await context.newPage();
+  await page.goto("/lab");
+  const failures: string[] = [];
+  await expect(page.getByRole("tab")).toHaveCount(6);
+  const tabs = await page.getByRole("tab").allInnerTexts();
+  for (const tab of tabs) {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.getByRole("tab", { name: tab.trim() }).click();
+    await settle(page);
+    for (const width of WIDTHS) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.waitForTimeout(250);
+      const m = await measure(page);
+      if (m.sw > m.vw)
+        failures.push(
+          `lab ${tab.trim()} @${width}: scrollWidth ${m.sw} > ${m.vw} (${m.offenders.join(", ")})`,
+        );
+      if (SHOTS.has(width))
+        await page.screenshot({
+          path: path.join(
+            outDir,
+            `${test.info().project.name}-lab-${width}-${tab.trim().replace(/\W+/g, "_")}.png`,
+          ),
+          fullPage: true,
+        });
+    }
+  }
+  expect(failures, failures.join("\n")).toEqual([]);
+  await context.close();
+});
+
+test("roadmap tasks stay readable on phones", async ({ browser }) => {
+  const context = await browser.newContext({
+    baseURL: baseURL(),
+    extraHTTPHeaders: headers(),
+    storageState: path.join(outDir, "state.json"),
+  });
+  const page = await context.newPage();
+  await page.goto(`/roadmap/${ids.analysis}`);
+  await expect(page.locator(".roadmap-task").first()).toBeVisible();
+  // The page can fit its width while a squeezed column shows one word per line.
+  for (const width of [320, 375, 390, 414, 600, 768]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.waitForTimeout(250);
+    const tasks = await page.$$eval(".roadmap-task", (cards) =>
+      cards.map((card) => {
+        const status = card.querySelector("select")!.getBoundingClientRect();
+        const badge = card.querySelector(".split > *")!.getBoundingClientRect();
+        return {
+          share:
+            card.querySelector(".roadmap-task-body")!.getBoundingClientRect().width /
+            card.getBoundingClientRect().width,
+          covered:
+            badge.left < status.right &&
+            badge.right > status.left &&
+            badge.top < status.bottom &&
+            badge.bottom > status.top,
+        };
+      }),
+    );
+    for (const task of tasks) {
+      expect(task.covered, `status menu covers the priority @${width}`).toBe(false);
+      expect(task.share, `share of the card used by the task text @${width}`).toBeGreaterThan(0.6);
+    }
+  }
+  await context.close();
+});
+
+test("evaluation charts keep room for their bars", async ({ browser }) => {
+  const context = await browser.newContext({
+    baseURL: baseURL(),
+    extraHTTPHeaders: headers(),
+    storageState: path.join(outDir, "state.json"),
+  });
+  const page = await context.newPage();
+  for (const width of [320, 375, 414, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/lab");
+    await page.getByRole("tab", { name: "Evaluation" }).click();
+    await expect(page.locator(".chart-box svg.recharts-surface").first()).toBeVisible();
+    await page.waitForTimeout(500);
+    const charts = await page.$$eval(".chart-box", (boxes) =>
+      boxes.map((box) => {
+        const edge = box.getBoundingClientRect();
+        const labels = [
+          ...box.querySelectorAll(".recharts-yAxis-tick-labels text, .recharts-yAxis text"),
+        ];
+        return {
+          plot: box.querySelector(".recharts-cartesian-grid")?.getBoundingClientRect().width ?? 0,
+          labels: labels.length,
+          cut: labels.filter((l) => {
+            const r = l.getBoundingClientRect();
+            return r.left < edge.left - 1 || r.right > edge.right + 1;
+          }).length,
+        };
+      }),
+    );
+    expect(charts.length).toBeGreaterThan(5);
+    for (const chart of charts) {
+      expect(chart.plot, `width left for the bars @${width}`).toBeGreaterThanOrEqual(90);
+      expect(chart.labels).toBeGreaterThan(0);
+      expect(chart.cut, `labels cut off @${width}`).toBe(0);
+    }
+  }
   await context.close();
 });
 

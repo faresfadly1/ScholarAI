@@ -81,6 +81,22 @@ export function giveOnDeviceConsent() {
 }
 let sessionConsent = false;
 
+/** WebLLM's worker rejects with plain strings; give the page an Error whose message can be shown. */
+export function onDeviceError(error: unknown): Error {
+  const raw = error instanceof Error ? error.message : typeof error === "string" ? error : "";
+  const name = error instanceof Error ? error.name : "";
+  if (/quota/i.test(`${name} ${raw}`))
+    return new Error(
+      "Your browser ran out of storage space for the AI model (about 0.9 GB). Private or incognito windows allow much less: open ScholarAI in a normal window, or free some space on this device, then ask again.",
+    );
+  if (error instanceof Error && raw) return error;
+  return new Error(
+    raw
+      ? `The AI model could not run in this browser: ${raw}`
+      : "The AI model could not run in this browser. Reload the page and try again.",
+  );
+}
+
 type GpuAdapterLike = { features: Set<string>; info?: { vendor?: string; architecture?: string } };
 type NavigatorWithGpu = Navigator & {
   gpu?: { requestAdapter(): Promise<GpuAdapterLike | null> };
@@ -222,9 +238,10 @@ export async function apiWithOnDeviceGeneration<T>(path: string, body: object): 
       for (const req of order) generations.push(await runRequest(req, support.adapter));
     }
     throw new Error("The answer could not be completed. Please retry.");
-  } catch (error) {
+  } catch (cause) {
+    const error = onDeviceError(cause);
     if (!(error instanceof OnDeviceConsentRequired))
-      setState({ phase: "error", text: error instanceof Error ? error.message : String(error) });
+      setState({ phase: "error", text: error.message });
     throw error;
   } finally {
     if (state.phase !== "error") setState({ phase: "idle", text: "" });

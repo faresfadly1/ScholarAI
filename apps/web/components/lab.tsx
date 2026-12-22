@@ -498,6 +498,7 @@ type FinetuneInfo = {
     server_online: boolean;
     finetuned_available: boolean;
     adapter_path: string | null;
+    runs_in_browser?: boolean;
   };
   dataset?: Record<string, { examples: number; families: Record<string, number> } | unknown>;
   config_yaml?: string;
@@ -540,7 +541,11 @@ function FinetuneTab() {
         <div className="stat-card">
           <div className="stat-top">Base model</div>
           <span className="stat-value small-value">{d.status.base_model.split("/").pop()}</span>
-          <span className="stat-caption">4-bit, served locally by mlx_lm</span>
+          <span className="stat-caption">
+            {d.status.runs_in_browser
+              ? "4-bit, runs in your browser with WebGPU"
+              : "4-bit, served locally by mlx_lm"}
+          </span>
         </div>
         <div className="stat-card">
           <div className="stat-top">Adapter</div>
@@ -783,6 +788,66 @@ const CHART_METRIC: Record<string, string[]> = {
   e8c_model_configs_heldout: ["answer_correct", "citation_precision", "json_valid"],
 };
 
+/** One line per "|" part, so long configuration names fit a narrow axis in full. */
+function StackedTick({
+  x = 0,
+  y = 0,
+  payload,
+}: {
+  x?: number | string;
+  y?: number | string;
+  payload?: { value: string };
+}) {
+  const parts = (payload?.value || "").split("|");
+  return (
+    <text x={x} y={y} textAnchor="end" fontSize={10} fill="#666">
+      {parts.map((part, i) => (
+        <tspan key={i} x={x} dy={i ? 12 : 4 - (parts.length - 1) * 6}>
+          {part}
+        </tspan>
+      ))}
+    </text>
+  );
+}
+
+function EvalChart({
+  rows,
+  metrics,
+}: {
+  rows: [string, Record<string, number | null>][];
+  metrics: string[];
+}) {
+  const [width, setWidth] = useState(0);
+  // A phone has no room for one-line names (210px) and bars side by side.
+  const narrow = width > 0 && width < 480;
+  return (
+    <ResponsiveContainer
+      width="100%"
+      height={Math.max(220, rows.length * (narrow ? 46 : 34))}
+      onResize={(w) => setWidth(w)}
+    >
+      <BarChart
+        data={rows.map(([label, r]) => ({ label, ...r }))}
+        layout="vertical"
+        margin={{ left: narrow ? 0 : 40 }}
+      >
+        <CartesianGrid strokeDasharray="3 3" stroke="#edf0e8" />
+        <XAxis type="number" domain={[0, 1]} fontSize={12} />
+        {narrow ? (
+          <YAxis type="category" dataKey="label" width={128} interval={0} tick={<StackedTick />} />
+        ) : (
+          <YAxis type="category" dataKey="label" width={210} fontSize={11} />
+        )}
+        <Tooltip />
+        <Legend />
+        {metrics.map((m, i) => (
+          <Bar key={m} dataKey={m} fill={SERIES[i % SERIES.length]} />
+        ))}
+      </BarChart>
+    </ResponsiveContainer>
+  );
+}
+
 function EvalTab() {
   const q = useQuery({
     queryKey: ["lab-eval"],
@@ -828,22 +893,7 @@ function EvalTab() {
             </a>
             {metrics.length > 0 && (
               <div className="chart-box">
-                <ResponsiveContainer width="100%" height={Math.max(220, rows.length * 34)}>
-                  <BarChart
-                    data={rows.map(([label, r]) => ({ label, ...r }))}
-                    layout="vertical"
-                    margin={{ left: 40 }}
-                  >
-                    <CartesianGrid strokeDasharray="3 3" stroke="#edf0e8" />
-                    <XAxis type="number" domain={[0, 1]} fontSize={12} />
-                    <YAxis type="category" dataKey="label" width={210} fontSize={11} />
-                    <Tooltip />
-                    <Legend />
-                    {metrics.map((m, i) => (
-                      <Bar key={m} dataKey={m} fill={SERIES[i % SERIES.length]} />
-                    ))}
-                  </BarChart>
-                </ResponsiveContainer>
+                <EvalChart rows={rows} metrics={metrics} />
               </div>
             )}
             <div className="table-scroll">
