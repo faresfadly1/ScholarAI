@@ -14,7 +14,7 @@ args = parser.parse_args()
 args.output.parent.mkdir(parents=True, exist_ok=True)
 
 css = """
-@page { size: A4; margin: 15mm 15mm 15mm; @top-left { content: "OSTİM TECHNICAL UNIVERSITY · SENG 378 GENERATIVE AI"; color: #287257; font-size: 7.5pt; font-weight: 700; } @top-right { content: "Final project report · 27 December 2026"; color: #31524b; font-size: 7.5pt; } @bottom-right { content: "SCHOLARAI v2.0.3   /   PAGE " counter(page) " OF " counter(pages); color: #31524b; font-size: 7.5pt; } }
+@page { size: A4; margin: 15mm 15mm 15mm; @top-left { content: "OSTİM TECHNICAL UNIVERSITY · SENG 378 GENERATIVE AI"; color: #287257; font-size: 7.5pt; font-weight: 700; } @top-right { content: "Final project report · 27 December 2026"; color: #31524b; font-size: 7.5pt; } @bottom-right { content: "SCHOLARAI v2.1.0   /   PAGE " counter(page) " OF " counter(pages); color: #31524b; font-size: 7.5pt; } }
 * { box-sizing: border-box; }
 body { color: #21322d; font: 9pt/1.29 'DejaVu Sans', sans-serif; }
 h1 { color: #153d30; font-size: 20pt; line-height: 1.1; margin: 0 0 .35em; }

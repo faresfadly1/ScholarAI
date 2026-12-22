@@ -125,3 +125,12 @@ apps/api/.venv/bin/python scripts/cutover_2_0.py rollback --yes
 Rollback targets after the release: Render `dep-dc7j030n74is73bclceg`; Vercel
 `dpl_6VCDU7riayrsNzDNb9UU7MGpyfWa` only while no later production deployment exists (Hobby);
 otherwise `git revert -m 1 e3bd218` (and later merges) on `main`.
+
+## 9. Release v2.1.0 (22 December 2026)
+
+| Step | Record |
+|---|---|
+| Recovery point | tag `recovery/pre-discovery-2026-12-22` (`858a405`); production backup taken before the merge, restored into a temporary database: 39/39 tables match |
+| Release | PR #17 merged as `55ff7dd`; Vercel production built from `main`; Render `dep-dcl6m0ks728c73a6l9lg` started through the API |
+| Migration `0003` | adds `discovery_scholarships`, `discovery_sources` and `discovery_tracking`; row counts of all 39 existing tables unchanged |
+| Rollback | Render `dep-dcgs38on74is73fpqldg` (`c9816e3`) after setting `alembic_version` back to `0002` (the new tables can stay); web: `git revert -m 1 55ff7dd` |

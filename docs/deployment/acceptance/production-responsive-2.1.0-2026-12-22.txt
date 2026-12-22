@@ -1,0 +1,30 @@
+Responsive sweep of https://scholarai-indol.vercel.app, 22 December 2026, release 55ff7dd
+apps/web/tests/e2e/responsive.spec.ts, one run per browser configuration (emulation, no physical phone)
+
+== chromium
+  ✓  1 [chromium] › tests/e2e/responsive.spec.ts:202:5 › public pages fit every width (20.8s)
+  ✓  2 [chromium] › tests/e2e/responsive.spec.ts:208:5 › signed-in pages fit every width (4.3m)
+  ✓  3 [chromium] › tests/e2e/responsive.spec.ts:218:5 › provisional Fit Score is shown with range, coverage and the maths (2.2s)
+  ✓  4 [chromium] › tests/e2e/responsive.spec.ts:258:5 › the filter sheet is comfortable on small screens (10.1s)
+  4 passed (5.1m)
+
+== webkit
+  ✓  1 [webkit] › tests/e2e/responsive.spec.ts:202:5 › public pages fit every width (21.7s)
+  ✓  2 [webkit] › tests/e2e/responsive.spec.ts:208:5 › signed-in pages fit every width (4.6m)
+  ✓  3 [webkit] › tests/e2e/responsive.spec.ts:218:5 › provisional Fit Score is shown with range, coverage and the maths (2.5s)
+  ✓  4 [webkit] › tests/e2e/responsive.spec.ts:258:5 › the filter sheet is comfortable on small screens (10.7s)
+  4 passed (5.4m)
+
+== iphone-webkit
+  ✓  1 [iphone-webkit] › tests/e2e/responsive.spec.ts:202:5 › public pages fit every width (20.7s)
+  ✓  2 [iphone-webkit] › tests/e2e/responsive.spec.ts:208:5 › signed-in pages fit every width (4.7m)
+  ✓  3 [iphone-webkit] › tests/e2e/responsive.spec.ts:218:5 › provisional Fit Score is shown with range, coverage and the maths (1.8s)
+  ✓  4 [iphone-webkit] › tests/e2e/responsive.spec.ts:258:5 › the filter sheet is comfortable on small screens (10.3s)
+  4 passed (5.4m)
+
+== android-chromium
+  ✓  1 [android-chromium] › tests/e2e/responsive.spec.ts:202:5 › public pages fit every width (20.1s)
+  ✓  2 [android-chromium] › tests/e2e/responsive.spec.ts:208:5 › signed-in pages fit every width (4.6m)
+  ✓  3 [android-chromium] › tests/e2e/responsive.spec.ts:218:5 › provisional Fit Score is shown with range, coverage and the maths (1.7s)
+  ✓  4 [android-chromium] › tests/e2e/responsive.spec.ts:258:5 › the filter sheet is comfortable on small screens (10.4s)
+  4 passed (5.3m)

@@ -322,3 +322,95 @@ Each value is one measurement with the shared demo account in a desktop browser.
 had been open for 9 s before the click, and opening it already wakes the API, so the whole wake-up took
 about 36 s. CI now fails if the image compiles any application module at start-up (0 found). The full
 acceptance run of §11 was not repeated after this change.
+
+## 13. Version 2.1.0: scholarship discovery with verified official data (22 December 2026)
+
+**Scope (PR #17, merge commit `55ff7dd`).** "Add a scholarship" opens a search over real scholarships
+from official sources, with filters, sorting and pages; a result can be saved to the tracker or added to
+the account, where the existing extraction, CV analysis and Fit Score run on it. Import by URL, PDF, Word
+and pasted text is unchanged. Migration `0003` only adds the `discovery_*` tables. The GenAI components
+(corpus, retrieval, RAG, prompts, fine-tuned model, evaluation sets and results) and the Fit Score weights
+are unchanged. Rules and data files: [`docs/discovery.md`](../discovery.md).
+
+### 13.1 Data (all last verified 22 December 2026)
+
+| Source | Scholarships |
+|---|---|
+| Official provider and university pages, read by hand (Chevening, Stipendium Hungaricum, Türkiye Bursları, Global Korea Scholarship, DAAD and others) | 45 |
+| Erasmus Mundus Catalogue (European Commission, EACEA) and each programme's own site | 191 |
+| EURAXESS calls for students | 5 |
+| **Total** | **241** |
+
+What could not be verified is shown as "Unknown" or "Not available": the funding class is known for 140 of
+241 (93 full, 47 partial), the deadline for 144, the university list for 105 and eligibility text for 160.
+Nine catalogue programmes whose own page says there is no scholarship for the coming intake were left out,
+with the quote. The status is computed on the day of the search, so a past deadline is always "Closed".
+
+### 13.2 Accuracy on independent cases
+
+19 official pages and 15 fictional CVs in three sets (98 pairs) were labelled by hand and committed before
+the program first read them (`apps/api/eval/independent_catalog/`). They were not used to build the engine.
+
+| Metric | Blind run | After general fixes (in-sample) |
+|---|---|---|
+| CV facts read correctly | 70/74 (94.6%) | – |
+| Requirements turned into a rule | 50/72 (69.4%) | 69/72 (95.8%); found or shown as "to check" 72/72 |
+| Requirement decisions equal to the label | 188/368 (51.1%) | 317/368 (86.1%) |
+| Eligibility outcome equal to the label | 60/98 (61.2%) | 88/98 (89.8%) |
+| Fit Score equal to the label | – | 67/98 (68.4%) |
+| False "eligible" / false "not eligible" | 4 / 5 | 0 / 0 |
+| Citations that are exact excerpts; Fit Score arithmetic | 100% | 100% |
+
+The blind column is the estimate for a new page. The fixes are general rules found on these same cases, so
+the second column is not an estimate for new pages. The older 56-case set stays at 100% (§11.1).
+
+### 13.3 Staging (commit `9711910`, Render staging + Neon)
+
+The saved Vercel token had expired, so the web app was a production build of the same commit on the test
+machine, served over HTTPS against the real staging API, database, storage and e-mail service. The Vercel
+build of the commit passed in the pull request.
+
+| Check | Result |
+|---|---|
+| Acceptance (`scripts/acceptance_2_0.py` with `scripts/acceptance_discovery.py`, `docs/deployment/acceptance/staging-2.1.0-2026-12-22.json`) | **93/94**, including search, filters, add, tracker, analysis and both models on WebGPU. The one miss is the HSTS header, which Vercel adds and the local HTTPS front does not |
+| 28 scholarships chosen at random (seed fixed) and added | 27 read; 1 official site (Global Korea Scholarship) did not answer in time and the page says so |
+| Automatic refresh | completed in 5 min 21 s: 17 records verified again, 1 unreadable, 2 skipped; a second call is "not due"; a call from another origin is refused |
+| Account e-mails with a real inbox | **36/36** |
+| Responsive sweep (4 browser configurations) | **16/16** |
+| API memory and start-up | peak 373 MB of 512 MB; 27 s from the first migration log line to ready |
+
+### 13.4 Production
+
+Merge `55ff7dd`, Render deploy `dep-dcl6m0ks728c73a6l9lg`, web built by Vercel from the same commit.
+
+| Check | Result |
+|---|---|
+| Existing data | row counts of all 39 tables equal to the backup taken before the release; 241 scholarships loaded |
+| Acceptance (`docs/deployment/acceptance/production-2.1.0-2026-12-22.json`) | **94/94**: accounts, isolation, search and every filter, add, tracker, extraction, analysis, What-If, comparison, export, deletion, retrieval and both models (base 152 s, fine-tuned 123 s including loading the model) |
+| No expired scholarship shown as open; private and local addresses as sources | none; all refused |
+| Account e-mails with a real inbox (`docs/deployment/acceptance/production-email-e2e-2.1.0-2026-12-22.txt`) | 33/34 in the first run; the rate-limit check met the script's own earlier request and passed when repeated after a clean minute. Two expired-link checks need database access and ran on staging only |
+| Responsive sweep (`docs/deployment/acceptance/production-responsive-2.1.0-2026-12-22.txt`) | **16/16**: 4 configurations × public pages, signed-in pages, Fit Score card and filter sheet, 10 widths from 320 to 1920 px |
+| Automatic refresh, started by the daily GitHub workflow | completed in 5 min 17 s: 17 records verified again, 1 unreadable, 2 skipped; both lists read; nothing changed |
+| Afterwards | every synthetic account of the run deleted; the 39 earlier tables again equal to the backup; peak API memory 355 MB of 512 MB |
+| CI | PR #17: 12/12 checks green; `main` at `55ff7dd`: green |
+
+### 13.5 Found and fixed before the release
+
+- Sites with both IPv6 and IPv4 addresses failed on the free API host, which has no IPv6 route. The reader
+  now tries IPv4 first and then every validated address. Found by the staging acceptance run.
+- A sentence that no rule can read is listed as "to check" instead of being left out, and blocks "eligible".
+- The Assistant page was wider than the screen at 320 px.
+- Known vulnerabilities in dependencies were patched (`npm audit`: 0). One Pillow advisory remains; it
+  concerns `ImageMath`, which the application does not use.
+
+### 13.6 Limitations
+
+- The catalogue holds selected sources, not every scholarship. The official page decides.
+- On new pages about half of the single requirement decisions differ from a human label, mostly because they
+  stay open. The labels come from one annotator and the CVs are fictional.
+- Complete partner lists were read for 73 of the 191 Erasmus Mundus programmes; the catalogue site limits
+  automated reading, so the others show "Not available".
+- DAAD's sites have been offline since 17 December 2026; its entries are "Unknown".
+- Some official sites refuse or do not answer cloud servers; the student is asked to paste the text or upload
+  the PDF.
+- Mobile results come from emulation (Chromium and WebKit), not from physical phones.
