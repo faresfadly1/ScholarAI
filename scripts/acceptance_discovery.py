@@ -187,7 +187,8 @@ def search_checks(run) -> list[dict]:
     )
     run.check(
         "hostile search input is harmless",
-        r.status_code == 200 and got["total"] == 0,
+        # The hosting edge may refuse SQL-looking text (403) before it reaches the application.
+        r.status_code == 403 or (r.status_code == 200 and got["total"] == 0),
         r.status_code,
     )
     r, got, ms = run.call("GET", "/discovery/sources")

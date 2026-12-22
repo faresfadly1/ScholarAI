@@ -606,3 +606,38 @@ def test_adding_does_not_touch_the_catalog_row(signed_in, catalog, monkeypatch):
     with SessionLocal() as db:
         assert store.record_of(store.by_slug(db, "open-master")) == before
         assert db.scalar(select(Scholarship.name)) == "Open Master Grant"
+
+
+def test_dual_stack_site_is_read_over_ipv4_first_and_every_address_is_tried(monkeypatch):
+    """The free API host has no IPv6 route. A site with both kinds of address must still be read,
+    and an unreachable address must never surface as an unexplained failure."""
+
+    from app.services import url_fetcher
+
+    def resolve(*_a, **_k):
+        ips = ("2001:41d0:301:8::28", "51.255.135.35", "51.255.135.36")
+        return [(0, 0, 0, "", (ip, 443)) for ip in ips]
+
+    tried = []
+
+    def connect(address, timeout=None):
+        tried.append(address[0])
+        raise OSError(101, "Network is unreachable")
+
+    monkeypatch.setattr(url_fetcher.socket, "getaddrinfo", resolve)
+    monkeypatch.setattr(url_fetcher.socket, "create_connection", connect)
+    with pytest.raises(url_fetcher.FetchError):
+        url_fetcher.fetch_public_source("https://dual-stack.example.org/")
+    assert tried == ["51.255.135.35", "51.255.135.36", "2001:41d0:301:8::28"]
+
+
+def test_one_private_address_still_blocks_the_whole_site(monkeypatch):
+    from app.services import url_fetcher
+
+    monkeypatch.setattr(
+        url_fetcher.socket,
+        "getaddrinfo",
+        lambda *_a, **_k: [(0, 0, 0, "", (ip, 443)) for ip in ("51.255.135.35", "10.0.0.5")],
+    )
+    with pytest.raises(url_fetcher.FetchError, match="Private"):
+        url_fetcher.validate_url("https://mixed.example.org/")

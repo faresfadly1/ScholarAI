@@ -49,18 +49,29 @@ def validate_url(url):
         raise FetchError("Could not resolve this website") from exc
     if not ips or any(not ipaddress.ip_address(ip).is_global for ip in ips):
         raise FetchError("Private, loopback and metadata addresses are blocked")
-    return parsed, sorted(ips)[0]
+    # IPv4 first: the free API host has no IPv6 route, and most readers accept either.
+    return parsed, sorted(ips, key=lambda ip: (ipaddress.ip_address(ip).version, ip))
+
+
+def _connect(ips, port):
+    """Connect to one of the addresses that were validated, never to a newly resolved name."""
+    for ip in ips[:4]:
+        try:
+            return socket.create_connection((ip, port), timeout=15)
+        except OSError as exc:
+            failure = exc
+    raise failure
 
 
 def _get(url):
     """GET a public URL. Each connection is pinned to the validated IP, including every redirect
     (DNS-rebinding safe). Returns (final_url, content_type, body)."""
     for _ in range(5):
-        parsed, ip = validate_url(url)
+        parsed, ips = validate_url(url)
         port = parsed.port or (443 if parsed.scheme == "https" else 80)
         conn = http.client.HTTPConnection(parsed.hostname, port, timeout=15)
         try:
-            sock = socket.create_connection((ip, port), timeout=15)
+            sock = _connect(ips, port)
             if parsed.scheme == "https":
                 sock = ssl.create_default_context().wrap_socket(
                     sock, server_hostname=parsed.hostname
@@ -110,7 +121,7 @@ def _get(url):
             ) from exc
         except ssl.SSLError as exc:
             raise FetchError("The website's security certificate could not be verified.") from exc
-        except (ConnectionError, http.client.HTTPException) as exc:
+        except (OSError, http.client.HTTPException) as exc:
             raise FetchError(
                 "The website closed the connection. It may block automated readers; paste the "
                 "official requirements or upload the official PDF guide instead."

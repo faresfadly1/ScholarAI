@@ -75,8 +75,10 @@ def process(kind, resource_id):
         except Exception as exc:
             db.rollback()
             logger.error(
-                "background_task_failed",
-                extra={"kind": kind, "resource_id": resource_id, "error_type": type(exc).__name__},
+                "background_task_failed kind=%s id=%s error=%s",
+                kind,
+                resource_id,
+                type(exc).__name__,
             )
             item = db.get(model, resource_id)
             if item:
