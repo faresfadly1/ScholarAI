@@ -155,7 +155,9 @@ INFO = re.compile(
     r"the following certificates|certificates can be submitted|are usually eligible|"
     r"incomplete applications|complete applications|ineligible applications|the application has no additional costs|"
     r"you (?:yourself )?are responsible for|apply (?:to the study programmes )?(?:directly )?"
-    r"(?:in|through|via) the online|online application system",
+    r"(?:in|through|via) the online|online application system|"
+    # Names for upload files and questions of the application form are not conditions.
+    r"^\W*[\w.<>\[\]()-]*(?: [\w.-]+){0,3}\.(?:pdf|docx?|jpe?g|png)\.?$|^[^.]{12,}\?$",
     re.I,
 )
 EXEMPTION = re.compile(
@@ -813,6 +815,15 @@ class Extractor:
             low,
         ):
             return False
+        if not extra.get("exclusion") and re.match(
+            r"(?:applicants?|candidates?|you)?\W*(?:(?:must|should|may|do(?:es)?|can)\s?)*"
+            r"(?:not|never|no)\b[^.]{0,30}\b(?:citizen|national|dual)",
+            low.lstrip("- "),
+        ):
+            # A forbidden (often dual) citizenship is a rule of its own next to the eligible ones.
+            self.add(s, "other", "manual_review", "citizenship_exclusion", mandatory=mandatory,
+                     confidence=0.5, conditions={**extra, "declaration": True})  # fmt: skip
+            return True
         countries = sorted(
             {
                 c

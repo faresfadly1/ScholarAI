@@ -1,4 +1,5 @@
 import logging
+import re
 
 from sqlalchemy import delete, select
 
@@ -274,13 +275,25 @@ def combine_sources(sources):
     return "\n".join(parts), usable
 
 
-def quoted_requirements(item):
+def quoted_requirements(item, page="", known=()):
     """Catalog entries carry requirements quoted from the official page, with the page's address.
-    They are read only when the live page is unavailable or lists no requirements."""
-    quotes = [q for q in item.data.get("verified_requirements") or [] if q.get("text")]
+
+    When the live page cannot be read, or lists nothing, every quote is used. Otherwise a quote is
+    used only when the page still says it word for word but the rules did not pick it up: a page
+    that has changed always wins over a stored quote, and nothing is listed twice."""
+
+    def plain(text):
+        return re.sub(r"[^a-z0-9]+", " ", text.lower().replace("’", "'")).strip()
+
+    page, read = plain(page), [plain(text) for text in known]
     by_url = {}
-    for quote in quotes:
-        by_url.setdefault(quote.get("url") or item.source_url, []).append(quote["text"].strip())
+    for quote in item.data.get("verified_requirements") or []:
+        text = (quote.get("text") or "").strip()
+        same = plain(text)
+        if not same or (page and same not in page):
+            continue
+        if not any(same in other or (len(other) > 24 and other in same) for other in read):
+            by_url.setdefault(quote.get("url") or item.source_url, []).append(text)
     checked = item.data.get("last_verified") or "the last check"
     return [
         {
@@ -298,11 +311,13 @@ def quoted_requirements(item):
 
 def process_scholarship(db, item):
     sources = gather_sources(db, item)
-    quoted = quoted_requirements(item)
-    if quoted:
+    if item.data.get("verified_requirements"):
         text, usable = combine_sources(sources)
-        if not usable or extract_source(text)["report"]["status"] == "insufficient":
-            sources += quoted
+        live = extract_source(text) if usable else None
+        if not live or live["report"]["status"] == "insufficient":
+            sources += quoted_requirements(item)
+        else:
+            sources += quoted_requirements(item, text, [c.source_text for c in live["criteria"]])
     failed = [s for s in sources if s["status"] != "ok"]
     text, usable = combine_sources(sources)
     if not usable:

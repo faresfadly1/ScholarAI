@@ -129,3 +129,14 @@ def test_birth_date_is_read_only_when_unambiguous():
     assert birth_date("14 March 2000") == "2000-03-14"
     assert birth_date("25/12/1996") == "1996-12-25"
     assert birth_date("02/08/1995") is None  # 2 August or 8 February
+
+
+def test_a_forbidden_citizenship_is_listed_next_to_the_eligible_countries():
+    text = (
+        "## Eligibility requirements\n"
+        "- Be a national of a World Bank member developing country on this list;\n"
+        "- Not hold dual citizenship of any developed country;"
+    )
+    found = extract_source(text)["criteria"]
+    assert [c.category for c in found] == ["nationality", "other"]
+    assert all(c.criterion_type == "manual_review" and c.mandatory for c in found)

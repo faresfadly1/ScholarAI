@@ -17,7 +17,7 @@ from app.db.session import SessionLocal, get_db
 from app.discovery import refresh, store
 from app.discovery.records import status
 from app.models.discovery import DiscoveryScholarship, DiscoveryTracking
-from app.models.entities import Scholarship
+from app.models.entities import Scholarship, User
 from app.schemas.contracts import StrictModel
 from app.services.repository import serialize
 from app.tasks.queue import enqueue, executor
@@ -40,6 +40,11 @@ def _mine(db, user_id: str) -> dict[str, str]:
         for s in db.scalars(select(Scholarship).where(Scholarship.user_id == user_id))
         if (slug := (s.data or {}).get("discovery_slug"))
     }
+
+
+def _one_at_a_time(db, user_id: str) -> None:
+    """Serialise writes of one student, so a double click never creates two copies."""
+    db.execute(select(User.id).where(User.id == user_id).with_for_update())
 
 
 def _tracked(db, user_id: str) -> dict[str, str]:
@@ -72,7 +77,7 @@ def search(
     deadline_to: date | None = None,
     sort: Literal["relevance", "deadline", "name", "verified"] = "relevance",
     page: int = Query(1, ge=1, le=1000),
-    page_size: Literal[12, 24, 48] = 12,
+    page_size: int = Query(12, ge=1, le=48),
 ):
     limit(request, "discovery", 120, user.id)
     if deadline_from and deadline_to and deadline_from > deadline_to:
@@ -142,6 +147,7 @@ def add(slug: str, request: Request, user=Depends(current_user), db: Session = D
     """Copy the entry into the student's scholarships and read its official requirements."""
     limit(request, "scholarship", 10, user.id)
     row = _row(db, slug)
+    _one_at_a_time(db, user.id)
     existing = _mine(db, user.id).get(slug)
     if existing:
         return {**serialize(db.get(Scholarship, existing)), "already_added": True}
@@ -232,6 +238,7 @@ def track(
 ):
     limit(request, "tracker", 60, user.id)
     row = _row(db, slug)
+    _one_at_a_time(db, user.id)
     saved = db.scalar(
         select(DiscoveryTracking).where(
             DiscoveryTracking.user_id == user.id, DiscoveryTracking.discovery_id == row.id

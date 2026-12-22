@@ -360,6 +360,31 @@ def test_the_live_page_wins_over_stored_quotes(signed_in, monkeypatch):
     assert detail["requirements"]
 
 
+def test_a_quote_the_page_still_contains_is_added_when_the_rules_missed_it(signed_in, monkeypatch):
+    from app.tasks import pipeline
+
+    quote = "Be a national of a World Bank member developing country;"
+    page = (
+        f"## Who we are\n{quote}\n## Eligibility requirements\n"
+        "- Applicants must hold a Bachelor's degree.\n- lastname-firstname-letter.pdf\n"
+        "- What is your main motivation to apply for this programme?"
+    )
+    monkeypatch.setattr(
+        pipeline,
+        "fetch_public_source",
+        lambda url: {"text": page, "title": "Live", "final_url": url, "links": [], "kind": "html"},
+    )
+    quotes = [quote, "Applicants must hold a Bachelor's degree.", "Be under 30 (old rule)."]
+    fill(record(eligibility=[{"text": q, "url": "https://example.edu/rules"} for q in quotes]))
+    item = signed_in.post("/api/discovery/example/add").json()
+    detail = signed_in.get(f"/api/scholarships/{item['id']}").json()
+    found = [r["data"]["source_text"] for r in detail["requirements"]]
+    assert any(quote.rstrip(";") in text for text in found)
+    assert sum("Bachelor" in text for text in found) == 1, "nothing is listed twice"
+    listed = json.dumps(found)
+    assert "old rule" not in listed and ".pdf" not in listed and "motivation" not in listed
+
+
 def test_tracker_saves_moves_exports_and_removes_a_found_scholarship(signed_in, catalog):
     assert signed_in.put("/api/discovery/open-master/track", json={}).status_code == 200
     moved = signed_in.put("/api/discovery/open-master/track", json={"status": "Preparing"})
