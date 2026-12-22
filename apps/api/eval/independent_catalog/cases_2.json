@@ -1,0 +1,472 @@
+{
+ "_note": "Second independent test, written after the extractor and engine were corrected with the first one. Six other official pages (long exact excerpts, not single sentences) and five new fictional CVs. Labels were written by hand and committed before the first run. Convention: when a stated test score is too low but the page accepts other proof that the CV does not mention, the requirement is open; when a page accepts related fields, a different subject is open; a subject outside a closed list is not met; a score on the new 1-6 TOEFL scale is not compared with a 0-120 minimum.",
+ "as_of": "2026-12-22",
+ "cvs": {
+  "G": {
+   "text": "Elif Demirkan\nAnkara, Turkey\nNationality: Turkish\nDate of birth: 3 April 2002\n\nEDUCATION\nBSc Physics, Middle East Technical University, September 2020 - June 2024\nGPA: 3.6 / 4.0\n\nLANGUAGES\nTurkish (native)\nEnglish: IELTS 7.5 (March 2026)\n",
+   "facts": {
+    "nationality": "Turkey",
+    "degree": "Bachelor",
+    "field_of_study": "Physics",
+    "gpa": 3.6,
+    "gpa_scale": 4.0,
+    "ielts": 7.5,
+    "date_of_birth": "2002-04-03"
+   }
+  },
+  "H": {
+   "text": "Arjun Raghunathan\nChennai, India\nNationality: Indian\n\nEDUCATION\nBachelor of Technology in Mechanical Engineering, Anna University, August 2019 - May 2023\nCGPA: 8.4 / 10\n\nEXPERIENCE\nDesign Engineer, Coromandel Motors, August 2023 - Present\n\nLANGUAGES\nTamil (native)\nEnglish: TOEFL iBT 85 (April 2025)\n",
+   "facts": {
+    "nationality": "India",
+    "degree": "Bachelor",
+    "field_of_study": "Mechanical Engineering",
+    "gpa": 8.4,
+    "gpa_scale": 10,
+    "toefl": 85
+   }
+  },
+  "I": {
+   "text": "Wanjiru Kamau\nNairobi, Kenya\nNationality: Kenyan\nDOB: 25/12/1996\n\nEDUCATION\nBachelor of Arts in Geography, University of Nairobi, September 2015 - July 2019\n\nEXPERIENCE\nUrban Planning Officer, Nairobi City County, January 2020 - Present\n\nLANGUAGES\nSwahili (native)\nEnglish: IELTS Academic 6.0 (January 2026)\n",
+   "facts": {
+    "nationality": "Kenya",
+    "degree": "Bachelor",
+    "field_of_study": "Geography",
+    "ielts": 6.0,
+    "date_of_birth": "1996-12-25"
+   }
+  },
+  "J": {
+   "text": "Tran Minh Chau\nDa Nang, Vietnam\nNationality: Vietnamese\n\nEDUCATION\nBachelor of Engineering in Civil Engineering, Da Nang University of Technology, September 2023 - June 2027 (expected)\nFinal-year student\n\nLANGUAGES\nVietnamese (native)\nEnglish (B2)\n",
+   "facts": {
+    "nationality": "Vietnam",
+    "degree": "Bachelor",
+    "field_of_study": "Civil Engineering",
+    "degree_status": "in_progress"
+   }
+  },
+  "K": {
+   "text": "Lucia Hernandez Vega\nPuebla, Mexico\nNationality: Mexican\n\nEDUCATION\nB.Sc. Chemistry, National Autonomous University of Mexico, August 2017 - June 2021\nGPA: 8.9 / 10\n\nEXPERIENCE\nLaboratory Analyst, Quimica del Valle, September 2021 - December 2022\n\nLANGUAGES\nSpanish (native)\nEnglish: TOEFL iBT 5.5 (May 2026)\n",
+   "facts": {
+    "nationality": "Mexico",
+    "degree": "Bachelor",
+    "field_of_study": "Chemistry",
+    "gpa": 8.9,
+    "gpa_scale": 10
+   }
+  }
+ },
+ "scholarships": {
+  "greenano": {
+   "url": "https://www.greenanomaster.eu/admission-requirements",
+   "text": "## Admission Requirements\nThe GREENANO EMJM is open to applicants from all around the world. The number of admissions is limited to 25 students per cohort. Therefore, the selection is very competitive. The applicants must meet all the admission requirements. Otherwise, the applications will not be considered.\n## The admission requirements are listed below\n## Academic background\nApplicants must hold a Bachelor’s degree (or recognized equivalent) in Physics, Materials Science, Chemistry, Engineering, Nanoscience or other relevant fields, received from an accredited institution.\n- The minimum duration of Bachelor’s studies required for admission is 3 years (equal to a minimum of 180 ECTS). Students in their last year of Bachelor’s studies at the time of the application are eligible to apply upon the condition that the required Bachelor’s degree will be obtained prior to the start of the GREENANO programme;\n- The applicants should prove very good academic performance during their Bachelor’s studies and should possess adequate knowledge in fundamental science (Physics and Mathematics), which will be assessed by the Admission Committee during the selection procedure.\n## English proficiency\nThe applicants have to prove their excellent knowledge of English (B2-C2 proficiency level is required) via one of the recognized English proficiency certificates listed below:\n- IELTS (minimum score required is 6.5)\n- TOEFL iBT (minimum score required is 90)\n- TOEIC (minimum score required is 850)\n- CEFR level (level required is B2/C1)\n- PTE Academic (minimum score required is 60)\n- Cambridge (CAE, CPE certificates)\n*The English test results must not be older than 2 years at the time of the application.\n*The applicants from countries where English is a de jure official language are exempted from the requirement to prove their English proficiency. However, the English proficiency of applicants pre-selected for interviews during the selection procedure will be assessed by the Admission Committee. Instead of the official Language text, please submit the confirmation of English as the Medium of Instruction for your Bachelor's studies.\n## Other requirements\n- The applicants must show a clear motivation for participation and successful completion of the GREENANO programme (through the motivation letters and during the interviews with the Admission Committee).\n- Relevant professional and research experience, as well as cross-cultural competence, are considered advantages.\n- Students who have previously obtained an EMJM scholarship are not eligible to apply for an additional scholarship under the EMJM.",
+   "requirements": {
+    "degree": {
+     "pattern": "hold a Bachelor.s degree \\(or recognized",
+     "aspect": "degree",
+     "fit": "academic"
+    },
+    "field": {
+     "pattern": "hold a Bachelor.s degree \\(or recognized",
+     "aspect": "field",
+     "fit": "academic"
+    },
+    "grades": {
+     "pattern": "very good academic performance",
+     "aspect": "gpa",
+     "fit": "academic"
+    },
+    "english": {
+     "pattern": "IELTS|TOEFL iBT",
+     "aspect": "language",
+     "fit": "language",
+     "alternatives": true
+    },
+    "motivation": {
+     "pattern": "clear motivation",
+     "aspect": "other",
+     "fit": null
+    },
+    "no_emjm": {
+     "pattern": "previously obtained an EMJM",
+     "aspect": "other",
+     "fit": null
+    }
+   }
+  },
+  "eucore": {
+   "url": "https://master-eu-core.ec-nantes.fr/admission/students/who-can-apply",
+   "text": "## Who can apply?\n## Academic requirements\nOpen to students who already hold a first university degree with the equivalent of 180 ECTS credits (in the European system, or equivalent) after at least three years of studies, at Bachelor of Science level in one of the following fields:\n- Mechanical Engineering\n- Electrical Engineering\n- Process Engineering\nOr both fields, knowledge in automatic control is mandatory.\nGraduation must take place before 31 July.\n## English Proficiency\nApplicants must be fluent in English, both written and spoken. An applicant whose native language is not English is required to pass a recognized international English test:\n- TOEFL: CBT 220, ITP 550, IBT 80\n- Cambridge B2 First Test: 173 or higher\n- Cambridge C1 Advanced Test: 160 or higher\n- IELTS: 6.5 or higher\n- TOEIC: 800\nNo other test is recognized. The results provided must not be older than 3 years at the time of the application.",
+   "requirements": {
+    "degree": {
+     "pattern": "first university degree",
+     "aspect": "degree",
+     "fit": "academic"
+    },
+    "field": {
+     "pattern": "one of the following fields|^- (?:Mechanical|Electrical|Process) Engineering",
+     "aspect": "field",
+     "fit": "academic"
+    },
+    "control": {
+     "pattern": "automatic control",
+     "aspect": "other",
+     "fit": "academic"
+    },
+    "english": {
+     "pattern": "TOEFL|IELTS",
+     "aspect": "language",
+     "fit": "language",
+     "alternatives": true
+    }
+   }
+  },
+  "islands": {
+   "url": "https://islandsmaster.eu/application-form/entry-requirements/",
+   "text": "## Previous Education\nApplicants should hold an academic bachelor degree (of comparable level to a Dutch academic bachelor degree obtained at a Dutch Research University) in fields such as geography, urban/regional planning, environmental science/engineering, economics, tourism, political science or related fields. Additionally, a minimum of at least 10 ECTS in statistics or equivalent statistical knowledge is required.\n## Grade Avarage\nStrong academic performance is a key factor. Applicants should typically have excellent study results with high grades at the university level (A range), usually within the top 10%. This is comparable to the Dutch grading system, with an average grade of at least 7.0 and at least 7.5 for a Bachelor thesis.\n## Language Test\nEnglish on Dutch VWO level or one of the following equivalents (CEFR Level: C1):\n– Cambridge C1/C2: Total score 185, Listening: 176, Reading: 176, Speaking 176, Writing 176.\n– IELTS Academic: Total score 7.0, Listening: 6.5, Reading: 6.5, Speaking 6.5, Writing 6.5.\n– LanguageCert Academic: Total score 75, Listening: 70, Reading: 70, Speaking 70, Writing 70.\n– Linguaskill: Total score 185, Listening: 176, Reading: 176, Speaking 176, Writing 176.\n– Pearson PTE Academic: Total score 71, Listening: 58, Reading: 64, Speaking 58, Writing 70.\n– TOEFL iBT (<2026): Total score 100, Listening: 22 Reading: 24 Speaking 25, Writing 25.\n– TOEFL iBT (≥2026): Total score 5.0, Listening: 5.0, Reading: 5.0, Speaking 5.0, Writing 5.0.",
+   "requirements": {
+    "degree": {
+     "pattern": "academic bachelor degree",
+     "aspect": "degree",
+     "fit": "academic"
+    },
+    "field": {
+     "pattern": "academic bachelor degree",
+     "aspect": "field",
+     "fit": "academic"
+    },
+    "statistics": {
+     "pattern": "10 ECTS in statistics",
+     "aspect": "other",
+     "fit": "academic"
+    },
+    "grades": {
+     "pattern": "excellent study results|average grade of at least 7",
+     "aspect": "gpa",
+     "fit": "academic"
+    },
+    "english": {
+     "pattern": "IELTS|TOEFL iBT",
+     "aspect": "language",
+     "fit": "language",
+     "alternatives": true
+    }
+   }
+  },
+  "resco": {
+   "url": "https://resco-master.eu/admission/who-can-apply/",
+   "text": "## Academic Requirements\nApplicants must hold a Bachelor’s degree (or equivalent, 180 ECTS credits) obtained after at least three years of higher education.\nAcceptable degrees include:\n- BSc (Honours)\n- BEng (Honours\n- MEng\n- Or a Bachelor within the Bologna educational framework\nPreferred academic backgrounds are:\n- Civil Engineering\n- Mechanical Engineering\n- Architectural Engineering\n- Any other degree closely related to the Architecture, Engineering and Construction (AEC) industry.\nApplicants are encouraged to submit their attestation of graduation as early as possible, before the start of the academic year.\n## English Language Requirements\nApplicants must demonstrate a good command of English, corresponding to level B2 of the Common European Framework of Reference for Languages (CEFR), both written and spoken.\nAccepted proofs of English proficiency include internationally recognized test results such as:\n- IELTS: 6.5 or higher\n- TOEFL iBT: 80 or higher\n- Cambridge English B2\n- First: 173 or higher\n- Cambridge C1 Advanced: 160 or higher\n- TOEIC: 800 or higher\nTest results must not be older than three years at the time of application.",
+   "requirements": {
+    "degree": {
+     "pattern": "must hold a Bachelor",
+     "aspect": "degree",
+     "fit": "academic"
+    },
+    "english": {
+     "pattern": "IELTS|TOEFL iBT",
+     "aspect": "language",
+     "fit": "language",
+     "alternatives": true
+    }
+   }
+  },
+  "nano": {
+   "url": "https://www.emm-nano.org/admission-criteria/",
+   "text": "## Admission Criteria\n## 1.\nAdmitted are top-level Bachelor students in physics, applied physics, chemistry, biochemistry, electrical engineering, material science or a related discipline, with a proven background in mathematics and physics or chemistry. Students in their last year of such a bachelor programme will also be considered.\n## 2.\nA minimum of 180 credits (equivalent to the ECTS credit system, i.e. corresponding to a minimum of 3 years of bachelor study) and a GPA (Grade Point Average) of at least 75% of the scale maximum is required.\n## 3.\nA good command of English, applicants enrolling for the first time at KULeuven prove their English language proficiency by means of an IELTS, TOEFL test or Cambridge English Exam (CAE).\n- The minimum score required for IELTS is 7 (with no subscore under 6.5)\n- As of 21 January 2026, TOEFL iBT score reports use a new 1-6 scoring scale:\n- For the test results obtained before this transition, the minimum required overall score is 94 (with no subscore below 22).\n- For TOEFL iBT tests taken on or after 21 January 2026, the minimum required overall score is 5 (with no subscore below 4.5).\n- Cambridge English Exam: the minimum score required for the Cambridge English Exam (CAE) is 185 (with no subscore below 176).",
+   "requirements": {
+    "degree": {
+     "pattern": "top-level Bachelor students",
+     "aspect": "degree",
+     "fit": "academic"
+    },
+    "field": {
+     "pattern": "top-level Bachelor students",
+     "aspect": "field",
+     "fit": "academic"
+    },
+    "gpa": {
+     "pattern": "at least 75%",
+     "aspect": "gpa",
+     "fit": "academic"
+    },
+    "english": {
+     "pattern": "IELTS|TOEFL",
+     "aspect": "language",
+     "fit": "language",
+     "alternatives": true
+    }
+   }
+  },
+  "murcs": {
+   "url": "https://murcs.eu/how-to-apply/eligibility/",
+   "text": "The Erasmus Mundus Joint Master in Urban Climate and Sustainability is open to students who meet the following minimum eligibility requirements:\n- Bachelor degree or equivalent in a field relating to Urban Climate/Sustainability, particularly one of the main streams of the programme; Planning, Management, or Science.\n- Working experience equivalent to two years full-time after your degree, counting up to the month before the course start.\n- English competence equivalent to at least\n- IELTS: 6.5 average (6.0 in all components). We now also accept online IELTS tests!\n- TOEFL iBT: 4.5 overall, with no component below 4.0\n(Older TOEFL test, before Jan 26, 2026: minimum 90 overall (listen 19, read/write 20, speak 21)\n- CEFR: C1 in all components\n- Native speaker.\nIf qualified for the second phase, a valid language certificate will be required, and followed-up at the interview. Certificates are also required by UK immigration authorities.\nPlease note that a certificate stating that your entire degree course was conducted in English is not sufficient to prove your English language proficiency for this course.\nYou may test your preliminary eligibility at our online self-test.\nApplicants not meeting any of these requirements will be rejected and given notice about the reasons soon after the eligibility check. NOTE that previous holders of EMJM scholarships are ineligible for another one, but may apply to the course on own/other financing.",
+   "requirements": {
+    "degree": {
+     "pattern": "Bachelor degree or equivalent",
+     "aspect": "degree",
+     "fit": "academic"
+    },
+    "field": {
+     "pattern": "Bachelor degree or equivalent",
+     "aspect": "field",
+     "fit": "academic"
+    },
+    "experience": {
+     "pattern": "Working experience",
+     "aspect": "experience",
+     "fit": "experience"
+    },
+    "english": {
+     "pattern": "IELTS|TOEFL",
+     "aspect": "language",
+     "fit": "language",
+     "alternatives": true
+    },
+    "no_emjm": {
+     "pattern": "previous holders of EMJM",
+     "aspect": "other",
+     "fit": null
+    }
+   }
+  }
+ },
+ "labels": {
+  "greenano": {
+   "_why": "Final-year students are accepted. 'Engineering' is a listed field, so mechanical and civil engineering count; geography may be an 'other relevant field'. 'Very good performance' is judged by the committee. H's TOEFL 85 is below 90 and I's IELTS 6.0 is below 6.5.",
+   "G": {
+    "degree": "met",
+    "field": "met",
+    "grades": "open",
+    "english": "met",
+    "motivation": "open",
+    "no_emjm": "open",
+    "eligibility": "open"
+   },
+   "H": {
+    "degree": "met",
+    "field": "met",
+    "grades": "open",
+    "english": "open",
+    "motivation": "open",
+    "no_emjm": "open",
+    "eligibility": "open"
+   },
+   "I": {
+    "degree": "met",
+    "field": "open",
+    "grades": "open",
+    "english": "open",
+    "motivation": "open",
+    "no_emjm": "open",
+    "eligibility": "open"
+   },
+   "J": {
+    "degree": "met",
+    "field": "met",
+    "grades": "open",
+    "english": "open",
+    "motivation": "open",
+    "no_emjm": "open",
+    "eligibility": "open"
+   },
+   "K": {
+    "degree": "met",
+    "field": "met",
+    "grades": "open",
+    "english": "open",
+    "motivation": "open",
+    "no_emjm": "open",
+    "eligibility": "open"
+   }
+  },
+  "eucore": {
+   "_why": "The three fields are a closed list. The degree must already be held, or finished before 31 July, so J stays open.",
+   "G": {
+    "degree": "met",
+    "field": "not_met",
+    "control": "open",
+    "english": "met",
+    "eligibility": "not_eligible"
+   },
+   "H": {
+    "degree": "met",
+    "field": "met",
+    "control": "open",
+    "english": "met",
+    "eligibility": "open"
+   },
+   "I": {
+    "degree": "met",
+    "field": "not_met",
+    "control": "open",
+    "english": "open",
+    "eligibility": "not_eligible"
+   },
+   "J": {
+    "degree": "open",
+    "field": "not_met",
+    "control": "open",
+    "english": "open",
+    "eligibility": "not_eligible"
+   },
+   "K": {
+    "degree": "met",
+    "field": "not_met",
+    "control": "open",
+    "english": "open",
+    "eligibility": "not_eligible"
+   }
+  },
+  "islands": {
+   "_why": "IELTS 7.0 also needs 6.5 in each part and G states only the overall score. The other subjects may count as 'related fields'.",
+   "G": {
+    "degree": "met",
+    "field": "open",
+    "statistics": "open",
+    "grades": "open",
+    "english": "open",
+    "eligibility": "open"
+   },
+   "H": {
+    "degree": "met",
+    "field": "open",
+    "statistics": "open",
+    "grades": "open",
+    "english": "open",
+    "eligibility": "open"
+   },
+   "I": {
+    "degree": "met",
+    "field": "met",
+    "statistics": "open",
+    "grades": "open",
+    "english": "open",
+    "eligibility": "open"
+   },
+   "J": {
+    "degree": "open",
+    "field": "open",
+    "statistics": "open",
+    "grades": "open",
+    "english": "open",
+    "eligibility": "open"
+   },
+   "K": {
+    "degree": "met",
+    "field": "open",
+    "statistics": "open",
+    "grades": "open",
+    "english": "open",
+    "eligibility": "open"
+   }
+  },
+  "resco": {
+   "_why": "The listed subjects are preferred, not required. IELTS 6.5 or TOEFL iBT 80 is enough.",
+   "G": {
+    "degree": "met",
+    "english": "met",
+    "eligibility": "eligible"
+   },
+   "H": {
+    "degree": "met",
+    "english": "met",
+    "eligibility": "eligible"
+   },
+   "I": {
+    "degree": "met",
+    "english": "open",
+    "eligibility": "open"
+   },
+   "J": {
+    "degree": "open",
+    "english": "open",
+    "eligibility": "open"
+   },
+   "K": {
+    "degree": "met",
+    "english": "open",
+    "eligibility": "open"
+   }
+  },
+  "nano": {
+   "_why": "Last-year students are considered. 3.6/4, 8.4/10 and 8.9/10 are all above 75% of the scale maximum. IELTS 7 also needs 6.5 in each part.",
+   "G": {
+    "degree": "met",
+    "field": "met",
+    "gpa": "met",
+    "english": "open",
+    "eligibility": "open"
+   },
+   "H": {
+    "degree": "met",
+    "field": "open",
+    "gpa": "met",
+    "english": "open",
+    "eligibility": "open"
+   },
+   "I": {
+    "degree": "met",
+    "field": "open",
+    "gpa": "open",
+    "english": "open",
+    "eligibility": "open"
+   },
+   "J": {
+    "degree": "met",
+    "field": "open",
+    "gpa": "open",
+    "english": "open",
+    "eligibility": "open"
+   },
+   "K": {
+    "degree": "met",
+    "field": "met",
+    "gpa": "met",
+    "english": "open",
+    "eligibility": "open"
+   }
+  },
+  "murcs": {
+   "_why": "Two years of full-time work after the degree: H has 40 months and I has 83; K has 16 months, and J graduates in June 2027, after which two years cannot pass before the course starts. G states no work. IELTS 6.5 also needs 6.0 in each part.",
+   "G": {
+    "degree": "met",
+    "field": "open",
+    "experience": "open",
+    "english": "open",
+    "no_emjm": "open",
+    "eligibility": "open"
+   },
+   "H": {
+    "degree": "met",
+    "field": "open",
+    "experience": "met",
+    "english": "open",
+    "no_emjm": "open",
+    "eligibility": "open"
+   },
+   "I": {
+    "degree": "met",
+    "field": "open",
+    "experience": "met",
+    "english": "open",
+    "no_emjm": "open",
+    "eligibility": "open"
+   },
+   "J": {
+    "degree": "open",
+    "field": "open",
+    "experience": "not_met",
+    "english": "open",
+    "no_emjm": "open",
+    "eligibility": "not_eligible"
+   },
+   "K": {
+    "degree": "met",
+    "field": "open",
+    "experience": "not_met",
+    "english": "open",
+    "no_emjm": "open",
+    "eligibility": "not_eligible"
+   }
+  }
+ }
+}

@@ -27,3 +27,10 @@ jobs:
             sleep 30
           done
           exit 1
+      - name: Start the scholarship refresh when one is due (bounded, at most one run a day)
+        env:
+          URL: ${{ vars.PUBLIC_APP_URL || 'https://scholarai-indol.vercel.app' }}
+        run: |
+          code=$(curl -s -o /tmp/refresh.json -w '%{http_code}' --max-time 60 -X POST -H "Origin: $URL" "$URL/api/discovery/refresh" || true)
+          echo "HTTP $code $(head -c 200 /tmp/refresh.json 2>/dev/null)"
+          [ "$code" = 202 ]

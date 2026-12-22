@@ -46,7 +46,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
         working-directory: apps/web
-      - run: uv sync --frozen && uv run alembic upgrade head && DEMO_PASSWORD='ScholarDemo!2027' uv run python -m app.seed_demo_data
+      - run: uv sync --frozen && uv run alembic upgrade head && DEMO_PASSWORD='ScholarDemo!2027' uv run python -m app.startup_data
         working-directory: apps/api
       - run: npm run build
       - run: |

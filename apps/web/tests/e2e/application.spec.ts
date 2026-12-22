@@ -23,7 +23,8 @@ test("new student uploads real PDFs, analyzes evidence, and simulates without ch
       timeout: 30000,
     });
   }
-  await page.goto("/scholarships/new");
+  await page.goto("/scholarships/new?tab=import");
+  await page.getByRole("button", { name: /paste/i }).click();
   await page.getByLabel("Scholarship or program name").fill("E2E Scholarship");
   await page
     .getByLabel("Official requirements")
@@ -55,4 +56,61 @@ test("new student uploads real PDFs, analyzes evidence, and simulates without ch
   await page.getByRole("button", { name: "Application assistant" }).click();
   await page.getByRole("button", { name: "Does my TOEFL satisfy this program?" }).click();
   await expect(page.getByText(/TOEFL >= 90: satisfied/)).toBeVisible({ timeout: 30000 });
+});
+
+test("student finds, filters, tracks and adds a real scholarship", async ({ page }) => {
+  await page.goto("/register");
+  await page.getByLabel("Full name").fill("Discovery Student");
+  await page.getByLabel("Email address").fill(`find-${Date.now()}@example.com`);
+  await page.getByLabel("Password", { exact: true }).fill("TestingScholarAI!2027");
+  await page.getByRole("button", { name: "Create my account" }).click();
+  await expect(page).toHaveURL(/onboarding/);
+  await page.goto("/scholarships/new");
+  const count = page.getByRole("status").filter({ hasText: /of \d+ scholarships/ });
+  await expect(count).toBeVisible();
+  const all = Number((await count.innerText()).match(/^\d+/)?.[0]);
+  expect(all).toBeGreaterThan(100);
+
+  // Pages
+  const first = await page.locator(".finder-card h3").first().innerText();
+  await page.getByRole("button", { name: "Next" }).click();
+  await expect(page).toHaveURL(/page=2/);
+  await expect(page.locator(".finder-card h3").first()).not.toHaveText(first);
+
+  // Filters, sorting and clearing
+  const panel = page.getByRole("complementary", { name: "Filters" });
+  await panel.getByLabel(/^Fully funded/).check();
+  await expect(page).toHaveURL(/funding=full/);
+  await expect(page).not.toHaveURL(/page=2/);
+  await expect(count).not.toHaveText(new RegExp(`^${all} `));
+  await page.getByLabel("Sort by").selectOption("deadline");
+  await expect(page).toHaveURL(/sort=deadline/);
+  await panel.getByRole("button", { name: "Clear filters" }).click();
+  await expect(count).toHaveText(new RegExp(`^${all} `));
+
+  // Nothing found
+  await page.getByRole("searchbox", { name: "Keywords" }).fill("zzqx nothing");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await expect(page.getByText("No scholarship matches this search")).toBeVisible();
+  await page.getByRole("button", { name: "Clear search and filters" }).click();
+
+  // Keyword, source and date, tracker, add
+  await page.getByRole("searchbox", { name: "Keywords" }).fill("chevening");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  const card = page.locator(".finder-card").filter({ hasText: "Chevening" }).first();
+  await expect(card).toContainText("Last verified");
+  await expect(card.getByRole("link", { name: /Official page/ })).toHaveAttribute(
+    "href",
+    /^https:\/\/www\.chevening\.org/,
+  );
+  await card.getByRole("button", { name: "Save to tracker" }).click();
+  await expect(card.getByRole("button", { name: "Saved to tracker" })).toBeVisible();
+  await card.getByRole("button", { name: "Add scholarship" }).click();
+  await expect(card.getByRole("link", { name: "Open and analyze" })).toBeVisible();
+  await page.goto("/tracker");
+  await expect(page.getByText(/Chevening/).first()).toBeVisible();
+  // The search is part of the address, so Back returns to it.
+  await page.goto("/scholarships/new?q=chevening");
+  await expect(page.getByRole("searchbox", { name: "Keywords" })).toHaveValue("chevening");
+  await expect(page.getByRole("link", { name: "Open and analyze" }).first()).toBeVisible();
 });

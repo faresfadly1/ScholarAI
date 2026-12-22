@@ -16,6 +16,7 @@ from sqlalchemy.dialects import postgresql
 PG = postgresql.dialect()
 
 GROUPS = {
+    "Scholarship discovery (search, sources, saved items)": ("discovery_",),
     "Knowledge base and retrieval (pgvector)": (
         "kb_",
         "external_api_cache",
@@ -34,7 +35,8 @@ lines = [
     "",
     "Generated from the SQLAlchemy models by `scripts/gen_db_docs.py`; migrations:",
     "`apps/api/alembic/versions/0001_initial.py` (application) and `0002_knowledge_base.py`",
-    "(knowledge base, catalogue, traces, external-API cache, pgvector HNSW index). Every table with",
+    "(knowledge base, catalogue, traces, external-API cache, pgvector HNSW index) and",
+    "`0003_scholarship_discovery.py` (search catalogue; kept apart from the academic corpus). Every table with",
     "`user_id` belongs to one account; the API filters by the signed-in owner (verified for",
     "documents and the tracker: another account receives 404 / sees nothing).",
     "",

@@ -2,7 +2,8 @@
 
 Generated from the SQLAlchemy models by `scripts/gen_db_docs.py`; migrations:
 `apps/api/alembic/versions/0001_initial.py` (application) and `0002_knowledge_base.py`
-(knowledge base, catalogue, traces, external-API cache, pgvector HNSW index). Every table with
+(knowledge base, catalogue, traces, external-API cache, pgvector HNSW index) and
+`0003_scholarship_discovery.py` (search catalogue; kept apart from the academic corpus). Every table with
 `user_id` belongs to one account; the API filters by the signed-in owner (verified for
 documents and the tracker: another account receives 404 / sees nothing).
 
@@ -314,6 +315,53 @@ documents and the tracker: another account receives 404 / sees nothing).
 | `password_hash` | TEXT | no |  |
 | `role` | VARCHAR(20) | no |  |
 | `email_verified` | BOOLEAN | no |  |
+| `id` | VARCHAR(36) | no | PK |
+| `created_at` | TIMESTAMP WITH TIME ZONE | no |  |
+
+## Scholarship discovery (search, sources, saved items)
+
+### `discovery_scholarships`
+
+| Column | Type | Null | Key / reference |
+|---|---|---|---|
+| `slug` | VARCHAR(160) | no | unique |
+| `dedupe_key` | VARCHAR(300) | no | unique |
+| `source_key` | VARCHAR(40) | no | indexed |
+| `name` | VARCHAR(300) | no |  |
+| `data` | JSON | no |  |
+| `opens` | DATE | yes |  |
+| `deadline` | DATE | yes |  |
+| `last_verified` | DATE | no |  |
+| `last_checked_at` | TIMESTAMP WITH TIME ZONE | no |  |
+| `active` | BOOLEAN | no |  |
+| `updated_at` | TIMESTAMP WITH TIME ZONE | no |  |
+| `id` | VARCHAR(36) | no | PK |
+| `created_at` | TIMESTAMP WITH TIME ZONE | no |  |
+
+### `discovery_sources`
+
+| Column | Type | Null | Key / reference |
+|---|---|---|---|
+| `key` | VARCHAR(40) | no | unique |
+| `version` | VARCHAR(80) | no |  |
+| `status` | VARCHAR(30) | no |  |
+| `message` | TEXT | no |  |
+| `item_count` | INTEGER | no |  |
+| `last_run_at` | TIMESTAMP WITH TIME ZONE | yes |  |
+| `last_success_at` | TIMESTAMP WITH TIME ZONE | yes |  |
+| `id` | VARCHAR(36) | no | PK |
+| `created_at` | TIMESTAMP WITH TIME ZONE | no |  |
+
+### `discovery_tracking`
+
+| Column | Type | Null | Key / reference |
+|---|---|---|---|
+| `discovery_id` | VARCHAR(36) | no | → `discovery_scholarships.id` |
+| `status` | VARCHAR(30) | no |  |
+| `notes` | TEXT | no |  |
+| `checklist` | JSON | no |  |
+| `updated_at` | TIMESTAMP WITH TIME ZONE | no |  |
+| `user_id` | VARCHAR(36) | no | indexed → `users.id` |
 | `id` | VARCHAR(36) | no | PK |
 | `created_at` | TIMESTAMP WITH TIME ZONE | no |  |
 

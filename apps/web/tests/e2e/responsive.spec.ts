@@ -99,6 +99,13 @@ async function seed(page: Page) {
     analysis = await (await page.request.get(`/api/analyses/${analysis.id}`)).json();
   }
   expect(analysis.status).toBe("Completed");
+  // One found scholarship in the tracker, so its card is measured too.
+  const found = await (await page.request.get("/api/discovery?status=Open")).json();
+  const saved = await page.request.put(`/api/discovery/${found.items[0].slug}/track`, {
+    headers: csrf,
+    data: { status: "Preparing", notes: LONG_URL },
+  });
+  expect(saved.status()).toBe(200);
   return { scholarship: scholarship.id as string, analysis: analysis.id as string };
 }
 
@@ -107,6 +114,9 @@ const PRIVATE = () => [
   "/dashboard",
   "/scholarships",
   "/scholarships/new",
+  "/scholarships/new?q=master&level=master&funding=full&status=Open&sort=deadline",
+  "/scholarships/new?q=no-such-scholarship-anywhere",
+  "/scholarships/new?tab=import",
   `/scholarships/${ids.scholarship}`,
   "/analyses",
   `/analysis/${ids.analysis}`,
@@ -176,7 +186,12 @@ async function sweep(page: Page, routes: string[], label: string) {
           `${route} @${width}: scrollWidth ${m.sw} > ${m.vw} (${m.offenders.join(", ")})`,
         );
       if (SHOTS.has(width)) {
-        const name = `${test.info().project.name}-${label}-${width}-${route.replace(/\//g, "_").replace(/[0-9a-f-]{36}/g, "id") || "_home"}.png`;
+        const name = `${test.info().project.name}-${label}-${width}-${
+          route
+            .replace(/[/?&=]/g, "_")
+            .slice(0, 60)
+            .replace(/[0-9a-f-]{36}/g, "id") || "_home"
+        }.png`;
         await page.screenshot({ path: path.join(outDir, name), fullPage: true });
       }
     }
@@ -237,5 +252,59 @@ test("provisional Fit Score is shown with range, coverage and the maths", async 
   }
   await page.getByText("How this score is calculated").click();
   await expect(page.getByText(/Fit Score = \(/)).toBeVisible();
+  await context.close();
+});
+
+test("the filter sheet is comfortable on small screens", async ({ browser }) => {
+  const context = await browser.newContext({
+    baseURL: baseURL(),
+    extraHTTPHeaders: headers(),
+    storageState: path.join(outDir, "state.json"),
+  });
+  const page = await context.newPage();
+  for (const width of [320, 375, 390, 414, 768]) {
+    await page.setViewportSize({ width, height: 740 });
+    await page.goto("/scholarships/new");
+    await settle(page);
+    await page.getByRole("button", { name: /^Filters/ }).click();
+    const sheet = page.getByRole("dialog", { name: "Filters" });
+    await expect(sheet).toBeVisible();
+    await page.waitForTimeout(300);
+    const m = await measure(page);
+    expect(m.sw, `sheet @${width}: ${m.offenders.join(", ")}`).toBeLessThanOrEqual(m.vw);
+    const sizes = await sheet.evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      const visible = (e: Element) => e.getBoundingClientRect().height > 0;
+      return {
+        left: box.left,
+        right: box.right,
+        bottom: box.bottom,
+        // iOS zooms into a field whose text is smaller than 16px.
+        small: [...el.querySelectorAll("input:not([type=checkbox]), select")]
+          .filter(visible)
+          .filter((e) => parseFloat(getComputedStyle(e).fontSize) < 16).length,
+        rows: Math.min(
+          ...[...el.querySelectorAll(".finder-options label, summary")]
+            .filter(visible)
+            .map((e) => e.getBoundingClientRect().height),
+        ),
+      };
+    });
+    expect(sizes.left).toBeGreaterThanOrEqual(-0.5);
+    expect(sizes.right).toBeLessThanOrEqual(m.vw + 0.5);
+    expect(sizes.bottom).toBeLessThanOrEqual(740.5);
+    expect(sizes.small, `text fields under 16px @${width}`).toBe(0);
+    expect(sizes.rows, `tap height @${width}`).toBeGreaterThanOrEqual(40);
+    if (width === 375 || width === 768)
+      await page.screenshot({
+        path: path.join(outDir, `${test.info().project.name}-sheet-${width}.png`),
+      });
+    // Choosing a value filters the list behind the sheet and the button reports the result.
+    await sheet.getByLabel(/^PhD/).check();
+    await expect(page).toHaveURL(/level=doctoral/);
+    await sheet.getByRole("button", { name: /^Show \d+ results?$/ }).click();
+    await expect(sheet).toBeHidden();
+    await expect(page.getByRole("list", { name: "Active filters" })).toContainText("PhD");
+  }
   await context.close();
 });

@@ -1968,6 +1968,7 @@ summary::-webkit-details-marker {
   color: #976b56;
 }
 .assistant-panel {
+  width: 100%; /* auto margins would otherwise size the panel to its content */
   max-width: 900px;
   margin: auto;
   padding: 30px;
@@ -4219,6 +4220,11 @@ summary::-webkit-details-marker {
   padding: 0 22px;
   margin: 10px 0;
 }
+.assistant-options label,
+.assistant-options select {
+  min-width: 0;
+  max-width: 100%;
+}
 .consent-note {
   display: flex;
   gap: 6px;
@@ -4589,4 +4595,554 @@ summary::-webkit-details-marker {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Scholarship search (Add a scholarship)
+   --------------------------------------------------------------------------------------------- */
+.finder-tabs {
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 22px;
+}
+.finder-tabs > a {
+  padding: 12px 1px 13px;
+  font-size: 14px;
+  color: #5f6b62;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.finder-search {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.finder-search .button {
+  min-height: 46px;
+}
+.finder-keywords {
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  height: 46px;
+  background: #fff;
+  border: 1px solid #d3ddd4;
+  border-radius: 8px;
+  color: #5f6b62;
+}
+.finder-keywords:focus-within {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px #2275571f;
+}
+.finder-keywords input {
+  border: 0;
+  box-shadow: none;
+  outline: none;
+  padding: 0;
+  background: transparent;
+  font-size: 15px;
+  min-width: 0;
+  width: 100%;
+}
+.finder-keywords svg {
+  flex: none;
+}
+.finder-open-filters {
+  display: none;
+}
+.finder-count {
+  background: var(--green);
+  color: #fff;
+  border-radius: 10px;
+  min-width: 20px;
+  padding: 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  display: inline-block;
+}
+.finder-layout {
+  display: grid;
+  grid-template-columns: 272px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.finder-filters {
+  position: sticky;
+  top: 80px;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+  padding: 18px 18px 8px;
+}
+.finder-filters-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.finder-group {
+  border-top: 1px solid var(--border);
+  padding: 4px 0;
+}
+.finder-group > summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 0;
+}
+.finder-group > summary {
+  display: flex;
+  align-items: center;
+}
+.finder-group > summary .finder-count {
+  margin-left: 8px;
+}
+.finder-group > summary::after,
+.finder-eligibility > summary::after,
+.finder-sources > summary::after {
+  content: "";
+  flex: none;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin: -3px 5px 0 10px;
+  vertical-align: 2px;
+}
+.finder-group > summary::after {
+  margin-left: auto;
+}
+.finder-group[open] > summary::after,
+.finder-eligibility[open] > summary::after,
+.finder-sources[open] > summary::after {
+  transform: rotate(-135deg);
+  margin-top: 4px;
+}
+.finder-group > input {
+  margin: 2px 0 8px;
+}
+.finder-options {
+  padding-bottom: 8px;
+}
+.finder-options.is-long {
+  max-height: 232px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.finder-options label {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 6px 2px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.finder-options input[type="checkbox"] {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--green);
+}
+.finder-options span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.finder-options small {
+  color: #657067;
+  font-size: 12px;
+}
+.finder-dates {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 0;
+  padding: 0 0 14px;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.finder-dates legend {
+  float: left;
+  grid-column: 1 / -1;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 14px 0 4px;
+}
+.finder-dates label {
+  font-size: 13px;
+  font-weight: 400;
+  min-width: 0;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.finder-dates input {
+  min-width: 0;
+  width: auto;
+  flex: 0 1 170px;
+  padding-left: 8px;
+  padding-right: 6px;
+}
+.finder-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+.finder-sort {
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 400;
+}
+.finder-sort select {
+  width: auto;
+}
+.finder-chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 0;
+}
+.finder-chips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 11px;
+  border-radius: 16px;
+  background: var(--green-soft);
+  color: var(--green-dark);
+  font-size: 13px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.finder-chips button:hover {
+  background: #d9eadf;
+}
+.finder-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+.finder-list[aria-busy="true"] {
+  opacity: 0.6;
+}
+.finder-card {
+  padding: 22px;
+}
+.finder-card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+}
+.finder-card header > div {
+  min-width: 0;
+}
+.finder-card h3 {
+  font-size: 17px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.finder-provider,
+.finder-source {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 13px;
+  color: #5f6b62;
+  margin-top: 5px;
+}
+.finder-provider svg,
+.finder-source svg {
+  flex: none;
+  margin-top: 3px;
+}
+.finder-summary {
+  font-size: 14px;
+  color: #45564b;
+  margin-top: 12px;
+}
+.finder-status {
+  flex: none;
+  max-width: 46%;
+  border-radius: 14px;
+  padding: 4px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #f0f1ee;
+  color: #59625a;
+}
+.finder-status.is-open {
+  background: #dff1e5;
+  color: #14553c;
+}
+.finder-status.is-upcoming {
+  background: #e6eef8;
+  color: #28507f;
+}
+.finder-status.is-closed {
+  background: #f8e9e6;
+  color: #94392e;
+}
+.finder-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 18px 0 4px;
+}
+.finder-facts dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #657067;
+}
+.finder-facts dd {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.finder-facts dd span {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: #56635a;
+  line-height: 1.5;
+  margin-top: 3px;
+}
+.finder-facts dd .finder-urgent {
+  color: #94392e;
+  font-weight: 600;
+}
+.finder-card .info-box {
+  margin-top: 14px;
+  font-size: 13px;
+  color: #55644c;
+}
+.finder-card .info-box svg {
+  flex: none;
+  margin-top: 3px;
+}
+.finder-eligibility {
+  margin-top: 14px;
+  font-size: 13px;
+}
+.finder-eligibility > summary,
+.finder-sources > summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--green);
+  padding: 6px 0;
+}
+.finder-eligibility ul,
+.finder-sources ul {
+  list-style: disc;
+  margin: 6px 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+}
+.finder-eligibility li,
+.finder-sources li {
+  overflow-wrap: anywhere;
+}
+.finder-eligibility a,
+.finder-source a,
+.finder-sources a {
+  text-decoration: underline;
+}
+.finder-card footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  border-top: 1px solid var(--border);
+  margin-top: 16px;
+  padding-top: 16px;
+}
+.finder-card footer .finder-source {
+  flex: 1 1 240px;
+  min-width: 0;
+  margin: 0;
+  font-size: 12px;
+}
+.finder-pages {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin: 26px 0 8px;
+  font-size: 14px;
+}
+.finder-sources {
+  margin-top: 26px;
+  font-size: 13px;
+  color: #56635a;
+}
+.finder-sources > summary svg {
+  display: inline;
+  vertical-align: -2px;
+}
+.finder-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+.finder-sheet-head,
+.finder-sheet-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  flex: none;
+}
+.finder-sheet-head {
+  border-bottom: 1px solid var(--border);
+}
+.finder-sheet-foot {
+  border-top: 1px solid var(--border);
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+}
+.finder-sheet-foot .button {
+  flex: 1;
+  min-height: 46px;
+}
+.finder-sheet-body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 18px 24px;
+}
+.finder-sheet .finder-options label {
+  padding: 11px 2px;
+  font-size: 15px;
+}
+.finder-sheet .finder-group > summary,
+.finder-sheet .finder-dates legend {
+  font-size: 15px;
+  padding: 14px 0;
+}
+.finder-sheet .finder-options input[type="checkbox"] {
+  width: 21px;
+  height: 21px;
+}
+.tracker-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.tracker-card-actions select {
+  min-width: 0;
+  flex: 1;
+}
+@media (max-width: 1240px) {
+  .finder-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1023px) {
+  .finder-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .finder-filters {
+    display: none;
+  }
+  .finder-open-filters {
+    display: inline-flex;
+  }
+  /* iOS zooms the whole page when a focused field is smaller than 16px. */
+  input,
+  select,
+  textarea,
+  .finder-keywords input,
+  .search-box input {
+    font-size: 16px;
+  }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .finder-sheet {
+    left: auto;
+    width: 420px;
+    box-shadow: 0 0 60px #142c2740;
+  }
+}
+@media (max-width: 560px) {
+  .finder-search {
+    flex-wrap: wrap;
+  }
+  .finder-keywords {
+    flex-basis: 100%;
+  }
+  .finder-search .button {
+    flex: 1;
+  }
+  .finder-card {
+    padding: 17px;
+  }
+  .finder-card header {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .finder-status {
+    max-width: 100%;
+  }
+  .finder-facts {
+    gap: 14px 12px;
+  }
+  .finder-card footer .actions,
+  .finder-card footer .actions .button {
+    width: 100%;
+  }
+  .finder-sort select {
+    max-width: 190px;
+  }
+}
+
+.to-check {
+  border-top: 1px solid var(--border);
+}
+.to-check > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 22px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.to-check > p {
+  margin: 0;
+  padding: 0 22px 14px;
 }

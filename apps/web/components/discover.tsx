@@ -1014,10 +1014,82 @@ export function ComparePage() {
   );
 }
 
+type TrackedItem = CatalogScholarship & {
+  tracking: Tracking;
+  kind?: "discovery";
+  scholarship_id?: string | null;
+};
+/** A scholarship saved from search. Its stage is changed here, as it has no page in Discover. */
+function TrackedDiscovery({ item }: { item: TrackedItem }) {
+  const client = useQueryClient();
+  const refresh = () => {
+    client.invalidateQueries({ queryKey: ["tracker"] });
+    client.invalidateQueries({ queryKey: ["discovery"] });
+  };
+  const move = useMutation({
+    mutationFn: (status: string) =>
+      api(`/discovery/${item.slug}/track`, {
+        method: "PUT",
+        body: JSON.stringify({
+          status,
+          notes: item.tracking.notes,
+          checklist: item.tracking.checklist,
+        }),
+      }),
+    onSuccess: refresh,
+  });
+  const remove = useMutation({
+    mutationFn: () => api(`/discovery/${item.slug}/track`, { method: "DELETE" }),
+    onSuccess: refresh,
+  });
+  return (
+    <article className="panel tracker-card">
+      <strong>
+        {item.scholarship_id ? (
+          <Link href={`/scholarships/${item.scholarship_id}`}>{item.name}</Link>
+        ) : (
+          <a href={item.official_url} target="_blank" rel="noreferrer">
+            {item.name}
+          </a>
+        )}
+      </strong>
+      <span className="split field-hint">
+        <span>
+          <CalendarDays size={13} />{" "}
+          {item.application_deadline ? formatDate(item.application_deadline) : "No deadline"}
+        </span>
+        <StatusPill status={item.status} label={item.label} />
+      </span>
+      <span className="tracker-card-actions">
+        <select
+          aria-label={`Stage of ${item.name}`}
+          value={item.tracking.status}
+          disabled={move.isPending}
+          onChange={(e) => move.mutate(e.target.value)}
+        >
+          {TRACK_STATUSES.map((status) => (
+            <option key={status}>{status}</option>
+          ))}
+        </select>
+        <Button
+          size="sm"
+          variant="ghost"
+          disabled={remove.isPending}
+          onClick={() => remove.mutate()}
+        >
+          Remove
+        </Button>
+      </span>
+      {(move.error || remove.error) && (
+        <span className="field-error">{(move.error || remove.error)?.message}</span>
+      )}
+    </article>
+  );
+}
 export function TrackerPage() {
   const q = useQuery({
     queryKey: ["tracker"],
-    queryFn: () => api<{ items: (CatalogScholarship & { tracking: Tracking })[] }>("/tracker"),
+    queryFn: () => api<{ items: TrackedItem[] }>("/tracker"),
   });
   if (q.isLoading) return <Loading />;
   if (q.error) return <ErrorState error={q.error} retry={() => q.refetch()} />;
@@ -1030,7 +1102,7 @@ export function TrackerPage() {
         description="Scholarships you are tracking, ordered by deadline."
       >
         <Button asChild variant="outline">
-          <Link href="/discover">Discover more</Link>
+          <Link href="/scholarships/new">Find scholarships</Link>
         </Button>
       </PageHeader>
       {items.length ? (
@@ -1043,6 +1115,7 @@ export function TrackerPage() {
                   {status} <b>{col.length}</b>
                 </h3>
                 {col.map((s) => {
+                  if (s.kind === "discovery") return <TrackedDiscovery key={s.slug} item={s} />;
                   const total = Object.keys(s.tracking.checklist).length;
                   const done = Object.values(s.tracking.checklist).filter(Boolean).length;
                   return (
@@ -1085,10 +1158,10 @@ export function TrackerPage() {
       ) : (
         <Empty
           title="You are not tracking any scholarship yet"
-          description="Open a scholarship in Discover and choose “Start tracking”."
+          description="Search for a scholarship and choose “Save to tracker”, or open one in Discover and choose “Start tracking”."
         >
           <Button asChild>
-            <Link href="/discover">Discover scholarships</Link>
+            <Link href="/scholarships/new">Find scholarships</Link>
           </Button>
         </Empty>
       )}

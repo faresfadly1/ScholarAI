@@ -28,7 +28,7 @@ import { Button } from "./ui/button";
 import { Badge, Disclaimer, Empty, ErrorState, Loading, Modal, PageHeader } from "./ui/common";
 import { Assistant } from "./assistant";
 import { EligibilityBanner, FitMaths, FitSummary, OpenRequirements } from "./fit";
-import { categoryOf, fitOf, statusLabel } from "@/lib/fit";
+import { categoryOf, fitOf, onlyToCheck, requirementKind, statusLabel } from "@/lib/fit";
 export function AlignmentChart({ categories }: { categories: Record<string, Category> }) {
   // Only scored categories are drawn: an unscored category is unknown, not zero.
   const data = Object.entries(categories)
@@ -290,10 +290,29 @@ export function AnalysisPage({ id }: { id: string }) {
             <span className="tiny-tag">{s.source_type}</span>
           </div>
           <div className="evaluation-list">
-            {r.evaluations.map((e, i) => (
-              <EvidenceRow evaluation={e} key={i} />
-            ))}
+            {r.evaluations
+              .filter((e) => !onlyToCheck(e))
+              .map((e, i) => (
+                <EvidenceRow evaluation={e} key={i} />
+              ))}
           </div>
+          {r.evaluations.some(onlyToCheck) && (
+            <details className="to-check" open={r.evaluations.every(onlyToCheck)}>
+              <summary>
+                Check these yourself
+                <span className="count-pill">{r.evaluations.filter(onlyToCheck).length}</span>
+              </summary>
+              <p className="muted">
+                Statements from the official source that no rule can decide. They are not scored,
+                and they keep the result from being shown as eligible until you have read them.
+              </p>
+              <div className="evaluation-list">
+                {r.evaluations.filter(onlyToCheck).map((e, i) => (
+                  <EvidenceRow evaluation={e} key={i} />
+                ))}
+              </div>
+            </details>
+          )}
         </section>
       )}
       {tab === "gaps" && (
@@ -384,7 +403,7 @@ export function EvidenceRow({ evaluation: e }: { evaluation: Evaluation }) {
     <details className="evidence-row">
       <summary>
         <span className="evidence-title">
-          <span className="tiny-tag">{e.criterion.mandatory ? "REQUIRED" : "PREFERRED"}</span>
+          <span className="tiny-tag">{requirementKind(e.criterion)}</span>
           <strong>{e.criterion.title}</strong>
         </span>
         <Badge status={e.status}>{statusLabel(e)}</Badge>

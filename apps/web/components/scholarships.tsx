@@ -17,10 +17,12 @@ import {
   Settings2,
   Trash2,
 } from "lucide-react";
+import { requirementKind } from "@/lib/fit";
 import { api } from "@/lib/api";
 import { uploadDocument } from "@/lib/uploads";
 import { formatDate } from "@/lib/utils";
 import type { Analysis, Document, Scholarship } from "@/types";
+import { FindScholarships } from "./find-scholarships";
 import { Button } from "./ui/button";
 import { Badge, Empty, ErrorState, Loading, PageHeader } from "./ui/common";
 export function ScholarshipsPage() {
@@ -99,11 +101,11 @@ export function ScholarshipsPage() {
       ) : (
         <Empty
           title="Make room for your next opportunity"
-          description="Start with an official scholarship page, an admissions PDF, or pasted requirements."
+          description="Search real scholarships from official sources, or import one from its own page, PDF or Word guide."
         >
           <Button asChild>
             <Link href="/scholarships/new">
-              <Plus size={16} /> Add your first scholarship
+              <Search size={16} /> Find a scholarship
             </Link>
           </Button>
         </Empty>
@@ -112,7 +114,40 @@ export function ScholarshipsPage() {
   );
 }
 export function NewScholarship() {
-  const [method, setMethod] = useState("text"),
+  const tab = useSearchParams().get("tab") === "import" ? "import" : "find";
+  return (
+    <>
+      <PageHeader
+        eyebrow="A NEW OPPORTUNITY"
+        title="Add a scholarship"
+        description={
+          tab === "find"
+            ? "Search real scholarships from official sources, then add one and check your CV against it."
+            : "Import a scholarship from its official text, web page, PDF or Word guide."
+        }
+      />
+      <nav className="tabs finder-tabs" aria-label="Ways to add a scholarship">
+        <Link
+          href="/scholarships/new"
+          className={tab === "find" ? "active" : ""}
+          aria-current={tab === "find" ? "page" : undefined}
+        >
+          <Search size={15} /> Find a scholarship
+        </Link>
+        <Link
+          href="/scholarships/new?tab=import"
+          className={tab === "import" ? "active" : ""}
+          aria-current={tab === "import" ? "page" : undefined}
+        >
+          <Upload size={15} /> Import your own
+        </Link>
+      </nav>
+      {tab === "find" ? <FindScholarships /> : <ImportScholarship />}
+    </>
+  );
+}
+function ImportScholarship() {
+  const [method, setMethod] = useState("url"),
     [error, setError] = useState("");
   const router = useRouter();
   const docs = useQuery({
@@ -160,17 +195,12 @@ export function NewScholarship() {
   });
   return (
     <>
-      <PageHeader
-        eyebrow="A NEW OPPORTUNITY"
-        title="Add a scholarship"
-        description="Start with the source. We’ll turn its requirements into a checklist you can inspect."
-      />
       <div className="narrow-page">
         <div className="method-tabs">
           {[
-            { id: "text", title: "Paste requirements", icon: FileText },
             { id: "url", title: "Scholarship URL", icon: Link2 },
-            { id: "pdf", title: "Upload a guide", icon: Upload },
+            { id: "pdf", title: "PDF or Word guide", icon: Upload },
+            { id: "text", title: "Paste requirements", icon: FileText },
           ].map((m) => (
             <button
               className={method === m.id ? "active" : ""}
@@ -360,6 +390,11 @@ export function ScholarshipDetail({ id }: { id: string }) {
     mutationFn: () => api(`/scholarships/${id}/retry`, { method: "POST" }),
     onSuccess: () => q.refetch(),
   });
+  const docs = useQuery({
+    queryKey: ["documents"],
+    queryFn: () => api<Document[]>("/documents"),
+  });
+  const hasCv = docs.data?.some((d) => d.document_type === "CV" && d.status === "Processed");
   const [weightsOpen, setWeightsOpen] = useState(false);
   const update = useMutation({
     mutationFn: (weights: Record<string, number>) =>
@@ -411,6 +446,15 @@ export function ScholarshipDetail({ id }: { id: string }) {
         )}
       </div>
       {analysis.error && <p className="error-message">{analysis.error.message}</p>}
+      {s.status === "Ready" && docs.data && !hasCv && (
+        <p className="info-box">
+          <FileText size={16} aria-hidden />
+          <span>
+            No processed CV yet. <Link href="/documents">Upload your CV</Link> first so the analysis
+            can compare your evidence with these requirements.
+          </span>
+        </p>
+      )}
       {s.status === "Processing" && (
         <Loading text="Reading the source and extracting requirements…" />
       )}
@@ -420,7 +464,7 @@ export function ScholarshipDetail({ id }: { id: string }) {
           <Button variant="outline" onClick={() => retry.mutate()}>
             Retry extraction
           </Button>
-          <Link href="/scholarships/new">Paste requirements instead</Link>
+          <Link href="/scholarships/new?tab=import">Paste requirements instead</Link>
         </div>
       )}
       {s.status !== "Processing" && <SourcesPanel scholarship={s} />}
@@ -486,7 +530,7 @@ export function ScholarshipDetail({ id }: { id: string }) {
                 </span>
               </div>
               <span className={`tiny-tag ${r.data.mandatory ? "" : "optional"}`}>
-                {r.data.mandatory ? "REQUIRED" : "PREFERRED"}
+                {requirementKind(r.data)}
               </span>
             </div>
           ))}

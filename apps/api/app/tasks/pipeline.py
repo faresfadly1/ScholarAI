@@ -1,4 +1,5 @@
 import logging
+import re
 
 from sqlalchemy import delete, select
 
@@ -74,8 +75,10 @@ def process(kind, resource_id):
         except Exception as exc:
             db.rollback()
             logger.error(
-                "background_task_failed",
-                extra={"kind": kind, "resource_id": resource_id, "error_type": type(exc).__name__},
+                "background_task_failed kind=%s id=%s error=%s",
+                kind,
+                resource_id,
+                type(exc).__name__,
             )
             item = db.get(model, resource_id)
             if item:
@@ -274,8 +277,49 @@ def combine_sources(sources):
     return "\n".join(parts), usable
 
 
+def quoted_requirements(item, page="", known=()):
+    """Catalog entries carry requirements quoted from the official page, with the page's address.
+
+    When the live page cannot be read, or lists nothing, every quote is used. Otherwise a quote is
+    used only when the page still says it word for word but the rules did not pick it up: a page
+    that has changed always wins over a stored quote, and nothing is listed twice."""
+
+    def plain(text):
+        return re.sub(r"[^a-z0-9]+", " ", text.lower().replace("’", "'")).strip()
+
+    page, read = plain(page), [plain(text) for text in known]
+    by_url = {}
+    for quote in item.data.get("verified_requirements") or []:
+        text = (quote.get("text") or "").strip()
+        same = plain(text)
+        if not same or (page and same not in page):
+            continue
+        if not any(same in other or (len(other) > 24 and other in same) for other in read):
+            by_url.setdefault(quote.get("url") or item.source_url, []).append(text)
+    checked = item.data.get("last_verified") or "the last check"
+    return [
+        {
+            "label": f"Quoted from the official page on {checked}",
+            "kind": "quote",
+            "status": "ok",
+            # Under a heading the extractor recognises, so preferences and duties stay separate.
+            "text": "## Eligibility requirements\n" + "\n".join(f"- {text}" for text in texts),
+            "title": "",
+            "url": url,
+        }
+        for url, texts in by_url.items()
+    ]
+
+
 def process_scholarship(db, item):
     sources = gather_sources(db, item)
+    if item.data.get("verified_requirements"):
+        text, usable = combine_sources(sources)
+        live = extract_source(text) if usable else None
+        if not live or live["report"]["status"] == "insufficient":
+            sources += quoted_requirements(item)
+        else:
+            sources += quoted_requirements(item, text, [c.source_text for c in live["criteria"]])
     failed = [s for s in sources if s["status"] != "ok"]
     text, usable = combine_sources(sources)
     if not usable:

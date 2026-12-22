@@ -20,6 +20,16 @@ Forgot/reset and verification: `POST /api/auth/forgot-password`, `/reset-passwor
 8. `POST /api/analyses/{id}/chat` with `{message}` returns 202. Poll GET on the same route for cited answers and job status.
 9. `POST /api/compare` with an array of 1–4 analysis IDs. `POST /api/analyses/{id}/rerun` creates a NEW snapshot/version.
 
+## Scholarship discovery
+
+- `GET /api/discovery`: search. `q`, `sort` (`relevance`, `deadline`, `name`, `verified`), `page`, `page_size` (up to 48), `deadline_from`, `deadline_to` and the repeatable filters `country`, `university`, `field`, `level`, `duration`, `funding`, `year`, `status`, `source`. Returns `items`, `total`, `pages` and `facets` with counts.
+- `GET /api/discovery/{slug}` and `GET /api/discovery/sources`.
+- `POST /api/discovery/{slug}/add`: copy to the student's scholarships and read the official page (202).
+- `PUT` / `DELETE /api/discovery/{slug}/track`: save to or remove from the tracker.
+- `POST /api/discovery/refresh`: start the bounded daily refresh when due; needs no account and takes no input.
+
+See [Scholarship discovery](../discovery.md) for the data rules.
+
 ## Privacy/admin
 
 - `GET /api/account/export`: complete tenant-owned JSON data export; secrets/session tokens excluded.

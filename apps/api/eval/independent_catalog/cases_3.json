@@ -1,0 +1,331 @@
+{
+ "_note": "Third independent test, written after the corrections made with the first two sets were frozen in a commit. Five more official pages (long exact excerpts) and four new fictional CVs. Labels were written by hand and committed before the only run that is reported for this set. Same convention as cases_2.json.",
+ "as_of": "2026-12-22",
+ "cvs": {
+  "L": {
+   "text": "Yousra Benali\nRabat, Morocco\nNationality: Moroccan\n\nEDUCATION\nBSc in Biology, Mohammed V University, September 2021 - July 2024\nGPA: 14.2 / 20\n\nLANGUAGES\nArabic (native)\nFrench (C1)\nEnglish: IELTS Academic 6.5 (September 2026)\n",
+   "facts": {
+    "nationality": "Morocco",
+    "degree": "Bachelor",
+    "field_of_study": "Biology",
+    "gpa": 14.2,
+    "gpa_scale": 20,
+    "ielts": 6.5
+   }
+  },
+  "M": {
+   "text": "Bilal Qureshi\nLahore, Pakistan\nNationality: Pakistani\nDate of birth: 1999-07-09\n\nEDUCATION\nB.Eng. Electrical Engineering, University of Engineering and Technology Lahore, October 2018 - June 2022\nCGPA 3.1/4.0\n\nEXPERIENCE\nElectrical Engineer, Indus Power, August 2022 - Present\n\nLANGUAGES\nUrdu (native)\nEnglish: TOEFL iBT 95 (November 2025)\n",
+   "facts": {
+    "nationality": "Pakistan",
+    "degree": "Bachelor",
+    "field_of_study": "Electrical Engineering",
+    "gpa": 3.1,
+    "gpa_scale": 4,
+    "toefl": 95,
+    "date_of_birth": "1999-07-09"
+   }
+  },
+  "N": {
+   "text": "Oksana Melnyk\nLviv, Ukraine\nNationality: Ukrainian\n\nEDUCATION\nMaster's degree in Materials Science, Lviv Polytechnic National University, September 2022 - June 2024\nBachelor's degree in Materials Science, Lviv Polytechnic National University, September 2018 - June 2022\n\nLANGUAGES\nUkrainian (native)\nEnglish: IELTS 7.0 (Listening 7.5, Reading 7.0, Writing 6.5, Speaking 7.0), April 2026\n",
+   "facts": {
+    "nationality": "Ukraine",
+    "degree": "Master",
+    "field_of_study": "Materials Science",
+    "ielts": 7.0
+   }
+  },
+  "O": {
+   "text": "Adaeze Nwosu\nEnugu, Nigeria\nNationality: Nigerian\n\nEDUCATION\nBachelor of Laws, University of Nigeria, October 2016 - July 2021\n\nEXPERIENCE\nLegal Assistant, Nwosu Chambers, January 2022 - Present\n\nLANGUAGES\nIgbo (native)\nEnglish (C1)\n",
+   "facts": {
+    "nationality": "Nigeria",
+    "degree": "Bachelor",
+    "field_of_study": "Laws"
+   }
+  }
+ },
+ "scholarships": {
+  "neurasmus": {
+   "url": "https://www.neurasmus.u-bordeaux.fr/admission/how-to-apply/",
+   "text": "## Requirements\nAs a program of excellence, Neurasmus seeks candidates with a strong academic foundation, dedication to neuroscience, and the skills necessary to succeed in an interdisciplinary environment. Applicants must demonstrate their ability to excel in rigorous coursework and research opportunities.\n## Language Requirements\nSince all courses are taught in English, a strong command of the language is essential. Applicants must provide proof of proficiency through recognized tests such as TOEFL, IELTS, or equivalent certifications. Exemptions may apply for native English speakers or those who have completed prior education in English.\n- IELTS (Academic Test): 6.5 (with no score below 6)\n- TOEFL: Paper-based 580 / Computer-based 237 / Internet-based 93\n- Certificate of Advanced English: B/C\n- Certificate of Proficiency in English: B/C\n- Letter from universities stating that the medium of instruction for courses was English\nThe test must have been completed no more than two years before the course starts. Please note that Primary and Secondary Education certificates or 1-year exchange programme documentation can be accepted as English certificates.\n## Educational Background\nCandidates must hold a Bachelor’s degree (or equivalent) in natural sciences or a related field. This includes, but is not limited to, biology, chemistry, medicine, or psychology. A solid understanding of fundamental concepts in biology, chemistry, and mathematics is essential for success in the program.\n## GPA Transcript & Grades\nApplicants are required to submit their academic transcripts, showcasing a strong academic record. A minimum GPA equivalent to the program’s requirements is expected. Candidates should ensure their grades reflect proficiency in courses relevant to neuroscience.",
+   "requirements": {
+    "degree": {
+     "pattern": "must hold a Bachelor",
+     "aspect": "degree",
+     "fit": "academic"
+    },
+    "field": {
+     "pattern": "must hold a Bachelor",
+     "aspect": "field",
+     "fit": "academic"
+    },
+    "gpa": {
+     "pattern": "minimum GPA|strong academic record|strong academic foundation",
+     "aspect": "gpa",
+     "fit": "academic"
+    },
+    "english": {
+     "pattern": "IELTS|TOEFL",
+     "aspect": "language",
+     "fit": "language",
+     "alternatives": true
+    }
+   }
+  },
+  "eminent": {
+   "url": "https://eminent-master.eu/application-requirement/",
+   "text": "## Application Requirements\n## Bachelor’s degree\nHolding a Bachelor’s (B.Sc.; Bachelor of Science, Bachelor of Engineering or equivalent) degree in Electrical and Electronic Engineering, or in Mechanical Engineering, Physics, Material Science, Computer Engineering or equivalent programmes with a curriculum closely related to Electronic Engineering, with at least 180 ECTS. The final grade will be translated to the German grading system using the modified Bavarian formula. The translated grade should be at least a 2.7 (in the German grading system). The BSc must have been obtained by a nationally recognised university and be recognised by all partner institutions’ national legislation.\nIf proof of qualification (bachelor’s degree) is not available at the time of application, students can be admitted conditionally. In this case, they need to submit an official statement from their university stating the expected graduation date and the missing courses in the application form. The final degree certificate and transcript of academic records must be submitted until the 1st of August in the respective year to finalize the admission procedure. If the original language in a document is not English, a certified translation must be submitted as well.\n## English skills\nGood command of English language skills: upper B2 level validated by a certification issued by a test-centre (no online home tests) i.e. TOEFL iBT (minimum score 93/minimum 4.5 with no individual score under 4.5), IELTS Academic (minimum score 6.5 with no individual score under 6), PTE Academic (minimum score 63), Cambridge English Qualifications (minimum score 178) or Oxford test of English Advanced (minimum score 137). “Medium of Instruction” (MOI) certificates are not sufficient. The result of the test must not be older than 3 years at the time of the start of the application phase. Candidates that have obtained their bachelor’s (or master’s) degree in an EU country or in Australia, Canada, Ireland, New Zealand, the United Kingdom, the USA, or Switzerland do not require an English test certificate, if the study course was fully taught in the English language or if an English language certificate issued by the university is provided. For nationals of countries where English is the ONLY OFFICIAL language, proof of English language skills is also not required.",
+   "requirements": {
+    "degree": {
+     "pattern": "Holding a Bachelor",
+     "aspect": "degree",
+     "fit": "academic"
+    },
+    "field": {
+     "pattern": "Holding a Bachelor",
+     "aspect": "field",
+     "fit": "academic"
+    },
+    "grade": {
+     "pattern": "at least a 2\\.7|German grading system",
+     "aspect": "gpa",
+     "fit": "academic"
+    },
+    "english": {
+     "pattern": "IELTS|TOEFL",
+     "aspect": "language",
+     "fit": "language",
+     "alternatives": true
+    }
+   }
+  },
+  "fameais": {
+   "url": "https://www.fame-master.eu/admissions/admission-criteria/",
+   "text": "## Admission criteria\n## Academic excellence\nFAMEAIS recruits excellent students in the field of materials science. Their academic records will be an important criterion.\nApplicants should hold a relevant first cycle degree: the degree should be in Science or Technology or Engineering (Physics, Chemistry, Metallurgy, Materials Science, Electrochemistry and related fields) or its equivalent from an internationally recognized higher education institution that is an official and recognized part of the national education system, and can be found on an official list or in an international handbook that is completed by some international organization (e.g. UNESCO).\nIf you are in the final year of undergraduate education : you may be admitted on the condition that your bachelor degree will be awarded before you enroll.\n## Motivation for FAMEAIS\nThe adequacy between the applicant’s career plans and FAMEAIS is evaluated.\nApplicants must express a precise idea of the professional field that they are aiming for, what aspects of the programme they find attractive and explain how it fits their career plans.\nIt is also important that they demonstrate their willingness to the host universities of the FAMEAIS consortium.\n## References\nReferences are mandatory, applicants should choose at least two referees. All applicants should use the following template when submitting their references : FameAIS_master_reference_form\n## Professional Experience\nRelevant professional or research experience is appreciated.\nLanguage requirements\nAll courses are taught in English. Applicants are required to attach an official language test report to their application.\nAcceptable language tests and their minimum scores\nIELTS (Academic IELTS only)\no Overall Band Score: 6.5\no Writing Band Score: 5.5\nTOEFL (IBT = Internet Based Test, PBT = Paper Based Test)\no Total score: 92 (IBT), 580 (PBT)\no Writing score: 22 (IBT), 4.0 (PBT)\nCAE/CPE (CAE = Cambridge Certificate of Advanced English, CPE = Cambridge Certificate of Proficiency in English)\no Grades accepted: A, B, C\nPearson Test of English (PTE Academic only)\no Total score: 59\no Writing score: 50\nThe minimum requirements are very strict. If the applicant’s score does not fulfil the minimum requirements, the applicant is not eligible to apply and the application cannot be processed.",
+   "requirements": {
+    "degree": {
+     "pattern": "relevant first cycle degree",
+     "aspect": "degree",
+     "fit": "academic"
+    },
+    "field": {
+     "pattern": "relevant first cycle degree",
+     "aspect": "field",
+     "fit": "academic"
+    },
+    "motivation": {
+     "pattern": "precise idea of the professional field",
+     "aspect": "other",
+     "fit": null
+    },
+    "english": {
+     "pattern": "IELTS|TOEFL|Overall Band|Total score",
+     "aspect": "language",
+     "fit": "language",
+     "alternatives": true
+    }
+   }
+  },
+  "promise": {
+   "url": "https://www.master-promise.eu/admission-requirements/",
+   "text": "## Admission Requirements\nEMJM PROMISE is particularly suited for graduates in mineral processing, metallurgical engineering, chemical engineering, materials and mineral resources engineering, earth resources engineering, raw materials and process engineering, mining and mineral engineering, mining engineering, geological engineering, related process engineering, raw materials engineers, materials and rock waste treatment engineering, or related engineering fields, with a minimum BSc degree at the moment of application.\n## Required documents\n- Certified original copy of university bachelor’s degree diploma (translated to English);\n- Certified copy of Transcript of Records (translated to English) and originals (subject courses correspondent to the degree, along with the marks obtained and the number of hours/credits devoted to each subject);\n- Proof of nationality (copy of passport or ID-card);\n- Motivation letter, max 1 page, convincing why applicant could be selected;\n- Recommendation letters (one compulsory and one optional) uploaded in the application;\n- A scanned certificate of English proficiency (only applications fulfilling the requirements below are accepted);\n- Curriculum Vitae in EuroPass format (see link https://europa.eu/europass/en) with your photo on the first page.\n- Optional: certificate for training in entrepreneurship\nAll documents need to be in English. Translations (diploma and transcript) need to be either certified (by your university) or legalised. Only the selected applicants must bring the original documents to be presented to the university during the first week of the study period.\nWe do not review documents sent by e-mail, so please ensure to apply via the online application portal.\nApplications submitted after the deadline or applications submitted outside the PROMISE official submission tool will not be considered.\n## Requirement on Transcript of Records\nWhilst other courses relevant to mineral processing are beneficial in assessing your application, compulsory subjects are mathematics plus either one of chemistry or physics. If this is not included in your transcript, then your application will not be considered in the evaluation procedure.\n## English language requirements\nAny of the entries in the following list qualifies for a valid application.\nNote: The list is exhaustive, no other certificates will be accepted.\nNote: Even if your language of education was English throughout, you must provide either one of the certificates listed below or a degree covered by the “Degrees in English” bullet in this list.\n- TOEFL iBT or iBT Special Home Edition: total score of 92 points (with a minimum of 20 in Listening, Reading, Speaking and Writing). Valid for two years.\n- TOEFL pBT (minimum total score 570). Valid for two years.\n- IELTS Academic or Indicator: overall band score of at least 6.5 (minimum 5.5 in each section). Valid for two years.\n- PTE Academic: minimum score 62 (at least 52 in the Writing section). Valid for two years.\n- C1 Advanced (former Cambridge English: Advanced, CAE) Pass Level A, B, C. No expiry date.\n- C2 Proficiency (former Cambridge English: Proficiency, CPE) Pass Level A, B, C or C1. No expiry date.\n- Degrees in English: the degree must have been completed in a university of any of the following countries: EU/EEA, Australia, Canada, Great Britain, New Zealand, or the United States. Online degrees and offshore campuses do not qualify.\n- 20 ECTS credits of studies conducted in English language at a Finnish higher education institution.\nNote: We can usually provide an extended deadline for the English Certificate.\nAs the deadline for the application proper remains unchanged, you need to upload a document stating your exam date and expected date for getting the result as a substitute. If you provide your result within the extension (as PDF via e-mail to <info@master-promise.eu>, it will be added to your application file.",
+   "requirements": {
+    "degree": {
+     "pattern": "minimum BSc degree",
+     "aspect": "degree",
+     "fit": "academic"
+    },
+    "field": {
+     "pattern": "minimum BSc degree",
+     "aspect": "field",
+     "fit": "academic"
+    },
+    "maths": {
+     "pattern": "compulsory subjects are mathematics",
+     "aspect": "other",
+     "fit": "academic"
+    },
+    "english": {
+     "pattern": "IELTS|TOEFL",
+     "aspect": "language",
+     "fit": "language",
+     "alternatives": true
+    }
+   }
+  },
+  "epico": {
+   "url": "https://master-epico.ec-nantes.fr/english-version/admission/who-can-apply",
+   "text": "## Who can apply?\nOpen to students who already hold a first university degree with the equivalent of 180 ECTS credits in the European system, after at least three years studies, at the level of Bachelor of Science, in a field related to electrical engineering such as:\n- Control systems\n- Electrical engineering\n- Mechatronics (related to Control Systems and Electrical Engineering)\nGraduation must take place before 31 July for non-European students and before 30 September for European students.\nApplicants must speak and write English fluently. An applicant whose native language is not English is required to pass a recognized international English test:\n- TOEFL (CBT 220, PBT 550, IBT 80),\n- Cambridge B2 First test (173 or higher)\n- Cambridge C1 Advanced test (160 or higher)\n- IELTS (6.5 or higher),\n- TOEIC (800 or higher).\nNo other test is recognized.",
+   "requirements": {
+    "degree": {
+     "pattern": "first university degree",
+     "aspect": "degree",
+     "fit": "academic"
+    },
+    "field": {
+     "pattern": "field related to electrical engineering|^- (?:Control systems|Electrical engineering|Mechatronics)",
+     "aspect": "field",
+     "fit": "academic"
+    },
+    "english": {
+     "pattern": "IELTS|TOEFL",
+     "aspect": "language",
+     "fit": "language",
+     "alternatives": true
+    }
+   }
+  }
+ },
+ "labels": {
+  "neurasmus": {
+   "_why": "Biology is named. 'Related field' leaves other subjects open. The page gives no GPA number. IELTS 6.5 also needs 6 in each part: L states only the overall score, N lists all four.",
+   "L": {
+    "degree": "met",
+    "field": "met",
+    "gpa": "open",
+    "english": "open",
+    "eligibility": "open"
+   },
+   "M": {
+    "degree": "met",
+    "field": "open",
+    "gpa": "open",
+    "english": "met",
+    "eligibility": "open"
+   },
+   "N": {
+    "degree": "met",
+    "field": "open",
+    "gpa": "open",
+    "english": "met",
+    "eligibility": "open"
+   },
+   "O": {
+    "degree": "met",
+    "field": "open",
+    "gpa": "open",
+    "english": "open",
+    "eligibility": "open"
+   }
+  },
+  "eminent": {
+   "_why": "Electrical engineering and material science are named. The German grade needs a conversion. The section minimum of 4.5 belongs to the new TOEFL scale, so M's 95 meets 93.",
+   "L": {
+    "degree": "met",
+    "field": "open",
+    "grade": "open",
+    "english": "open",
+    "eligibility": "open"
+   },
+   "M": {
+    "degree": "met",
+    "field": "met",
+    "grade": "open",
+    "english": "met",
+    "eligibility": "open"
+   },
+   "N": {
+    "degree": "met",
+    "field": "met",
+    "grade": "open",
+    "english": "met",
+    "eligibility": "open"
+   },
+   "O": {
+    "degree": "met",
+    "field": "open",
+    "grade": "open",
+    "english": "open",
+    "eligibility": "open"
+   }
+  },
+  "fameais": {
+   "_why": "IELTS needs 5.5 in writing and TOEFL 22 in writing; only N states a writing score. Materials science is named; 'related fields' leaves the others open.",
+   "L": {
+    "degree": "met",
+    "field": "open",
+    "motivation": "open",
+    "english": "open",
+    "eligibility": "open"
+   },
+   "M": {
+    "degree": "met",
+    "field": "open",
+    "motivation": "open",
+    "english": "open",
+    "eligibility": "open"
+   },
+   "N": {
+    "degree": "met",
+    "field": "met",
+    "motivation": "open",
+    "english": "met",
+    "eligibility": "open"
+   },
+   "O": {
+    "degree": "met",
+    "field": "open",
+    "motivation": "open",
+    "english": "open",
+    "eligibility": "open"
+   }
+  },
+  "promise": {
+   "_why": "The test needs section minimums; only N lists section scores. The subject list is long but ends with 'or related engineering fields', and no CV shows mathematics credits.",
+   "L": {
+    "degree": "met",
+    "field": "open",
+    "maths": "open",
+    "english": "open",
+    "eligibility": "open"
+   },
+   "M": {
+    "degree": "met",
+    "field": "open",
+    "maths": "open",
+    "english": "open",
+    "eligibility": "open"
+   },
+   "N": {
+    "degree": "met",
+    "field": "open",
+    "maths": "open",
+    "english": "met",
+    "eligibility": "open"
+   },
+   "O": {
+    "degree": "met",
+    "field": "open",
+    "maths": "open",
+    "english": "open",
+    "eligibility": "open"
+   }
+  },
+  "epico": {
+   "_why": "IELTS 6.5 or TOEFL iBT 80 without section minimums. 'A field related to electrical engineering such as' leaves other subjects open.",
+   "L": {
+    "degree": "met",
+    "field": "open",
+    "english": "met",
+    "eligibility": "open"
+   },
+   "M": {
+    "degree": "met",
+    "field": "met",
+    "english": "met",
+    "eligibility": "eligible"
+   },
+   "N": {
+    "degree": "met",
+    "field": "open",
+    "english": "met",
+    "eligibility": "open"
+   },
+   "O": {
+    "degree": "met",
+    "field": "open",
+    "english": "open",
+    "eligibility": "open"
+   }
+  }
+ }
+}

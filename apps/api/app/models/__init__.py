@@ -1,1 +1,1 @@
-from app.models import entities, knowledge  # noqa: F401
+from app.models import discovery, entities, knowledge  # noqa: F401
