@@ -71,7 +71,9 @@
     "SE"
    ],
    "universities": [
-    "COFAC COOPERATIVA DE FORMACAO E ANIMACAO CULTURAL CRL"
+    "Lusófona University (COFAC)",
+    "Malmö University",
+    "University of Almería"
    ],
    "degree_levels": [
     "master"
@@ -135,7 +137,10 @@
     "SE"
    ],
    "universities": [
-    "DANMARKS TEKNISKE UNIVERSITET"
+    "KTH Royal Institute of Technology",
+    "KU Leuven",
+    "Polytechnic University of Catalonia",
+    "Technical University of Denmark"
    ],
    "degree_levels": [
     "master"
@@ -191,7 +196,16 @@
     "FR",
     "IT"
    ],
-   "universities": [],
+   "universities": [
+    "Federal University of Rio de Janeiro",
+    "National University of Colombia",
+    "National University of General San Martín",
+    "Sorbonne Nouvelle University",
+    "Sorbonne University",
+    "University of Campinas",
+    "University of Siena",
+    "University of Technology of Compiègne"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -246,8 +260,9 @@
     "PT"
    ],
    "universities": [
-    "COFAC COOPERATIVA DE FORMACAO E ANIMACAO CULTURAL CRL",
-    "DUN LAOGHAIRE INSTITUTE OF ART, DESIGN & TECHNOLOGY"
+    "Dún Laoghaire Institute of Art, Design and Technology",
+    "LUCA School of Arts",
+    "Lusófona University (COFAC)"
    ],
    "degree_levels": [
     "master"
@@ -307,7 +322,11 @@
     "IT",
     "PT"
    ],
-   "universities": [],
+   "universities": [
+    "Paris 1 Panthéon-Sorbonne University",
+    "University of Padua",
+    "University of Évora"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -360,7 +379,15 @@
     "PL",
     "SE"
    ],
-   "universities": [],
+   "universities": [
+    "Jagiellonian University",
+    "Palacký University Olomouc",
+    "University Medical Center Göttingen",
+    "University of Groningen",
+    "University of Strasbourg",
+    "University of Udine",
+    "Uppsala University"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -410,7 +437,11 @@
     "FR",
     "IT"
    ],
-   "universities": [],
+   "universities": [
+    "University of Cassino and Southern Lazio",
+    "University of Girona",
+    "Université Bourgogne Europe"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -466,7 +497,11 @@
     "PT"
    ],
    "universities": [
-    "ECOLE CENTRALE DE MARSEILLE EGIM"
+    "Aix-Marseille University",
+    "Norwegian University of Science and Technology",
+    "Polytechnic University of Valencia",
+    "University of Coimbra",
+    "École Centrale de Marseille"
    ],
    "degree_levels": [
     "master"
@@ -506,7 +541,9 @@
     "PT"
    ],
    "universities": [
-    "COFAC COOPERATIVA DE FORMACAO E ANIMACAO CULTURAL CRL"
+    "Lusófona University (COFAC)",
+    "University of Barcelona",
+    "Université Paris Cité"
    ],
    "degree_levels": [
     "master"
@@ -558,7 +595,14 @@
     "IT",
     "SE"
    ],
-   "universities": [],
+   "universities": [
+    "Luleå University of Technology",
+    "Montanuniversität Leoben",
+    "Polytechnic University of Catalonia",
+    "Saarland University",
+    "University of Lorraine",
+    "University of Padua"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -631,7 +675,11 @@
     "FI",
     "GB"
    ],
-   "universities": [],
+   "universities": [
+    "Glasgow Caledonian University",
+    "LAB University of Applied Sciences",
+    "University of Huelva"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -698,8 +746,12 @@
     "SE"
    ],
    "universities": [
-    "BUDAPESTI MUSZAKI ES GAZDASAGTUDOMANYI EGYETEM",
-    "GOTTFRIED WILHELM LEIBNIZ UNIVERSITAET HANNOVER"
+    "Budapest University of Technology and Economics",
+    "Free University of Bozen-Bolzano",
+    "Institut Mines-Télécom",
+    "Leibniz University Hannover",
+    "University of Borås",
+    "University of Trento"
    ],
    "degree_levels": [
     "master"
@@ -774,7 +826,10 @@
     "IT"
    ],
    "universities": [
-    "AARHUS UNIVERSITET"
+    "Aarhus University",
+    "RPTU University Kaiserslautern-Landau",
+    "University of Milan",
+    "Université Bourgogne Europe"
    ],
    "degree_levels": [
     "master"
@@ -831,8 +886,11 @@
     "LT"
    ],
    "universities": [
-    "FUNDACION UNIVERSIDAD CATOLICA DE VALENCIA SAN VICENTE MARTIR",
-    "GEOPONIKO PANEPISTIMION ATHINON"
+    "Agricultural University of Athens",
+    "Catholic University of Valencia",
+    "Klaipėda University",
+    "La Rochelle University",
+    "University of Zadar"
    ],
    "degree_levels": [
     "master"
@@ -908,7 +966,11 @@
     "GB",
     "IE"
    ],
-   "universities": [],
+   "universities": [
+    "University College Dublin",
+    "University of Castilla-La Mancha",
+    "University of Glasgow"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -947,7 +1009,12 @@
     "IT",
     "PL"
    ],
-   "universities": [],
+   "universities": [
+    "Poznań University of Technology",
+    "University of Cantabria",
+    "University of Catania",
+    "University of Pau and Pays de l'Adour"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -985,7 +1052,11 @@
     "NL",
     "SI"
    ],
-   "universities": [],
+   "universities": [
+    "University of Ljubljana",
+    "University of Padua",
+    "University of Twente"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -1045,10 +1116,12 @@
     "NL"
    ],
    "universities": [
-    "AVIGNON UNIVERSITE",
-    "DUBLIN CITY UNIVERSITY",
-    "ERASMUS UNIVERSITEIT ROTTERDAM",
-    "FUNDACAO GETULIO VARGAS"
+    "Avignon University",
+    "Dublin City University",
+    "Erasmus University Rotterdam",
+    "Getúlio Vargas Foundation",
+    "University of León",
+    "University of Pisa"
    ],
    "degree_levels": [
     "master"
@@ -1108,10 +1181,7 @@
     "HU",
     "NO"
    ],
-   "universities": [
-    "AALTO KORKEAKOULUSAATIO SR",
-    "BUDAPESTI MUSZAKI ES GAZDASAGTUDOMANYI EGYETEM"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -1162,7 +1232,11 @@
     "PT"
    ],
    "universities": [
-    "CESKE VYSOKE UCENI TECHNICKE V PRAZE"
+    "Czech Technical University in Prague",
+    "Hasselt University",
+    "Instituto de Radioproteção e Dosimetria",
+    "Norwegian University of Life Sciences",
+    "University of Porto"
    ],
    "degree_levels": [
     "master"
@@ -1218,7 +1292,15 @@
     "ZA"
    ],
    "universities": [
-    "CARL VON OSSIETZKY UNIVERSITAET OLDENBURG"
+    "Calcutta Research Group",
+    "Carl von Ossietzky Universität Oldenburg",
+    "Charles University",
+    "Mbarara University of Science and Technology",
+    "Rabindra Bharati University",
+    "University of Ghana",
+    "University of Nova Gorica",
+    "University of Stavanger",
+    "University of the Witwatersrand"
    ],
    "degree_levels": [
     "master"
@@ -1269,7 +1351,12 @@
     "NL",
     "PL"
    ],
-   "universities": [],
+   "universities": [
+    "Autonomous University of Barcelona",
+    "Cyprus Institute",
+    "Jagiellonian University",
+    "University of Groningen"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -1328,7 +1415,11 @@
     "ES",
     "PT"
    ],
-   "universities": [],
+   "universities": [
+    "Jaume I University",
+    "NOVA University Lisbon",
+    "University of Münster"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -1448,7 +1539,14 @@
     "IT"
    ],
    "universities": [
-    "CENTRE FOR EUROPEAN POLICY STUDIES"
+    "Centre for European Policy Studies",
+    "Federico Santa María Technical University",
+    "Ghent University",
+    "University of Bari Aldo Moro",
+    "University of Cantabria",
+    "University of Lille",
+    "University of Tartu",
+    "Xiamen University"
    ],
    "degree_levels": [
     "master"
@@ -1507,7 +1605,11 @@
     "ES",
     "FR"
    ],
-   "universities": [],
+   "universities": [
+    "Autonomous University of Barcelona",
+    "Hannover Medical School",
+    "University of Tours"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -1558,7 +1660,13 @@
     "IT",
     "SE"
    ],
-   "universities": [],
+   "universities": [
+    "AgroParisTech",
+    "Kwame Nkrumah University of Science and Technology",
+    "Lund University",
+    "Technological University Dublin",
+    "University of Naples Federico II"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -1620,8 +1728,12 @@
     "PL"
    ],
    "universities": [
-    "CENTRALE LILLE INSTITUT",
-    "ETHNICON METSOVION POLYTECHNION"
+    "Centrale Lille Institut",
+    "National Technical University of Athens",
+    "UCLouvain",
+    "University of Calabria",
+    "University of Lille",
+    "Wrocław University of Science and Technology"
    ],
    "degree_levels": [
     "master"
@@ -1743,7 +1855,9 @@
     "SK"
    ],
    "universities": [
-    "HAAGA-HELIA AMMATTIKORKEAKOULU OY"
+    "Haaga-Helia University of Applied Sciences",
+    "Technical University of Košice",
+    "University of Seville"
    ],
    "degree_levels": [
     "master"
@@ -1809,7 +1923,13 @@
     "GB",
     "PT"
    ],
-   "universities": [],
+   "universities": [
+    "University of Bordeaux",
+    "University of Liège",
+    "University of Southampton",
+    "University of the Azores",
+    "University of the Basque Country"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -1865,9 +1985,7 @@
     "GR",
     "PL"
    ],
-   "universities": [
-    "ARISTOTELIO PANEPISTIMIO THESSALONIKIS"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -1965,7 +2083,14 @@
     "FR",
     "IT"
    ],
-   "universities": [],
+   "universities": [
+    "Complutense University of Madrid",
+    "Laval University",
+    "Sapienza University of Rome",
+    "University of Buenos Aires",
+    "University of Lille",
+    "Université libre de Bruxelles"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -2005,7 +2130,11 @@
     "UA"
    ],
    "universities": [
-    "FH OO STUDIENBETRIEBS GMBH"
+    "Hassan II University of Casablanca",
+    "Nicolaus Copernicus University",
+    "Simon Kuznets Kharkiv National University of Economics",
+    "University of Applied Sciences Upper Austria",
+    "University of Granada"
    ],
    "degree_levels": [
     "master"
@@ -2064,9 +2193,7 @@
     "IT",
     "PT"
    ],
-   "universities": [
-    "CHRISTIAN-ALBRECHTS-UNIVERSITAET  ZU KIEL"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -2195,7 +2322,12 @@
     "FR",
     "PT"
    ],
-   "universities": [],
+   "universities": [
+    "KU Leuven",
+    "NOVA University Lisbon",
+    "University of Orléans",
+    "University of Tours"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -2253,7 +2385,11 @@
     "PT"
    ],
    "universities": [
-    "BUDAPESTI MUSZAKI ES GAZDASAGTUDOMANYI EGYETEM"
+    "Budapest University of Technology and Economics",
+    "INSA Rouen",
+    "Universidade da Coruña",
+    "University of Minho",
+    "Université Le Havre Normandie"
    ],
    "degree_levels": [
     "master"
@@ -2358,8 +2494,11 @@
     "NL"
    ],
    "universities": [
-    "AARHUS UNIVERSITET",
-    "CITY UNIVERSITY OF LONDON"
+    "Aarhus University",
+    "Charles University",
+    "City St George's, University of London",
+    "LMU Munich",
+    "University of Amsterdam"
    ],
    "degree_levels": [
     "master"
@@ -2441,7 +2580,10 @@
     "PT"
    ],
    "universities": [
-    "ECOLE NATIONALE DES TRAVAUX PUBLICS DE L'ETAT"
+    "Polytechnic University of Valencia",
+    "University of Florence",
+    "University of Minho",
+    "École Nationale des Travaux Publics de l'État (ENTPE)"
    ],
    "degree_levels": [
     "master"
@@ -2504,9 +2646,7 @@
     "DE",
     "FR"
    ],
-   "universities": [
-    "BRANDENBURGISCHE TECHNISCHE UNIVERSITAT COTTBUS-SENFTENBERG"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -2573,9 +2713,7 @@
     "FI",
     "IT"
    ],
-   "universities": [
-    "ABO AKADEMI"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -2648,7 +2786,14 @@
     "FI",
     "FR"
    ],
-   "universities": [],
+   "universities": [
+    "Ghent University",
+    "KU Leuven",
+    "University of Jyväskylä",
+    "University of Montpellier",
+    "Université Jean Monnet",
+    "Vrije Universiteit Brussel"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -2686,7 +2831,12 @@
     "IT",
     "PL"
    ],
-   "universities": [],
+   "universities": [
+    "Polytechnic University of Catalonia",
+    "University of Lille",
+    "University of Pisa",
+    "University of Silesia in Katowice"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -2758,9 +2908,13 @@
     "SE"
    ],
    "universities": [
-    "AALTO KORKEAKOULUSAATIO SR",
-    "DANMARKS TEKNISKE UNIVERSITET",
-    "EURECOM"
+    "Aalto University",
+    "EURECOM",
+    "Graz University of Technology",
+    "KTH Royal Institute of Technology",
+    "Norwegian University of Science and Technology",
+    "Technical University of Denmark",
+    "University of Tartu"
    ],
    "degree_levels": [
     "master"
@@ -2871,7 +3025,10 @@
     "IT"
    ],
    "universities": [
-    "ECOLE CENTRALE DE NANTES"
+    "Polytechnic University of Turin",
+    "University College Cork",
+    "University of the Basque Country",
+    "École Centrale de Nantes"
    ],
    "degree_levels": [
     "master"
@@ -2915,7 +3072,12 @@
     "IT",
     "PT"
    ],
-   "universities": [],
+   "universities": [
+    "Universitat Rovira i Virgili",
+    "University of Aveiro",
+    "University of Padua",
+    "University of Poitiers"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -2955,7 +3117,17 @@
     "GB",
     "PT"
    ],
-   "universities": [],
+   "universities": [
+    "Autonomous University of Barcelona",
+    "Barcelona Institute of International Studies",
+    "Leuphana University of Lüneburg",
+    "NOVA University Lisbon",
+    "Pompeu Fabra University",
+    "University of Barcelona",
+    "University of Glasgow",
+    "University of Tartu",
+    "Université libre de Bruxelles"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -3021,7 +3193,17 @@
     "TR"
    ],
    "universities": [
-    "GALATASARAY UNIVERSITY"
+    "Babeș-Bolyai University",
+    "Cheikh Anta Diop University",
+    "Federal University of Rio de Janeiro",
+    "Galatasaray University",
+    "Károli Gáspár University of the Reformed Church in Hungary",
+    "University College Cork",
+    "University of Granada",
+    "University of Lille",
+    "University of Wrocław",
+    "University of the Aegean",
+    "Université libre de Bruxelles"
    ],
    "degree_levels": [
     "master"
@@ -3084,7 +3266,11 @@
     "IT",
     "PT"
    ],
-   "universities": [],
+   "universities": [
+    "Polytechnic University of Valencia",
+    "University of Lisbon",
+    "University of Trento"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -3160,7 +3346,13 @@
     "LB",
     "RO"
    ],
-   "universities": [],
+   "universities": [
+    "Jean Moulin University Lyon 3",
+    "Saint Joseph University",
+    "University of Bucharest",
+    "University of Essex",
+    "University of Granada"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -3199,7 +3391,13 @@
     "IT",
     "SE"
    ],
-   "universities": [],
+   "universities": [
+    "Lund University",
+    "Sapienza University of Rome",
+    "University of Paris-Saclay",
+    "University of Salamanca",
+    "University of Szeged"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -3271,7 +3469,16 @@
     "PL",
     "SE"
    ],
-   "universities": [],
+   "universities": [
+    "Aix-Marseille University",
+    "Ruhr University Bochum",
+    "University College Dublin",
+    "University of Deusto",
+    "University of Groningen",
+    "University of Malta",
+    "University of Warsaw",
+    "Uppsala University"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -3332,7 +3539,11 @@
     "PL"
    ],
    "universities": [
-    "ABO AKADEMI"
+    "Adam Mickiewicz University in Poznań",
+    "University of Burgos",
+    "University of Limerick",
+    "University of Rennes 2",
+    "Åbo Akademi University"
    ],
    "degree_levels": [
     "master"
@@ -3371,9 +3582,7 @@
     "ES",
     "SE"
    ],
-   "universities": [
-    "FRIEDRICH-ALEXANDER-UNIVERSITAET ERLANGEN NUERNBERG"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -3436,7 +3645,11 @@
     "NO",
     "RO"
    ],
-   "universities": [],
+   "universities": [
+    "Trinity College Dublin",
+    "University of Arts Târgu Mureș",
+    "Western Norway University of Applied Sciences"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -3538,7 +3751,11 @@
     "FR"
    ],
    "universities": [
-    "AALTO KORKEAKOULUSAATIO SR"
+    "Aalto University",
+    "AgroParisTech",
+    "Tallinn University of Technology",
+    "University of Liège",
+    "University of Reims Champagne-Ardenne"
    ],
    "degree_levels": [
     "master"
@@ -3576,9 +3793,7 @@
     "LT",
     "PT"
    ],
-   "universities": [
-    "COFAC COOPERATIVA DE FORMACAO E ANIMACAO CULTURAL CRL"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -3617,7 +3832,14 @@
     "IE",
     "PT"
    ],
-   "universities": [],
+   "universities": [
+    "Humboldt-Universität zu Berlin",
+    "Laval University",
+    "University Medical Center Göttingen",
+    "University of Bordeaux",
+    "University of Coimbra",
+    "University of Galway"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -3675,7 +3897,12 @@
     "NL",
     "SE"
    ],
-   "universities": [],
+   "universities": [
+    "Lund University",
+    "UCLouvain",
+    "University of Tartu",
+    "University of Twente"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -3729,7 +3956,12 @@
     "FR",
     "IT"
    ],
-   "universities": [],
+   "universities": [
+    "Autonomous University of Barcelona",
+    "TU Wien",
+    "University of L'Aquila",
+    "Université Côte d'Azur"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -3806,9 +4038,7 @@
     "IT",
     "RS"
    ],
-   "universities": [
-    "DUBLIN CITY UNIVERSITY"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -3857,9 +4087,7 @@
     "GR",
     "LT"
    ],
-   "universities": [
-    "ETHNIKO KAI KAPODISTRIAKO PANEPISTIMIO ATHINON"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -3984,7 +4212,13 @@
     "RO"
    ],
    "universities": [
-    "ALBERT-LUDWIGS-UNIVERSITAET FREIBURG"
+    "AgroParisTech",
+    "BOKU University",
+    "Transilvania University of Brașov",
+    "University of Eastern Finland",
+    "University of Freiburg",
+    "University of Lleida",
+    "Wageningen University & Research"
    ],
    "degree_levels": [
     "master"
@@ -4040,7 +4274,10 @@
     "SE"
    ],
    "universities": [
-    "ABO AKADEMI"
+    "Claude Bernard University Lyon 1",
+    "University of Tartu",
+    "Uppsala University",
+    "Åbo Akademi University"
    ],
    "degree_levels": [
     "master"
@@ -4115,7 +4352,14 @@
     "NO",
     "SE"
    ],
-   "universities": [],
+   "universities": [
+    "AgroParisTech",
+    "BOKU University",
+    "Norwegian University of Life Sciences",
+    "Swedish University of Agricultural Sciences",
+    "University Medical Center Göttingen",
+    "Wageningen University & Research"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -4153,9 +4397,9 @@
     "PT"
    ],
    "universities": [
-    "AALTO KORKEAKOULUSAATIO SR",
-    "COFAC COOPERATIVA DE FORMACAO E ANIMACAO CULTURAL CRL",
-    "DUN LAOGHAIRE INSTITUTE OF ART, DESIGN & TECHNOLOGY"
+    "Aalto University",
+    "Dún Laoghaire Institute of Art, Design and Technology",
+    "Lusófona University (COFAC)"
    ],
    "degree_levels": [
     "master"
@@ -4226,7 +4470,14 @@
     "NO",
     "PT"
    ],
-   "universities": [],
+   "universities": [
+    "Norwegian University of Science and Technology",
+    "University of Bordeaux",
+    "University of Liège",
+    "University of Pau and Pays de l'Adour",
+    "University of Porto",
+    "University of the Basque Country"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -4280,7 +4531,13 @@
     "PH",
     "PT"
    ],
-   "universities": [],
+   "universities": [
+    "National Museum of Natural History",
+    "Polytechnic Institute of Tomar",
+    "Universitat Rovira i Virgili",
+    "University of Ferrara",
+    "University of the Philippines System"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -4328,7 +4585,14 @@
     "PL"
    ],
    "universities": [
-    "ECOLE DES HAUTES ETUDES EN SANTE PUBLIQUE"
+    "Jagiellonian University",
+    "Maastricht University",
+    "University College Dublin",
+    "University of Bordeaux",
+    "University of Granada",
+    "University of Liège",
+    "University of Sheffield",
+    "École des Hautes Études en Santé Publique"
    ],
    "degree_levels": [
     "master"
@@ -4420,7 +4684,11 @@
     "IT",
     "SE"
    ],
-   "universities": [],
+   "universities": [
+    "University of Calabria",
+    "University of Education Schwaebisch Gmuend",
+    "University of Gävle"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -4474,7 +4742,12 @@
     "FR",
     "IT"
    ],
-   "universities": [],
+   "universities": [
+    "University of Lorraine",
+    "University of Neuchâtel",
+    "University of Vienna",
+    "Università Cattolica del Sacro Cuore"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -4523,9 +4796,7 @@
     "FR",
     "SE"
    ],
-   "universities": [
-    "ECOLE NATIONALE SUPERIEURE DE MECANIQUE ET DES MICROTECHNIQUES"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -4562,7 +4833,11 @@
     "PL",
     "PT"
    ],
-   "universities": [],
+   "universities": [
+    "Universidade Católica Portuguesa",
+    "University of Silesia in Katowice",
+    "Université Jean Monnet"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -4618,7 +4893,11 @@
     "UA"
    ],
    "universities": [
-    "BERGISCHE UNIVERSITAET  WUPPERTAL"
+    "Grenoble Alpes University",
+    "National Technical University of Ukraine “Igor Sikorsky Kyiv Polytechnic Institute”",
+    "University of Lisbon",
+    "University of Verona",
+    "University of Wuppertal"
    ],
    "degree_levels": [
     "master"
@@ -4816,9 +5095,7 @@
     "FR",
     "IT"
    ],
-   "universities": [
-    "ALMA MATER STUDIORUM - UNIVERSITA DI BOLOGNA"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -4871,7 +5148,13 @@
     "SE"
    ],
    "universities": [
-    "ERASMUS UNIVERSITEIT ROTTERDAM"
+    "Erasmus University Rotterdam",
+    "Kyoto University",
+    "Universidad de los Andes",
+    "University Medical Center Göttingen",
+    "University of Barcelona",
+    "University of Glasgow",
+    "Uppsala University"
    ],
    "degree_levels": [
     "master"
@@ -4932,7 +5215,13 @@
     "IT",
     "PL"
    ],
-   "universities": [],
+   "universities": [
+    "Charles University",
+    "Heidelberg University",
+    "University of Copenhagen",
+    "University of Milan",
+    "University of Warsaw"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -4998,7 +5287,9 @@
     "RS"
    ],
    "universities": [
-    "COFAC COOPERATIVA DE FORMACAO E ANIMACAO CULTURAL CRL"
+    "Lusófona University (COFAC)",
+    "University of Belgrade",
+    "University of the Balearic Islands"
    ],
    "degree_levels": [
     "master"
@@ -5058,7 +5349,12 @@
     "FR",
     "JP"
    ],
-   "universities": [],
+   "universities": [
+    "KU Leuven",
+    "Toyohashi University of Technology",
+    "University of Eastern Finland",
+    "Université Jean Monnet"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -5134,7 +5430,17 @@
     "ZA"
    ],
    "universities": [
-    "CONSERVATOIRE NATIONAL DES ARTS ET METIERS"
+    "Berlin School of Economics and Law",
+    "Conservatoire National des Arts et Métiers",
+    "Federal University of Rio de Janeiro",
+    "Roma Tre University",
+    "Sorbonne University",
+    "University of Campinas",
+    "University of Geneva",
+    "University of Technology of Compiègne",
+    "University of Turin",
+    "University of the Witwatersrand",
+    "Vienna University of Economics and Business"
    ],
    "degree_levels": [
     "master"
@@ -5188,7 +5494,12 @@
     "FR",
     "LT"
    ],
-   "universities": [],
+   "universities": [
+    "Paris-Est Créteil University",
+    "University of Eastern Finland",
+    "Université Jean Monnet",
+    "Vilnius University"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -5240,7 +5551,13 @@
     "UG"
    ],
    "universities": [
-    "ETHNIKO KAI KAPODISTRIAKO PANEPISTIMIO ATHINON"
+    "Iscte – University Institute of Lisbon",
+    "Makerere University",
+    "National and Kapodistrian University of Athens",
+    "Norwegian University of Science and Technology",
+    "Rovuma University",
+    "SCC – Sociedade para o Ensino, Ciência e Cultura",
+    "University of Cape Verde"
    ],
    "degree_levels": [
     "master"
@@ -5301,7 +5618,14 @@
     "FR",
     "GB"
    ],
-   "universities": [],
+   "universities": [
+    "Charles III University of Madrid",
+    "Queen Mary University of London",
+    "TU Dresden",
+    "Tallinn University of Technology",
+    "University of Exeter",
+    "University of Strasbourg"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -5433,8 +5757,9 @@
     "HR"
    ],
    "universities": [
-    "BRANDENBURGISCHE TECHNISCHE UNIVERSITAT COTTBUS-SENFTENBERG",
-    "ECOLE CENTRALE DE NANTES"
+    "Brandenburg University of Technology Cottbus-Senftenberg",
+    "University of Zagreb",
+    "École Centrale de Nantes"
    ],
    "degree_levels": [
     "master"
@@ -5503,7 +5828,9 @@
     "PT"
    ],
    "universities": [
-    "GEOPONIKO PANEPISTIMION ATHINON"
+    "Agricultural University of Athens",
+    "Public University of Navarre",
+    "University of Trás-os-Montes and Alto Douro"
    ],
    "degree_levels": [
     "master"
@@ -5549,7 +5876,13 @@
     "PL",
     "PT"
    ],
-   "universities": [],
+   "universities": [
+    "Adam Mickiewicz University in Poznań",
+    "McGill University",
+    "University of Genoa",
+    "University of Paris-Saclay",
+    "University of Porto"
+   ],
    "degree_levels": [
     "master"
    ],
@@ -5741,10 +6074,7 @@
     "IN",
     "PT"
    ],
-   "universities": [
-    "BEIJING NORMAL UNIVERSITY",
-    "EOTVOS LORAND TUDOMANYEGYETEM"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -5895,11 +6225,7 @@
     "MX",
     "RO"
    ],
-   "universities": [
-    "CENTRO DE INVESTIGACION Y DE ESTUDIOS AVANZADOS DEL INSTITUTO POLITECNICO NACIONAL",
-    "CHRISTIAN-ALBRECHTS-UNIVERSITAET  ZU KIEL",
-    "ECOLE CENTRALE DE NANTES"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -5957,9 +6283,7 @@
     "GB",
     "NL"
    ],
-   "universities": [
-    "ERASMUS UNIVERSITEIT ROTTERDAM"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -6143,9 +6467,7 @@
     "FR",
     "IT"
    ],
-   "universities": [
-    "ECOLE CENTRALE DE NANTES"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -6194,9 +6516,7 @@
     "MX",
     "PT"
    ],
-   "universities": [
-    "BANGOR UNIVERSITY"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -6309,10 +6629,7 @@
     "IE",
     "PT"
    ],
-   "universities": [
-    "COFAC COOPERATIVA DE FORMACAO E ANIMACAO CULTURAL CRL",
-    "DUN LAOGHAIRE INSTITUTE OF ART, DESIGN & TECHNOLOGY"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -6363,9 +6680,7 @@
     "FI",
     "GR"
    ],
-   "universities": [
-    "DIETHNES PANEPISTIMIO ELLADOS"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -6430,9 +6745,7 @@
     "FR",
     "IT"
    ],
-   "universities": [
-    "FRIEDRICH-SCHILLER-UNIVERSITAET JENA"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -6624,9 +6937,7 @@
     "FR",
     "PT"
    ],
-   "universities": [
-    "AALTO KORKEAKOULUSAATIO SR"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -6703,10 +7014,7 @@
     "GB",
     "NL"
    ],
-   "universities": [
-    "CEU GMBH",
-    "ERASMUS UNIVERSITEIT ROTTERDAM"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -7250,9 +7558,7 @@
     "IT",
     "PT"
    ],
-   "universities": [
-    "FRIEDRICH-ALEXANDER-UNIVERSITAET ERLANGEN NUERNBERG"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -7374,9 +7680,7 @@
     "GB",
     "NL"
    ],
-   "universities": [
-    "AARHUS UNIVERSITET"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -7431,9 +7735,7 @@
     "NL",
     "TR"
    ],
-   "universities": [
-    "ERASMUS UNIVERSITEIT ROTTERDAM"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -7470,10 +7772,7 @@
     "FI",
     "PT"
    ],
-   "universities": [
-    "AALTO KORKEAKOULUSAATIO SR",
-    "COFAC COOPERATIVA DE FORMACAO E ANIMACAO CULTURAL CRL"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -7542,9 +7841,7 @@
     "IT",
     "SI"
    ],
-   "universities": [
-    "CONSIGLIO NAZIONALE DELLE RICERCHE"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -7612,9 +7909,7 @@
     "ES",
     "SE"
    ],
-   "universities": [
-    "EDEX - EDUCATIONAL EXCELLENCE CORPORATION LIMITED"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -7682,9 +7977,7 @@
     "PT",
     "RO"
    ],
-   "universities": [
-    "ECOLE CENTRALE DE NANTES"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -7743,9 +8036,7 @@
     "FR",
     "LT"
    ],
-   "universities": [
-    "FUNDACIO INSTITUT DE CIENCIES FOTONIQUES"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -7782,9 +8073,7 @@
     "FI",
     "PT"
    ],
-   "universities": [
-    "COFAC COOPERATIVA DE FORMACAO E ANIMACAO CULTURAL CRL"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -7854,9 +8143,7 @@
     "IT",
     "SE"
    ],
-   "universities": [
-    "BANGOR UNIVERSITY"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -7900,9 +8187,7 @@
     "DE",
     "DK"
    ],
-   "universities": [
-    "AARHUS UNIVERSITET"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -8092,9 +8377,7 @@
     "LT",
     "PT"
    ],
-   "universities": [
-    "ELLINIKO MESOGEIAKO PANEPISTIMIO"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -8280,9 +8563,7 @@
     "NO",
     "SI"
    ],
-   "universities": [
-    "ECOLE CENTRALE DE LYON"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -8320,9 +8601,7 @@
     "IT",
     "PT"
    ],
-   "universities": [
-    "ARISTOTELIO PANEPISTIMIO THESSALONIKIS"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -8624,9 +8903,7 @@
     "FR",
     "IT"
    ],
-   "universities": [
-    "ALMA MATER STUDIORUM - UNIVERSITA DI BOLOGNA"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -8765,9 +9042,7 @@
     "GR",
     "SE"
    ],
-   "universities": [
-    "CEU GMBH"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -8863,9 +9138,7 @@
     "FR",
     "IT"
    ],
-   "universities": [
-    "CESKA ZEMEDELSKA UNIVERZITA V PRAZE"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -8955,11 +9228,7 @@
     "PT",
     "ZA"
    ],
-   "universities": [
-    "ALDA - ASSOCIATION EUROPEENNE POUR LA DEMOCRATIE LOCALE",
-    "FUNDACION PACHAMAMA",
-    "GISHUB - GISCIENCE FOR UMANITY, URBAN SPACE AND BIOSPHERE"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -9013,9 +9282,7 @@
     "IT",
     "PT"
    ],
-   "universities": [
-    "ARISTOTELIO PANEPISTIMIO THESSALONIKIS"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -9113,9 +9380,7 @@
     "NL",
     "PL"
    ],
-   "universities": [
-    "ERASMUS UNIVERSITEIT ROTTERDAM"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -9276,9 +9541,7 @@
     "ES",
     "FI"
    ],
-   "universities": [
-    "ABO AKADEMI"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -9336,9 +9599,7 @@
     "FI",
     "LV"
    ],
-   "universities": [
-    "EESTI KUNSTIAKADEEMIA"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -9436,9 +9697,7 @@
     "NL",
     "PT"
    ],
-   "universities": [
-    "BAR ILAN UNIVERSITY"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -9603,9 +9862,7 @@
     "NL",
     "PT"
    ],
-   "universities": [
-    "ERASMUS UNIVERSITEIT ROTTERDAM"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -9704,9 +9961,7 @@
     "IT",
     "NO"
    ],
-   "universities": [
-    "ECOLE SUPERIEURE D INGENIEURS DES TRAVAUX DE LA CONSTRUCTION DE CAEN"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -9854,9 +10109,7 @@
     "IS",
     "NL"
    ],
-   "universities": [
-    "HÁSKÓLI ÍSLANDS"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -9944,9 +10197,7 @@
     "RS",
     "SK"
    ],
-   "universities": [
-    "CESKA ZEMEDELSKA UNIVERZITA V PRAZE"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -10124,9 +10375,7 @@
     "NL",
     "PL"
    ],
-   "universities": [
-    "GDAŃSKI UNIWERSYTET MEDYCZNY"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -10211,9 +10460,7 @@
     "FR",
     "RO"
    ],
-   "universities": [
-    "ECOLE CENTRALE DE NANTES"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -10425,9 +10672,7 @@
     "JP",
     "PL"
    ],
-   "universities": [
-    "ECOLE CENTRALE DE NANTES"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -10515,9 +10760,7 @@
     "NL",
     "PL"
    ],
-   "universities": [
-    "ALMA MATER STUDIORUM - UNIVERSITA DI BOLOGNA"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -10593,9 +10836,7 @@
     "FR",
     "SE"
    ],
-   "universities": [
-    "CHALMERS TEKNISKA HOEGSKOLA AB"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],
@@ -10693,10 +10934,7 @@
     "PT",
     "SN"
    ],
-   "universities": [
-    "ALMA MATER STUDIORUM - UNIVERSITA DI BOLOGNA",
-    "ARISTOTELIO PANEPISTIMIO THESSALONIKIS"
-   ],
+   "universities": [],
    "degree_levels": [
     "master"
    ],

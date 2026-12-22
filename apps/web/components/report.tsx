@@ -12,6 +12,7 @@ import {
   ELIGIBILITY_LABELS,
   fitOf,
   fitStatusLabel,
+  requirementKind,
   scoreText,
   STATUS_LABELS,
   statusLabel,
@@ -93,7 +94,11 @@ export function Report({ id }: { id: string }) {
         <section className="report-evidence" key={i}>
           <h3>
             {e.criterion.title} — {statusLabel(e)}
-            {e.criterion.mandatory ? "" : " (preferred)"}
+            {
+              { REQUIRED: "", PREFERRED: " (preferred)", "TO CHECK": " (to check)" }[
+                requirementKind(e.criterion)
+              ]
+            }
           </h3>
           <blockquote>{e.criterion.source_text}</blockquote>
           {e.criterion.source_url && (

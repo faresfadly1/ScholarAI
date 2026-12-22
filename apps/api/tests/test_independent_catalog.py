@@ -140,3 +140,30 @@ def test_a_forbidden_citizenship_is_listed_next_to_the_eligible_countries():
     found = extract_source(text)["criteria"]
     assert [c.category for c in found] == ["nationality", "other"]
     assert all(c.criterion_type == "manual_review" and c.mandatory for c in found)
+
+
+def test_repeated_minimum_scores_and_headings_are_listed_once():
+    text = (
+        "## Language requirements\n"
+        "- TOEFL iBT (minimum score 93) or IELTS Academic (minimum score 6.5).\n"
+        "- Applicants must reach a minimum score of 93 in the TOEFL iBT or 6.5 in IELTS Academic.\n"
+        "- Minimum eligibility criteria\n"
+    )
+    found = extract_source(text)["criteria"]
+    merged = [c for c in found if c.criterion_type == "any_of"]
+    assert len(merged) == 1
+    scores = sorted((child.key, child.required_value) for child in merged[0].children)
+    assert scores == [("ielts", 6.5), ("toefl", 93)]
+    assert not [c for c in found if c.source_text.strip("- ") == "Minimum eligibility criteria"]
+
+
+def test_form_filling_instructions_are_not_requirements():
+    text = (
+        "## Admission requirements\n"
+        "- Applicants must have two years of relevant work experience.\n"
+        "- The applicant should give additional information on the experience in the empty space.\n"
+        "- The applicants should not indicate the same experience in several categories.\n"
+    )
+    found = extract_source(text)["criteria"]
+    assert [c.category for c in found] == ["experience"]
+    assert "two years" in found[0].source_text

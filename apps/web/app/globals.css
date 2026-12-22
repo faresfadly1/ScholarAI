@@ -691,10 +691,6 @@ small {
   gap: 23px;
   min-width: 0;
 }
-.dashboard-primary > *,
-.dashboard-secondary > * {
-  min-width: 0;
-}
 .panel {
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -1972,6 +1968,7 @@ summary::-webkit-details-marker {
   color: #976b56;
 }
 .assistant-panel {
+  width: 100%; /* auto margins would otherwise size the panel to its content */
   max-width: 900px;
   margin: auto;
   padding: 30px;
@@ -5131,4 +5128,21 @@ summary::-webkit-details-marker {
   .finder-sort select {
     max-width: 190px;
   }
+}
+
+.to-check {
+  border-top: 1px solid var(--border);
+}
+.to-check > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 22px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.to-check > p {
+  margin: 0;
+  padding: 0 22px 14px;
 }

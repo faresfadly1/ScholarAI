@@ -35,6 +35,7 @@ export type Criterion = {
   confidence: number;
   admin_verified: boolean;
   children: Criterion[];
+  conditions?: Record<string, unknown>;
 };
 export type Evaluation = {
   criterion: Criterion;

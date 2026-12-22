@@ -17,6 +17,7 @@ import {
   Settings2,
   Trash2,
 } from "lucide-react";
+import { requirementKind } from "@/lib/fit";
 import { api } from "@/lib/api";
 import { uploadDocument } from "@/lib/uploads";
 import { formatDate } from "@/lib/utils";
@@ -529,7 +530,7 @@ export function ScholarshipDetail({ id }: { id: string }) {
                 </span>
               </div>
               <span className={`tiny-tag ${r.data.mandatory ? "" : "optional"}`}>
-                {r.data.mandatory ? "REQUIRED" : "PREFERRED"}
+                {requirementKind(r.data)}
               </span>
             </div>
           ))}

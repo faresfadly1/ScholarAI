@@ -156,6 +156,9 @@ INFO = re.compile(
     r"incomplete applications|complete applications|ineligible applications|the application has no additional costs|"
     r"you (?:yourself )?are responsible for|apply (?:to the study programmes )?(?:directly )?"
     r"(?:in|through|via) the online|online application system|"
+    # How to fill in the form is an instruction, not something the applicant must hold.
+    r"in the (?:empty|blank) space|should not indicate the same|"
+    r"up to the applicants? to (?:decide|choose)|"
     # Names for upload files and questions of the application form are not conditions.
     r"^\W*[\w.<>\[\]()-]*(?: [\w.-]+){0,3}\.(?:pdf|docx?|jpe?g|png)\.?$|^[^.]{12,}\?$",
     re.I,
@@ -1003,6 +1006,7 @@ class Extractor:
             or conditional
             or not 20 <= len(body) <= 600
             or body.endswith(":")
+            or len(body.split()) < 5  # a heading, not a sentence
             or not CONDITION_WORDS.search(body)
             or INFO.search(body)
             or OBLIGATION.search(s)
@@ -1335,6 +1339,12 @@ class Extractor:
             if len({c.key for c in group}) < 2:
                 continue
             first = self.criteria.index(group[0])
+            stated = {}  # a page often repeats its minimum scores; each one is one alternative
+            for c in group:
+                stated.setdefault((c.key, c.criterion_type, c.required_value, c.operator), c)
+                if c.conditions.get("section_minimum"):
+                    stated[(c.key, c.criterion_type, c.required_value, c.operator)] = c
+            repeated, group = group, list(stated.values())
             children = [
                 c.model_copy(
                     update={
@@ -1349,14 +1359,14 @@ class Extractor:
                 source_text=group[0].source_text,
                 source_page=group[0].source_page,
                 title=" or ".join(c.title for c in group),
-                description=" ".join(dict.fromkeys(c.source_text for c in group)),
+                description=" ".join(dict.fromkeys(c.source_text for c in repeated)),
                 category="language",
                 criterion_type="any_of",
                 mandatory=mandatory,
                 children=children,
                 conditions={k: v for k, v in group[0].conditions.items()},
             )
-            self.criteria = [c for c in self.criteria if c not in group]
+            self.criteria = [c for c in self.criteria if c not in repeated]
             self.criteria.insert(min(first, len(self.criteria)), merged)
 
 

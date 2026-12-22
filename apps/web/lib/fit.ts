@@ -84,3 +84,19 @@ export function categoryOf(e: Evaluation) {
   if (["age", "nationality", "other"].includes(c)) return null;
   return c;
 }
+
+/** How the source treats a requirement. A sentence no rule could read is neither required nor
+ * preferred: the student has to read it. */
+export function requirementKind(c: {
+  mandatory: boolean;
+  conditions?: Record<string, unknown>;
+}): "REQUIRED" | "PREFERRED" | "TO CHECK" {
+  if (c.conditions?.unread) return "TO CHECK";
+  return c.mandatory ? "REQUIRED" : "PREFERRED";
+}
+
+/** Statements without a rule (declarations, application instructions, unread sentences). They are
+ * listed after the requirements that were evaluated, so a long page stays readable. */
+export function onlyToCheck(e: { status: string; criterion: { category: string } }) {
+  return e.status === "MANUAL_REVIEW" && e.criterion.category === "other";
+}
