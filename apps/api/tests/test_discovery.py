@@ -447,7 +447,14 @@ def test_recheck_confirms_drops_or_leaves_alone():
     assert outcome == "unreadable" and kept == item
 
 
-def test_erasmus_list_refresh_adds_and_hides_but_never_on_a_half_read_list():
+def test_erasmus_list_refresh_adds_and_hides_but_never_on_a_half_read_list(monkeypatch):
+    from app.discovery.records import dedupe_key
+
+    # Its own page says that it offers no scholarship, so being listed is not enough.
+    monkeypatch.setattr(
+        refresh, "excluded_keys", lambda: {dedupe_key("Self Funded", "https://self.eu/")}
+    )
+
     def card(name, url, project):
         return (
             f'<article class="ecl-card"><a data-ecl-title-link href="{url}">{name}</a>'
@@ -457,6 +464,7 @@ def test_erasmus_list_refresh_adds_and_hides_but_never_on_a_half_read_list():
 
     both = card("Alpha", "https://alpha.eu/", 1) + card("Beta", "https://beta.eu/", 2)
     pages = {0: both + card("Gamma", "https://gamma.eu/", 3)}
+    pages[0] += card("Self Funded", "https://self.eu/", 5)
 
     def html(url):
         return pages.get(int(url.rsplit("=", 1)[1]), "")
@@ -475,8 +483,9 @@ def test_erasmus_list_refresh_adds_and_hides_but_never_on_a_half_read_list():
         )
     )
     with SessionLocal() as db:
-        assert refresh.refresh_emjm(db, TODAY, html) == "3 listed, 1 added, 1 no longer listed"
+        assert refresh.refresh_emjm(db, TODAY, html) == "4 listed, 1 added, 1 no longer listed"
         assert store.by_slug(db, "delta").active is False
+        assert store.by_slug(db, "emjm-self-funded") is None
         new = store.by_slug(db, "emjm-gamma")
         assert new.active and new.deadline is None and new.data["funding_type"] == "unknown"
         pages[0] = card("Alpha", "https://alpha.eu/", 1)
@@ -555,7 +564,7 @@ def test_refresh_starts_once_and_then_waits(client, monkeypatch):
     from app.api import discovery
 
     started = []
-    monkeypatch.setattr(discovery.executor, "submit", lambda *a: started.append(a))
+    monkeypatch.setattr(discovery.refresh, "start", lambda *a: started.append(a))
     assert client.post("/api/discovery/refresh").json() == {"started": True}
     assert client.post("/api/discovery/refresh").json()["started"] is False
     assert len(started) == 1

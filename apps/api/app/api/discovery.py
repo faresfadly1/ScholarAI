@@ -20,7 +20,7 @@ from app.models.discovery import DiscoveryScholarship, DiscoveryTracking
 from app.models.entities import Scholarship, User
 from app.schemas.contracts import StrictModel
 from app.services.repository import serialize
-from app.tasks.queue import enqueue, executor
+from app.tasks.queue import enqueue
 
 router = APIRouter(prefix="/api/discovery", tags=["Scholarship discovery"])
 Multi = Annotated[list[str], Query(max_length=40)]
@@ -123,7 +123,7 @@ def start_refresh(request: Request, db: Session = Depends(get_db)):
     limit(request, "discovery-refresh", 6)
     if not refresh.due(db) or not refresh.claim(db):
         return {"started": False, "reason": "not due"}
-    executor.submit(refresh.run, SessionLocal)
+    refresh.start(SessionLocal)
     return {"started": True}
 
 

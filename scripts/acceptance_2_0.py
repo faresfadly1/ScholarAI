@@ -23,6 +23,8 @@ from pathlib import Path
 
 import httpx
 
+from acceptance_discovery import discovery_checks
+
 PAGES = [
     "/",
     "/login",
@@ -32,6 +34,7 @@ PAGES = [
     "/lab",
     "/tracker",
     "/dashboard",
+    "/scholarships/new",
 ]
 
 
@@ -341,7 +344,13 @@ def main() -> int:
         )
 
     # --- security: unauthenticated access is refused ------------------------------------------
-    for path in ["/auth/me", "/tracker", "/lab/health", "/assistant/history"]:
+    for path in [
+        "/auth/me",
+        "/tracker",
+        "/lab/health",
+        "/assistant/history",
+        "/discovery",
+    ]:
         r, _, ms = run.call("GET", path)
         run.check(
             f"unauthenticated {path} refused", r.status_code == 401, r.status_code, ms
@@ -591,6 +600,9 @@ def main() -> int:
             r.status_code,
             ms,
         )
+
+    # --- scholarship search, filters, extraction, analysis, What-If, comparison -----------------
+    discovery_checks(run)
 
     # --- profile, private documents, isolation between accounts, export, concurrency ----------
     privacy_checks(run, args)

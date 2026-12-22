@@ -14,6 +14,7 @@ from sqlalchemy import text
 
 PATH = Path(__file__).resolve().parents[2] / "knowledge" / "discovery.json"
 SNAPSHOT_KEY = "snapshot"
+EXCLUDED = PATH.with_name("discovery_excluded.json")
 COLUMNS = {"slug", "name", "source_key", "opens", "deadline", "last_verified"}
 
 
@@ -22,6 +23,16 @@ def bundled_version() -> str:
     with PATH.open(encoding="utf-8") as f:
         head = f.read(200)
     return head.split('"version": "', 1)[1].split('"', 1)[0]
+
+
+def excluded_keys() -> set[str]:
+    """Programmes on a public list whose own page says that no scholarship is offered."""
+    from app.discovery.records import dedupe_key
+
+    if not EXCLUDED.exists():
+        return set()
+    listed = json.loads(EXCLUDED.read_text(encoding="utf-8"))
+    return {dedupe_key(e["name"], e["url"]) for e in listed}
 
 
 def load_if_changed(db) -> int:
@@ -68,10 +79,13 @@ def load(db, snapshot: dict) -> int:
             db.add(row)
         apply(row, record)
         written += 1
+    without_scholarship = excluded_keys()
     for slug, row in existing.items():
         # Rows dropped from the snapshot are hidden, not deleted: students may be tracking them.
         # Rows that a live refresh added on its own are not the snapshot's to remove.
-        if slug not in bundled and not (row.data or {}).get("added_by_refresh"):
+        if slug not in bundled and (
+            not (row.data or {}).get("added_by_refresh") or row.dedupe_key in without_scholarship
+        ):
             row.active = False
     source = db.scalar(select(DiscoverySource).where(DiscoverySource.key == SNAPSHOT_KEY))
     if not source:

@@ -97,8 +97,18 @@ def main() -> None:
     ap.add_argument("--date", default=date.today().isoformat())
     args = ap.parse_args()
     items = curated(args.cache, args.date)
+    excluded = []
     for path in sorted((KNOWLEDGE / "discovery_lists").glob("*.json")):
-        items += json.loads(path.read_text())["items"]
+        listed = json.loads(path.read_text())
+        items += listed["items"]
+        excluded += [
+            {k: e[k] for k in ("name", "url", "quote", "quote_url")}
+            for e in listed.get("excluded", [])
+        ]
+    # Listed programmes whose own page says there is no scholarship; the refresh skips them.
+    (KNOWLEDGE / "discovery_excluded.json").write_text(
+        json.dumps(excluded, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+    )
     for item in items:
         validate(item)
     for field, values in (

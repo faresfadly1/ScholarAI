@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useId, useState } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import * as Dialog from "@radix-ui/react-dialog";
 import {
@@ -56,16 +56,22 @@ const SORTS = [
   { value: "verified", label: "Recently verified" },
 ];
 
-/** Search state lives in the address, so results can be bookmarked, shared and reached with Back. */
+/** Search state lives in the address, so results can be bookmarked, shared and reached with Back.
+ * A choice shows at once; the address follows without asking the server for the page again. */
 function useSearchState() {
-  const params = useSearchParams();
-  const router = useRouter();
-  const path = usePathname();
+  const address = useSearchParams().toString();
+  const [state, setState] = useState({ address, query: address });
+  if (state.address !== address) setState({ address, query: address });
   const update = (next: URLSearchParams) => {
     const query = next.toString();
-    router.replace(query ? `${path}?${query}` : path, { scroll: false });
+    setState({ address, query });
+    window.history.replaceState(
+      null,
+      "",
+      query ? `${window.location.pathname}?${query}` : window.location.pathname,
+    );
   };
-  return { params: new URLSearchParams(params.toString()), update };
+  return { params: new URLSearchParams(state.query), update };
 }
 
 export function FindScholarships() {

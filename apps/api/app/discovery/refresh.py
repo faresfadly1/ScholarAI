@@ -23,7 +23,7 @@ from sqlalchemy import select
 
 from app.discovery import store
 from app.discovery.records import dedupe_key, slugify, validate
-from app.discovery.snapshot import apply
+from app.discovery.snapshot import apply, excluded_keys
 from app.models.discovery import DiscoveryScholarship, DiscoverySource
 
 logger = logging.getLogger("scholarai")
@@ -326,11 +326,12 @@ def refresh_emjm(db, today: date, html=_html) -> str:
     if len(listed) < 0.6 * max(1, sum(r.active for r in rows.values())):
         # A half-read list must never hide programmes.
         raise ValueError(f"The catalogue returned only {len(listed)} programmes; nothing changed.")
-    keys = {r.dedupe_key for r in db.scalars(select(DiscoveryScholarship))}
+    without_scholarship = excluded_keys()
+    keys = {r.dedupe_key for r in db.scalars(select(DiscoveryScholarship))} | without_scholarship
     added = 0
     for key, item in listed.items():
         if key in rows:
-            rows[key].active = True
+            rows[key].active = rows[key].dedupe_key not in without_scholarship
             continue
         if dedupe_key(item["name"], item["url"]) in keys:
             continue
@@ -407,6 +408,11 @@ def refresh_euraxess(db, today: date, html=_html, limit: int = 12) -> str:
     return f"{len(listed)} listed, {added} added"
 
 
+def start(session_factory) -> None:
+    """Run in a thread of its own: it takes minutes, and the job threads belong to the students."""
+    threading.Thread(target=run, args=(session_factory,), name="discovery", daemon=True).start()
+
+
 def run(session_factory) -> dict:
     """Do one refresh. The caller has already claimed the slot."""
     if not _running.acquire(blocking=False):
@@ -446,4 +452,4 @@ def run(session_factory) -> dict:
         _running.release()
 
 
-__all__ = ["claim", "due", "recheck", "run"]
+__all__ = ["claim", "due", "recheck", "run", "start"]

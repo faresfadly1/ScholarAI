@@ -9,6 +9,7 @@ An evidence-based scholarship application workspace. Upload academic documents, 
 - Account registration/login/logout, Argon2 hashes, revocable sessions, CSRF protection, password reset and email-verification flows.
 - Editable personal, academic, language, technical, research, professional and scholarship-goal profiles.
 - Private PDF/DOCX/PNG/JPG uploads, asynchronous parsing, page/snippet evidence, fact correction history, downloads, deletion and retries.
+- Search over real scholarships from official sources, with filters, sources, verification dates and a daily refresh ([how it works](docs/discovery.md)); save to the tracker or add and analyse.
 - Scholarship intake from public URL, processed guide, or pasted text; structured requirements with source provenance; admin review and deactivation.
 - Deterministic numeric/date/degree/field/document/boolean/AND/OR evaluation. Low confidence, conflicting facts and ambiguous language remain uncertain.
 - Six configurable fit categories, explicit scoring coverage and formula, evidence drawers, strengths, gaps and prioritized roadmap tasks.

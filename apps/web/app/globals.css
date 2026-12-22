@@ -691,6 +691,10 @@ small {
   gap: 23px;
   min-width: 0;
 }
+.dashboard-primary > *,
+.dashboard-secondary > * {
+  min-width: 0;
+}
 .panel {
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -4218,6 +4222,11 @@ summary::-webkit-details-marker {
   flex-wrap: wrap;
   padding: 0 22px;
   margin: 10px 0;
+}
+.assistant-options label,
+.assistant-options select {
+  min-width: 0;
+  max-width: 100%;
 }
 .consent-note {
   display: flex;
