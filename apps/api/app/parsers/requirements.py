@@ -37,7 +37,11 @@ MONTHS = {
 }
 DOC_NAMES = [
     (r"curriculum vitae|\bcv\b|résumé|\bresume\b", "CV"),
-    (r"transcripts?(?: of records)?|overview of grades|academic records?", "Transcript"),
+    (
+        r"transcripts?(?: of records)?|overview of grades|"
+        r"(?<!strong )(?<!excellent )(?<!good )(?<!outstanding )academic records?",
+        "Transcript",
+    ),
     (
         r"letters? of recomm?endation|recomm?endation letters?|letters? of reference|"
         r"reference letters?",
@@ -78,6 +82,22 @@ COUNTRIES = {
     "kazakhstan": ["kazakhstan"], "azerbaijan": ["azerbaijan"], "ukraine": ["ukraine"],
     "south africa": ["south africa"], "philippines": ["philippines"], "malaysia": ["malaysia"],
 }  # fmt: skip
+EU = [
+    "Austria", "Belgium", "Bulgaria", "Croatia", "Cyprus", "Czech Republic", "Czechia", "Denmark",
+    "Estonia", "Finland", "France", "Germany", "Greece", "Hungary", "Ireland", "Italy", "Latvia",
+    "Lithuania", "Luxembourg", "Malta", "Netherlands", "Poland", "Portugal", "Romania", "Slovakia",
+    "Slovenia", "Spain", "Sweden",
+]  # fmt: skip
+EEA_ONLY = ["Iceland", "Liechtenstein", "Norway"]
+# A list of subjects is recognised by at least one word that names a subject area.
+SUBJECT = re.compile(
+    r"scien(?:ce|ces)\b|engineering|informatics|computing|physics|chemistry|biolog|biotech|"
+    r"geolog|geograph|mathematic|statistic|economic|finance|business|management|\blaw\b|medicine|"
+    r"pharmac|nursing|psycholog|sociolog|philosoph|\bhistory\b|linguistic|literature|humanities|"
+    r"\barts\b|architecture|agricultur|ecolog|electronics|robotics|mechatronics|education|"
+    r"journalism|communication|politic|international relations|\w+ studies|technology|design",
+    re.I,
+)
 CEFR = ["A1", "A2", "B1", "B2", "C1", "C2"]
 LANGUAGES = ["english", "german", "french", "hungarian", "turkish", "spanish", "italian", "dutch"]
 # Facts the engine can resolve as one rule even if a source repeats them.
@@ -127,7 +147,7 @@ INFO = re.compile(
     r"^(?:-\s*)?(?:please (?:note|read|check|refer|see|visit|also)|for (?:further|more|detailed) "
     r"(?:information|details)|further information|more information|in the section|"
     r"you can find|see also|note:|important:|for information on)|"
-    r"must meet (?:our|the|all|these)? ?(?:eligibility|following|criteria)|"
+    r"must meet (?:our|the|all(?: of)?(?: the)?|these)? ?(?:eligibility|following|criteria)|"
     r"the following certificates|certificates can be submitted|are usually eligible|"
     r"incomplete applications|complete applications|the application has no additional costs|"
     r"you (?:yourself )?are responsible for|apply (?:to the study programmes )?(?:directly )?"
@@ -168,6 +188,42 @@ LANGUAGE_PROOF = re.compile(
     r"level of proficiency in the language",
     re.I,
 )
+
+
+SECTION_MINIMUM = re.compile(
+    r"\b(?:no|each|every|all|any|individual|per)\s+(?:\w+\s+){0,3}?(?:band|section|component|"
+    r"sub-?\s?(?:score|test|section|band)|score|part|skill|module|element)s?\b|\bminimum sub-?",
+    re.I,
+)
+
+
+def field_list(sentence):
+    """Subjects named after 'in' ('in computer science, software engineering or equivalent').
+    Returns [] unless the phrase really is a list of subjects."""
+    for match in re.finditer(r"\bin\s+(?:the (?:fields?|areas?) of\s+)?", sentence):
+        phrase = re.split(
+            r"[.;:]|\s\(|\b(?:with|from|at|before|by|obtained|awarded|is|are|must|who|that|which|"
+            r"earned|issued|equivalent to)\b",
+            sentence[match.end() :],
+            maxsplit=1,
+        )[0]
+        names = []
+        for part in re.split(r",|/|\bor\b|\band\b", phrase):
+            name = re.sub(r"^(?:an?|the|any)\s+", "", part.strip(), flags=re.I)
+            if (
+                2 < len(name) < 60
+                and len(name.split()) <= 5
+                and not re.search(
+                    r"related|similar|equivalent|relevant|comparable|adjacent|other\b|field|subject|"
+                    r"disciplin",
+                    name,
+                    re.I,
+                )
+            ):
+                names.append(name)
+        if names and SUBJECT.search(names[0]):
+            return names
+    return []
 
 
 def numeric_comparison(prefix):
@@ -400,14 +456,29 @@ class Extractor:
         found = False
         for test, pattern in [
             ("toefl", r"TOEFL(?:\s+iBT)?[^\d\n]{0,45}?(\d{2,3})\b"),
-            ("ielts", r"IELTS[^\d\n]{0,45}?(\d(?:\.\d)?)\b"),
+            ("ielts", r"IELTS[^\d\n]{0,45}?(\d(?:[.,]\d)?)\b"),
         ]:
             match = re.search(pattern, s, re.I)
+            if match and test == "toefl" and int(match.group(1)) > 120:
+                # A paper or computer based score comes first; only the internet test has 0-120.
+                match = re.search(
+                    r"TOEFL[^\n]*?(?:internet|\biBT\b)[^\d\n]{0,45}?(\d{2,3})\b", s, re.I
+                )
+                if match and int(match.group(1)) > 120:
+                    match = None
             if match:
-                kind, operator = numeric_comparison(s[match.start() : match.start(1)])
-                self.add(s, "language", kind, test, float(match.group(1)), operator=operator,
-                         mandatory=mandatory, conditions=extra,
-                         title=f"{test.upper()} {operator} {float(match.group(1)):g}")  # fmt: skip
+                value = float(match.group(1).replace(",", "."))
+                before = s[match.start() : match.start(1)]
+                kind, operator = numeric_comparison(before)
+                rest = re.split(r"TOEFL|IELTS|PTE|Duolingo|Cambridge", s[match.end() :], flags=re.I)
+                conditions = dict(extra)
+                if SECTION_MINIMUM.search(rest[0][:160]):
+                    conditions["section_minimum"] = True
+                self.add(s, "language", kind, test, value, operator=operator,
+                         mandatory=mandatory, conditions=conditions,
+                         title=f"{test.upper()} {operator} {value:g}"
+                         + (" and a minimum in each section" if len(conditions) > len(extra)
+                            else ""))  # fmt: skip
                 found = True
         if found:
             return True
@@ -440,6 +511,19 @@ class Extractor:
                      mandatory=mandatory, conditions=extra,
                      title=f"{lang.title()} at CEFR {cefr} or higher")  # fmt: skip
             return True
+        ability = re.search(
+            r"(?:excellent|very good|good|strong|fluent|proficient|advanced)\s+(?:\w+\s+){0,5}?("
+            + "|".join(LANGUAGES)
+            + r")\b|\bfluen(?:t|cy) in ("
+            + "|".join(LANGUAGES)
+            + r")\b",
+            low,
+        )
+        if ability and not LANGUAGE_PROOF.search(s):
+            lang = ability.group(1) or ability.group(2)
+            self.add(s, "language", "evidence_review", f"language_ability:{lang}", s,
+                     mandatory=mandatory, conditions=extra)  # fmt: skip
+            return True
         if LANGUAGE_PROOF.search(s) and not re.search(r"\bwaived?\b|exempt", low):
             self.add(s, "language", "evidence_review", "language_proof", None, mandatory=mandatory,
                      conditions=extra,
@@ -466,7 +550,8 @@ class Extractor:
         if re.search(
             r"upper third|top third|top (?:performance )?third|top \d+ ?%|above[- ]average|"
             r"grade average|excellent (?:academic )?(?:records?|results)|ects grad|"
-            r"high qualification|very good (?:grades|results)",
+            r"high qualification|very good (?:grades|results)|"
+            r"(?:strong|excellent|outstanding|good) academic (?:record|background|performance)",
             low,
         ):
             self.add(s, "academic", "evidence_review", "academic_standing", s,
@@ -479,7 +564,8 @@ class Extractor:
         match = re.search(
             r"(\d+(?:\.\d+)?|one|two|three|four|five|six)\s*(?:\+\s*)?(?:full[- ])?years?['’]?"
             r"(?:\s+of)?(?:\s+(?:relevant|related|professional|full-time|post-?graduate|work|"
-            r"working|practical))*\s+(?:work(?:ing)?\s+|professional\s+)?experience",
+            r"working|practical|paid|[a-z]+-related))*\s+(?:work(?:ing)?\s+|professional\s+)?"
+            r"(?:experience|employment)",
             low,
         )
         hours = re.search(r"(\d[\d,]*)\s*hours of (?:\w+ )?(?:work|professional) experience", low)
@@ -492,14 +578,19 @@ class Extractor:
             months, label = round(total / 35 / 52 * 12, 1), f"{total:,} hours"
         after = bool(
             re.search(
-                r"after (?:completing |the completion of |obtaining |graduating |finishing )?"
-                r"(?:from )?(?:the |your |their )?(?:first |undergraduate |bachelor'?’?s? |"
+                r"(?:after|since) (?:completing |the completion of |obtaining |graduating |"
+                r"finishing |earning |receiving )?"
+                r"(?:from )?(?:the |your |their |an? )?(?:first |undergraduate |bachelor'?’?s? |"
                 r"university )?(?:academic )?(?:degree|bachelor|graduation|studies)",
                 low,
             )
         )
+        # "development-related employment": the length can be checked, the kind of work cannot.
+        special = re.search(r"\b(?!work-|job-|study-)[a-z]+-related\b", low)
         self.add(s, "experience", "numeric_min", "work_experience_months", float(months),
-                 operator=">=", conditions={**extra, "after_degree": after}, mandatory=mandatory,
+                 operator=">=", mandatory=mandatory,
+                 conditions={**extra, "after_degree": after,
+                             **({"kind": special.group(0)} if special else {})},
                  unit="months",
                  title=f"At least {label} of work experience"
                  + (" after the first degree" if after else ""))  # fmt: skip
@@ -527,7 +618,8 @@ class Extractor:
         )
         if not degree or not re.search(
             r"\bhold|\bhave\b|\bhas\b|completed?|obtained|finished|graduat|degree in|holder|"
-            r"applicants? with|must|require|eligible",
+            r"applicants? with|must|require|eligible|earned|"
+            r"degree \([^)]*\) in|^-?\s*an? (?:bachelor|master)'?s?\b(?: or [\w ]+)? degree",
             low,
         ):
             return False
@@ -544,7 +636,11 @@ class Extractor:
             low,
         ):
             conditions["completed_by"] = "programme_start"
-        years_before = re.search(r"finished[^.]{0,60}?(\w+) years before", low)
+        years_before = re.search(
+            r"(?:finished|completed|earned|obtained|awarded|received|graduated)[^.]{0,60}?"
+            r"(\w+) years (?:before|prior to)",
+            low,
+        )
         if years_before and number(years_before.group(1)):
             conditions["completed_years_before_deadline"] = number(years_before.group(1))
         by_month = re.search(
@@ -556,7 +652,8 @@ class Extractor:
                 MONTHS[by_month.group(1)], int(by_month.group(2))
             )
         if re.search(
-            r"last year|final[- ]year|final semester|preliminary transcripts|expected to graduate",
+            r"last year|final[- ]year|final semester|preliminary transcripts|expected to graduate|"
+            r"in (?:the )?process (?:of|to)\b|about to (?:complete|obtain|graduate)",
             low,
         ) or re.search(
             r"preliminary transcripts are accepted|final[- ]year students", self.text, re.I
@@ -589,13 +686,22 @@ class Extractor:
                 if f.strip() and not re.match(r"(?:an?\s+)?related", f.strip(), re.I)
             ]
             names = [n for n in names if 2 < len(n) < 60]
+            names = names if not (listed := field_list(s)) or len(names) >= len(listed) else listed
             if names:
                 self.add(s, "field_of_study", "one_of", "field_of_study", names,
                          conditions={**extra, "related_accepted": related}, mandatory=mandatory,
                          title="Field of study: " + ", ".join(names)
                          + (" or a related field" if related else ""))  # fmt: skip
+        elif names := field_list(s):
+            self.add(s, "field_of_study", "one_of", "field_of_study", names,
+                     conditions={**extra, "related_accepted": related}, mandatory=mandatory,
+                     title="Field of study: " + ", ".join(names)
+                     + (" or a related field" if related else ""))  # fmt: skip
         elif re.search(
-            r"(?:related|appropriate|relevant) (?:subject|field|discipline|program)", low
+            r"(?:related|appropriate|relevant) (?:subject|field|discipline|program)|"
+            r"\b(?:subject|field|discipline|area)s? (?:that (?:is|are) )?(?:related|relevant|"
+            r"appropriate)\b",
+            low,
         ):
             self.add(s, "field_of_study", "evidence_review", "field_of_study", s,
                      mandatory=mandatory, conditions=extra,
@@ -635,6 +741,24 @@ class Extractor:
                 if any(re.search(r"\b" + re.escape(n) + r"\b", low) for n in names)
             }
         )
+        outside = re.search(
+            r"(?:outside (?:of )?|non-?\s?)(?:the )?(?:eu\b|european union|eea\b|european economic)",
+            low,
+        )
+        if outside and not extra.get("exclusion"):
+            excluded = EU + (EEA_ONLY if re.search(r"\beea\b|economic area", low) else [])
+            tail = low[outside.start() :]
+            excluded += [
+                name
+                for name, spelling in [("Switzerland", "switzerland|swiss"), ("Suriname", "surinam"),
+                                       ("United Kingdom", "united kingdom|\\buk\\b")]
+                if re.search(spelling, tail)
+            ]  # fmt: skip
+            self.add(s, "nationality", "one_of", "nationality", excluded, mandatory=mandatory,
+                     conditions={**extra, "outside": True},
+                     title="Citizenship of a country outside the "
+                     + ("EU/EEA" if len(excluded) > len(EU) + 2 else "EU"))  # fmt: skip
+            return True
         if len(countries) >= 3 and not extra.get("exclusion"):
             # "citizens of A, B, C or D" names every eligible country in the sentence itself; a
             # sentence that points elsewhere ("such as", "the following countries") does not.
@@ -677,6 +801,12 @@ class Extractor:
                      title=f"At most {match.group(4)} years old")  # fmt: skip
             return True
         value = int(next(g for g in match.groups() if g))
+        on = re.search(r"\b(?:on|by|as of|at) (\d{1,2}) (" + "|".join(MONTHS) + r") (\d{4})", low)
+        if on:
+            extra = {
+                **extra,
+                "on_date": f"{on.group(3)}-{MONTHS[on.group(2)]:02d}-{int(on.group(1)):02d}",
+            }
         if (extra.get("exclusion") and match.group(1)) or match.group(6):
             self.add(s, "age", "numeric_min", "age", value, operator=">=", mandatory=mandatory,
                      conditions=extra, title=f"At least {value} years old")  # fmt: skip
@@ -743,7 +873,7 @@ class Extractor:
 
     def research(self, s, low, mandatory, extra):
         if re.search(
-            r"research experience|publications?\b|peer-reviewed|thesis required|"
+            r"research experience|\bwet lab\b|publications?\b|peer-reviewed|thesis required|"
             r"research (?:project|background|proposal)",
             low,
         ):
@@ -843,6 +973,10 @@ class Extractor:
         ):
             found = self.degree(s, low, mandatory, extra) or found
         if self.graduation_date(s, low, mandatory, extra) or found:
+            if re.search(
+                r"research experience", low
+            ):  # "a strong record (research experience ...)"
+                self.research(s, low, mandatory, extra)
             return
         wants_document = (
             APPLICANT_MODAL.search(s)
@@ -866,7 +1000,8 @@ class Extractor:
             self.add(s, "experience", "evidence_review", "experience", s, mandatory=mandatory,
                      conditions=extra)  # fmt: skip
             return
-        if APPLICANT_MODAL.search(s) or (bullet and self.strong and len(body) >= 30):
+        rule = re.match(r"(?:not|no|never|be|hold|have)\b", body, re.I) and len(body) >= 12
+        if APPLICANT_MODAL.search(s) or (bullet and self.strong and (len(body) >= 30 or rule)):
             self.add(s, "other", "manual_review", mandatory=mandatory, confidence=0.5,
                      conditions={**extra, "declaration": bool(bullet and self.strong)})  # fmt: skip
 
@@ -1006,7 +1141,16 @@ class Extractor:
             if len({c.key for c in group}) < 2:
                 continue
             first = self.criteria.index(group[0])
-            children = [c.model_copy(update={"conditions": {}}) for c in group]
+            children = [
+                c.model_copy(
+                    update={
+                        "conditions": {"section_minimum": True}
+                        if c.conditions.get("section_minimum")
+                        else {}
+                    }
+                )
+                for c in group
+            ]
             merged = Criterion(
                 source_text=group[0].source_text,
                 source_page=group[0].source_page,

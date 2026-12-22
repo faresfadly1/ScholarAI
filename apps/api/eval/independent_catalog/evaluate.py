@@ -1,9 +1,9 @@
 """Independent accuracy test on eight official pages and six CVs the engine had never seen.
 
     python -m eval.independent_catalog.evaluate            # print and write results.json
-    python -m eval.independent_catalog.evaluate --name first_run
+    python -m eval.independent_catalog.evaluate --cases cases_2.json --name set_2_first_run
 
-``cases.json`` was labelled by hand and committed before this script was first run; see its note.
+``cases.json`` and ``cases_2.json`` were labelled by hand and committed before their first run.
 Every (scholarship, CV) pair is analysed with the production extractor and engine. Reported:
 
 * CV facts found with the right value;
@@ -91,8 +91,8 @@ def label_fit(labels, requirements):
     return round(total / weight, 1) if weight else None
 
 
-def run():
-    data = json.loads((HERE / "cases.json").read_text())
+def run(cases="cases.json"):
+    data = json.loads((HERE / cases).read_text())
     today = date.fromisoformat(data["as_of"])
     n = dict.fromkeys(
         "facts facts_ok reqs reqs_found cites cites_ok decisions decisions_ok open open_failed "
@@ -132,7 +132,7 @@ def run():
             n["pairs"] += 1
             for rid, spec in s["requirements"].items():
                 rows = linked(spec, result["evaluations"])
-                if cid == "A":
+                if cid == next(iter(data["cvs"])):  # once per scholarship
                     n["reqs"] += 1
                     n["reqs_found"] += bool(rows)
                     if not rows:
@@ -159,15 +159,21 @@ def run():
             shown = fit["value"] if fit["value"] is not None else fit["provisional_value"]
             value, low, high = reference_fit(result["evaluations"], WEIGHTS)
             spread = fit["range"] or {"min": shown, "max": shown}
-            n["maths_ok"] += value is None and shown is None or (
-                None not in (value, shown)
-                and abs(value - shown) <= 0.1
-                and abs(spread["min"] - low) <= 0.1
-                and abs(spread["max"] - high) <= 0.1
+            n["maths_ok"] += (
+                value is None
+                and shown is None
+                or (
+                    None not in (value, shown)
+                    and abs(value - shown) <= 0.1
+                    and abs(spread["min"] - low) <= 0.1
+                    and abs(spread["max"] - high) <= 0.1
+                )
             )
             hand = label_fit(labels, s["requirements"])
-            close = hand is None and shown is None or (
-                None not in (hand, shown) and abs(hand - shown) <= 0.1
+            close = (
+                hand is None
+                and shown is None
+                or (None not in (hand, shown) and abs(hand - shown) <= 0.1)
             )
             n["fit_ok"] += close
             if not close:
@@ -195,8 +201,9 @@ def run():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", default="current")
+    ap.add_argument("--cases", default="cases.json")
     args = ap.parse_args()
-    results = run()
+    results = run(args.cases)
     path = HERE / "results.json"
     saved = json.loads(path.read_text()) if path.exists() else {}
     saved[args.name] = results

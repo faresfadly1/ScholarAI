@@ -120,6 +120,32 @@ def month_number(word):
     return MONTH.get((word or "")[:3].lower())
 
 
+def birth_date(text):
+    """A labelled birth date as YYYY-MM-DD, or None when day and month could be swapped."""
+    text = text.strip()
+    if m := re.match(r"((?:19|20)\d{2})-(\d{2})-(\d{2})\b", text):
+        year, month, day = (int(g) for g in m.groups())
+    elif m := re.match(
+        r"(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3,9})\.?,?\s+((?:19|20)\d{2})\b", text
+    ):
+        year, month, day = int(m.group(3)), month_number(m.group(2)), int(m.group(1))
+    elif m := re.match(
+        r"([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+((?:19|20)\d{2})\b", text
+    ):
+        year, month, day = int(m.group(3)), month_number(m.group(1)), int(m.group(2))
+    elif m := re.match(r"(\d{1,2})[/.-](\d{1,2})[/.-]((?:19|20)\d{2})\b", text):
+        first, second, year = (int(g) for g in m.groups())
+        if first <= 12 and second <= 12 and first != second:
+            return None
+        day, month = (first, second) if first > 12 or first == second else (second, first)
+    else:
+        return None
+    try:
+        return date(year, month or 0, day).isoformat()
+    except ValueError:
+        return None
+
+
 def fact(key, value, page, snippet, confidence=0.9):
     return ExtractedFact(
         key=key, value=value, page=page, snippet=snippet.strip()[:500], confidence=confidence
@@ -175,6 +201,11 @@ def cv_facts(pages, today=None):
         age = re.search(r"\b(\d{2})[- ]years?[- ]old\b|\bAge\s*:\s*(\d{2})\b", line, re.I)
         if age:
             facts.append(fact("age", int(age.group(1) or age.group(2)), page, line, 0.85))
+        birth = re.match(
+            r"(?:date of birth|birth ?date|born(?: on)?|d\.?o\.?b\.?)\s*:?\s*(.+)$", line, re.I
+        )
+        if birth and (born := birth_date(birth.group(1))):
+            facts.append(fact("date_of_birth", born, page, line, 0.9))
         nationality = re.search(
             r"(?:nationality|citizenship)\s*:\s*([A-Za-z ]{3,30})|"
             r"(?:\d{2}[- ]years?[- ]old|\bI am an?)\s+(" + "|".join(DEMONYMS) + r")\b",
@@ -240,12 +271,21 @@ def cv_facts(pages, today=None):
         field = ""
         after = line[level.end() :].lstrip(".")
         field_match = re.match(
-            r"\s*(?:of science|of engineering|of arts)?\s*(?:,|in|-|–)\s*([^,|(]+)", after, re.I
+            r"\s*(?:'s|’s)?\s*(?:degree\b)?\s*(?:\((?:hons?|honou?rs)\.?\))?\s*"
+            r"(?:of science\b|of engineering\b|of arts\b)?\s*(?:\((?:hons?|honou?rs)\.?\))?\s*"
+            r"(?:,|\bin\b|\bof\b|-|–|:)?\s*([A-Za-z][^,|(\d]+)",
+            after,
+            re.I,
         )
         if field_match and not re.search(
-            r"universit|institute|college", field_match.group(1), re.I
+            r"universit|institute|college|school|academy|^(?:at|from|degree|student|graduate|with|"
+            r"present|expected)\b|^(?:" + "|".join(MONTH) + r")[a-z]*\W*$",
+            field_match.group(1).strip(),
+            re.I,
         ):
-            field = field_match.group(1).strip(" .")
+            field = re.split(r"\s+(?:at|from)\s+|\s[-–—]\s", field_match.group(1))[0].strip(
+                " .:-–—"
+            )
         dates_line = " ".join(ln for _, ln in education[index : index + 3])
         dates = DATE_RANGE.search(dates_line)
         status = None

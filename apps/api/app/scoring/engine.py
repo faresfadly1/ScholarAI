@@ -46,6 +46,28 @@ CATEGORY_MAP = {
 GATE_CATEGORIES = {"age", "nationality", "other"}
 DEGREE_RANK = {"bachelor": 1, "master": 2, "doctor": 3, "phd": 3}
 CEFR_RANK = {"A1": 1, "A2": 2, "B1": 3, "B2": 4, "C1": 5, "C2": 6, "NATIVE": 7}
+# Lowest score of each CEFR level as published by the test owners (IELTS; ETS, 0-120 scale).
+CEFR_SCORES = {
+    "ielts": [(8.5, "C2"), (7, "C1"), (5.5, "B2"), (4, "B1")],
+    "toefl": [(114, "C2"), (95, "C1"), (72, "B2"), (42, "B1")],
+}
+# Broad subject areas named by some calls. A subject that is clearly inside the area counts; any
+# other subject is left to the programme and is never an automatic "not met".
+SUBJECT_AREAS = {
+    r"life scien|biological scien|bioscien": r"biolog|biochem|biotech|genetic|microbio|zoolog|botan|"
+    r"physiolog|neuroscien|biomedic|life scien",
+    r"natural scien": r"physics|chemistry|biolog|geolog|biochem|astronom|natural scien",
+    r"social scien": r"sociolog|economic|politic|anthropolog|psycholog|social scien|"
+    r"international relations",
+    r"^engineering$|engineering disciplin|^stem$": r"engineering",
+    r"humanities": r"history|philosoph|literature|linguistic|humanities",
+    r"materials? scien": r"materials? (?:scien|engineering)",
+    r"computer scien|computing|informatics": r"computer scien|informatics|computing",
+}
+GENERIC_SUBJECT_WORDS = {
+    "engineering", "science", "sciences", "studies", "management", "applied", "general", "and",
+    "technology", "systems", "computer",
+}  # fmt: skip
 LANGUAGE_DOCUMENTS = ["TOEFL certificate", "IELTS certificate", "Language certificate"]
 DOCUMENT_ALIASES = {
     "Language certificate": LANGUAGE_DOCUMENTS,
@@ -167,12 +189,16 @@ def evaluate(
         if entries:
             try:
                 born = date.fromisoformat(str(entries[0]["value"]))
+                # "not older than 35 on 1 September 2027": the source names the day that counts.
+                day = (
+                    date.fromisoformat(conditions["on_date"]) if "on_date" in conditions else today
+                )
                 entries = [
                     {
                         **entries[0],
-                        "value": today.year
+                        "value": day.year
                         - born.year
-                        - ((today.month, today.day) < (born.month, born.day)),
+                        - ((day.month, day.day) < (born.month, born.day)),
                     }
                 ]
             except ValueError:
@@ -252,6 +278,13 @@ def evaluate(
                 "<=": actual <= needed,
             }.get(operator, actual >= needed if kind == "numeric_min" else actual <= needed)
             reason = f"{actual:g} {operator} {needed:g} is {'true' if passed else 'false'}."
+            if passed and conditions.get("section_minimum"):
+                return finish(
+                    MANUAL,
+                    f"Your overall score ({actual:g}) meets {needed:g}, but the source also sets a "
+                    "minimum for each section. Check your section scores.",
+                    confidence=0.5,
+                )
         elif kind in {"date_before", "date_after"}:
             actual = date.fromisoformat(str(value))
             needed = date.fromisoformat(str(criterion.required_value))
@@ -282,6 +315,16 @@ def evaluate(
                     for c in candidates
                     for o in options
                 )
+            if key == "field_of_study" and not passed:
+                verdict = subject_match(candidates, [str(o).lower().strip() for o in options])
+                if verdict is None:
+                    return finish(
+                        MANUAL,
+                        f"Your field ({entries[0]['value']}) may belong to an accepted subject area "
+                        f"({', '.join(map(str, options))}); the programme decides.",
+                        confidence=0.5,
+                    )
+                passed = verdict
             shown = ", ".join(str(e["value"]) for e in entries)
             reason = f"Evidence: {shown}. Accepted: {', '.join(map(str, options))}."
             related = conditions.get("related_accepted") or re.search(
@@ -302,6 +345,22 @@ def evaluate(
 
 
 # ---------------------------------------------------------------------------- rule helpers
+def subject_match(candidates, options):
+    """True: the subject is inside an accepted broad area. None: it could be, so a person decides.
+    False: the accepted subjects are specific and none is close to the applicant's."""
+    unclear = False
+    for option in options:
+        for area, members in SUBJECT_AREAS.items():
+            if re.search(area, option):
+                if any(re.search(members, c) for c in candidates):
+                    return True
+                unclear = unclear or area not in {r"computer scien|computing|informatics",
+                                                  r"materials? scien"}  # fmt: skip
+        words = set(re.findall(r"[a-z]{4,}", option)) - GENERIC_SUBJECT_WORDS
+        unclear = unclear or any(words & set(re.findall(r"[a-z]{4,}", c)) for c in candidates)
+    return None if unclear else False
+
+
 def _same_country(value, country):
     value, country = value.lower(), country.lower()
     aliases = {"uk": ["united kingdom", "uk", "great britain", "england"], "türkiye": ["turkey"]}
@@ -470,6 +529,31 @@ def degree_requirement(criterion, facts, finish, result, today, scholarship):
                 else "Provide the degree certificate once it is awarded."
             ),
         )
+    years = conditions.get("completed_years_before_deadline")
+    if years:
+        # The date of the required degree: for a bachelor's degree the earliest one stated.
+        ends = [int(e["value"]) for e in facts.get("graduation_year", [])
+                if str(e["value"]).isdigit()]  # fmt: skip
+        result["evidence"] = entries + facts.get("graduation_year", [])
+        if not ends:
+            return finish(MISSING, f"The year of your {name} is not stated.", confidence=0)
+        end = min(ends) if required == 1 else max(ends)
+        until = date.fromisoformat(deadline) if deadline else today
+        limit = date(until.year - int(years), until.month, min(until.day, 28))
+        if date(end, 12, 31) <= limit:
+            return finish(SAT, f"Your {name} ({end}) is at least {years:g} years old.")
+        if date(end, 1, 1) > limit and deadline:
+            return finish(
+                FAIL,
+                f"The degree must be at least {years:g} years old at the deadline ({deadline}); "
+                f"yours is from {end}.",
+            )
+        return finish(
+            MANUAL,
+            f"Whether your {name} ({end}) is {years:g} years old at the deadline depends on the "
+            "exact dates.",
+            confidence=0.5,
+        )
     return finish(
         SAT,
         f"Your documents state a {name}"
@@ -539,6 +623,13 @@ def work_experience(criterion, facts, finish, result):
             most = facts.get("work_experience_months_after_degree_max", [])
             upper = float(most[0]["value"]) if most else months
             result["evidence"] = after
+            if months >= needed and conditions.get("kind"):
+                return finish(
+                    MANUAL,
+                    f"At least {months:g} months after the degree ({needed:g} required). Whether "
+                    f"the work counts as {conditions['kind']} is for the programme to decide.",
+                    confidence=0.5,
+                )
             if months >= needed:
                 return finish(
                     SAT, f"At least {months:g} months after the degree; {needed:g} required."
@@ -570,6 +661,13 @@ def work_experience(criterion, facts, finish, result):
     if not total:
         return finish(MISSING, "No work experience is stated.", confidence=0)
     months = float(total[0]["value"])
+    if months >= needed and conditions.get("kind"):
+        return finish(
+            MANUAL,
+            f"{months:g} months of experience stated ({needed:g} required). Whether the work counts "
+            f"as {conditions['kind']} is for the programme to decide.",
+            confidence=0.5,
+        )
     return finish(
         SAT if months >= needed else FAIL,
         f"{months:g} months of experience stated (internships included); {needed:g} required.",
@@ -582,6 +680,17 @@ def nationality_list(criterion, facts, finish, result):
     if not entries:
         return finish(MISSING, "Your nationality is not stated.", confidence=0)
     listed = [str(v).lower() for v in criterion.required_value or []]
+    if (criterion.conditions or {}).get("outside"):
+        # The list names the countries whose citizens cannot apply.
+        inside = [e for e in entries if str(e["value"]).lower() in listed]
+        if inside and len(inside) < len(entries):
+            return finish(
+                MANUAL, "You state several nationalities; ask the programme which counts.", 0, 0.5
+            )
+        return finish(
+            FAIL if inside else SAT,
+            f"{entries[0]['value']} is {'inside' if inside else 'outside'} the excluded area.",
+        )
     if any(str(e["value"]).lower() in listed for e in entries):
         return finish(SAT, f"{entries[0]['value']} is on the published list.")
     if (criterion.conditions or {}).get("list_complete"):
@@ -598,6 +707,21 @@ def language_level(criterion, facts, finish, result):
     result["evidence"] = entries
     required = str(criterion.required_value).upper()
     language = criterion.key.split(":", 1)[-1].title()
+    if language == "English":
+        for test, levels in CEFR_SCORES.items():
+            scores = facts.get(test, [])
+            reached = next(
+                (c for low, c in levels if scores and float(scores[0]["value"]) >= low), None
+            )
+            if reached and CEFR_RANK[reached] >= CEFR_RANK.get(required, 9):
+                result["evidence"] = scores
+                return finish(
+                    MISSING,
+                    f"{test.upper()} {float(scores[0]['value']):g} corresponds to CEFR {reached} in "
+                    f"the test owner's table, and {required} is required. The source does not say "
+                    "that it accepts this test, so check before you apply.",
+                    confidence=0.5,
+                )
     if not entries:
         return finish(MISSING, f"No {language} level is stated.", confidence=0)
     level = str(entries[0]["value"]).upper()
@@ -632,6 +756,20 @@ def evidence_review(criterion, facts, finish, result):
                 "official certificate.",
             )
         return finish(MISSING, "No language certificate is uploaded.", confidence=0)
+    if key.startswith("language_ability:"):
+        language = key.split(":", 1)[1]
+        stated = facts.get(f"language_level:{language}", [])
+        if language == "english":
+            stated = facts.get("ielts", []) + facts.get("toefl", []) + stated
+        result["evidence"] = stated
+        if not stated:
+            return finish(MISSING, f"No {language.title()} level is stated.", confidence=0)
+        return finish(
+            MANUAL,
+            "The source asks for good language skills without a minimum score; the programme "
+            "judges them.",
+            confidence=0.5,
+        )
     if key == "academic_standing":
         grades = facts.get("gpa", []) + facts.get("Transcript", [])
         result["evidence"] = grades

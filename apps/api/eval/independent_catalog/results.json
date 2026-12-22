@@ -181,5 +181,103 @@
       "europeia/E english: expected met, got open",
       "europeia/F no_doctorate: expected open, got not_found"
     ]
+  },
+  "after_fixes": {
+    "scholarships": 8,
+    "cvs": 6,
+    "pairs": 48,
+    "cv_facts": {
+      "correct": 27,
+      "of": 27,
+      "percent": 100.0
+    },
+    "requirements_found": {
+      "correct": 27,
+      "of": 27,
+      "percent": 100.0
+    },
+    "exact_citations": {
+      "correct": 29,
+      "of": 29,
+      "percent": 100.0
+    },
+    "requirement_decisions": {
+      "correct": 140,
+      "of": 162,
+      "percent": 86.4
+    },
+    "eligibility": {
+      "correct": 41,
+      "of": 48,
+      "percent": 85.4
+    },
+    "open_decided_as_not_met": {
+      "count": 1,
+      "of": 80
+    },
+    "false_not_eligible": 0,
+    "false_eligible": 0,
+    "fit_arithmetic": {
+      "correct": 48,
+      "of": 48,
+      "percent": 100.0
+    },
+    "fit_equals_hand_labels": {
+      "correct": 36,
+      "of": 48,
+      "percent": 75.0
+    },
+    "confusion": {
+      "met -> met": 44,
+      "met -> open": 7,
+      "not_met -> not_met": 19,
+      "not_met -> open": 12,
+      "open -> met": 2,
+      "open -> not_met": 1,
+      "open -> open": 77
+    },
+    "errors": [
+      "ediss/B field: expected not_met, got open",
+      "ediss/B english: expected not_met, got open",
+      "ediss/B eligibility: expected not_eligible, got open",
+      "ediss/B fit: from hand labels 31.2, engine 100.0",
+      "ediss/C field: expected not_met, got open",
+      "ediss/C eligibility: expected not_eligible, got open",
+      "ediss/C fit: from hand labels 50.0, engine 100.0",
+      "ediss/D english: expected not_met, got open",
+      "ediss/D eligibility: expected not_eligible, got open",
+      "ediss/D fit: from hand labels 62.5, engine 100.0",
+      "ediss/E field: expected not_met, got open",
+      "ediss/E eligibility: expected not_eligible, got open",
+      "ediss/E fit: from hand labels 68.8, engine 100.0",
+      "maastricht/E no_dutch_study: expected not_met, got open",
+      "jjwbgsp/D employment: expected open, got not_met",
+      "jjwbgsp/E employment: expected met, got open",
+      "jjwbgsp/F degree_age: expected not_met, got open",
+      "jjwbgsp/F eligibility: expected not_eligible, got open",
+      "jjwbgsp/F fit: from hand labels 0.0, engine None",
+      "hannover/A field: expected not_met, got open",
+      "hannover/C wet_lab: expected met, got open",
+      "hannover/D field: expected not_met, got open",
+      "hannover/E field: expected not_met, got open",
+      "hannover/E eligibility: expected not_eligible, got open",
+      "hannover/E fit: from hand labels 50.0, engine 100.0",
+      "hannover/F field: expected met, got open",
+      "hannover/F fit: from hand labels 50.0, engine 0.0",
+      "emerald/B english: expected not_met, got open",
+      "emerald/B eligibility: expected not_eligible, got open",
+      "emerald/B fit: from hand labels 62.5, engine 100.0",
+      "emerald/D english: expected not_met, got open",
+      "europeia/A english: expected met, got open",
+      "europeia/A fit: from hand labels 37.5, engine 0.0",
+      "europeia/B english: expected met, got open",
+      "europeia/B fit: from hand labels 37.5, engine 0.0",
+      "europeia/C degree: expected open, got met",
+      "europeia/C fit: from hand labels None, engine 100.0",
+      "europeia/D english: expected met, got open",
+      "europeia/D fit: from hand labels 37.5, engine 0.0",
+      "europeia/E degree: expected open, got met",
+      "europeia/E english: expected met, got open"
+    ]
   }
 }
