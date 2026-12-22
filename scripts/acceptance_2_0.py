@@ -510,7 +510,13 @@ def main() -> int:
         ms,
     )
     r, body, ms = run.call("GET", "/lab/finetune")
-    run.check("Lab fine-tuning view", r.status_code == 200, r.status_code, ms)
+    logged = (((body or {}).get("run") or {}).get("metrics") or {}).get("train") or []
+    run.check(
+        "Lab fine-tuning view: training run, loss curve and test split",
+        r.status_code == 200 and len(logged) > 0 and (body or {}).get("held_out_examples", 0) > 0,
+        {"logged_points": len(logged), "test_split": (body or {}).get("held_out_examples")},
+        ms,
+    )
     r, body, ms = run.call_ai(
         "POST",
         "/lab/inspect",

@@ -10,6 +10,11 @@ COPY apps/api/pyproject.toml apps/api/uv.lock ./
 RUN UV_COMPILE_BYTECODE=1 uv sync --frozen --no-dev --group onnx --python /usr/local/bin/python \
     && python -m compileall -q /usr/local/lib/python3.12
 COPY apps/api/ ./
+# Files the AI Lab reads: training run log, config, dataset card and test split. genai.py resolves
+# ML_ROOT as /app/../../ml, i.e. /ml. The training split is not needed at runtime.
+COPY ml/runs /ml/runs
+COPY ml/config /ml/config
+COPY ml/data/dataset_card.json ml/data/test.jsonl /ml/data/
 RUN python -m compileall -q app alembic
 # Bake the pinned ONNX encoder exports into the image so a running server needs no model download.
 ENV HF_HOME=/app/.hf
