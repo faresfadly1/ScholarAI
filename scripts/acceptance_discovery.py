@@ -11,7 +11,7 @@ import secrets
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
-from datetime import UTC, date, datetime
+from datetime import UTC, datetime
 from pathlib import Path
 
 FIXTURES = Path(__file__).resolve().parents[1] / "apps/api/tests/fixtures"
@@ -59,7 +59,7 @@ def search_checks(run) -> list[dict]:
         len(slugs) == len(set(slugs)) == total,
         [len(slugs), len(set(slugs)), total],
     )
-    today = date.today().isoformat()
+    today = datetime.now(UTC).date().isoformat()
     wrong = [
         i["slug"]
         for i in items
