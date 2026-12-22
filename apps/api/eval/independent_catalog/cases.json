@@ -1,0 +1,182 @@
+{
+  "_note": "Independent accuracy test (December 2026). Eight official pages and six fictional CVs that were never used to develop or tune the extractor or the scoring engine. The texts are exact excerpts of the official pages. Every label was written by hand from the text and the CV, and committed before the engine was run on them. Decisions: met, not_met, open. 'open' means that the text and the CV together do not settle the question (missing evidence, a judgement call, or a list kept elsewhere).",
+  "as_of": "2026-12-22",
+  "cvs": {
+    "A": {
+      "text": "Mariam Farouk Adel\nAlexandria, Egypt\nNationality: Egyptian\nDate of birth: 14 March 2000\n\nEDUCATION\nBachelor of Science in Computer Engineering, Alexandria University, September 2018 - June 2023\nCumulative GPA: 3.5 / 4.0\n\nEXPERIENCE\nSoftware Engineer, Delta Systems, Alexandria, September 2023 - Present\n\nLANGUAGES\nArabic (native)\nEnglish: IELTS Academic 7.0 (May 2026)\n",
+      "facts": {"nationality": "Egypt", "degree": "Bachelor", "field_of_study": "Computer Engineering", "gpa": 3.5, "gpa_scale": 4.0, "ielts": 7.0}
+    },
+    "B": {
+      "text": "Rafael Monteiro Lima\nBelo Horizonte, Brazil\nNationality: Brazilian\nDate of birth: 2 August 1995\n\nEDUCATION\nBachelor's degree in Mining Engineering, Federal University of Minas Gerais, February 2013 - December 2017\nGPA: 8.1 / 10\n\nEXPERIENCE\nMining Engineer, Serra Mineral, February 2018 - Present\n\nLANGUAGES\nPortuguese (native)\nEnglish: TOEFL iBT 84 (June 2025)\n",
+      "facts": {"nationality": "Brazil", "degree": "Bachelor", "field_of_study": "Mining Engineering", "gpa": 8.1, "gpa_scale": 10, "toefl": 84}
+    },
+    "C": {
+      "text": "Lena Hoffmeister\nMunich, Germany\nNationality: German\nDate of birth: 9 November 1999\n\nEDUCATION\nMaster of Science in Molecular Biology, Technical University of Munich, October 2022 - September 2024\nBachelor of Science in Biology, University of Regensburg, October 2019 - September 2022\n\nRESEARCH\nMaster's thesis: wet lab research on bacterial membrane proteins, 12 months in the laboratory\n\nLANGUAGES\nGerman (native)\nEnglish (C1)\n",
+      "facts": {"nationality": "Germany", "degree": "Master", "field_of_study": "Molecular Biology"}
+    },
+    "D": {
+      "text": "Dewi Anggraini Putri\nBandung, Indonesia\nNationality: Indonesian\nDate of birth: 21 January 2005\n\nEDUCATION\nBachelor of Computer Science, Bandung Institute of Technology, August 2023 - June 2027 (expected)\nGPA: 3.2 / 4.0\n\nPROJECTS\nCampus bus tracking application\n\nLANGUAGES\nIndonesian (native)\nEnglish: IELTS 6.0 (October 2026)\n",
+      "facts": {"nationality": "Indonesia", "field_of_study": "Computer Science", "gpa": 3.2, "gpa_scale": 4.0, "ielts": 6.0}
+    },
+    "E": {
+      "text": "Chinedu Okafor\nAbuja, Nigeria\nNationality: Nigerian\nDate of birth: 30 May 1990\n\nEDUCATION\nMaster of Arts in Development Economics, University of Amsterdam, Netherlands, September 2014 - August 2015\nBachelor of Science in Economics, University of Lagos, September 2009 - July 2013\n\nEXPERIENCE\nProgramme Officer (full-time), Water and Development Foundation, Abuja, October 2015 - Present\n\nLANGUAGES\nEnglish: TOEFL iBT 100 (March 2025)\n",
+      "facts": {"nationality": "Nigeria", "degree": "Master", "toefl": 100}
+    },
+    "F": {
+      "text": "Sam Taylor\n\nEDUCATION\nBSc Physics, 2020 - 2024\nGPA 6.9/10\n\nSKILLS\nPython, MATLAB, data analysis\n",
+      "facts": {"degree": "Bachelor", "field_of_study": "Physics", "gpa": 6.9, "gpa_scale": 10}
+    }
+  },
+  "scholarships": {
+    "ediss": {
+      "url": "https://www.master-ediss.eu/admission-requirements/",
+      "text": "## Admission requirements\n- A Bachelor’s or equivalent undergraduate degree (at least 180 ECTS) from an accredited university, in computer science, software engineering or equivalent subject.\n- Good command of English language: TOEFL iBT (minimum score 93) or IELTS Academic (minimum score 6,5 with no individual score under 6).",
+      "requirements": {
+        "degree": {"pattern": "Bachelor.s or equivalent", "aspect": "degree", "fit": "academic"},
+        "field": {"pattern": "Bachelor.s or equivalent", "aspect": "field", "fit": "academic"},
+        "english": {"pattern": "TOEFL iBT", "aspect": "language", "fit": "language"}
+      }
+    },
+    "serp": {
+      "url": "https://master-serp.com/apply/admission-criteria",
+      "text": "## Admission criteria\n- Applicants should have or should be in process to get a Bachelor degree at the time of the application.\n- TOEFL: Paper Based Test: 550 or higher, Computer Based Test: 213 or higher, Internet Based Test: 82 or higher.\n- IELTS: 6.0 points or higher",
+      "requirements": {
+        "degree": {"pattern": "Bachelor degree", "aspect": "degree", "fit": "academic"},
+        "english": {"pattern": "TOEFL|IELTS", "aspect": "language", "fit": "language", "alternatives": true}
+      }
+    },
+    "maastricht": {
+      "url": "https://www.maastrichtuniversity.nl/studeren/toelating-inschrijving/financing-your-studies/scholarships/maastricht-university-nl-high",
+      "text": "## Who is eligible?\nAll candidates must meet the following requirements:\n- You hold a nationality in a country outside the EU/EEA, Switzerland or Surinam and meet the requirements for obtaining an entry visa and residence permit for the Netherlands.\n- You have never participated in a degree-seeking higher education programme in the Netherlands.\n- You are not older than 35 years of age on 1 September 2027.\n- You have obtained excellent results during your prior education programmes, as demonstrated by your latest grade transcript showing a GPA of 7.5 out of 10 or higher.",
+      "requirements": {
+        "nationality": {"pattern": "outside the EU/EEA", "aspect": "nationality", "fit": null},
+        "no_dutch_study": {"pattern": "never participated", "aspect": "other", "fit": null},
+        "age": {"pattern": "35 years of age", "aspect": "age", "fit": null},
+        "gpa": {"pattern": "7\\.5 out of 10", "aspect": "gpa", "fit": "academic"}
+      }
+    },
+    "jjwbgsp": {
+      "url": "https://www.worldbank.org/en/programs/scholarships/jj-wbgsp",
+      "deadline": "2027-02-26",
+      "text": "## Eligibility\nBroadly speaking, Developing Country nationals must:\n- Be a national of a World Bank member developing country on this list;\n- Hold a bachelor’s (or equivalent) degree earned at least 3 years prior to the Application Deadline date;\n- Have at least 3 years of paid development-related employment since earning a bachelor’s degree (or equivalent university degree);",
+      "requirements": {
+        "nationality": {"pattern": "World Bank member developing country", "aspect": "nationality", "fit": null},
+        "degree_age": {"pattern": "earned at least 3 years prior", "aspect": "degree", "fit": "academic"},
+        "employment": {"pattern": "development-related employment", "aspect": "experience", "fit": "experience"}
+      }
+    },
+    "saclay": {
+      "url": "https://www.universite-paris-saclay.fr/en/admission/bourses-et-aides-financieres/international-masters-scholarships-program",
+      "text": "## Eligibility criteria\n- Admission in a master’s degree of Université Paris-Saclay\n- First-time enrolment in France (students who have never been registered in a French Higher Education Institution)\n- Under 30 years of age during the year of application",
+      "requirements": {
+        "admission": {"pattern": "Admission in a master", "aspect": "other", "fit": null},
+        "first_france": {"pattern": "First-time enrolment", "aspect": "other", "fit": null},
+        "age": {"pattern": "Under 30 years", "aspect": "age", "fit": null}
+      }
+    },
+    "hannover": {
+      "url": "https://euraxess.ec.europa.eu/jobs/funding/phd-opportunities-hannover-biomedical-research-school",
+      "text": "## Requirements\n- A Master’s degree (or equivalent) in Medicine, Veterinary Medicine, Life Sciences, or Natural/ Materials Sciences (for Regenerative Sciences)\n- A strong academic record and passion for research (wet lab research experience required!)\n- Excellent written and spoken English",
+      "requirements": {
+        "degree": {"pattern": "Master.s degree \\(or equivalent\\)", "aspect": "degree", "fit": "academic"},
+        "field": {"pattern": "Master.s degree \\(or equivalent\\)", "aspect": "field", "fit": "academic"},
+        "wet_lab": {"pattern": "wet lab", "aspect": "research", "fit": "research"},
+        "english": {"pattern": "written and spoken English", "aspect": "language", "fit": "language"}
+      }
+    },
+    "emerald": {
+      "url": "https://www.emerald.uliege.be/apply-3/admission-criteria/",
+      "text": "## Who can apply ?\n- Candidates must have a Bachelor’s Degree in Minerals Engineering, Mining Engineering, Chemical Engineering, Geological Engineering, Metallurgical Engineering, Materials Engineering.\n- At least 22.5 ECTS in university level mathematics is required for application eligibility.\n- An English Proficiency test/document for non-English speakers : TOEFL min.87, IELTS min. 6.5",
+      "requirements": {
+        "degree": {"pattern": "Minerals Engineering", "aspect": "degree", "fit": "academic"},
+        "field": {"pattern": "Minerals Engineering", "aspect": "field", "fit": "academic"},
+        "maths": {"pattern": "22\\.5 ECTS", "aspect": "other", "fit": "academic"},
+        "english": {"pattern": "TOEFL min", "aspect": "language", "fit": "language"}
+      }
+    },
+    "europeia": {
+      "url": "https://euraxess.ec.europa.eu/jobs/funding/ii-call-applications-7-phd-studentships-2027-fct-universidade-europeia-challengeeu",
+      "text": "## Applicant Eligibility Requirements\nApplicants for a PhD studentship must meet all of the following requirements.\n- Hold a master’s degree in a field relevant to the chosen doctoral program and the research areas covered by this call.\n- Be permanent and habitual residents of Portugal on the studentship start date.\n- Not hold a doctoral degree.\n- Applicants must demonstrate at least CEFR B1 English proficiency.",
+      "requirements": {
+        "degree": {"pattern": "Hold a master", "aspect": "degree", "fit": "academic"},
+        "residence": {"pattern": "residents of Portugal", "aspect": "other", "fit": null},
+        "no_doctorate": {"pattern": "Not hold a doctoral", "aspect": "other", "fit": null},
+        "english": {"pattern": "CEFR B1", "aspect": "language", "fit": "language"}
+      }
+    }
+  },
+  "labels": {
+    "ediss": {
+      "_why": "English also asks for no individual IELTS score under 6; A gives only the overall score, so it stays open. Computer engineering and physics may or may not count as an 'equivalent subject'. D has not graduated yet.",
+      "A": {"degree": "met", "field": "open", "english": "open", "eligibility": "open"},
+      "B": {"degree": "met", "field": "not_met", "english": "not_met", "eligibility": "not_eligible"},
+      "C": {"degree": "met", "field": "not_met", "english": "open", "eligibility": "not_eligible"},
+      "D": {"degree": "open", "field": "met", "english": "not_met", "eligibility": "not_eligible"},
+      "E": {"degree": "met", "field": "not_met", "english": "met", "eligibility": "not_eligible"},
+      "F": {"degree": "met", "field": "open", "english": "open", "eligibility": "open"}
+    },
+    "serp": {
+      "_why": "One accepted test is enough. A degree in progress is explicitly accepted.",
+      "A": {"degree": "met", "english": "met", "eligibility": "eligible"},
+      "B": {"degree": "met", "english": "met", "eligibility": "eligible"},
+      "C": {"degree": "met", "english": "open", "eligibility": "open"},
+      "D": {"degree": "met", "english": "met", "eligibility": "eligible"},
+      "E": {"degree": "met", "english": "met", "eligibility": "eligible"},
+      "F": {"degree": "met", "english": "open", "eligibility": "open"}
+    },
+    "maastricht": {
+      "_why": "A 4-point GPA cannot be compared safely with 7.5/10. A CV that lists no Dutch degree does not prove there is none. F gives no nationality or age.",
+      "A": {"nationality": "met", "no_dutch_study": "open", "age": "met", "gpa": "open", "eligibility": "open"},
+      "B": {"nationality": "met", "no_dutch_study": "open", "age": "met", "gpa": "met", "eligibility": "open"},
+      "C": {"nationality": "not_met", "no_dutch_study": "open", "age": "met", "gpa": "open", "eligibility": "not_eligible"},
+      "D": {"nationality": "met", "no_dutch_study": "open", "age": "met", "gpa": "open", "eligibility": "open"},
+      "E": {"nationality": "met", "no_dutch_study": "not_met", "age": "not_met", "gpa": "open", "eligibility": "not_eligible"},
+      "F": {"nationality": "open", "no_dutch_study": "open", "age": "open", "gpa": "not_met", "eligibility": "not_eligible"}
+    },
+    "jjwbgsp": {
+      "_why": "The country list is published elsewhere. Whether A's and B's jobs are development-related is a judgement. E's is: a full-time job at a development foundation since October 2015.",
+      "A": {"nationality": "open", "degree_age": "met", "employment": "open", "eligibility": "open"},
+      "B": {"nationality": "open", "degree_age": "met", "employment": "open", "eligibility": "open"},
+      "C": {"nationality": "open", "degree_age": "met", "employment": "open", "eligibility": "open"},
+      "D": {"nationality": "open", "degree_age": "not_met", "employment": "open", "eligibility": "not_eligible"},
+      "E": {"nationality": "open", "degree_age": "met", "employment": "met", "eligibility": "open"},
+      "F": {"nationality": "open", "degree_age": "not_met", "employment": "open", "eligibility": "not_eligible"}
+    },
+    "saclay": {
+      "_why": "Admission and earlier enrolment in France cannot be read from these CVs.",
+      "A": {"admission": "open", "first_france": "open", "age": "met", "eligibility": "open"},
+      "B": {"admission": "open", "first_france": "open", "age": "not_met", "eligibility": "not_eligible"},
+      "C": {"admission": "open", "first_france": "open", "age": "met", "eligibility": "open"},
+      "D": {"admission": "open", "first_france": "open", "age": "met", "eligibility": "open"},
+      "E": {"admission": "open", "first_france": "open", "age": "not_met", "eligibility": "not_eligible"},
+      "F": {"admission": "open", "first_france": "open", "age": "open", "eligibility": "open"}
+    },
+    "hannover": {
+      "_why": "'Excellent' English has no published threshold. Mining engineering might count as materials science.",
+      "A": {"degree": "not_met", "field": "not_met", "wet_lab": "open", "english": "open", "eligibility": "not_eligible"},
+      "B": {"degree": "not_met", "field": "open", "wet_lab": "open", "english": "open", "eligibility": "not_eligible"},
+      "C": {"degree": "met", "field": "met", "wet_lab": "met", "english": "open", "eligibility": "open"},
+      "D": {"degree": "not_met", "field": "not_met", "wet_lab": "open", "english": "open", "eligibility": "not_eligible"},
+      "E": {"degree": "met", "field": "not_met", "wet_lab": "open", "english": "open", "eligibility": "not_eligible"},
+      "F": {"degree": "not_met", "field": "met", "wet_lab": "open", "english": "open", "eligibility": "not_eligible"}
+    },
+    "emerald": {
+      "_why": "The list of accepted bachelor's degrees is closed, so another subject does not meet it. Mathematics credits are not in any CV.",
+      "A": {"degree": "met", "field": "not_met", "maths": "open", "english": "met", "eligibility": "not_eligible"},
+      "B": {"degree": "met", "field": "met", "maths": "open", "english": "not_met", "eligibility": "not_eligible"},
+      "C": {"degree": "met", "field": "not_met", "maths": "open", "english": "open", "eligibility": "not_eligible"},
+      "D": {"degree": "open", "field": "not_met", "maths": "open", "english": "not_met", "eligibility": "not_eligible"},
+      "E": {"degree": "met", "field": "not_met", "maths": "open", "english": "met", "eligibility": "not_eligible"},
+      "F": {"degree": "met", "field": "not_met", "maths": "open", "english": "open", "eligibility": "not_eligible"}
+    },
+    "europeia": {
+      "_why": "Whether a master's field is 'relevant' is a judgement. A self-declared level is not proof. No CV shows a doctorate, but none states that there is none.",
+      "A": {"degree": "not_met", "residence": "open", "no_doctorate": "open", "english": "met", "eligibility": "not_eligible"},
+      "B": {"degree": "not_met", "residence": "open", "no_doctorate": "open", "english": "met", "eligibility": "not_eligible"},
+      "C": {"degree": "open", "residence": "open", "no_doctorate": "open", "english": "open", "eligibility": "open"},
+      "D": {"degree": "not_met", "residence": "open", "no_doctorate": "open", "english": "met", "eligibility": "not_eligible"},
+      "E": {"degree": "open", "residence": "open", "no_doctorate": "open", "english": "met", "eligibility": "open"},
+      "F": {"degree": "not_met", "residence": "open", "no_doctorate": "open", "english": "open", "eligibility": "not_eligible"}
+    }
+  }
+}
