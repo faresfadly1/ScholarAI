@@ -3,7 +3,7 @@
 <table class="meta">
 <tr><th>University</th><td>OSTİM Technical University</td><th>Course</th><td>SENG 378 — Generative AI</td></tr>
 <tr><th>Instructor</th><td>Dr. Aytaç Gökçe</td><th>Submission date</th><td>27 December 2026</td></tr>
-<tr><th>Release</th><td colspan="3"><b>v2.0.3</b>, branch <code>main</code> · release merge <code>fb15918</code> (tag <code>v2.0.3</code>) · submission commit <code>{{commit}}</code></td></tr>
+<tr><th>Release</th><td colspan="3"><b>v2.1.0</b>, branch <code>main</code> · release merge <code>55ff7dd</code> (tag <code>v2.1.0</code>) · submission commit <code>{{commit}}</code></td></tr>
 <tr><th>Live application</th><td colspan="3"><a href="https://scholarai-indol.vercel.app/">https://scholarai-indol.vercel.app/</a> · repository <a href="https://github.com/faresfadly1/ScholarAI">https://github.com/faresfadly1/ScholarAI</a></td></tr>
 </table>
 
@@ -33,7 +33,7 @@ records (D#) and dated public data from APIs (A#). It never predicts admission, 
 
 ![Figure 1. Evidence flow of the generative-AI pipeline (local demonstration configuration).](../../apps/api/eval/results/charts/architecture_v2.png)
 
-![Figure 2. Local demonstration and public production deployment of v2.0.3. Both run the same FastAPI code, including the deterministic eligibility engine.](../../apps/api/eval/results/charts/deployment_v203.png)
+![Figure 2. Local demonstration and public production deployment. Both run the same FastAPI code, including the deterministic eligibility engine.](../../apps/api/eval/results/charts/deployment_v203.png)
 
 **Local version (demo and all experiments).** The front end is built with Next.js 16 and React 19,
 and the back end with FastAPI, SQLAlchemy and Alembic. PostgreSQL 18 with pgvector 0.8.7 holds both the structured data and the vectors. The encoders run with
@@ -131,16 +131,21 @@ model as a `D#` record, and the model is told to explain it, not to recompute it
 `verify_answer` checks the answer and the UI shows the result (Figure 5c). E4 in Section 7.1
 measures the effect of the prompt.
 
-## 5. Scholarship analysis and Fit Score (v2.0.3)
+## 5. Scholarship search, analysis and Fit Score
 
-Version 2.0.3 added an analysis page that compares a student's CV with any scholarship given as official URLs, PDFs or pasted text. We kept this part rule-based on purpose: no language
-model decides a requirement or a score.
+**Search (v2.1.0).** Students can search 241 real scholarships from official sources: 45 provider
+pages (e.g. Chevening, Stipendium Hungaricum, Türkiye Bursları, GKS), 191 Erasmus Mundus programmes and 5
+EURAXESS calls. Dates and funding are stored with a quote and its address, open or closed is worked
+out from today's date, and anything we could not verify is shown as *Unknown* or *Not available*. This data is
+kept apart from the RAG corpus and all evaluation sets.
+
+**Analysis (v2.0.3).** The analysis page compares a CV with a scholarship from the search or from
+official URLs, PDFs or pasted text. We kept it rule-based on purpose: no language model decides a requirement or a score.
 
 **Scholarship extraction.** Users can submit any URL, so every URL goes through an SSRF-safe
 fetcher. It allows only public addresses, checks every redirect again and pins it to the checked
 IP, and has size and time limits. PDF text is re-ordered column by column. One scholarship can be
-built from several sources, for example an information page, the call PDF and a document list.
-Title, country, deadline and funding are read from each source and merged: the first source that
+built from several sources; the first source that
 states a detail is used, and missing details stay empty. Only text in eligibility, requirement and
 document sections becomes a requirement. Selection criteria become preferences, and duties after the
 award, funding and navigation text are ignored. Every requirement keeps the exact text it came from.
@@ -277,14 +282,11 @@ generation flags answers that contradict them. "Corrected" and "re-scored" nDCG 
 new relevant pages; the original files used a duplicate-sensitive nDCG that could exceed 1 (recorded
 order, recall and MRR are unchanged).
 
-### 7.2 Scholarship analysis (v2.0.3 dataset)
+### 7.2 Scholarship analysis
 
-*Labelled cases* (`apps/api/eval/labelled_cases/`): 56 pairs = 8 fictional CVs × 7 scholarship
-texts (five shortened from the official Chevening, EMECS Erasmus Mundus, DAAD EPOS and DAAD Master
-pages, two synthetic), with 77 CV facts, 232 requirement statuses, the eligibility outcome and a
-hand-computed Fit Score, all labelled before the first run. *Real sources*
-(`apps/api/eval/real_sources/`): seven official sources (11 pages and PDFs from DAAD,
-EMECS, Stipendium Hungaricum and Chevening), labelled in advance.
+For v2.0.3 we hand-labelled 56 pairs (8 fictional CVs × 7 scholarship texts, five of them shortened
+official pages) and seven official sources (11 pages and PDFs), all before the first run
+(`apps/api/eval/labelled_cases/`, `real_sources/`).
 
 | Metric | First (blind) run | After fixes (in-sample) |
 |----------------------------------------------------|---------------------|---------------------------|
@@ -293,45 +295,47 @@ EMECS, Stipendium Hungaricum and Chevening), labelled in advance.
 | Requirement status accuracy (232) | 77.2 % | 100 % |
 | Mandatory eligibility accuracy (56) | 75.0 % | 100 % |
 | Fit Score vs hand computation (56) | 78.6 % | 100 % |
-| Fit maths reproduced by an independent implementation | 100 % | 100 % |
 | Real sources: requirement precision / recall (38) | 97.4 % / 100 % | 100 % / 100 % |
 | Real sources: citations exact / metadata / page type | 85/85 · 13/14 · 7/7 | 84/84 · 14/14 · 7/7 |
 | Open requirements decided as Not met · false "not eligible" | 0 · 0 | 0 · 0 |
 
-**How to read these results.** The first run is only a **limited baseline measurement** on a small
-set (56 labelled pairs and 7 sources). It told us where the first version failed, but it is not an
-estimate of accuracy for scholarships in general. The 100 % figures were measured **on the same
-cases and sources that revealed the defects**, not on an independent held-out set. They show that
-the fixes work on these cases, not real-world accuracy. Every fix was a general rule (e.g. a wider
-nationality vocabulary, post-degree experience bounded at both ends of the graduation year,
-skipping duties after the award). We also corrected 12 labels that were annotator errors, each with a written reason. CI requires these metrics to stay at 100 % and every safety count at 0.
-One team member's real CV was also checked privately against the seven sources, and the decisions
-were compared by hand (nothing was stored or sent to an external AI provider). It gave 3 provisional scores, 1 complete score and 3 *insufficient evidence* results; no qualification was
-invented.
+The 100 % figures were measured **on the same cases that revealed the defects**, so they show that the
+fixes work, not real-world accuracy (12 labels were also corrected as annotator errors, each with a
+written reason). For v2.1.0 we therefore built an **independent test**: 19 official pages and 15
+fictional CVs in three sets, labelled and committed to git before the program saw them.
 
-## 8. Production deployment and results (v2.0.3)
+| Independent test (98 pairs, 72 requirements) | First (blind) run | After fixes (in-sample) |
+|----------------------------------------------------|---------------------|---------------------------|
+| CV facts read correctly (74) | 94.6 % | – |
+| Requirements turned into a rule (72) | 69.4 % | 95.8 % |
+| Requirement decisions equal to the label (368) | 51.1 % | 86.1 % |
+| Eligibility outcome equal to the label (98) | 61.2 % | 89.8 % |
+| False "eligible" · false "not eligible" | 4 · 5 | 0 · 0 |
 
-| Check on the public site (7 December 2026) | Result |
+The blind column is our honest estimate for a new page: most differences are requirements that were missed
+or left open, but 9 of 98 pairs got a clearly wrong outcome. A sentence that no rule can read is now shown to the
+student as *to check*, and the result is not *eligible* until then. All citations were exact excerpts.
+
+## 8. Production deployment and results (v2.1.0)
+
+| Check on the public site (22 December 2026) | Result |
 |----------------------------------------------------|------------------------------------------------|
-| Acceptance test: sign-up, CSRF, upload, scholarships, analysis, export, deletion, RAG, both models | **53/53**; both models answered with citations on WebGPU |
-| Scholarship analysis on 7 official sources (deployed vs tested engine) | **16/16**: same decisions and Fit Scores; a site that blocks automated readers was explained, nothing invented |
-| Account e-mails in a real inbox (verification, reset, revocation, rate limit) | **36/36** |
-| Responsive layout: 21 routes × 10 widths (320–1920 px) × 4 browser configurations | **12/12** (Chromium/WebKit emulation, not physical phones) |
-| SSRF probe: internal or unsafe URLs submitted as sources | **8/8 refused** |
-| CI (138 API tests, web, e2e, Docker, Compose) · staging before release | all passed · acceptance 53/53, analysis 16/16 |
+| Acceptance test: accounts, isolation, scholarship search, import, analysis, export, deletion, RAG, both models | **94/94**; both models answered with citations on WebGPU |
+| Account e-mails in a real inbox (verification, reset, revocation, rate limit) | **all passed** (34 checks, one after a repeat) |
+| Responsive layout: every page, 320–1920 px, 4 browser configurations | **16/16** (Chromium/WebKit emulation, not physical phones) |
+| Internal or unsafe URLs submitted as sources · another student's data requested | all refused |
+| CI (229 API tests, web, e2e, Docker, Compose) · staging before release | all passed · acceptance 93/94 (one header that only the public host sends) |
 
-**Measured limits.** Running for free costs speed. The free API sleeps after 15 idle minutes, and
-the first request after that waited **138 s**; a start-up fix after v2.0.3 (16 December) cut this to
-about **36 s** (one measurement). Generated
+**Measured limits.** Running for free costs speed. The free API sleeps after 15 idle minutes;
+waking it takes about **36 s** (one measurement, 138 s before a start-up fix). Generated
 answers need WebGPU with 16-bit shaders and a one-time download of about 0.9 GB per model; on other
-devices retrieval, evidence, eligibility and the Fit Score still work. In the v2.0.3 production
-check a full Assistant answer took **116 s** with the base model (which can repeat itself until the
-600-token limit) and **94 s** with the fine-tuned model; on the test laptop we had measured 13–14
-tokens/s. Peak API memory was 428–458 MB of 512 MB, and requests queue on 0.1 CPU (six in parallel:
-slowest 47–53 s). Some official sites, such as Chevening, block automated readers from cloud
-addresses, so the user is asked to paste the text or upload the PDF. Free-tier limits: Render's 750
-instance-hours per month are shared by the workspace, Supabase pauses after 7 inactive days (a
-scheduled keep-alive prevents this) and Brevo sends 300 e-mails per day. We use no payment card,
+devices retrieval, evidence, eligibility and the Fit Score still work. In the production
+check a full Assistant answer took **152 s** with the base model (which can repeat itself until the
+600-token limit) and **123 s** with the fine-tuned model, including loading the model, at 13–15
+tokens/s. Peak API memory was 355 MB of 512 MB (458 MB in an earlier release), and requests queue on 0.1 CPU (six in parallel:
+slowest about 50 s). Some official sites block automated readers from cloud
+addresses; the student is then asked to paste the text or upload the PDF. Render's 750 free
+instance-hours per month are shared by the workspace, and Brevo sends 300 e-mails per day. We use no payment card,
 trial or paid API.
 
 ![Figure 5. v2.0.3 application screenshots, synthetic accounts only: (a) analysis in production with rule-based eligibility and a provisional Fit Score of 71.4 (shown as 71); (b) the same at 375 px; (c) grounded Assistant answer with citation and verification checks; (d) AI Lab.](../../apps/api/eval/results/charts/screens_v203.png){.screens}
@@ -355,8 +359,7 @@ trial or paid API.
   training run, and scripts that regenerate every number in this report.
 * **Use of AI tools.** The specification allows AI-assisted coding with full student responsibility. We used AI coding assistants (Anthropic Claude Code and OpenAI Codex) for a large
   part of the implementation, the experiment scripts and the documentation, including drafts of this
-  report. We set the requirements and constraints, checked the results and approved each release,
-  and we are responsible for the work. Every number comes from a committed result file.
+  report. We set the requirements, checked the results, approved each release and are responsible for the work. Every number comes from a committed result file.
 
 ## 10. Limitations and future work
 
@@ -371,15 +374,13 @@ questions (11/30 vs 17/30) and sometimes abstains because it memorised the scope
 strengths are structure, citation precision and abstention.
 
 **Checks and routing.** Generated eligibility explanations can still contradict the rule engine (we
-saw this with both models in the browser acceptance test). Our contradiction check flags them, but
-it is pattern-based, and the supported-number check once flagged a cited page number in a correctly
-sourced answer. These checks only approximate faithfulness. Routing was evaluated on very small
+saw this with both models). Our contradiction check flags them, but it is pattern-based, and the
+supported-number check once flagged a cited page number in a correct answer. Routing was evaluated on very small
 validation categories (4 cases each), and the programme detector misses names such as "Dissertation
 Scholarship". The frozen independent retrieval test also showed a real recall and latency cost from
 reranking and version selection.
 
-**Scholarship analysis.** The post-fix accuracy is in-sample (Section 7.2), so the next step is a
-held-out set of new scholarships and real CVs collected with consent. Residence history, "related
+**Scholarship analysis.** On new pages about half of the single decisions still differ from a human label (Section 7.2), mostly because they stay open. The labels come from one annotator and fictional CVs, so the next step is real CVs collected with consent. Residence history, "related
 field" and declarations are still left to a human. Scanned CVs without a text layer are not
 supported. With only a CV, sources whose requirements are mostly documents or nominations give
 *insufficient evidence*. Mobile layouts were tested by emulation, not on physical devices.
@@ -390,11 +391,9 @@ ScholarAI brings searchable evidence, rule-based checks and local or in-browser 
 together in one application, and it runs publicly at zero cost. On the development set, advanced RAG
 significantly improved end-to-end correctness over basic RAG (0.60 vs 0.40, p = 0.012). QLoRA
 fine-tuning taught the behaviour we wanted (valid JSON, precise citations, abstention, refusal), but
-it over-fitted the templates and lost factual accuracy on independent questions, so the base model is the default and the fine-tuned model remains selectable. Version 2.0.3 adds a
-rule-based, cited scholarship analysis whose Fit Score never counts unknown evidence as a failure
-and always shows its coverage and range. The independent sets (retrieval, E7d, E8c) and the routing
-rule were frozen before use. The scholarship-analysis labels were written before the first run, but
-12 were corrected afterwards, so its post-fix results are in-sample.
+it over-fitted the templates and lost factual accuracy on independent questions, so the base model is the default and the fine-tuned model remains selectable. The scholarship
+search and the cited, rule-based analysis make the project useful for real applications: the Fit Score never counts unknown evidence
+as a failure and always shows its coverage and range. The blind tests also show how much a student must still check in the official call.
 
 ## References
 
