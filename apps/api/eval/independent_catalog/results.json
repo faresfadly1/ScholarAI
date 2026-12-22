@@ -520,5 +520,127 @@
       "resco/I fit: from hand labels 100.0, engine 71.4",
       "resco/K fit: from hand labels 100.0, engine 71.4"
     ]
+  },
+  "set_3_first_run": {
+    "scholarships": 5,
+    "cvs": 4,
+    "pairs": 20,
+    "cv_facts": {
+      "correct": 20,
+      "of": 20,
+      "percent": 100.0
+    },
+    "requirements_found": {
+      "correct": 12,
+      "of": 19,
+      "percent": 63.2
+    },
+    "exact_citations": {
+      "correct": 32,
+      "of": 32,
+      "percent": 100.0
+    },
+    "requirement_decisions": {
+      "correct": 38,
+      "of": 76,
+      "percent": 50.0
+    },
+    "eligibility": {
+      "correct": 15,
+      "of": 20,
+      "percent": 75.0
+    },
+    "open_decided_as_not_met": {
+      "count": 0,
+      "of": 42
+    },
+    "false_not_eligible": 4,
+    "false_eligible": 0,
+    "fit_arithmetic": {
+      "correct": 20,
+      "of": 20,
+      "percent": 100.0
+    },
+    "fit_equals_hand_labels": {
+      "correct": 4,
+      "of": 20,
+      "percent": 20.0
+    },
+    "confusion": {
+      "met -> met": 17,
+      "met -> not_found": 12,
+      "met -> open": 5,
+      "open -> met": 5,
+      "open -> not_found": 16,
+      "open -> open": 21
+    },
+    "errors": [
+      "neurasmus/L fit: from hand labels 100.0, engine 71.4",
+      "neurasmus/M fit: from hand labels 100.0, engine 80.0",
+      "neurasmus/N english: expected met, got open",
+      "neurasmus/N fit: from hand labels 100.0, engine 71.4",
+      "neurasmus/O fit: from hand labels 100.0, engine 71.4",
+      "eminent: requirement degree was not found",
+      "eminent/L degree: expected met, got not_found",
+      "eminent: requirement field was not found",
+      "eminent/L field: expected open, got not_found",
+      "eminent: requirement grade was not found",
+      "eminent/L grade: expected open, got not_found",
+      "eminent/L eligibility: expected open, got not_eligible",
+      "eminent/L fit: from hand labels 100.0, engine 50.0",
+      "eminent/M degree: expected met, got not_found",
+      "eminent/M field: expected met, got not_found",
+      "eminent/M grade: expected open, got not_found",
+      "eminent/M english: expected met, got open",
+      "eminent/M eligibility: expected open, got not_eligible",
+      "eminent/M fit: from hand labels 100.0, engine 50.0",
+      "eminent/N degree: expected met, got not_found",
+      "eminent/N field: expected met, got not_found",
+      "eminent/N grade: expected open, got not_found",
+      "eminent/N english: expected met, got open",
+      "eminent/N eligibility: expected open, got not_eligible",
+      "eminent/N fit: from hand labels 100.0, engine 50.0",
+      "eminent/O degree: expected met, got not_found",
+      "eminent/O field: expected open, got not_found",
+      "eminent/O grade: expected open, got not_found",
+      "eminent/O eligibility: expected open, got not_eligible",
+      "eminent/O fit: from hand labels 100.0, engine 50.0",
+      "fameais: requirement degree was not found",
+      "fameais/L degree: expected met, got not_found",
+      "fameais: requirement field was not found",
+      "fameais/L field: expected open, got not_found",
+      "fameais: requirement english was not found",
+      "fameais/L english: expected open, got not_found",
+      "fameais/L fit: from hand labels 100.0, engine None",
+      "fameais/M degree: expected met, got not_found",
+      "fameais/M field: expected open, got not_found",
+      "fameais/M english: expected open, got not_found",
+      "fameais/M fit: from hand labels 100.0, engine None",
+      "fameais/N degree: expected met, got not_found",
+      "fameais/N field: expected met, got not_found",
+      "fameais/N english: expected met, got not_found",
+      "fameais/N fit: from hand labels 100.0, engine None",
+      "fameais/O degree: expected met, got not_found",
+      "fameais/O field: expected open, got not_found",
+      "fameais/O english: expected open, got not_found",
+      "fameais/O fit: from hand labels 100.0, engine None",
+      "promise/L field: expected open, got met",
+      "promise: requirement maths was not found",
+      "promise/L maths: expected open, got not_found",
+      "promise/L fit: from hand labels 100.0, engine 71.4",
+      "promise/M field: expected open, got met",
+      "promise/M maths: expected open, got not_found",
+      "promise/M english: expected open, got met",
+      "promise/M fit: from hand labels 100.0, engine 80.0",
+      "promise/N field: expected open, got met",
+      "promise/N maths: expected open, got not_found",
+      "promise/N english: expected met, got open",
+      "promise/N fit: from hand labels 100.0, engine 71.4",
+      "promise/O field: expected open, got met",
+      "promise/O maths: expected open, got not_found",
+      "promise/O fit: from hand labels 100.0, engine 71.4",
+      "epico/M field: expected met, got open",
+      "epico/M eligibility: expected eligible, got open"
+    ]
   }
 }
