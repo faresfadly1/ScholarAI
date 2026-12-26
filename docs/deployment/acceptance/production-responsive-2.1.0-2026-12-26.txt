@@ -1,0 +1,22 @@
+Responsive sweep of https://scholarai-indol.vercel.app, 26 December 2026, web commit 7ea91c5
+apps/web/tests/e2e/responsive.spec.ts in Google Chrome (emulation, no physical phone). WebKit was not repeated on this day.
+
+== chromium
+  ✓  1 [chromium] › tests/e2e/responsive.spec.ts:203:5 › public pages fit every width (28.1s)
+  ✓  2 [chromium] › tests/e2e/responsive.spec.ts:209:5 › signed-in pages fit every width (4.2m)
+  ✓  3 [chromium] › tests/e2e/responsive.spec.ts:219:5 › every AI Lab tab fits every width (24.2s)
+  ✓  4 [chromium] › tests/e2e/responsive.spec.ts:256:5 › roadmap tasks stay readable on phones (4.0s)
+  ✓  5 [chromium] › tests/e2e/responsive.spec.ts:293:5 › evaluation charts keep room for their bars (12.0s)
+  ✓  6 [chromium] › tests/e2e/responsive.spec.ts:332:5 › provisional Fit Score is shown with range, coverage and the maths (1.7s)
+  ✓  7 [chromium] › tests/e2e/responsive.spec.ts:372:5 › the filter sheet is comfortable on small screens (9.4s)
+  7 passed (5.7m)
+
+== android-chromium
+  ✓  1 [android-chromium] › tests/e2e/responsive.spec.ts:203:5 › public pages fit every width (28.1s)
+  ✓  2 [android-chromium] › tests/e2e/responsive.spec.ts:209:5 › signed-in pages fit every width (4.2m)
+  ✓  3 [android-chromium] › tests/e2e/responsive.spec.ts:219:5 › every AI Lab tab fits every width (27.0s)
+  ✓  4 [android-chromium] › tests/e2e/responsive.spec.ts:256:5 › roadmap tasks stay readable on phones (3.2s)
+  ✓  5 [android-chromium] › tests/e2e/responsive.spec.ts:293:5 › evaluation charts keep room for their bars (12.2s)
+  ✓  6 [android-chromium] › tests/e2e/responsive.spec.ts:332:5 › provisional Fit Score is shown with range, coverage and the maths (1.8s)
+  ✓  7 [android-chromium] › tests/e2e/responsive.spec.ts:372:5 › the filter sheet is comfortable on small screens (9.6s)
+  7 passed (5.7m)

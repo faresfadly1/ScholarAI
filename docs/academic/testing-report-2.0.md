@@ -414,3 +414,45 @@ Merge `55ff7dd`, Render deploy `dep-dcl6m0ks728c73a6l9lg`, web built by Vercel f
 - Some official sites refuse or do not answer cloud servers; the student is asked to paste the text or upload
   the PDF.
 - Mobile results come from emulation (Chromium and WebKit), not from physical phones.
+
+## 14. Audit before submission (26 December 2026, no code change in the application)
+
+| Check | Result |
+|---|---|
+| Installation from the submitted source ZIP in an empty folder (API, ML, web) | worked; 229 API tests, 26 web tests and 3 script tests passed; web build and Alembic check passed |
+| Rebuild of the knowledge base from the six source files | 6 documents, 223 pages or sections, 210 meaningful; 1,754 semantic chunks with the ONNX encoder (1,774 with PyTorch) |
+| Reported metrics recomputed from the raw result files | 265 retrieval values: 0 differences; end-to-end, prompt and fine-tuning tables: equal |
+| Acceptance test on the public site without the language model (`docs/deployment/acceptance/production-2.1.0-2026-12-26.json`) | **89/89** |
+| Account e-mails with a temporary inbox (`production-email-2.1.0-2026-12-26.txt`) | **13/13** |
+| Responsive sweep on the public site (`production-responsive-2.1.0-2026-12-26.txt`) | **14/14** in Chrome (desktop and Android emulation); WebKit not repeated (last passed on 22 December) |
+| Assistant and Lab with both models on WebGPU | 42 answers recorded in `demo-evidence/`; 15 correct and complete, see the notes there |
+
+Since 20 December a scheduled job in the production database (`pg_cron` and `pg_net`, every five minutes) requests the health
+page of the API, so the free server does not fall asleep. On 26 December the last 72 stored replies were all HTTP 200.
+
+Corrected in the documentation:
+
+- McNemar p-values for E5/E6 now use only the 50 answerable cases (0.021 and 0.064). Before, they included the 6 unanswerable
+  cases. No conclusion changed.
+- The few-shot example of the advanced prompt can leak its invented values into answers (6 of 56 in E4). This was not reported.
+- LoRA alpha, epochs and the revision of the base weights were added to the fine-tuning report.
+- Four source PDFs did not open because the publisher's website is closed from 23 December to 4 January. `source-documents.md` gives
+  archive links with the same checksums and the current official documents, and the submission package contains the files.
+- The demo guide sent the first presenter to the wrong page for the 241 scholarships. The new steps were tested on the site.
+- The setup guide pinned the model revision in the download command. The model server then did not find the files offline. The
+  guide now has the commands that we tested, also for the two retrieval models.
+
+Final checks on the same day:
+
+| Check | Result |
+|---|---|
+| Local version with outside internet blocked (3 questions, Lab comparison) | started in 8 s, no contact with other servers; 2 of 3 answers correct (GPA rule with page 13, refusal to predict), the eligibility answer left out the stipend; in the Lab the fine-tuned answer was correct |
+| Local version from empty model cache: downloads without an account, adapter from the submission ZIP | worked after the correction above; same checksums as before |
+| Both browser models in a new Chrome profile, public site | downloaded without an account and answered (first answer 121 s including the download) |
+| One answer that cites PDF, database and API | found and repeated once with the same result; 1 of 12 wordings (13 attempts), see `demo-evidence/` section 0 |
+
+The last two model checks used a new profile and an empty cache on the same Mac, not a second physical laptop.
+
+Known limits seen again: the base model often repeats itself on WebGPU and then returns no valid JSON, and answers to long
+questions with several parts are unreliable with both models. The rule check, the citation check and the number check run on
+every answer, but they do not find every mistake.

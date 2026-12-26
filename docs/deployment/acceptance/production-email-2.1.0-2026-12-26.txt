@@ -1,0 +1,17 @@
+Live e-mail check of https://scholarai-indol.vercel.app, 26 December 2026
+Synthetic account with a temporary public inbox; the account was deleted at the end.
+
+PASS register 201
+PASS unverified at first 
+PASS verification e-mail arrives with a link ('Verify your ScholarAI email address', 5, 's')
+PASS verification works 
+PASS verification link works only once 
+PASS same reply for known and unknown address (200, 200)
+PASS reset e-mail arrives with a link ('Reset your ScholarAI password', 4, 's')
+PASS reset sets the new password 
+PASS old session is signed out 
+PASS old password refused 
+PASS reset link works only once 
+PASS sign in with the current password 
+PASS account deleted 
+13 / 13

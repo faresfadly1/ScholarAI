@@ -1,0 +1,187 @@
+{
+ "question": "Compare the GKS age rule in the 2025 and 2026 guidelines.",
+ "evidence": [
+  {
+   "id": "S1",
+   "type": "document",
+   "label": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 13",
+   "text": "◈ Age ○ Must be under 40 years of age (born after September 1, 1986) ○ Current academic professors in one of the Official Development Assistance (ODA) recipients* who are under 45 years of age (born after September 1, 1981) are eligible to apply. * DAC List of ODA Recipients on 2025 flows (www.oecd.org)",
+   "chunk_id": "45f6b4a6-89af-4471-9450-9898be2ebc59",
+   "url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "page_start": 13,
+   "page_end": 13,
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "source_key": "gks-g-2026",
+   "is_current": true
+  },
+  {
+   "id": "S2",
+   "type": "document",
+   "label": "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 19 [superseded version: 2025 cycle (superseded)]",
+   "text": "◈ Age Must be under 40 years of age (born after September 1, 1985) Current academic professors in one of the Official Development Assistance (ODA) recipients* who are under 45 years of age (born after September 1, 1980) are eligible to apply. * DAC List of ODA Recipients on 2024 and 2025 flows (www.oecd.org)",
+   "chunk_id": "c36f228b-74a9-4a0d-8ace-a9e5d323df87",
+   "url": "https://www.esteri.it/wp-content/uploads/2025/02/2025-GKS-G-Application-Guidelines-English.docx",
+   "page_start": 19,
+   "page_end": 19,
+   "title": "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word)",
+   "source_key": "gks-g-2025",
+   "is_current": false
+  },
+  {
+   "id": "S3",
+   "type": "document",
+   "label": "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 58 [superseded version: 2025 cycle (superseded)]",
+   "text": "우리나라는 2025 GKS 대학원 프로그램 초청국 명단에 없습니다. 지원이 가능한가요? 국가별 배정인원은 한국과 초청국 간의 문화∙교육 협력에 관한 상호 합의에 기반하여 결정됩니다. 모든 지원자들은 초청국 국적을 보유해야 합니다. (R&D, 글로벌네트워크, 국제기구 프로그램은 예외) R&D, 글로벌네트워크, 국제기구 프로그램은 전세계 모든 국가에서 지원이 가능합니다.",
+   "chunk_id": "def5abc6-1a65-4935-a6ce-c6e00f290789",
+   "url": "https://www.esteri.it/wp-content/uploads/2025/02/2025-GKS-G-Application-Guidelines-English.docx",
+   "page_start": 58,
+   "page_end": 58,
+   "title": "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word)",
+   "source_key": "gks-g-2025",
+   "is_current": false
+  },
+  {
+   "id": "S4",
+   "type": "document",
+   "label": "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 39 [superseded version: 2025 cycle (superseded)]",
+   "text": "GKS Center (Selection Dept. of 2025 GKS-G) 191 Jeongjail-ro, Bundang-gu, Seongnam-si, Gyeonggi-do, 13557, Republic of Korea",
+   "chunk_id": "124a9949-87fb-49cd-a197-6a28f1a60d33",
+   "url": "https://www.esteri.it/wp-content/uploads/2025/02/2025-GKS-G-Application-Guidelines-English.docx",
+   "page_start": 39,
+   "page_end": 39,
+   "title": "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word)",
+   "source_key": "gks-g-2025",
+   "is_current": false
+  },
+  {
+   "id": "S5",
+   "type": "document",
+   "label": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 12",
+   "text": "GKS Center, NIIED by July 31, 2026. Failure to do so will result in the cancellation of your acceptance.",
+   "chunk_id": "b56b47bc-5778-4339-b22d-79b9c8fc8a3e",
+   "url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "page_start": 12,
+   "page_end": 12,
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "source_key": "gks-g-2026",
+   "is_current": true
+  },
+  {
+   "type": "database",
+   "label": "ScholarAI catalog · gks-graduate-2026",
+   "text": "Global Korea Scholarship (GKS) for Graduate Degrees (2026): Closed — the 2026 cycle ended on 25 Feb 2026. Check the official site for the next call.. Embassy track online submission 11am Thu 12 Feb – 6pm Wed 25 Feb 2026 (KST); university-track deadlines are set by each university.",
+   "table": "catalog_scholarships",
+   "id": "D1"
+  },
+  {
+   "type": "external_api",
+   "label": "Frankfurter (European Central Bank reference rates), rates of 2026-12-24",
+   "text": "Global Korea Scholarship (GKS) for Graduate Degrees (2026) — Tuition: 5,000,000 KRW per semester ≈ 193,305 TRY, 3,503 EUR; Global Korea Scholarship (GKS) for Graduate Degrees (2026) — Korean language training fees: 5,200,000 KRW per year ≈ 201,037 TRY, 3,643 EUR; Global Korea Scholarship (GKS) for Graduate Degrees (2026) — Monthly allowance — Korean language programme: 14,400,000 KRW per year ≈ 556,718 TRY, 10,087 EUR. Converted amounts are indicative only.",
+   "url": "https://frankfurter.dev",
+   "fetched_at": "2026-12-26T10:22:02.604875+00:00",
+   "id": "A1"
+  }
+ ],
+ "results": {
+  "advanced|base": {
+   "prompt_version": "advanced-v1",
+   "raw": "{\"answer\": \"The GKS age rule in the 2025 and 2026 guidelines differ. In the 2025 version, the age limit is under 40 years (born after September 1, 1986). In the 2026 version, the age limit is under 40 years (born after September 1, 1985). The eligibility for academic professors is the same in both versions. The current academic professors must be under 45 years of age (born after September 1, 1981) in the 2025 version and under 45 years of age (born after September 1, 1980) in the 2026 version. The eligibility for academic professors is the same in both versions. The current academic professors must be under 45 years of age (born after September 1, 1981) in the 2025 version and under 45 years of age (born after September 1, 1980) in the 2026 version. The eligibility for academic professors is the same in both versions. The current academic professors must be under 45 years of age (born after September 1, 1981) in the 2025 version and under 45 years of age (born after September 1, 1980) in the 2026 version. The eligibility for academic professors is the same in both versions. The current academic professors must be under 45 years of age (born after September 1, 1981) in the 2025 version and under 45 years of age (born after September 1, 1980) in the 2026 version. The eligibility for academic professors is the same in both versions. The current academic professors must be under 45 years of age (born after September 1, 1981) in the 2025 version and under 45 years of age (born after September 1, 1980) in the 2026 version. The eligibility for academic professors is the same in both versions. The current academic professors must be under 45 years of age (born after September 1, 1981) in the 2025 version and under 45 years of age (born after September 1, 1980) in the 2026 version. The eligibility for academic professors is the same in both versions. The current academic professors must be under 45 years of age (born after September 1, 1981) in the 2025 version and under 45 years of age (born after",
+   "parsed": null,
+   "answer": "{\"answer\": \"The GKS age rule in the 2025 and 2026 guidelines differ. In the 2025 version, the age limit is under 40 years (born after September 1, 1986). In the 2026 version, the age limit is under 40 years (born after September 1, 1985). The eligibility for academic professors is the same in both versions. The current academic professors must be under 45 years of age (born after September 1, 1981) in the 2025 version and under 45 years of age (born after September 1, 1980) in the 2026 version. The eligibility for academic professors is the same in both versions. The current academic professors must be under 45 years of age (born after September 1, 1981) in the 2025 version and under 45 years of age (born after September 1, 1980) in the 2026 version. The eligibility for academic professors is the same in both versions. The current academic professors must be under 45 years of age (born after September 1, 1981) in the 2025 version and under 45 years of age (born after September 1, 1980) in the 2026 version. The eligibility for academic professors is the same in both versions. The current academic professors must be under 45 years of age (born after September 1, 1981) in the 2025 version and under 45 years of age (born after September 1, 1980) in the 2026 version. The eligibility for academic professors is the same in both versions. The current academic professors must be under 45 years of age (born after September 1, 1981) in the 2025 version and under 45 years of age (born after September 1, 1980) in the 2026 version. The eligibility for academic professors is the same in both versions. The current academic professors must be under 45 years of age (born after September 1, 1981) in the 2025 version and under 45 years of age (born after September 1, 1980) in the 2026 version. The eligibility for academic professors is the same in both versions. The current academic professors must be under 45 years of age (born after September 1, 1981) in the 2025 version and under 45 years of age (born after",
+   "checks": {
+    "json_valid": false,
+    "has_citations": false,
+    "citations": [],
+    "invalid_citations": [],
+    "unsupported_numbers": [],
+    "grounded": false,
+    "abstained": false
+   },
+   "model": {
+    "runtime": {
+     "latency_ms": 48168,
+     "prompt_tokens": 1557,
+     "completion_tokens": 600,
+     "decode_tokens_per_s": 14.071966715920775,
+     "prefill_tokens_per_s": 290.1007993143612,
+     "finish_reason": "length",
+     "webgpu_adapter": "apple metal-3",
+     "generated_on": "client",
+     "model_id": "scholarai-qwen2.5-1.5b-base-q4f16_1-MLC"
+    },
+    "model": "faresfadly/scholarai-qwen2.5-1.5b-base-q4f16_1-MLC",
+    "variant": "base",
+    "adapter": null,
+    "provider": "WebLLM on WebGPU in the user's browser (q4f16_1)",
+    "latency_ms": 48168,
+    "prompt_tokens": 1557,
+    "completion_tokens": 600
+   }
+  },
+  "advanced|finetuned": {
+   "prompt_version": "advanced-v1",
+   "raw": "{\"answer\": \"The current 2026 guideline states \\\"Must be under 40 years of age (born after September 1, 1986)\\\" (S1). The 2025 guideline stated \\\"Must be under 40 years of age (born after September 1, 1985)\\\" (S2). The 2026 guideline states \\\"Must be under 40 years of age (born after September 1, 1986)\\\".\", \"key_facts\": [{\"fact\": \"Must be under 40 years of age (born after September 1, 1986)\", \"source\": \"S1\"}], \"missing_information\": [], \"conflicts\": [], \"next_steps\": [\"Always rely on the latest official guideline\"], \"citations\": [\"S1\", \"S2\", \"S3\"], \"insufficient_evidence\": false}",
+   "parsed": {
+    "answer": "The current 2026 guideline states \"Must be under 40 years of age (born after September 1, 1986)\" (S1). The 2025 guideline stated \"Must be under 40 years of age (born after September 1, 1985)\" (S2). The 2026 guideline states \"Must be under 40 years of age (born after September 1, 1986)\".",
+    "key_facts": [
+     {
+      "fact": "Must be under 40 years of age (born after September 1, 1986)",
+      "source": "S1"
+     }
+    ],
+    "missing_information": [],
+    "conflicts": [],
+    "next_steps": [
+     "Always rely on the latest official guideline"
+    ],
+    "citations": [
+     "S1",
+     "S2",
+     "S3"
+    ],
+    "insufficient_evidence": false
+   },
+   "answer": "The current 2026 guideline states \"Must be under 40 years of age (born after September 1, 1986)\" (S1). The 2025 guideline stated \"Must be under 40 years of age (born after September 1, 1985)\" (S2). The 2026 guideline states \"Must be under 40 years of age (born after September 1, 1986)\".",
+   "checks": {
+    "json_valid": true,
+    "has_citations": true,
+    "citations": [
+     "S1",
+     "S2",
+     "S3"
+    ],
+    "invalid_citations": [],
+    "unsupported_numbers": [],
+    "grounded": true,
+    "abstained": false
+   },
+   "model": {
+    "runtime": {
+     "latency_ms": 18495,
+     "prompt_tokens": 1557,
+     "completion_tokens": 197,
+     "decode_tokens_per_s": 15.0191570881226,
+     "prefill_tokens_per_s": 288.4829170680994,
+     "finish_reason": "stop",
+     "webgpu_adapter": "apple metal-3",
+     "generated_on": "client",
+     "model_id": "scholarai-qwen2.5-1.5b-ckpt500-q4f16_1-MLC"
+    },
+    "model": "faresfadly/scholarai-qwen2.5-1.5b-ckpt500-q4f16_1-MLC",
+    "variant": "finetuned",
+    "adapter": "scholarai-qlora-checkpoint-500 (fused, WebLLM q4f16_1)",
+    "provider": "WebLLM on WebGPU in the user's browser (q4f16_1)",
+    "latency_ms": 18495,
+    "prompt_tokens": 1557,
+    "completion_tokens": 197
+   }
+  }
+ },
+ "retrieval_timings_ms": {
+  "rewrite": 0.1,
+  "retrieval": 323.9,
+  "rerank": 0.2,
+  "crag": 0,
+  "structured_and_external": 198.8
+ }
+}
