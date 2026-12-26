@@ -50,5 +50,5 @@ sources. The corpus, the questions and all results stay on the 2026/27 files.
 | `sh_dissertation_call.pdf` | none found on the portal; use the archived copy above | – | – |
 
 The portal also has the [Operational Regulations](https://apply.stipendiumhungaricum.hu/contents/content/31-operational-regulations) (in force since 31 August
-2026). The portal announced on 22 December that the deadline for 2027/28 is now **1 February 2027**; the discovery catalog of
-ScholarAI still shows 15 January 2027, the date it was checked with.
+2026). The portal announced on 22 December that the deadline for 2027/28 is now **1 February 2027** (before: 15 January). The
+two records in the discovery catalog were corrected and quoted from the portal on 26 December 2026.

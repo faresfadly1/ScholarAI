@@ -38,10 +38,9 @@ pages:
   rhodes: "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/"
   saclay: "https://www.universite-paris-saclay.fr/en/admission/bourses-et-aides-financieres/international-masters-scholarships-program"
   schwarzman: "https://www.schwarzmanscholars.org/admissions/"
-  sh_about: "https://stipendiumhungaricum.hu/about/"
-  sh_call: "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf"
-  sh_home: "https://stipendiumhungaricum.hu/"
-  sh_phd: "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf"
+  sh_call: "https://apply.stipendiumhungaricum.hu/contents/content/18-call-applications---babsc-mamsc"
+  sh_news: "https://apply.stipendiumhungaricum.hu/news/new/142-application-deadline-extended-1-february-2027-important-updates-applicants"
+  sh_phd: "https://apply.stipendiumhungaricum.hu/contents/content/19-call-applications---doctoral"
   si: "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/"
   sissa: "https://www.sissa.it/en/phd-admissions"
   slovak: "https://www.scholarships.sk/en/"
@@ -64,17 +63,17 @@ items:
     degree_levels: [bachelor, master]
     cycle: "2027/28"
     official_url: "https://stipendiumhungaricum.hu/apply/"
-    requirements_url: "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf"
+    requirements_url: "https://apply.stipendiumhungaricum.hu/contents/content/18-call-applications---babsc-mamsc"
     summary: "Hungarian government scholarship for full degrees in all fields. Applicants must also be nominated by their home country's responsible authority."
     funding_type: full
     funding_summary: "Tuition-free, HUF 43,700 a month, dormitory place or HUF 40,000 a month towards housing, medical insurance. The programme says this does not cover all living costs."
-    deadline: 2027-01-15
+    deadline: 2027-02-01
     deadline_note: "2 p.m. Central European Time. Nomination by the sending partner is also required."
     declared_status: Open
     quotes:
-      - [status, sh_home, "Applications are now open for the 2027/28 Stipendium Hungaricum Scholarship Programme."]
-      - [deadline, sh_call, "15 January 2027, 2 p.m. (Central European Time)"]
-      - [funding, sh_about, "Monthly stipend – non-degree, bachelor’s, master’s and one-tier master’s level: monthly amount of HUF 43,700 (cca EUR 120) contribution to the living expenses in Hungary"]
+      - [status, sh_news, "The application deadline for the 2027/2028 academic year has been extended to 1 February 2027, 2 p.m."]
+      - [deadline, sh_call, "The deadline for submitting the complete application: 1 February 2027, 2 p.m. (Central European Time)"]
+      - [funding, sh_call, "Monthly stipend – non-degree, bachelor’s, master’s and one-tier master’s level: monthly amount of HUF 43,700"]
       - [eligibility, sh_call, "Applications will be considered eligible only if the responsible authorities of the Sending Partner nominate the applicant."]
   - slug: stipendium-hungaricum-phd-2027-28
     name: "Stipendium Hungaricum Doctoral Scholarship"
@@ -83,17 +82,17 @@ items:
     degree_levels: [doctoral]
     cycle: "2027/28"
     official_url: "https://stipendiumhungaricum.hu/apply/"
-    requirements_url: "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf"
+    requirements_url: "https://apply.stipendiumhungaricum.hu/contents/content/19-call-applications---doctoral"
     dedupe_hint: "phd"
     summary: "Hungarian government scholarship for doctoral programmes. Applicants must also be nominated by their home country's responsible authority."
     funding_type: full
     funding_summary: "Tuition-free, HUF 140,000 a month in the first four semesters and HUF 180,000 in the next four, housing contribution and medical insurance."
-    deadline: 2027-01-15
+    deadline: 2027-02-01
     declared_status: Open
     quotes:
-      - [status, sh_home, "Applications are now open for the 2027/28 Stipendium Hungaricum Scholarship Programme."]
-      - [deadline, sh_phd, "15 January 2027, 2 p.m."]
-      - [funding, sh_about, "the monthly amount of scholarship is HUF 140,000"]
+      - [status, sh_news, "The application deadline for the 2027/2028 academic year has been extended to 1 February 2027, 2 p.m."]
+      - [deadline, sh_phd, "The deadline for submitting the complete application: 1 February 2027 2 p.m. (Central European Time)"]
+      - [funding, sh_phd, "the monthly amount of scholarship is HUF 140,000"]
   - slug: turkiye-scholarships
     name: "Türkiye Scholarships (Türkiye Bursları)"
     provider: "Presidency for Turks Abroad and Related Communities (YTB)"
