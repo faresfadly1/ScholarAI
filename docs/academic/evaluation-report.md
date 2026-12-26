@@ -277,6 +277,17 @@ interpreted as a human judgment. The source-marker and numeric checks are format
 Raw responses, per-case hashes and scores are in
 [`e4_prompt_engineering.json`](../../apps/api/eval/results/e4_prompt_engineering.json).
 
+**Side effect of the worked example (found in the final audit, 26 December 2026).** The advanced
+prompt contains one invented scholarship (stipend EUR 900, deadline 1 March 2026, born after
+1 March 1991). None of these values occurs in the corpus, but the models sometimes copy them into
+an answer. A search of the stored raw outputs finds them in 6 of 56 advanced-prompt answers here
+(0 of 56 with the basic prompt); in E8b in 9 of 56 base and 1 of 56 fine-tuned answers; and in E8c,
+on the held-out questions, in 2 of 30 for each model. The answer-key score does not notice this: eleven
+of these answers (q02, q14 and q33 in E4; q02, q14, q33, q50 and q54 in E8b; t28, t29 and t19 in
+E8c) count as correct although they also contain a false statement. The number check in the
+application marks such values as unsupported. Removing or changing the example is the first
+improvement we would test; the prompt was left as evaluated.
+
 ### E5/E6 — basic RAG vs advanced RAG, end to end (`e5_e6_basic_vs_advanced_rag_end_to_end.json`)
 
 56 paired development cases (50 answerable, 6 refusal/abstention). Basic RAG = dense top-5 + basic
@@ -298,9 +309,12 @@ with either the base model or the QLoRA adapter (checkpoint 500). Same base weig
 | Mean latency (ms) | **1 670** | 5 927 | 5 089 |
 
 **Significance (exact McNemar on paired correctness, `eval/e5_e6_paired.py`).** Advanced RAG with
-the base model beats basic RAG: 16 cases only advanced is right vs 4 only basic, p = 0.012
-(behaviour: 16 vs 5, p = 0.027). The fine-tuned arm against the base arm is **not significant**:
-14 cases only base is right vs 8 only fine-tuned, p = 0.29; fine-tuned vs basic, 18 vs 12, p = 0.36.
+the base model beats basic RAG. On the 50 answerable cases (the ones behind the 0.40 and 0.60
+above) 13 are right only with advanced RAG and 3 only with basic, p = 0.021. The fine-tuned arm
+against the base arm is **not significant**: 14 vs 5, p = 0.064; fine-tuned vs basic, 13 vs 12,
+p = 1.0. The script also counts the six unanswerable cases, where a correct refusal scores as right
+(all 56 cases): 16 vs 4, p = 0.012 (behaviour 16 vs 5, p = 0.027); 14 vs 8, p = 0.29; 18 vs 12,
+p = 0.36. Earlier versions of this report quoted these 56-case p-values beside the 50-case scores.
 The basic arm's low unsupported-number rate reflects that it rarely states figures at all, not
 better grounding.
 
@@ -340,9 +354,16 @@ task success 4/37 → 17/37, citation F1 0.221 → 0.721, valid JSON 31/37 → 3
 key-term coverage dropped from 0.80 to 0.40. The [original E7 comparison](../../apps/api/eval/results/e7_base_vs_finetuned_rescored.json)
 improved from 16/101 to 76/101; the no-identical-target subset from 10/69 to 48/69; excluding both
 identical questions and targets (64 cases) 9/64 → 48/64. The SFT split reuses contexts and topics
-(leakage audit: 32/101 test rows near-duplicate or share a fact), so its gains mostly measure format
+(leakage audit: 52/101 test rows are near-duplicates of a training row, 12 more share a fact and 5
+share a template; 32 share none of these, and 32 rows repeat a training target word for word), so its gains mostly measure format
 and behaviour learning; the independent comparison is the honest estimate. See the
 [fine-tuning report](fine-tuning-report.md) for failure cases and scoring corrections.
+
+*Note on the raw rows.* The per-case field `fact_seen_in_training` is `true` for all 37 E7d cases.
+It is a default of the shared scorer (it only looks up the SFT test-only fact list), not a
+measurement. A direct recount for the final audit (26 December 2026) found that all 20 fact cases of
+E7d use facts that never occur in the training file, no question is shared, and four refusal targets
+repeat a training refusal sentence. The frozen result file was not changed.
 
 ### E7b — context mismatch: semantic-chunk contexts (`e7b_context_mismatch_semantic_rescored.json`)
 

@@ -1,0 +1,1308 @@
+{
+ "question": "What is the minimum GPA for GKS graduate applicants?",
+ "config": {
+  "strategy": "semantic",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "retrieval": "hybrid",
+  "rewrite": "rules",
+  "multi_query": false,
+  "rerank": true,
+  "reranker_model": null,
+  "candidate_k": 30,
+  "context_k": 5,
+  "adaptive_filters": true,
+  "crag": true,
+  "crag_threshold": 0.95,
+  "prompt": "advanced",
+  "model_variant": "none",
+  "structured_data": true,
+  "external_data": true,
+  "profile_currency": "TRY"
+ },
+ "timings_ms": {
+  "rewrite": 0.1,
+  "retrieval": 277.6,
+  "rerank": 0.2,
+  "crag": 0,
+  "structured_and_external": 111.3
+ },
+ "filters": {
+  "programs": [
+   "gks-graduate"
+  ],
+  "source_keys": null,
+  "current_only": true
+ },
+ "rewrite": {
+  "method": "rules",
+  "rewritten": "What is the minimum GPA for GKS graduate applicants? Global Korea Scholarship GKS cumulative grade point average CGPA minimum percentile",
+  "sub_queries": [],
+  "queries": [
+   "What is the minimum GPA for GKS graduate applicants?",
+   "What is the minimum GPA for GKS graduate applicants? Global Korea Scholarship GKS cumulative grade point average CGPA minimum percentile"
+  ]
+ },
+ "dense": [
+  {
+   "chunk_id": "c4684c5e-7806-407a-97ec-f906e047685a",
+   "text": " Score percentile should be 80% or above on a 100-point scale or be ranked in the top 20% of one’s class  CGPA must be equal to or above 2.64/4.0, 2.80/4.3, 2.91/4.5 or 3.23/5.0  Applicants must submit an academic transcript with CGPA or ranking",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 13,
+   "page_end": 13,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "dense": 0.8893
+   },
+   "ranks": {
+    "dense": 1
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 13"
+  },
+  {
+   "chunk_id": "180c2f22-8c35-4cbd-bf93-bbdd9e6ded55",
+   "text": "◈ Grades ○ Cumulative Grade Point Average (CGPA) of the entire curriculum from the previous degree program* must meet one of the conditions below; * For example, previous degree for a doctoral degree program applicant is a master’s degree program",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 13,
+   "page_end": 13,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "dense": 0.8376
+   },
+   "ranks": {
+    "dense": 2
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 13"
+  },
+  {
+   "chunk_id": "82a7530f-9172-44d3-9ccc-960706bc97ba",
+   "text": "변환 점수를 인정하는 증명서(혹은 성명서)를 대학으로부터 발급받아 제출해 주시기 바랍니다. 이 추가 증명서(혹은 성명서)는 아포스티유나 영사확인을 받을 필요는 없지만 대학의 관인이 찍힌 원본 서류로 제출해야 합니다. 제출된 자료들을 토대로 심사위원회에서 해당 성적이 성적 요건에 부합하는지를 심사하게 됩니다. My CGPA is below 80%. Am I still eligible to apply? Yes, but only if you meet the class rank requirement. If your score percent",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 56,
+   "page_end": 57,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "dense": 0.8367
+   },
+   "ranks": {
+    "dense": 3
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 56–57"
+  },
+  {
+   "chunk_id": "0f284738-467f-44a8-b7fe-adbd170d6106",
+   "text": "Admissions Team (GKS Graduate Program)",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 50,
+   "page_end": 50,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "dense": 0.8243
+   },
+   "ranks": {
+    "dense": 4
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 50"
+  },
+  {
+   "chunk_id": "3f8765a2-4bdb-4d70-8879-58e359bccc48",
+   "text": "University GKS Graduate Admissions 2-710-9817 admission@sookmyung.ac.kr",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 49,
+   "page_end": 49,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "dense": 0.8238
+   },
+   "ranks": {
+    "dense": 5
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 49"
+  },
+  {
+   "chunk_id": "ab8ee655-29b6-47dd-95cf-1a0b73a7dbb4",
+   "text": "Not necessarily. The application requirements we have indicated in the application guideline are the minimum requirements to apply for the GKS program.",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 58,
+   "page_end": 58,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "dense": 0.82
+   },
+   "ranks": {
+    "dense": 6
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 58"
+  },
+  {
+   "chunk_id": "53771f8f-4c23-4dc9-b9d9-9fc950074c06",
+   "text": "those specific boxes blank. However, you must provide your Final CGPA and the Score Percentile for your entire degree. If your transcript does not show a score percentile, you must use the \"GPA Conversion Table\" in the Appendix to convert your CGPA into a 100-point scale.",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 57,
+   "page_end": 57,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "dense": 0.8141
+   },
+   "ranks": {
+    "dense": 7
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 57"
+  },
+  {
+   "chunk_id": "b0d0b174-3d4c-40c8-a023-d905453f752f",
+   "text": "Division 2-910-5835 gksa@kookmin.ac.kr Korea University Graduate School Administration Office 2-3290-1358 graduate1@korea.ac.kr KOREATECH (Korea University of Technology and Education)",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 49,
+   "page_end": 49,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "dense": 0.8131
+   },
+   "ranks": {
+    "dense": 8
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 49"
+  },
+  {
+   "chunk_id": "8d2eb2dd-2e51-4277-a7bc-a7476aa2cc2b",
+   "text": "University GKS Team",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 51,
+   "page_end": 51,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "dense": 0.8106
+   },
+   "ranks": {
+    "dense": 9
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 51"
+  },
+  {
+   "chunk_id": "da6c8d84-00f6-4361-9705-dca05d7a58ad",
+   "text": "University GKS Team",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 49,
+   "page_end": 49,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "dense": 0.8106
+   },
+   "ranks": {
+    "dense": 10
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 49"
+  }
+ ],
+ "sparse": [
+  {
+   "chunk_id": "180c2f22-8c35-4cbd-bf93-bbdd9e6ded55",
+   "text": "◈ Grades ○ Cumulative Grade Point Average (CGPA) of the entire curriculum from the previous degree program* must meet one of the conditions below; * For example, previous degree for a doctoral degree program applicant is a master’s degree program",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 13,
+   "page_end": 13,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "bm25": 28.7769
+   },
+   "ranks": {
+    "bm25": 1
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 13"
+  },
+  {
+   "chunk_id": "e10e0332-7f65-4571-bfef-c2dc4483c33c",
+   "text": "합니다. 기존에 이수한 학점은 인정되지 않습니다. 한국 거주 중인 지원자는 어학연수/학위 비자의 재발급을 위해 다시 본국으로 돌아가야 할 수도 있으며, 이 경우에는 입국 항공료가 지원되지 않습니다. Grades 성적 The grades in my transcript are different from the GPA scales in the guidelines. should I submit my CGPA? Can I use the scores I converted from a grade conversion website? If your",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 56,
+   "page_end": 56,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "bm25": 24.5842
+   },
+   "ranks": {
+    "bm25": 2
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 56"
+  },
+  {
+   "chunk_id": "53771f8f-4c23-4dc9-b9d9-9fc950074c06",
+   "text": "those specific boxes blank. However, you must provide your Final CGPA and the Score Percentile for your entire degree. If your transcript does not show a score percentile, you must use the \"GPA Conversion Table\" in the Appendix to convert your CGPA into a 100-point scale.",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 57,
+   "page_end": 57,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "bm25": 23.5298
+   },
+   "ranks": {
+    "bm25": 3
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 57"
+  },
+  {
+   "chunk_id": "91faa60f-1608-4323-b92b-2388b10aacda",
+   "text": "information  If a transcript does not provide CGPA in any one of the accepted GPA scales (4.0, 4.3, 4.5, 5.0 or 100 point scale), then the applicant must submit a transcript converted into one of the above GPA scales as a supplementary document  Applicants who are expected to graduate must submit ",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 13,
+   "page_end": 13,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "bm25": 20.4203
+   },
+   "ranks": {
+    "bm25": 4
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 13"
+  },
+  {
+   "chunk_id": "89b77da4-040b-4a27-b823-645d96d55fce",
+   "text": "are optional, and applicants may apply for GKS without them. However, some universities or departments may require a minimum level of language proficiency.",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 67,
+   "page_end": 67,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "bm25": 19.6033
+   },
+   "ranks": {
+    "bm25": 5
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 67"
+  },
+  {
+   "chunk_id": "ab8ee655-29b6-47dd-95cf-1a0b73a7dbb4",
+   "text": "Not necessarily. The application requirements we have indicated in the application guideline are the minimum requirements to apply for the GKS program.",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 58,
+   "page_end": 58,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "bm25": 18.8011
+   },
+   "ranks": {
+    "bm25": 6
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 58"
+  },
+  {
+   "chunk_id": "c4684c5e-7806-407a-97ec-f906e047685a",
+   "text": " Score percentile should be 80% or above on a 100-point scale or be ranked in the top 20% of one’s class  CGPA must be equal to or above 2.64/4.0, 2.80/4.3, 2.91/4.5 or 3.23/5.0  Applicants must submit an academic transcript with CGPA or ranking",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 13,
+   "page_end": 13,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "bm25": 18.1588
+   },
+   "ranks": {
+    "bm25": 7
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 13"
+  },
+  {
+   "chunk_id": "12160b38-7d4f-4701-b53a-c06ded462965",
+   "text": "- Transcript indicated with a CGPA for the entire academic curriculum will be accepted even if it does not have GPA per semester/year  In such case, please put CGPA only and leave the GPA section empty in the",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 22,
+   "page_end": 22,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "bm25": 14.837
+   },
+   "ranks": {
+    "bm25": 8
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 22"
+  },
+  {
+   "chunk_id": "9d46b9e6-8967-4542-8926-e9db72af0b12",
+   "text": "The screening committee will determine whether your CGPA is eligible for the program or not based on the information you provide. 제 성적은 모집요강에서 인정하는 GPA 와 체계가 다릅니다. 제 종합평균평점을",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 56,
+   "page_end": 56,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "bm25": 13.0711
+   },
+   "ranks": {
+    "bm25": 9
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 56"
+  },
+  {
+   "chunk_id": "33e0d65c-b39d-42d2-9f0d-c19727bbb1ad",
+   "text": "My transcript only shows a final CGPA and does not list GPA by semester. How should I fill out the application form? If your transcript does not provide a GPA for each individual semester or year, you may leave",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 57,
+   "page_end": 57,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "bm25": 13.0666
+   },
+   "ranks": {
+    "bm25": 10
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 57"
+  }
+ ],
+ "hybrid": [
+  {
+   "chunk_id": "ab8ee655-29b6-47dd-95cf-1a0b73a7dbb4",
+   "text": "Not necessarily. The application requirements we have indicated in the application guideline are the minimum requirements to apply for the GKS program.",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 58,
+   "page_end": 58,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "dense": 0.82,
+    "rrf": 0.06283,
+    "bm25": 18.8011
+   },
+   "ranks": {
+    "dense": 1,
+    "bm25": 2,
+    "hybrid": 1
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 58"
+  },
+  {
+   "chunk_id": "9557963d-af05-4374-b652-e790baa14766",
+   "text": "< Submission Address > GKS Center (Selection Dept. of 2026 GKS-G) 191 Jeongjail-ro, Bundang-gu, Seongnam-si, Gyeonggi-do, 13557, Republic of Korea",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 29,
+   "page_end": 29,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "dense": 0.8005,
+    "rrf": 0.05119,
+    "bm25": 10.2793
+   },
+   "ranks": {
+    "dense": 6,
+    "bm25": 23,
+    "hybrid": 2
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29"
+  },
+  {
+   "chunk_id": "eb8ab908-b25d-472e-be2d-e6d4abbcc9a7",
+   "text": "Scholars GKS Scholars in Degree Program GKS Scholars in Korean language Program All GKS Scholars",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 31,
+   "page_end": 31,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "dense": 0.7946,
+    "rrf": 0.05051,
+    "bm25": 11.811
+   },
+   "ranks": {
+    "dense": 21,
+    "bm25": 14,
+    "hybrid": 3
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 31"
+  },
+  {
+   "chunk_id": "89b77da4-040b-4a27-b823-645d96d55fce",
+   "text": "are optional, and applicants may apply for GKS without them. However, some universities or departments may require a minimum level of language proficiency.",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 67,
+   "page_end": 67,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "dense": 0.7623,
+    "rrf": 0.04529,
+    "bm25": 19.6033
+   },
+   "ranks": {
+    "dense": 14,
+    "bm25": 1,
+    "hybrid": 4
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 67"
+  },
+  {
+   "chunk_id": "91faa60f-1608-4323-b92b-2388b10aacda",
+   "text": "information  If a transcript does not provide CGPA in any one of the accepted GPA scales (4.0, 4.3, 4.5, 5.0 or 100 point scale), then the applicant must submit a transcript converted into one of the above GPA scales as a supplementary document  Applicants who are expected to graduate must submit ",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 13,
+   "page_end": 13,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "bm25": 20.4203,
+    "rrf": 0.04501,
+    "dense": 0.8061
+   },
+   "ranks": {
+    "bm25": 3,
+    "dense": 14,
+    "hybrid": 5
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 13"
+  },
+  {
+   "chunk_id": "c4684c5e-7806-407a-97ec-f906e047685a",
+   "text": " Score percentile should be 80% or above on a 100-point scale or be ranked in the top 20% of one’s class  CGPA must be equal to or above 2.64/4.0, 2.80/4.3, 2.91/4.5 or 3.23/5.0  Applicants must submit an academic transcript with CGPA or ranking",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 13,
+   "page_end": 13,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "dense": 0.8893,
+    "rrf": 0.04382,
+    "bm25": 18.1588
+   },
+   "ranks": {
+    "dense": 1,
+    "bm25": 7,
+    "hybrid": 6
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 13"
+  },
+  {
+   "chunk_id": "53771f8f-4c23-4dc9-b9d9-9fc950074c06",
+   "text": "those specific boxes blank. However, you must provide your Final CGPA and the Score Percentile for your entire degree. If your transcript does not show a score percentile, you must use the \"GPA Conversion Table\" in the Appendix to convert your CGPA into a 100-point scale.",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 57,
+   "page_end": 57,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "bm25": 23.5298,
+    "rrf": 0.04285,
+    "dense": 0.8141
+   },
+   "ranks": {
+    "bm25": 3,
+    "dense": 7,
+    "hybrid": 7
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 57"
+  },
+  {
+   "chunk_id": "0f284738-467f-44a8-b7fe-adbd170d6106",
+   "text": "Admissions Team (GKS Graduate Program)",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 50,
+   "page_end": 50,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "dense": 0.8243,
+    "rrf": 0.04261,
+    "bm25": 4.5155
+   },
+   "ranks": {
+    "dense": 3,
+    "bm25": 30,
+    "hybrid": 8
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 50"
+  },
+  {
+   "chunk_id": "8d2eb2dd-2e51-4277-a7bc-a7476aa2cc2b",
+   "text": "University GKS Team",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 51,
+   "page_end": 51,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "dense": 0.8106,
+    "rrf": 0.04175,
+    "bm25": 10.1493
+   },
+   "ranks": {
+    "dense": 4,
+    "bm25": 26,
+    "hybrid": 9
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 51"
+  },
+  {
+   "chunk_id": "da6c8d84-00f6-4361-9705-dca05d7a58ad",
+   "text": "University GKS Team",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 49,
+   "page_end": 49,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "dense": 0.8106,
+    "rrf": 0.04144,
+    "bm25": 10.1493
+   },
+   "ranks": {
+    "dense": 5,
+    "bm25": 25,
+    "hybrid": 10
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 49"
+  }
+ ],
+ "before_rerank": [
+  {
+   "chunk_id": "ab8ee655-29b6-47dd-95cf-1a0b73a7dbb4",
+   "text": "Not necessarily. The application requirements we have indicated in the application guideline are the minimum requirements to apply for the GKS program.",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 58,
+   "page_end": 58,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "dense": 0.82,
+    "rrf": 0.06283,
+    "bm25": 18.8011
+   },
+   "ranks": {
+    "dense": 1,
+    "bm25": 2,
+    "hybrid": 1
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 58"
+  },
+  {
+   "chunk_id": "9557963d-af05-4374-b652-e790baa14766",
+   "text": "< Submission Address > GKS Center (Selection Dept. of 2026 GKS-G) 191 Jeongjail-ro, Bundang-gu, Seongnam-si, Gyeonggi-do, 13557, Republic of Korea",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 29,
+   "page_end": 29,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "dense": 0.8005,
+    "rrf": 0.05119,
+    "bm25": 10.2793
+   },
+   "ranks": {
+    "dense": 6,
+    "bm25": 23,
+    "hybrid": 2
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29"
+  },
+  {
+   "chunk_id": "eb8ab908-b25d-472e-be2d-e6d4abbcc9a7",
+   "text": "Scholars GKS Scholars in Degree Program GKS Scholars in Korean language Program All GKS Scholars",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 31,
+   "page_end": 31,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "dense": 0.7946,
+    "rrf": 0.05051,
+    "bm25": 11.811
+   },
+   "ranks": {
+    "dense": 21,
+    "bm25": 14,
+    "hybrid": 3
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 31"
+  },
+  {
+   "chunk_id": "89b77da4-040b-4a27-b823-645d96d55fce",
+   "text": "are optional, and applicants may apply for GKS without them. However, some universities or departments may require a minimum level of language proficiency.",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 67,
+   "page_end": 67,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "dense": 0.7623,
+    "rrf": 0.04529,
+    "bm25": 19.6033
+   },
+   "ranks": {
+    "dense": 14,
+    "bm25": 1,
+    "hybrid": 4
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 67"
+  },
+  {
+   "chunk_id": "91faa60f-1608-4323-b92b-2388b10aacda",
+   "text": "information  If a transcript does not provide CGPA in any one of the accepted GPA scales (4.0, 4.3, 4.5, 5.0 or 100 point scale), then the applicant must submit a transcript converted into one of the above GPA scales as a supplementary document  Applicants who are expected to graduate must submit ",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 13,
+   "page_end": 13,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "bm25": 20.4203,
+    "rrf": 0.04501,
+    "dense": 0.8061
+   },
+   "ranks": {
+    "bm25": 3,
+    "dense": 14,
+    "hybrid": 5
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 13"
+  },
+  {
+   "chunk_id": "c4684c5e-7806-407a-97ec-f906e047685a",
+   "text": " Score percentile should be 80% or above on a 100-point scale or be ranked in the top 20% of one’s class  CGPA must be equal to or above 2.64/4.0, 2.80/4.3, 2.91/4.5 or 3.23/5.0  Applicants must submit an academic transcript with CGPA or ranking",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 13,
+   "page_end": 13,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "dense": 0.8893,
+    "rrf": 0.04382,
+    "bm25": 18.1588
+   },
+   "ranks": {
+    "dense": 1,
+    "bm25": 7,
+    "hybrid": 6
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 13"
+  },
+  {
+   "chunk_id": "53771f8f-4c23-4dc9-b9d9-9fc950074c06",
+   "text": "those specific boxes blank. However, you must provide your Final CGPA and the Score Percentile for your entire degree. If your transcript does not show a score percentile, you must use the \"GPA Conversion Table\" in the Appendix to convert your CGPA into a 100-point scale.",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 57,
+   "page_end": 57,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "bm25": 23.5298,
+    "rrf": 0.04285,
+    "dense": 0.8141
+   },
+   "ranks": {
+    "bm25": 3,
+    "dense": 7,
+    "hybrid": 7
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 57"
+  },
+  {
+   "chunk_id": "0f284738-467f-44a8-b7fe-adbd170d6106",
+   "text": "Admissions Team (GKS Graduate Program)",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 50,
+   "page_end": 50,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "dense": 0.8243,
+    "rrf": 0.04261,
+    "bm25": 4.5155
+   },
+   "ranks": {
+    "dense": 3,
+    "bm25": 30,
+    "hybrid": 8
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 50"
+  },
+  {
+   "chunk_id": "8d2eb2dd-2e51-4277-a7bc-a7476aa2cc2b",
+   "text": "University GKS Team",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 51,
+   "page_end": 51,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "dense": 0.8106,
+    "rrf": 0.04175,
+    "bm25": 10.1493
+   },
+   "ranks": {
+    "dense": 4,
+    "bm25": 26,
+    "hybrid": 9
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 51"
+  },
+  {
+   "chunk_id": "da6c8d84-00f6-4361-9705-dca05d7a58ad",
+   "text": "University GKS Team",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 49,
+   "page_end": 49,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "dense": 0.8106,
+    "rrf": 0.04144,
+    "bm25": 10.1493
+   },
+   "ranks": {
+    "dense": 5,
+    "bm25": 25,
+    "hybrid": 10
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 49"
+  }
+ ],
+ "after_rerank": [
+  {
+   "chunk_id": "c4684c5e-7806-407a-97ec-f906e047685a",
+   "text": " Score percentile should be 80% or above on a 100-point scale or be ranked in the top 20% of one’s class  CGPA must be equal to or above 2.64/4.0, 2.80/4.3, 2.91/4.5 or 3.23/5.0  Applicants must submit an academic transcript with CGPA or ranking",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 13,
+   "page_end": 13,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "dense": 0.8893,
+    "rrf": 0.04382,
+    "bm25": 18.1588,
+    "rerank_logit": 6.1053,
+    "rerank": 0.9978
+   },
+   "ranks": {
+    "dense": 1,
+    "bm25": 7,
+    "hybrid": 6,
+    "rerank": 1
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 13"
+  },
+  {
+   "chunk_id": "91faa60f-1608-4323-b92b-2388b10aacda",
+   "text": "information  If a transcript does not provide CGPA in any one of the accepted GPA scales (4.0, 4.3, 4.5, 5.0 or 100 point scale), then the applicant must submit a transcript converted into one of the above GPA scales as a supplementary document  Applicants who are expected to graduate must submit ",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 13,
+   "page_end": 13,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "bm25": 20.4203,
+    "rrf": 0.04501,
+    "dense": 0.8061,
+    "rerank_logit": 4.1541,
+    "rerank": 0.9845
+   },
+   "ranks": {
+    "bm25": 3,
+    "dense": 14,
+    "hybrid": 5,
+    "rerank": 2
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 13"
+  },
+  {
+   "chunk_id": "180c2f22-8c35-4cbd-bf93-bbdd9e6ded55",
+   "text": "◈ Grades ○ Cumulative Grade Point Average (CGPA) of the entire curriculum from the previous degree program* must meet one of the conditions below; * For example, previous degree for a doctoral degree program applicant is a master’s degree program",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 13,
+   "page_end": 13,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "dense": 0.8376,
+    "rrf": 0.03252,
+    "bm25": 28.7769,
+    "rerank_logit": 3.6777,
+    "rerank": 0.9753
+   },
+   "ranks": {
+    "dense": 2,
+    "bm25": 1,
+    "hybrid": 17,
+    "rerank": 3
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 13"
+  },
+  {
+   "chunk_id": "53771f8f-4c23-4dc9-b9d9-9fc950074c06",
+   "text": "those specific boxes blank. However, you must provide your Final CGPA and the Score Percentile for your entire degree. If your transcript does not show a score percentile, you must use the \"GPA Conversion Table\" in the Appendix to convert your CGPA into a 100-point scale.",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 57,
+   "page_end": 57,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "bm25": 23.5298,
+    "rrf": 0.04285,
+    "dense": 0.8141,
+    "rerank_logit": 3.1893,
+    "rerank": 0.9604
+   },
+   "ranks": {
+    "bm25": 3,
+    "dense": 7,
+    "hybrid": 7,
+    "rerank": 4
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 57"
+  },
+  {
+   "chunk_id": "eec069e4-8f71-4c2b-ad6a-81a72d67c5f0",
+   "text": "51-629-6846 gks-admission@pknu.ac.kr Pusan National",
+   "context_header": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "page_start": 49,
+   "page_end": 49,
+   "section": "",
+   "document_id": "49649d3d-03a6-477a-9e02-e40a8f3b94de",
+   "source_key": "gks-g-2026",
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "institution": "National Institute for International Education (NIIED), Republic of Korea",
+   "source_url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "version_label": "2026 cycle",
+   "paginated": true,
+   "is_current": true,
+   "scores": {
+    "dense": 0.8054,
+    "rrf": 0.02808,
+    "rerank_logit": 2.8574,
+    "rerank": 0.9457
+   },
+   "ranks": {
+    "dense": 7,
+    "hybrid": 25,
+    "rerank": 5
+   },
+   "citation": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 49"
+  }
+ ],
+ "crag": {
+  "initial_top_relevance": 0.9978,
+  "threshold": 0.95,
+  "retried": false,
+  "decision": "sufficient"
+ },
+ "structured_records": [
+  {
+   "type": "database",
+   "label": "ScholarAI catalog · gks-graduate-2026",
+   "text": "Global Korea Scholarship (GKS) for Graduate Degrees (2026): Closed — the 2026 cycle ended on 25 Feb 2026. Check the official site for the next call.. Embassy track online submission 11am Thu 12 Feb – 6pm Wed 25 Feb 2026 (KST); university-track deadlines are set by each university.",
+   "table": "catalog_scholarships"
+  },
+  {
+   "type": "external_api",
+   "label": "Frankfurter (European Central Bank reference rates), rates of 2026-12-24",
+   "text": "Global Korea Scholarship (GKS) for Graduate Degrees (2026) — Tuition: 5,000,000 KRW per semester ≈ 193,305 TRY, 3,503 EUR; Global Korea Scholarship (GKS) for Graduate Degrees (2026) — Korean language training fees: 5,200,000 KRW per year ≈ 201,037 TRY, 3,643 EUR; Global Korea Scholarship (GKS) for Graduate Degrees (2026) — Monthly allowance — Korean language programme: 14,400,000 KRW per year ≈ 556,718 TRY, 10,087 EUR. Converted amounts are indicative only.",
+   "url": "https://frankfurter.dev",
+   "fetched_at": "2026-12-26T10:22:02.604875+00:00"
+  }
+ ],
+ "selected_context": [
+  {
+   "id": "S1",
+   "type": "document",
+   "label": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 13",
+   "text": " Score percentile should be 80% or above on a 100-point scale or be ranked in the top 20% of one’s class  CGPA must be equal to or above 2.64/4.0, 2.80/4.3, 2.91/4.5 or 3.23/5.0  Applicants must submit an academic transcript with CGPA or ranking",
+   "chunk_id": "c4684c5e-7806-407a-97ec-f906e047685a",
+   "url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "page_start": 13,
+   "page_end": 13,
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "source_key": "gks-g-2026",
+   "is_current": true
+  },
+  {
+   "id": "S2",
+   "type": "document",
+   "label": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 13",
+   "text": "information  If a transcript does not provide CGPA in any one of the accepted GPA scales (4.0, 4.3, 4.5, 5.0 or 100 point scale), then the applicant must submit a transcript converted into one of the above GPA scales as a supplementary document  Applicants who are expected to graduate must submit their grades for all completed semesters at the time of application",
+   "chunk_id": "91faa60f-1608-4323-b92b-2388b10aacda",
+   "url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "page_start": 13,
+   "page_end": 13,
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "source_key": "gks-g-2026",
+   "is_current": true
+  },
+  {
+   "id": "S3",
+   "type": "document",
+   "label": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 13",
+   "text": "◈ Grades ○ Cumulative Grade Point Average (CGPA) of the entire curriculum from the previous degree program* must meet one of the conditions below; * For example, previous degree for a doctoral degree program applicant is a master’s degree program",
+   "chunk_id": "180c2f22-8c35-4cbd-bf93-bbdd9e6ded55",
+   "url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "page_start": 13,
+   "page_end": 13,
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "source_key": "gks-g-2026",
+   "is_current": true
+  },
+  {
+   "id": "S4",
+   "type": "document",
+   "label": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 57",
+   "text": "those specific boxes blank. However, you must provide your Final CGPA and the Score Percentile for your entire degree. If your transcript does not show a score percentile, you must use the \"GPA Conversion Table\" in the Appendix to convert your CGPA into a 100-point scale.",
+   "chunk_id": "53771f8f-4c23-4dc9-b9d9-9fc950074c06",
+   "url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "page_start": 57,
+   "page_end": 57,
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "source_key": "gks-g-2026",
+   "is_current": true
+  },
+  {
+   "id": "S5",
+   "type": "document",
+   "label": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 49",
+   "text": "51-629-6846 gks-admission@pknu.ac.kr Pusan National",
+   "chunk_id": "eec069e4-8f71-4c2b-ad6a-81a72d67c5f0",
+   "url": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf",
+   "page_start": 49,
+   "page_end": 49,
+   "title": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees",
+   "source_key": "gks-g-2026",
+   "is_current": true
+  },
+  {
+   "type": "database",
+   "label": "ScholarAI catalog · gks-graduate-2026",
+   "text": "Global Korea Scholarship (GKS) for Graduate Degrees (2026): Closed — the 2026 cycle ended on 25 Feb 2026. Check the official site for the next call.. Embassy track online submission 11am Thu 12 Feb – 6pm Wed 25 Feb 2026 (KST); university-track deadlines are set by each university.",
+   "table": "catalog_scholarships",
+   "id": "D1"
+  },
+  {
+   "type": "external_api",
+   "label": "Frankfurter (European Central Bank reference rates), rates of 2026-12-24",
+   "text": "Global Korea Scholarship (GKS) for Graduate Degrees (2026) — Tuition: 5,000,000 KRW per semester ≈ 193,305 TRY, 3,503 EUR; Global Korea Scholarship (GKS) for Graduate Degrees (2026) — Korean language training fees: 5,200,000 KRW per year ≈ 201,037 TRY, 3,643 EUR; Global Korea Scholarship (GKS) for Graduate Degrees (2026) — Monthly allowance — Korean language programme: 14,400,000 KRW per year ≈ 556,718 TRY, 10,087 EUR. Converted amounts are indicative only.",
+   "url": "https://frankfurter.dev",
+   "fetched_at": "2026-12-26T10:22:02.604875+00:00",
+   "id": "A1"
+  }
+ ],
+ "generation": null,
+ "latency_ms": 390
+}

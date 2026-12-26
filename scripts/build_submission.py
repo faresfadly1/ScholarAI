@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -49,11 +50,19 @@ DOCS = {
     "03-evaluation": [
         ("docs/academic/evaluation-report.md", None),
         ("apps/api/eval/results", "results"),
-        ("apps/api/eval/questions.yaml", None),
+        ("apps/api/eval/questions.yaml", "datasets/questions.yaml"),
+        ("apps/api/eval/retrieval_test.yaml", "datasets/retrieval_test.yaml"),
+        ("apps/api/eval/labelled_cases", "datasets/labelled_cases"),
+        ("apps/api/eval/real_sources", "datasets/real_sources"),
+        ("apps/api/eval/independent_catalog", "datasets/independent_catalog"),
     ],
     "04-fine-tuning": [
         ("docs/academic/fine-tuning-report.md", None),
+        ("docs/academic/takeover-evidence.md", None),
         ("ml/config", "config"),
+        ("ml/data", "data"),
+        ("ml/data_independent_test", "data_independent_test"),
+        ("ml/data_isolated_validation", "data_isolated_validation"),
         ("ml/runs", "runs"),
         ("ml/train.sh", None),
         ("ml/validate_checkpoints.sh", None),
@@ -70,6 +79,8 @@ DOCS = {
     "07-documentation": [
         ("README.md", None),
         ("docs/academic/live-demo-guide.md", None),
+        ("docs/academic/demo-evidence", "demo-evidence"),
+        ("docs/academic/source-documents.md", None),
         ("docs/academic/requirements-matrix.md", None),
         ("docs/academic/testing-report-2.0.md", None),
         ("docs/academic/final-submission-checklist.md", None),
@@ -103,10 +114,52 @@ def copy(src: Path, dst: Path) -> None:
     dst.parent.mkdir(parents=True, exist_ok=True)
     if src.is_dir():
         shutil.copytree(
-            src, dst, ignore=shutil.ignore_patterns("__pycache__", ".DS_Store")
+            src,
+            dst,
+            ignore=shutil.ignore_patterns("__pycache__", ".DS_Store", ".progress"),
         )
     else:
         shutil.copy2(src, dst)
+
+
+def relink(pkg: Path) -> None:
+    """Point the relative links of the copied Markdown at the package, or at GitHub if not included."""
+    placed = {
+        ROOT / rel: pkg / section / (name or Path(rel).name)
+        for section, items in DOCS.items()
+        for rel, name in items
+    }
+    report = ROOT / "docs/academic/technical-report.md"
+    placed[report] = pkg / "02-technical-report" / report.name
+
+    def target(link: Path) -> str | Path:
+        for src, dst in placed.items():
+            if link == src or src in link.parents:
+                hit = dst / link.relative_to(src)
+                if hit.exists():
+                    return hit
+        kind = "tree" if link.is_dir() else "blob"
+        return f"{REPO_URL}/{kind}/main/{link.relative_to(ROOT).as_posix()}"
+
+    for src, dst in placed.items():
+        for page in sorted(dst.rglob("*.md")) if dst.is_dir() else [dst]:
+            if page.suffix != ".md":
+                continue
+            origin = (src / page.relative_to(dst) if dst.is_dir() else src).parent
+
+            def fix(m: re.Match, origin=origin, page=page) -> str:
+                path, _, anchor = m[1].partition("#")
+                if not path or re.match(r"[a-z]+:", path):
+                    return m[0]
+                link = Path(os.path.normpath(origin / path))
+                if not link.exists():
+                    sys.exit(f"broken link in {page.name}: {m[1]}")
+                new = target(link)
+                if isinstance(new, Path):
+                    new = Path(os.path.relpath(new, page.parent)).as_posix()
+                return f"]({new}{'#' + anchor if anchor else ''})"
+
+            page.write_text(re.sub(r"\]\(([^)\s]+)\)", fix, page.read_text()))
 
 
 def main() -> None:
@@ -197,6 +250,22 @@ def main() -> None:
     ]
     (ft / "MODELS.md").write_text("\n".join(lines) + "\n")
 
+    # Source documents: four of the six official files have left the publisher's website.
+    manifest = (ROOT / "apps/api/knowledge/sources.yaml").read_text()
+    names = re.findall(r"^    file: (\S+)", manifest, re.MULTILINE)
+    hashes = re.findall(r"^    sha256: \"?(\w{64})", manifest, re.MULTILINE)
+    for name, digest in zip(names, hashes, strict=True):
+        raw = ROOT / "apps/api/knowledge/raw" / name
+        if sha256(raw) != digest:
+            sys.exit(f"source document differs from sources.yaml: {name}")
+        copy(raw, pkg / "09-source-documents" / name)
+    shutil.copy2(
+        ROOT / "docs/academic/source-documents.md",
+        pkg / "09-source-documents/README.md",
+    )
+
+    relink(pkg)
+
     (pkg / "INDEX.md").write_text(
         f"""# ScholarAI 2.0 — final project submission
 
@@ -207,13 +276,23 @@ Commit `{commit}` ({branch}). Public application: https://scholarai-indol.vercel
 | Complete source code | `01-source/` (ZIP of the commit) and {REPO_URL} |
 | README with setup instructions | `07-documentation/README.md`, `07-documentation/live-demo-guide.md` |
 | Technical report (5–8 pages) | `02-technical-report/ScholarAI-2.0-Technical-Report.pdf` |
-| Evaluation results | `03-evaluation/` (report, raw JSON/CSV, `results/tables.md`, charts) |
-| Fine-tuning code and artifacts | `04-fine-tuning/` (report, config, run log and metrics, adapter archive, model links) |
-| Application demo instructions | `07-documentation/live-demo-guide.md` |
+| Evaluation datasets and results | `03-evaluation/` (report, `datasets/`, raw JSON/CSV in `results/`, `results/tables.md`, charts) |
+| Fine-tuning code and artifacts | `04-fine-tuning/` (report, config, training data, run log and metrics, adapter archive, model links) |
+| Application demo instructions | `07-documentation/live-demo-guide.md`, recorded answers in `07-documentation/demo-evidence/` |
+
+**Fastest check, nothing to install:** open the public application in Chrome or Edge on a computer
+with a graphics processor, create an account, and ask a question in *Assistant*. The first answer
+downloads the language model once (about 0.9 GB). Every other part works without that download.
+For a first try choose *Fine-tuned (QLoRA)* under *Model*: in the browser the base model, which is the
+default, often repeats itself. Tested questions are in `07-documentation/live-demo-guide.md`.
+
+**Run it on your own computer:** unpack `01-source/`, copy the six files of `09-source-documents/`
+to `apps/api/knowledge/raw/`, and follow `07-documentation/live-demo-guide.md` (one-time setup).
 
 Also: architecture diagrams (`05-architecture/`), database documentation (`06-database/`),
 compliance matrix and testing report (`07-documentation/`), deployment, backup and rollback
-(`08-deployment/`). Every file is listed with its SHA-256 in `SHA256SUMS.txt`.
+(`08-deployment/`), and the six official documents behind the answers (`09-source-documents/`).
+Every file is listed with its SHA-256 in `SHA256SUMS.txt`.
 """
     )
 

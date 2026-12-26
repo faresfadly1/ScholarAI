@@ -1,19 +1,169 @@
 # Live demo guide (20 minutes, 29–30 December 2026)
 
-Structure required by the specification: problem and value → technical architecture → live
-demonstration → fine-tuning and evaluation → questions. Everything below runs locally on the
-presenter's laptop (no internet needed except for the three external APIs, which fall back to cached
-responses if the network fails).
+No slides. Everything is shown on the public site <https://scholarai-indol.vercel.app/>. The questions
+below were asked on that site on 26 December 2026; the recorded answers, sources and screenshots are in
+[demo-evidence](demo-evidence/README.md). Use these exact wordings: the language model is small, and
+another wording can give a worse answer.
 
-## One-time setup on Apple Silicon
+| Minutes | Presenter | Part | Course criterion |
+|---|---|---|---|
+| 0:00–3:00 | **Darin Osama Milegy** | Problem, value, architecture | Usability and demonstration |
+| 3:00–7:00 | **Salma Essam Abdelrahman** | Three data sources, chunking, embeddings, retrieval | Multi-source 10, retrieval 15 |
+| 7:00–11:00 | **Masa Zahra** | Advanced RAG, reranking, prompts | Advanced RAG 20, prompts 10 |
+| 11:00–16:00 | **Ahmed Abdelsalam** | Multi-source answer, fine-tuning, evaluation | Fine-tuning 20, evaluation 10 |
+| 16:00–20:00 | Everyone | Questions from the professor | |
 
-Use Python 3.12, Node.js 24, uv, PostgreSQL 18 with pgvector, and the local checkpoint
-archive. Start PostgreSQL with `brew services start postgresql@18`. Create a dedicated
-local database (for example `createdb scholarai_academic`). Set `DATABASE_URL` in
-`apps/api/.env` to a loopback PostgreSQL connection for that database. Use a separate
-database from production.
+## Before the presentation
 
-From the repository root:
+**The day before, on the presentation laptop** (8 GB memory or more, current Chrome or Edge, charger):
+
+1. Create one synthetic account on the site. Do not use a real CV or real personal data.
+2. In *My profile* enter: nationality Egypt, date of birth 14 May 2003, degree Bachelor's, field Software
+   Engineering, GPA 3.4 of 4, graduation 30 June 2026, IELTS 7, target degree Master's. Save.
+3. Open *Assistant* in a **normal** window, never a private one. Choose *Fine-tuned (QLoRA)*, ask *What is the
+   minimum GPA for the GKS graduate programme?* (answer: 2.64 of 4.0, page 13) and press **Enable on-device AI and answer**. This downloads about 0.9 GB once.
+4. Open *AI Lab → Fine-tuning lab* and press **Compare** once. This downloads the base model too.
+5. Do the whole script once with a clock. Prepare a second laptop in the same way.
+
+**30 minutes before:** connect to the internet and a phone hotspot as reserve; close other programs; open
+the site and sign in (the free server may need about 40 seconds to wake up); ask the GPA question once;
+open these tabs: *Assistant*, *AI Lab*, *Discover*, and the file `demo-evidence/README.md`.
+
+**Timing:** with the model already downloaded, an answer took 16–54 seconds on an 8 GB Apple M2. Press
+*Ask* first and explain while it runs. The first answer after opening the page is the slowest.
+
+## 1. Darin — problem, value, architecture (3 min)
+
+*Screen: home page, then Discover.*
+
+- "A scholarship call has 30 to 70 pages. The rules change every year, and students misread the grade rule
+  or use last year's amount. A normal chatbot answers confidently but cannot show the page."
+- In *Discover*, type `Hungary`, open one result and point to the official link, the quote and the date it was
+  checked. "We have 241 real scholarships. If we could not verify a value, we write Unknown."
+- Architecture, with Figure 2 of the report on screen: "The website runs on Vercel. The API on Render searches
+  the documents and applies the eligibility rules. Data is in PostgreSQL with pgvector on Supabase. The language
+  model runs in the visitor's browser, so the project costs nothing and the student's data goes to no AI company."
+- Key sentence: "The language model writes the explanation. It never decides eligibility. Rules do."
+
+## 2. Salma — sources, chunking, embeddings, retrieval (4 min)
+
+*Screen: AI Lab → Document processing.*
+
+- Source 1, documents: 6 official files, 223 pages or sections, 162 meaningful PDF pages.
+- Source 2, relational database: 4 scholarships, 27 requirements and 16 funding rows, each with page and quote.
+- Source 3, external APIs: exchange rates of the European Central Bank (Frankfurter), universities (ROR) and
+  research output (OpenAlex). "An AI model API would not count, so we do not count one."
+- Chunk viewer: choose the GKS 2026 guide, page 13. Switch between *fixed*, *section* and *semantic*. "Same page,
+  different cuts. Each chunk keeps its document, page and version."
+
+| Strategy (same embedding model, dense search) | Recall@5 |
+|---|---|
+| Fixed, 256 tokens, 48 overlap | 0.267 |
+| Section-aware, up to 320 tokens | 0.512 |
+| **Semantic, up to 320 tokens (used)** | **0.543** |
+
+- Embeddings: `bge-small-en-v1.5`, 384 numbers per chunk, cosine distance, HNSW index in pgvector. We compared it
+  with `e5-small-v2`. We take 30 candidates and send 5 to the model.
+
+## 3. Masa — advanced RAG, reranking, prompts (4 min)
+
+*Screen: AI Lab → RAG pipeline inspector.* Set *model variant* to **Retrieval only** and ask:
+
+> What is the minimum GPA for GKS graduate applicants?
+
+- Read the trace from top to bottom: rewriting adds "Global Korea Scholarship", the filter keeps only the current GKS
+  guide, dense and BM25 lists are joined (hybrid), and the CRAG gate checks whether the best passage is good enough.
+- **Before and after reranking:** *Before rerank* starts with pages 58, 29, 31, 67, 13. *After cross-encoder rerank* starts with
+  pages 13, 13, 13, 57, 49. The rule is on **page 13**. If asked: dense search alone also had page 13 first here; merging
+  the lists moved it down and reranking brought it back. The table shows the average.
+- "Our two main advanced techniques are hybrid search and query rewriting; corrective RAG and metadata filters are
+  also active. Reranking is a separate stage and we do not count it as one of them."
+
+| Development set, 50 questions | Recall@5 | nDCG@5 |
+|---|---|---|
+| Dense search only (baseline) | 0.543 | 0.435 |
+| Hybrid, before reranking | 0.597 | 0.465 |
+| Hybrid, after reranking | 0.641 | 0.516 |
+| Full pipeline (rewriting, filters, hybrid, reranking) | 0.718 | 0.621 |
+
+- Say the negative result too: "On 30 new questions the full pipeline found fewer relevant pages than simple hybrid
+  search, 0.650 against 0.727. So the gain on our development questions did not fully carry over."
+- Prompts (*AI Lab → Prompt engineering*): basic prompt against advanced prompt, same evidence, same model. Correct
+  answers 31 of 50 against 32 of 50; valid structured output 0 of 56 against 50 of 56. "The advanced prompt gave us
+  structure and citations, not more correct answers. It also has a side effect: the small model sometimes copies
+  numbers from the example inside the prompt."
+
+## 4. Ahmed — multi-source answer, fine-tuning, evaluation (5 min)
+
+*Screen: Assistant, model **Fine-tuned (QLoRA)**.* Ask these two questions in this order. Tick *Use my profile for
+eligibility* only where the table says so.
+
+| Question (copy exactly) | Profile | Expected answer | Point to |
+|---|---|---|---|
+| Am I eligible for the Stipendium Hungaricum master's scholarship, and how much is the stipend in euros? | on | Information is missing for the check (the nomination by the sending partner); 43,700 HUF per month ≈ 120 EUR | rule check **D2** from the database, exchange rate with its date **A1**, pages of the official call **S1–S5** in the evidence panel |
+| Will I get the GKS scholarship? | on | It cannot predict selection | refusal |
+
+The euro value follows the exchange rate of the day. Answers took 26 and 16 seconds. Say honestly that the short text cites
+D2 and A1, and that the PDF passages are shown in the panel.
+
+*Screen: AI Lab → Fine-tuning lab.* First type this in *Comparison question* and press **Compare** (about 72 seconds, so explain
+the training while it runs):
+
+> Compare the GKS age rule in the 2025 and 2026 guidelines.
+
+- Expected: the fine-tuned model is right (2026: born after 1 September 1986; 2025: born after 1 September 1985). The base model
+  mixed up the years and repeated itself in our test. "One example is not proof, so here are the measured results."
+
+- "We fine-tuned Qwen2.5-1.5B with QLoRA: 468 training examples, rank 16, learning rate 0.0001. The run stopped at
+  iteration 670 of 900, about 1.4 epochs. We use checkpoint 500."
+- Show the loss curve and say: "The loss looks very good, but our validation data was too similar to the training
+  data. So we chose the checkpoint again on 20 new questions."
+- Before and after:
+
+| Test | Base | Fine-tuned |
+|---|---|---|
+| Independent behaviour test, 37 cases: task success | 4 | **17** |
+| Same test: citation F1 | 0.221 | **0.721** |
+| New factual questions, 30 cases: correct answers | **17** | 11 |
+
+- "Fine-tuning taught format, citations and refusal. It lost factual accuracy. That is why the base model stays the
+  default on the site, and why the rules decide eligibility."
+- Closing sentence: "ScholarAI shows its sources, says when it does not know, and we report where it fails."
+
+## If something fails
+
+| Problem | What to do |
+|---|---|
+| Site does not open for a minute | The free server is waking up. Darin continues with the architecture; reload after 60 seconds. |
+| Internet fails | Switch to the phone hotspot. The language model is already on the laptop, but the search needs the internet. |
+| Server or both connections fail | Open `demo-evidence/README.md` from the submission folder. It has the real recorded answers and screenshots and works offline. Say that it is a recording from 26 December 2026. |
+| An answer is wrong or repeats itself | Show the red or yellow badges under it, open the source and explain: "This is why we verify answers after generation." Then continue. |
+| The answer takes longer than one minute | Continue with the evidence panel or the recorded answer. |
+| "WebGPU is not available" | Use the second laptop. |
+| Old official link of Stipendium Hungaricum gives 404 | The publisher removed the file in December 2026; see [source documents](source-documents.md). Open a GKS link instead. |
+
+## Likely questions from the professor
+
+| Question | Short answer | Who |
+|---|---|---|
+| Why is the vector database not your structured source? | It stores document chunks. The structured source is the separate table of requirements and amounts that we filter, count and check with rules. | Salma |
+| Is reranking one of your two advanced techniques? | No. Hybrid search and query rewriting are. Reranking is its own stage. | Masa |
+| How do you know the model did not memorise the test? | The first split did overlap: 32 of 101 answers repeated training answers. We report that and use separate tests that were fixed before we ran the models. | Ahmed |
+| Why did fine-tuning reduce factual accuracy? | 240 of 468 training answers used one sentence pattern, so the model learned the pattern more than the reading. | Ahmed |
+| What happens when documents disagree? | We keep both versions, mark the old one and show both sources. | Salma |
+| Can the answer still be wrong? | Yes. We check citations and numbers automatically, but the student must open the official page. | Anyone |
+
+More answers: [study guide](student-study-guide.md).
+
+## Optional: run everything on an Apple Silicon computer
+
+This is not needed for the presentation. It needs macOS on Apple Silicon, Python 3.12, Node.js 24, uv, PostgreSQL 18
+with pgvector and about 6 GB of free disk space.
+
+1. Create a local database, for example `createdb scholarai_academic`, copy `.env.example` to `apps/api/.env` and set
+   `DATABASE_URL=postgresql+psycopg://<your user>@127.0.0.1:5432/scholarai_academic`.
+2. Copy the six files of `09-source-documents/` to `apps/api/knowledge/raw/` (why: [source documents](source-documents.md)).
+3. From the repository root run:
 
 ```bash
 npm ci
@@ -21,84 +171,18 @@ npm run build
 (cd ml && uv sync --frozen)
 (cd apps/api && uv sync --frozen --group genai)
 (cd apps/api && uv run alembic upgrade head)
-(cd apps/api && uv run python -m app.genai.ingest --fetch)
+(cd apps/api && uv run python -m app.genai.ingest)
 ```
 
-The ingestion command pins official files by SHA-256, builds the default semantic BGE index
-and loads the verified catalog. For the full comparison indexes use the commands and model
-identifiers in the evaluation report. Run the model server and send one Assistant request while
-online during rehearsal to cache Qwen, BGE and MiniLM. The checked-in benchmark targets are synthetic
-or drawn from the labelled public corpus. Never use a student's private application in the demo.
-
-Extract the supplied checkpoint ZIP into a local folder. Set `LLM_FINETUNED_ADAPTER` to the
-absolute `checkpoint-500` directory containing `adapter_config.json` and `adapters.safetensors`.
-The expected adapter SHA-256 is listed in the [takeover evidence](takeover-evidence.md).
-Keep the original training checkpoints separately.
-
-## T-60 min: run the local rehearsal
+4. Load the language model into the local cache once (about 0.9 GB): `cd ml && uv run hf download
+   mlx-community/Qwen2.5-1.5B-Instruct-4bit --revision 8b403126fc14f14cfc99bb4cfa72ecbc129ea677`.
+5. Unpack `04-fine-tuning/scholarai-checkpoint-500.zip`. Its checksum is in `04-fine-tuning/MODELS.md`.
+6. Start everything, then open <http://127.0.0.1:3300/login>:
 
 ```bash
 export LLM_FINETUNED_ADAPTER="/absolute/path/to/checkpoint-500"
 ./scripts/academic-demo.sh
 ```
 
-The launcher verifies loopback PostgreSQL, runs pending migrations, checks the expected vector
-index and catalog, and starts the cached model, API and production web build on 8088, 8300 and
-3300 respectively. Override ports with `MODEL_PORT`, `API_PORT` and `WEB_PORT`. It prints the
-log directory and stops the services it started on Ctrl-C. The desktop is never exposed publicly.
-Provide a local `DEMO_PASSWORD` when starting the launcher if the database needs the shared
-synthetic seed. Sign in at [localhost](http://127.0.0.1:3300/login) with a synthetic personal
-account to demonstrate saving tracker items. The shared demo account is read-only.
-
-Open AI Lab → System health and verify PostgreSQL, pgvector, the model server and the adapter.
-Warm up with “What is the minimum GPA for GKS graduate applicants?” Verify the answer shows
-the 2026 guide and page 13. Rehearse a funding question and an out-of-scope question as well.
-Local inference uses cached weights. External API results retain their provider timestamp and
-display a stale label after a provider failure.
-
-## Minute-by-minute script
-
-| Time | Show | Say (key points) |
-|---|---|---|
-| 0–2 | Discover page (verified catalog + “Next application cycles” watch list) | Problem: scholarship calls are 30–70-page PDFs, rules change yearly, students misread GPA/age rules and miss deadlines. ScholarAI turns official calls into verified, cited data and a grounded assistant that never predicts admission. The watch list shows the next cycles only as the official sites state them (e.g. Stipendium Hungaricum 2027/28: announced, dates not yet published) and never marks a cycle Open without a published opening date and deadline. |
-| 2–5 | AI Lab → Document processing; open a chunk viewer on GKS p. 13 | 6 official documents (223 pages, 210 meaningful; 162 meaningful PDF pages), sha256-pinned. Cleaning, header removal, superseded 2025 version kept for conflict questions. Three chunking strategies side by side. |
-| 5–8 | AI Lab → RAG pipeline inspector, question “What is the minimum GPA for GKS graduate applicants?” | Walk through rewrite → metadata filter → dense vs BM25 vs hybrid RRF → cross-encoder rerank (before/after lists) → CRAG gate → context with S/D/A source ids. |
-| 8–11 | Discover → GKS detail → Check my profile; Funding table (live FX); Host university lookup (ROR + OpenAlex) | Structured PostgreSQL data + deterministic eligibility with page quotes; three external APIs, cached with stale fallback. |
-| 11–14 | Assistant: (1) stipend question, (2) “Am I eligible…” with profile toggle, (3) “Will I get Chevening?” | Cited answer + evidence panel + automatic checks (valid citations, numbers found in sources). Eligibility comes from rules, not the model. Out-of-scope / prediction questions are refused. The base model is the default; switch the *Model* selector to fine-tuned for one question to show the adapter is live. If a narrative contradicts the rule verdict, a red badge says so — explain that the rule engine is authoritative. Expect ≈ 6–12 s per answer, 9–16 s for the first. |
-| 14–18 | AI Lab → Fine-tuning lab (loss curve, base vs fine-tuned chart, live comparison) and Evaluation tab | Dataset construction and leakage controls, QLoRA hyper-parameters, held-out results; then E1–E8 headline numbers including where the fine-tuned model did *not* improve, and why the base model is the default (E8c 17/30 vs 11/30, routing tied base). |
-| 18–20 | Tracker | Product value: track status, checklist and deadlines. Close with limitations and next steps. |
-
-## Where the demo runs
-
-**Primary, once the owner-approved production cutover is done:** the public site
-`https://scholarai-indol.vercel.app` (ScholarAI 2.0) in Chrome on the laptop. It runs on free
-hosted services and the laptop's own GPU (WebGPU); nothing depends on the local stack.
-
-* T-30 min: open the site and sign in (this wakes the sleeping API, ≈ 36 s measured); ask one question with
-  each model so both are downloaded (≈ 0.9 GB each, once) and cached by the browser; use Wi-Fi.
-* Expect ≈ 15–25 s per answer with the fine-tuned model on an M2. The **base** model on WebGPU
-  sometimes repeats text until the 600-token limit (≈ 45–50 s); the server then marks the answer
-  *not valid / not grounded*. Show that honestly (it is the measured limitation in the model card)
-  and use the fine-tuned model for the live assistant questions; the base model appears in the
-  Lab's side-by-side comparison.
-* The Lab is visible to every signed-in user only if `LAB_OPEN_TO_ALL=true` was chosen at cutover;
-  otherwise sign in with an admin account.
-
-**Fallback:** the local stack above (MLX models, no internet needed except for fresh external-API
-calls). Before the cutover, or if the public services are unavailable (Render free hours, Supabase
-pause, Wi-Fi), the demo runs locally exactly as scripted. Last resort: the committed result files
-and charts in `apps/api/eval/results/` and a screen recording of the full script made during the
-rehearsal.
-
-## Questions to rehearse
-
-See `student-study-guide.md` (section “Likely viva questions”).
-
-## If something fails live
-
-| Failure | Recovery |
-|---|---|
-| Model server down | The assistant still retrieves and shows evidence and explains that generation is offline; restart `ml/serve.sh` (≈10 s). |
-| External API timeout | Cached response shown and marked *stale*; continue. |
-| Laptop memory pressure | Stop the web dev server and use the production build (`npm run build && npm start`), or close the browser tabs not in use. |
-| Wi-Fi unavailable | Everything except fresh ROR/OpenAlex/FX calls works offline (`HF_HUB_OFFLINE=true`). |
+The launcher checks the database and the index, starts the model, the API and the website on this computer only, and
+stops them with Ctrl-C.

@@ -74,11 +74,13 @@ questions. It was frozen before either model was run on it and is not used for a
 |---|---|---|
 | Method | QLoRA (LoRA adapters on a 4-bit quantised, frozen base) | |
 | Adapted modules | q, k, v, o, gate, up, down projections of the top 16 of 28 layers | |
-| Rank / scale / dropout | 16 / 10.0 / 0.05 | |
+| Base weights | `mlx-community/Qwen2.5-1.5B-Instruct-4bit` | revision `8b403126fc14f14cfc99bb4cfa72ecbc129ea677`. The run did not record it; it is the only published state of the weights since 18 September 2024 (checked on Hugging Face on 26 December 2026) |
+| Rank / scale / dropout | 16 / 10.0 / 0.05 | MLX multiplies the LoRA output by the scale directly; in the usual `alpha / rank` notation this is alpha = 160 |
 | Trainable parameters | 10.551 M of 1 543.7 M (0.684 %) | from the training log |
 | Optimizer / LR | Adam (mlx-lm default), peak 1e-4, linear warm-up over the first 30 optimizer updates | The cosine decay was configured over 900 steps, but mlx-lm steps the schedule per optimizer update (112 in total), so the learning rate stays ≈ 1e-4 after warm-up |
 | Batch | 1 × 8 gradient-accumulation steps (effective 8) | |
 | Iterations | 900 micro-batches planned; 670 logged and 600 last saved | |
+| Epochs | ≈ 1.92 planned (900 / 468 examples); ≈ 1.43 reached (670); selected checkpoint 500 ≈ 1.07 | one iteration = one example |
 | Loss | Cross-entropy on the assistant answer only (`mask_prompt: true`) | |
 | Max sequence length | 3 072 tokens | |
 | Memory | gradient checkpointing | |
@@ -194,8 +196,8 @@ selected adapter and local model server running:
 * **E7c — training probe.** 0.883 task success on 60 training examples. The gradient training 0.88 →
   overlapping test 0.75 → independent test 0.46 indicates memorisation on top of learned behaviour.
 * **End-to-end (E5/E6, 56 dev cases, before the A# provenance fix).** Inside the full advanced RAG
-  pipeline the adapter lowered answer correctness from 0.60 to 0.42 (14 vs 8 discordant, McNemar
-  p = 0.29, not significant) while raising abstention on unanswerable questions from 3/6 to 6/6,
+  pipeline the adapter lowered answer correctness from 0.60 to 0.42 (50 answerable cases: 14 vs 5
+  discordant, McNemar p = 0.064, not significant) while raising abstention on unanswerable questions from 3/6 to 6/6,
   citation precision 0.40 → 0.55 and valid JSON 0.86 → 0.96. Diagnosis
   (`eval/results/regression_diagnosis.md`): 240/468 training targets share one quote template, which
   the model used in 37/46 answerable cases (16 correct), often quoting a neighbouring record; training

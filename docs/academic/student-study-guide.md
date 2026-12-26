@@ -86,7 +86,7 @@ Results and the final choice: see `evaluation-report.md` (E1).
 | Hybrid search | Dense + BM25 + RRF |
 | Query rewriting | Rule-based expansion (synonyms, programme aliases) with a **guard** that re-inserts protected terms (numbers, years, test names); optional LLM rewriting with JSON output |
 | Multi-query retrieval | LLM sub-queries, each searched, all fused by RRF |
-| Contextual retrieval | Section-strategy chunks embedded with “document › section” headers |
+| Contextual retrieval | Chunks embedded with a header: “document › section” in the section strategy, the document title in the semantic strategy (the default) |
 | Corrective RAG (CRAG) | If the best rerank relevance < 0.95 (calibrated, E3b), one broadened retry; if still weak and no structured record applies → **abstain** |
 | Adaptive RAG | Metadata filters chosen from the query (programme detection; current version unless history is asked) |
 | Self-reflective checks | `verify_answer`: citations must exist, every number in the answer must appear in a cited source |
@@ -96,7 +96,9 @@ Results and the final choice: see `evaluation-report.md` (E1).
 * `basic-v1`: generic system prompt + context + question (the baseline).
 * `advanced-v1`: role and seven rules (use only sources, cite ids, never predict admission, flag
   superseded versions, report conflicts, abstain when evidence is missing), a **strict JSON schema**,
-  and **one few-shot example** using a fictional scholarship (so it cannot leak real facts).
+  and **one few-shot example** using a fictional scholarship (so it cannot leak real facts). Known
+  side effect: the base model copied its invented values (EUR 900, 1 March 2026) into 9 of 56
+  development answers and 2 of 30 held-out answers; the number check marks them as unsupported.
 * Both prompts get the *same* retrieved context in E4 — only the prompt changes.
 
 ## 7. Fine-tuning (§3.8, 20 pts) — `app/genai/sft_dataset.py`, `ml/`
@@ -176,4 +178,4 @@ Results and the final choice: see `evaluation-report.md` (E1).
 | What are Precision, Recall, MRR and nDCG? | Precision counts relevant chunks among returned results. Recall counts distinct relevant labelled pages recovered. MRR values the first relevant rank. Duplicate-aware nDCG discounts lower ranks and gives credit for new relevant pages. It fixes a bug that let repeated pages earn scores above 1. |
 | Did reranking generalize? | On the independent 30 questions, selected recall@5 was 0.650 compared with 0.727 from simpler hybrid retrieval. MRR was 0.648 vs 0.644. Reranking improved some first hits but lost relevant pages and added time. |
 | How do you verify groundedness? | Open the S/D/A evidence panel and compare each quoted rule to its source. Automatic checks catch invalid citation IDs and some unsupported numbers. They cannot prove every claim correct. |
-| Why run locally? | Apple Silicon can serve the selected adapter with cached weights while using local PostgreSQL. Public CPU parity and production resource budgets remain unverified. |
+| Why run locally? | Apple Silicon can serve the selected adapter with cached weights while using local PostgreSQL. The presentation uses the public site; the local version is optional. |

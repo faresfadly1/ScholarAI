@@ -11,7 +11,7 @@ Build the folder, ZIP and checksums from a clean checkout of the release commit:
 apps/api/.venv/bin/python scripts/build_submission.py      # → ~/ScholarAI-final-submission/
 ```
 
-It writes `ScholarAI-2.0-<commit>/` (sections 01–08 plus `INDEX.md` and `SHA256SUMS.txt`),
+It writes `ScholarAI-2.0-<commit>/` (sections 01–09 plus `INDEX.md` and `SHA256SUMS.txt`),
 `ScholarAI-2.0-<commit>.zip` and `ScholarAI-2.0-<commit>.zip.sha256`. The report PDF is rendered
 from `docs/academic/technical-report.md`; the source ZIP is `git archive` of the commit.
 
@@ -24,11 +24,11 @@ from `docs/academic/technical-report.md`; the source ZIP is `git archive` of the
 | Technical report (5–8 pages) | `02-technical-report/ScholarAI-2.0-Technical-Report.pdf` |
 | Evaluation results | `03-evaluation/` (`evaluation-report.md`, `results/` JSON/CSV, `tables.md`, charts) |
 | Fine-tuning code and artifacts | `04-fine-tuning/` (report, config, run `20261205-214928`, `scholarai-checkpoint-500.zip`, `MODELS.md` with pinned Hugging Face revisions) |
-| Application demo instructions | `07-documentation/live-demo-guide.md` (minute-by-minute 20-minute script, public site and local fallback) |
+| Application demo instructions | `07-documentation/live-demo-guide.md` (20-minute script for the four presenters, backup plan, local setup), `07-documentation/demo-evidence/` (recorded answers) |
 
 Also included: architecture diagrams (`05-architecture/`), database documentation
 (`06-database/schema.md`), compliance matrix and testing report (`07-documentation/`), deployment,
-backup and rollback runbooks and acceptance evidence (`08-deployment/`).
+backup and rollback runbooks and acceptance evidence (`08-deployment/`), and the six official source files (`09-source-documents/`).
 
 ## Repository and CI
 
@@ -45,8 +45,8 @@ backup and rollback runbooks and acceptance evidence (`08-deployment/`).
 ## Demo readiness
 
 - [x] Public staging: real base and fine-tuned answers in a WebGPU browser; mobile and no-WebGPU paths checked.
-- [x] Local fallback rehearsed earlier: real fine-tuned answer and Lab health (`./scripts/academic-demo.sh`).
-- [ ] *(owner)* Run the 20-minute script twice; practise the viva questions in `student-study-guide.md`.
-- [ ] *(owner)* On demo day: warm up the public site and cache both models at T-30 min; keep the local stack ready.
-- [ ] *(owner)* Laptop charged; other heavy applications closed.
-- [ ] *(owner)* Submit the ZIP (and its `.sha256`) through the course channel before 27 Dec 2026.
+- [x] Demo questions rehearsed on the public site on 26 December 2026 (`demo-evidence/`).
+- [ ] *(presenters)* Run the 20-minute script twice; practise the questions in `student-study-guide.md`.
+- [ ] *(presenters)* Download both models on the presentation laptop the day before and warm up the site 30 minutes before.
+- [ ] *(presenters)* Laptop charged, phone hotspot ready, submission folder on the laptop for the offline backup.
+- [ ] *(owner)* Upload the folder to Google Drive, open the link in a private window to test it, and submit it before 27 Dec 2026 ends.

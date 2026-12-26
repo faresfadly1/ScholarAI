@@ -1,0 +1,770 @@
+{
+  "base": "https://scholarai-indol.vercel.app",
+  "started": "2026-12-26T10:42:26+00:00",
+  "finished": "2026-12-26T10:44:45+00:00",
+  "account": "acceptance-20261226104231@example.com",
+  "checks": 89,
+  "failed_required": 0,
+  "results": [
+    {
+      "check": "API ready through the web proxy",
+      "pass": true,
+      "required": true,
+      "value": {
+        "status": "ready",
+        "task_mode": "local",
+        "ai_provider": "gemini",
+        "email_provider": "brevo"
+      },
+      "ms": 614
+    },
+    {
+      "check": "page / served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 69
+    },
+    {
+      "check": "page /login served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 66
+    },
+    {
+      "check": "page /register served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 74
+    },
+    {
+      "check": "page /discover served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 74
+    },
+    {
+      "check": "page /assistant served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 62
+    },
+    {
+      "check": "page /lab served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 59
+    },
+    {
+      "check": "page /tracker served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 77
+    },
+    {
+      "check": "page /dashboard served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 61
+    },
+    {
+      "check": "page /scholarships/new served",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 72
+    },
+    {
+      "check": "CSP forbids framing",
+      "pass": true,
+      "required": true,
+      "value": true,
+      "ms": null
+    },
+    {
+      "check": "HSTS header",
+      "pass": true,
+      "required": true,
+      "value": "max-age=63072000; includeSubDomains; preload",
+      "ms": null
+    },
+    {
+      "check": "unauthenticated /auth/me refused",
+      "pass": true,
+      "required": true,
+      "value": 401,
+      "ms": 320
+    },
+    {
+      "check": "unauthenticated /tracker refused",
+      "pass": true,
+      "required": true,
+      "value": 401,
+      "ms": 802
+    },
+    {
+      "check": "unauthenticated /lab/health refused",
+      "pass": true,
+      "required": true,
+      "value": 401,
+      "ms": 577
+    },
+    {
+      "check": "unauthenticated /assistant/history refused",
+      "pass": true,
+      "required": true,
+      "value": 401,
+      "ms": 617
+    },
+    {
+      "check": "unauthenticated /discovery refused",
+      "pass": true,
+      "required": true,
+      "value": 401,
+      "ms": 314
+    },
+    {
+      "check": "unauthenticated assistant refused",
+      "pass": true,
+      "required": true,
+      "value": 401,
+      "ms": 297
+    },
+    {
+      "check": "register synthetic account",
+      "pass": true,
+      "required": true,
+      "value": 201,
+      "ms": 2067
+    },
+    {
+      "check": "session cookie Secure/HttpOnly",
+      "pass": true,
+      "required": true,
+      "value": 1,
+      "ms": null
+    },
+    {
+      "check": "logout",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 318
+    },
+    {
+      "check": "login again",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 1905
+    },
+    {
+      "check": "session restored",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 298
+    },
+    {
+      "check": "CSRF: wrong token rejected",
+      "pass": true,
+      "required": true,
+      "value": 403,
+      "ms": null
+    },
+    {
+      "check": "catalog lists verified scholarships",
+      "pass": true,
+      "required": true,
+      "value": 4,
+      "ms": 346
+    },
+    {
+      "check": "opportunity watch",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 372
+    },
+    {
+      "check": "scholarship detail with quoted requirements",
+      "pass": true,
+      "required": true,
+      "value": 16,
+      "ms": 387
+    },
+    {
+      "check": "deterministic eligibility check",
+      "pass": true,
+      "required": true,
+      "value": "needs_information",
+      "ms": 431
+    },
+    {
+      "check": "tracker add and list",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 329
+    },
+    {
+      "check": "Frankfurter exchange rates (external API)",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 600
+    },
+    {
+      "check": "ROR + OpenAlex lookup (external API)",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 328
+    },
+    {
+      "check": "Lab health",
+      "pass": true,
+      "required": true,
+      "value": {
+        "backend": "browser",
+        "server_online": true,
+        "finetuned_online": null,
+        "finetuned_available": true
+      },
+      "ms": 363
+    },
+    {
+      "check": "base model server online",
+      "pass": true,
+      "required": true,
+      "value": "WebLLM on WebGPU in the user's browser (q4f16_1)",
+      "ms": null
+    },
+    {
+      "check": "fine-tuned model available",
+      "pass": true,
+      "required": true,
+      "value": "scholarai-qlora-checkpoint-500 (fused, WebLLM q4f16_1)",
+      "ms": null
+    },
+    {
+      "check": "Lab documents (knowledge base present)",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 409
+    },
+    {
+      "check": "Lab evaluation results",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 615
+    },
+    {
+      "check": "Lab fine-tuning view: training run, loss curve and test split",
+      "pass": true,
+      "required": true,
+      "value": {
+        "logged_points": 67,
+        "test_split": 101
+      },
+      "ms": 407
+    },
+    {
+      "check": "RAG inspector: hybrid retrieval + rerank + CRAG",
+      "pass": true,
+      "required": true,
+      "value": 7,
+      "ms": 718
+    },
+    {
+      "check": "discovery search lists real scholarships",
+      "pass": true,
+      "required": true,
+      "value": 241,
+      "ms": 411
+    },
+    {
+      "check": "pagination returns every scholarship exactly once",
+      "pass": true,
+      "required": true,
+      "value": [
+        241,
+        241,
+        241
+      ],
+      "ms": null
+    },
+    {
+      "check": "no expired scholarship is shown as open",
+      "pass": true,
+      "required": true,
+      "value": [],
+      "ms": null
+    },
+    {
+      "check": "every scholarship has a link, source and date, and a quote for each claim",
+      "pass": true,
+      "required": true,
+      "value": [],
+      "ms": null
+    },
+    {
+      "check": "filter: country",
+      "pass": true,
+      "required": true,
+      "value": {
+        "value": "France",
+        "total": 105
+      },
+      "ms": 419
+    },
+    {
+      "check": "filter: university",
+      "pass": true,
+      "required": true,
+      "value": {
+        "value": "Lus\u00f3fona University (COFAC)",
+        "total": 5
+      },
+      "ms": 437
+    },
+    {
+      "check": "filter: field",
+      "pass": true,
+      "required": true,
+      "value": {
+        "value": "Social and political sciences",
+        "total": 68
+      },
+      "ms": 540
+    },
+    {
+      "check": "filter: level",
+      "pass": true,
+      "required": true,
+      "value": {
+        "value": "Master's",
+        "total": 229
+      },
+      "ms": 520
+    },
+    {
+      "check": "filter: duration",
+      "pass": true,
+      "required": true,
+      "value": {
+        "value": "24 months / 120 ECTS",
+        "total": 184
+      },
+      "ms": 548
+    },
+    {
+      "check": "filter: funding",
+      "pass": true,
+      "required": true,
+      "value": {
+        "value": "Funding not stated",
+        "total": 101
+      },
+      "ms": 435
+    },
+    {
+      "check": "filter: year",
+      "pass": true,
+      "required": true,
+      "value": {
+        "value": "2027/28",
+        "total": 152
+      },
+      "ms": 501
+    },
+    {
+      "check": "filter: status",
+      "pass": true,
+      "required": true,
+      "value": {
+        "value": "Unknown",
+        "total": 119
+      },
+      "ms": 514
+    },
+    {
+      "check": "filter: source",
+      "pass": true,
+      "required": true,
+      "value": {
+        "value": "Erasmus Mundus Catalogue (European Commission, EACEA)",
+        "total": 191
+      },
+      "ms": 481
+    },
+    {
+      "check": "combined filters sorted by nearest deadline",
+      "pass": true,
+      "required": true,
+      "value": 42,
+      "ms": 599
+    },
+    {
+      "check": "keyword search",
+      "pass": true,
+      "required": true,
+      "value": 1,
+      "ms": 359
+    },
+    {
+      "check": "empty result",
+      "pass": true,
+      "required": true,
+      "value": 0,
+      "ms": null
+    },
+    {
+      "check": "invalid search input is refused",
+      "pass": true,
+      "required": true,
+      "value": [
+        422,
+        422,
+        422,
+        422,
+        422,
+        422
+      ],
+      "ms": null
+    },
+    {
+      "check": "hostile search input is harmless",
+      "pass": true,
+      "required": true,
+      "value": 403,
+      "ms": null
+    },
+    {
+      "check": "sources with dates are listed",
+      "pass": true,
+      "required": true,
+      "value": 3,
+      "ms": 366
+    },
+    {
+      "check": "scholarships chosen for the workflow",
+      "pass": true,
+      "required": true,
+      "value": [
+        "world-bank-jjwbgsp-2027",
+        "france-excellence-eiffel-2027",
+        "emjm-erasmus-mundus-joint-master-programme-on-the-engineering-of-data-intensive-intelligent-software-systems",
+        "euraxess-universidade-europeia-challengeeu-phd-2027"
+      ],
+      "ms": null
+    },
+    {
+      "check": "double click on Add creates one copy",
+      "pass": true,
+      "required": true,
+      "value": [
+        [
+          202,
+          202
+        ],
+        1
+      ],
+      "ms": null
+    },
+    {
+      "check": "add to my scholarships",
+      "pass": true,
+      "required": true,
+      "value": 4,
+      "ms": null
+    },
+    {
+      "check": "unknown scholarship is refused",
+      "pass": true,
+      "required": true,
+      "value": 404,
+      "ms": null
+    },
+    {
+      "check": "CV processed",
+      "pass": true,
+      "required": true,
+      "value": "Processed",
+      "ms": null
+    },
+    {
+      "check": "requirements extracted with exact citations: world-bank-jjwbgsp-2027",
+      "pass": true,
+      "required": true,
+      "value": {
+        "status": "Ready",
+        "requirements": 5,
+        "loose": []
+      },
+      "ms": null
+    },
+    {
+      "check": "analysis explained and bounded: world-bank-jjwbgsp-2027",
+      "pass": true,
+      "required": true,
+      "value": {
+        "status": "Completed",
+        "eligibility": "not_eligible",
+        "fit": 0.0,
+        "requirements": 5
+      },
+      "ms": null
+    },
+    {
+      "check": "requirements extracted with exact citations: france-excellence-eiffel-2027",
+      "pass": true,
+      "required": true,
+      "value": {
+        "status": "Ready",
+        "requirements": 2,
+        "loose": []
+      },
+      "ms": null
+    },
+    {
+      "check": "analysis explained and bounded: france-excellence-eiffel-2027",
+      "pass": true,
+      "required": true,
+      "value": {
+        "status": "Completed",
+        "eligibility": "missing_evidence",
+        "fit": null,
+        "requirements": 2
+      },
+      "ms": null
+    },
+    {
+      "check": "requirements extracted with exact citations: emjm-erasmus-mundus-joint-master-programme-on-the-engineering-of-data-intensive-intelligent-software-systems",
+      "pass": true,
+      "required": true,
+      "value": {
+        "status": "Ready",
+        "requirements": 53,
+        "loose": []
+      },
+      "ms": null
+    },
+    {
+      "check": "analysis explained and bounded: emjm-erasmus-mundus-joint-master-programme-on-the-engineering-of-data-intensive-intelligent-software-systems",
+      "pass": true,
+      "required": true,
+      "value": {
+        "status": "Completed",
+        "eligibility": "manual_review",
+        "fit": null,
+        "requirements": 53
+      },
+      "ms": null
+    },
+    {
+      "check": "requirements extracted with exact citations: euraxess-universidade-europeia-challengeeu-phd-2027",
+      "pass": true,
+      "required": true,
+      "value": {
+        "status": "Ready",
+        "requirements": 5,
+        "loose": []
+      },
+      "ms": null
+    },
+    {
+      "check": "analysis explained and bounded: euraxess-universidade-europeia-challengeeu-phd-2027",
+      "pass": true,
+      "required": true,
+      "value": {
+        "status": "Completed",
+        "eligibility": "not_eligible",
+        "fit": 0.0,
+        "requirements": 5
+      },
+      "ms": null
+    },
+    {
+      "check": "the same inputs give the same result",
+      "pass": true,
+      "required": true,
+      "value": "Completed",
+      "ms": null
+    },
+    {
+      "check": "What-If simulation",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 897
+    },
+    {
+      "check": "recommendations (roadmap)",
+      "pass": true,
+      "required": true,
+      "value": 5,
+      "ms": 503
+    },
+    {
+      "check": "comparison",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 1015
+    },
+    {
+      "check": "save to tracker and change its stage",
+      "pass": true,
+      "required": true,
+      "value": 1,
+      "ms": 677
+    },
+    {
+      "check": "invalid stage refused, removal works",
+      "pass": true,
+      "required": true,
+      "value": [
+        422,
+        204
+      ],
+      "ms": null
+    },
+    {
+      "check": "private and local addresses are refused",
+      "pass": true,
+      "required": true,
+      "value": {
+        "http://127.0.0.1:8300/api/health": 422,
+        "http://169.254.169.254/latest/meta-data/": 422,
+        "http://[::1]/": 422,
+        "file:///etc/passwd": 422,
+        "https://localhost/": 422
+      },
+      "ms": null
+    },
+    {
+      "check": "profile read and update persisted",
+      "pass": true,
+      "required": true,
+      "value": [
+        200,
+        200,
+        200
+      ],
+      "ms": 407
+    },
+    {
+      "check": "private document upload (PDF)",
+      "pass": true,
+      "required": true,
+      "value": 202,
+      "ms": 785
+    },
+    {
+      "check": "document detail for its owner",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 506
+    },
+    {
+      "check": "document download returns the same bytes (signed private link)",
+      "pass": true,
+      "required": true,
+      "value": {
+        "status": 307,
+        "bytes": 1122
+      },
+      "ms": 502
+    },
+    {
+      "check": "second synthetic account",
+      "pass": true,
+      "required": true,
+      "value": 201,
+      "ms": null
+    },
+    {
+      "check": "isolation: another account cannot read, download or delete the document",
+      "pass": true,
+      "required": true,
+      "value": [
+        404,
+        404,
+        404
+      ],
+      "ms": null
+    },
+    {
+      "check": "isolation: another account does not see the first account's tracker",
+      "pass": true,
+      "required": true,
+      "value": 0,
+      "ms": null
+    },
+    {
+      "check": "account data export",
+      "pass": true,
+      "required": true,
+      "value": 200,
+      "ms": 1218
+    },
+    {
+      "check": "document deletion",
+      "pass": true,
+      "required": true,
+      "value": [
+        200,
+        404
+      ],
+      "ms": 457
+    },
+    {
+      "check": "6 parallel RAG inspections (retrieval + rerank)",
+      "pass": true,
+      "required": true,
+      "value": {
+        "status": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "max_ms": 3096
+      },
+      "ms": 3100
+    },
+    {
+      "check": "delete second synthetic account",
+      "pass": true,
+      "required": true,
+      "value": [
+        200,
+        401
+      ],
+      "ms": 497
+    },
+    {
+      "check": "delete first synthetic account",
+      "pass": true,
+      "required": true,
+      "value": [
+        200,
+        401
+      ],
+      "ms": 431
+    }
+  ]
+}

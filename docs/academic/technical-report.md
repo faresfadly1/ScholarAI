@@ -41,7 +41,7 @@ sentence-transformers, and MLX / mlx-lm trains and serves Qwen2.5-1.5B on an 8 G
 base model is loaded once and the fine-tuned adapter is applied per request. All experiments in
 Section 7.1 were run on this setup.
 
-**Production version (public, $0 per month).** We wanted the public version to cost nothing, which shaped its design. **Vercel Hobby** serves the Next.js app and forwards `/api` requests,
+**Production version (public, $0 per month).** **Vercel Hobby** serves the Next.js app and forwards `/api` requests,
 with a shared secret, to **FastAPI on Render Free** (512 MB, 0.1 CPU). The API does retrieval (int8
 ONNX encoders, pgvector HNSW index) and reranking, builds every prompt, runs the **deterministic
 eligibility engine** and the Fit Score, and checks every answer. Data and private files live in
@@ -57,6 +57,8 @@ accepts an answer for a prompt it built itself (SHA-256 key).
 | Documents | GKS 2026 graduate guidelines (71 pages), Stipendium Hungaricum BA/MA call, PhD call, Application Guide and Dissertation call (PDF); GKS 2025 guidelines (DOCX, older version). 223 pages/sections, **210 meaningful**, of which **162 meaningful PDF pages** | Retrieved passages, cited as `title, p. N` |
 | PostgreSQL | 4 scholarships, 27 requirements, 16 funding items, 8 universities. Each requirement and funding row has a source page and an exact quote, checked against the extracted text at load time. Also user tracker rows, RAG traces and evaluation runs | Filtering, aggregation, deterministic eligibility, deadline status, `D#` evidence |
 | External APIs | ROR (research organisation registry), OpenAlex (research output), Frankfurter (ECB exchange rates) | University details, stipend conversion, `A#` evidence |
+
+**Example with all three sources** (public site, 26 December 2026, synthetic profile). *"Am I eligible for the Stipendium Hungaricum master's scholarship, and how much is the stipend in euros?"* The rule check reports missing information (D2), the answer gives HUF 43,700 per month ≈ EUR 120 (A1, rates of 24 December), and five passages of the official call (S1–S5) are shown as evidence but not cited in the short text.
 
 **Document processing.** PDF text is extracted with PyMuPDF in reading order. Our first `sort=True` setting mixed up table columns; we only noticed because catalog quotes failed verification. OCR is used as a fallback. We remove lines that repeat on ≥ 40 % of
 pages, join hyphenated words, normalise whitespace and detect near-duplicate pages. DOCX files are
@@ -99,7 +101,7 @@ the CRAG gate.
 | Hybrid BM25 + dense search (RRF) | Questions contain exact figures, programme names and test names; keyword search finds them, embeddings can blur them |
 | Query rewriting (rules; optional LLM) with a guard that keeps protected terms | Students write "GPA cutoff", "SH", "KGSP"; the documents say "CGPA", "Stipendium Hungaricum", "GKS" |
 | Multi-query (LLM sub-queries) | Some questions have several parts (e.g. stipend *and* insurance) |
-| Contextual retrieval | Many pages share general phrases ("Applicants must…"); the section header shows which programme a chunk is about |
+| Contextual retrieval | Many pages share general phrases ("Applicants must…"); a header with the document title (section-aware chunks: also the section) shows which programme a chunk is about |
 | Adaptive metadata filters | The programme is detected in the question; only current documents are searched unless the question asks about changes |
 | Corrective RAG (CRAG) [7] | If the best reranked passage is below the threshold, we retry once with a broader search; if it is still weak and no record applies, we abstain |
 | Answer verification (self-reflective check) | Checks citation IDs and flags numbers that do not appear in the cited text |
@@ -123,8 +125,8 @@ prompt configurations (specification Section 3.7) and keep them in `app/genai/pr
   guarantee admission, prefer current versions and mark older ones, report conflicts, list missing
   information, abstain with `insufficient_evidence`). It asks for a strict JSON schema (`answer`,
   `key_facts[{fact,source}]`, `missing_information`, `conflicts`, `next_steps`, `citations`,
-  `insufficient_evidence`) and gives one few-shot example about a fictional scholarship, so the
-  example cannot leak real facts.
+  `insufficient_evidence`) and gives one few-shot example about a fictional scholarship. The
+  small model sometimes copied that example's invented numbers (6 of 56 answers in E4); the number check flags them.
 
 We did not want the model to decide eligibility. The verdict is computed by rules and given to the
 model as a `D#` record, and the model is told to explain it, not to recompute it. After generation,
@@ -199,23 +201,21 @@ Full details and results are in `fine-tuning-report.md`.
 * **Base model:** Qwen2.5-1.5B-Instruct [2, 3], a decoder-only transformer (28 layers,
   grouped-query attention, Apache-2.0), with 4-bit MLX weights. It already follows JSON
   instructions, and it is small enough that we could both train it (QLoRA) and serve it in 8 GB of
-  unified memory, with room for 3k-token prompts. We did not try a 3B model, because its 4-bit
-  weights plus training activations would leave too little memory for the OS, the database and the
-  encoders.
+  unified memory, with room for 3k-token prompts. A 3B model would have left too little memory for training.
 * **Task:** given the advanced prompt and the retrieved sources, write the grounded JSON answer: exact figures with the correct source IDs, abstention for programmes outside the corpus, refusal to predict admission, conflicts between the 2025 and 2026 documents, and missing-information lists for eligibility questions.
 * **Data:** 619 examples (468 training / 50 validation / 101 test). A script generated them from the
   verified catalog and real retrieved chunks, so every target can be traced back to its evidence.
   To limit leakage we used test-only question templates, 20 % test-only facts, 4 test-only
   out-of-scope programmes, separate seeds and de-duplication across splits.
-* **Method:** QLoRA [4, 5] with LoRA rank 16, scale 10 and dropout 0.05 on all attention and MLP
+* **Method:** QLoRA [4, 5] with LoRA rank 16, scale 10 (alpha 160) and dropout 0.05 on all attention and MLP
   projections of the top 16 layers (10.55 M trainable parameters, 0.68 %). Adam, learning rate 1e-4
-  with a 30-update warm-up; batch size 1 with 8-step gradient accumulation; 900 planned iterations;
+  with a 30-update warm-up; batch size 1 with 8-step gradient accumulation; 900 planned iterations (≈ 1.9 epochs);
   prompt tokens masked from the loss; gradient checkpointing; seed 13.
-* **Training results:** the run stopped after iteration 670. Validation loss fell from 1.174 before
+* **Training results:** the run stopped after iteration 670 (≈ 1.4 epochs). Validation loss fell from 1.174 before
   the first update to 0.009 at iterations 500 and 600 (Figure 3). Then we found that the validation split was contaminated (46 of 50 examples were
   near-duplicates of training examples). We therefore compared checkpoints 300–600 again on a
   separate 20-case pack from two unseen Erasmus Mundus programmes: 300 6/20, 400 3/20, **500
-  10/20**, 600 6/20 (base 10/20). We kept checkpoint 500 and did not restart training.
+  10/20**, 600 6/20 (base 10/20). We kept checkpoint 500 (≈ 1.1 epochs) and did not restart training.
 * **Integration:** locally, `mlx_lm.server` [15] loads the base model once and applies the adapter
   per request; in production both models run as WebLLM exports [14]. Users can pick either model in
   the Assistant, and the AI Lab compares them. After E8 (Section 7.1) we made **the base model the
@@ -227,10 +227,9 @@ Full details and results are in `fine-tuning-report.md`.
 
 ## 7. Evaluation (specification Section 4)
 
-We evaluated two parts of the system with two separate datasets. Section 7.1 covers the generative-AI pipeline (retrieval, prompts, fine-tuning) with hand-written
-*question–answer* cases over the documents. Section 7.2 covers the v2.0.3 *scholarship analysis*
-(requirement extraction, eligibility, Fit Score) with hand-labelled *CV–scholarship* pairs and live
-official sources.
+Section 7.1 evaluates the generative-AI pipeline (retrieval, prompts, fine-tuning) with hand-written
+*question–answer* cases. Section 7.2 evaluates the *scholarship analysis* (requirement extraction,
+eligibility, Fit Score) with hand-labelled *CV–scholarship* pairs and live official sources.
 
 ### 7.1 Generative-AI pipeline (original RAG dataset)
 
@@ -239,8 +238,8 @@ multi-document, multi-source, eligibility, missing information, unanswerable) at
 levels, each with page-level relevance labels, an answer key and the expected behaviour. We used
 it while building the system, so its results are development results. The **independent (Indep.)**
 sets were frozen before use and never used for design decisions: 30 held-out questions written from
-randomly sampled pages (retrieval test and E8c) and the 37-case E7d test. Some fine-tuning checks
-use the SFT test split, which overlaps the training data. Significance uses McNemar's test [16].
+randomly sampled pages (retrieval test and E8c) and the 37-case E7d test. The
+SFT test split overlaps the training data. Significance uses McNemar's test [16].
 Full tables and examples: `evaluation-report.md`; raw results: `apps/api/eval/results/`.
 
 | Experiment | Set | Observed result |
@@ -251,7 +250,7 @@ Full tables and examples: `evaluation-report.md`; raw results: `apps/api/eval/re
 | Retrieval test | Indep., 30 | Selected pipeline vs plain hybrid: recall@5 0.650 vs 0.727, MRR 0.648 vs 0.644, re-scored nDCG 0.570 vs 0.584. |
 | E3b CRAG | Dev, 56 | At threshold 0.95, 4/6 out-of-scope cases were rejected and 3/50 answerable cases were wrongly rejected. |
 | E4 prompts | Dev, 56 | Basic vs advanced prompt, same context: answer correctness 62 % vs 64 % (50 answerable), valid JSON 0/56 vs 50/56. Manual abstention/refusal review: 4/6 vs 1/6 in the answer text. |
-| E5/E6 | Dev, 56 | Correctness: basic RAG 0.40, advanced + base 0.60, advanced + fine-tuned 0.42. Advanced vs basic McNemar p = 0.012; fine-tuned vs base p = 0.29 (not significant). Fine-tuned: abstention 6/6, hallucination 0/6, JSON 0.96, citation precision 0.55 (base: 3/6, 0.40). |
+| E5/E6 | Dev, 56 | Correctness: basic RAG 0.40, advanced + base 0.60, advanced + fine-tuned 0.42. On the 50 answerable cases, advanced vs basic McNemar p = 0.021; fine-tuned vs base p = 0.064 (not significant). Fine-tuned: abstention 6/6, hallucination 0/6, JSON 0.96, citation precision 0.55 (base: 3/6, 0.40). |
 | E7 | SFT test, 101 | Task success 16/101 → 76/101 (base → fine-tuned); without identical targets 10/69 → 48/69. The split still shares facts and templates with training. |
 | E7b | SFT test, 92 | With semantic-chunk contexts: task success 0.185 → 0.707 (p < 10⁻¹²), so the chunking mismatch does not explain the end-to-end loss. |
 | E7c | Training, 60 | Training probe 0.883. Generalisation gradient: 0.88 (training) → 0.75 (overlapping test) → 0.46 (independent). |
@@ -326,13 +325,13 @@ student as *to check*, and the result is not *eligible* until then. All citation
 | Internal or unsafe URLs submitted as sources · another student's data requested | all refused |
 | CI (229 API tests, web, e2e, Docker, Compose) · staging before release | all passed · acceptance 93/94 (one header that only the public host sends) |
 
-**Measured limits.** Running for free costs speed. The free API sleeps after 15 idle minutes;
-waking it takes about **36 s** (one measurement, 138 s before a start-up fix). Generated
+**Measured limits.** Running for free costs speed. The free API sleeps after 15 idle minutes and
+needs about **36 s** to wake (one measurement, 138 s before a start-up fix), so a scheduled request now keeps it awake. Generated
 answers need WebGPU with 16-bit shaders and a one-time download of about 0.9 GB per model; on other
 devices retrieval, evidence, eligibility and the Fit Score still work. In the production
 check a full Assistant answer took **152 s** with the base model (which can repeat itself until the
 600-token limit) and **123 s** with the fine-tuned model, including loading the model, at 13–15
-tokens/s. Peak API memory was 355 MB of 512 MB (458 MB in an earlier release), and requests queue on 0.1 CPU (six in parallel:
+tokens/s. In a second check on 26 December, with the model already downloaded, fine-tuned answers took 16–54 s, while the base model often repeated itself. Peak API memory was 355 MB of 512 MB (458 MB in an earlier release), and requests queue on 0.1 CPU (six in parallel:
 slowest about 50 s). Some official sites block automated readers from cloud
 addresses; the student is then asked to paste the text or upload the PDF. Render's 750 free
 instance-hours per month are shared by the workspace, and Brevo sends 300 e-mails per day. We use no payment card,
@@ -366,12 +365,8 @@ trial or paid API.
 **Fine-tuning.** Our data splits were not as clean as we wanted. The original test split overlaps
 the training targets (32 of 101), and 5 questions appear in both splits. The first validation split
 reuses 41 of 50 training questions exactly (46/50 are near-duplicates), which is why we selected the
-checkpoint on a separate 20-case pack from two unseen programmes. Some duplicated targets are fixed
-refusal templates. We froze the separate 37-case test and used it only for assessment. Fine-tuning
-improved answer structure and citation alignment, but exact quotation and key-term coverage on new
-factual cases got worse. The fine-tuned model is significantly less accurate on held-out factual
-questions (11/30 vs 17/30) and sometimes abstains because it memorised the scope of the corpus. Its
-strengths are structure, citation precision and abstention.
+checkpoint on a separate 20-case pack from two unseen programmes.  The fine-tuned model is significantly less accurate on held-out factual
+questions (11/30 vs 17/30) and sometimes abstains because it memorised the scope of the corpus.
 
 **Checks and routing.** Generated eligibility explanations can still contradict the rule engine (we
 saw this with both models). Our contradiction check flags them, but it is pattern-based, and the
@@ -383,17 +378,15 @@ reranking and version selection.
 **Scholarship analysis.** On new pages about half of the single decisions still differ from a human label (Section 7.2), mostly because they stay open. The labels come from one annotator and fictional CVs, so the next step is real CVs collected with consent. Residence history, "related
 field" and declarations are still left to a human. Scanned CVs without a text layer are not
 supported. With only a CV, sources whose requirements are mostly documents or nominations give
-*insufficient evidence*. Mobile layouts were tested by emulation, not on physical devices.
+*insufficient evidence*.
 
 ## 11. Conclusion
 
 ScholarAI brings searchable evidence, rule-based checks and local or in-browser text generation
 together in one application, and it runs publicly at zero cost. On the development set, advanced RAG
-significantly improved end-to-end correctness over basic RAG (0.60 vs 0.40, p = 0.012). QLoRA
+significantly improved end-to-end correctness over basic RAG (0.60 vs 0.40, p = 0.021). QLoRA
 fine-tuning taught the behaviour we wanted (valid JSON, precise citations, abstention, refusal), but
-it over-fitted the templates and lost factual accuracy on independent questions, so the base model is the default and the fine-tuned model remains selectable. The scholarship
-search and the cited, rule-based analysis make the project useful for real applications: the Fit Score never counts unknown evidence
-as a failure and always shows its coverage and range. The blind tests also show how much a student must still check in the official call.
+it over-fitted the templates and lost factual accuracy on independent questions, so the base model is the default and the fine-tuned model remains selectable. The Fit Score never counts unknown evidence as a failure and always shows its coverage and range. The blind tests also show how much a student must still check in the official call.
 
 ## References
 
@@ -416,7 +409,7 @@ as a failure and always shows its coverage and range. The blind tests also show 
 15. Apple (2024). MLX-LM: LLMs on Apple silicon with MLX [software]. <https://github.com/ml-explore/mlx-lm>
 16. McNemar, Q. (1947). Note on the sampling error of the difference between correlated proportions or percentages. *Psychometrika, 12*(2), 153–157. <https://doi.org/10.1007/BF02295996>
 17. Anthropic (2024). Introducing contextual retrieval. <https://www.anthropic.com/news/contextual-retrieval>
-18. Official sources: NIIED (2026), *GKS graduate application guidelines* <https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf>; Tempus Public Foundation, *Stipendium Hungaricum — Apply* <https://stipendiumhungaricum.hu/apply/>; DAAD scholarship database <https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/>; EMECS admission <https://emecs.eit.uni-kl.de/admission>; Chevening eligibility <https://www.chevening.org/resource-hub/guidance/eligibility/>.
+18. Official sources: NIIED (2026), *GKS graduate application guidelines* <https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf>; Tempus Public Foundation, *Stipendium Hungaricum* <https://stipendiumhungaricum.hu/>; DAAD scholarship database <https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/>; EMECS admission <https://emecs.eit.uni-kl.de/admission>; Chevening eligibility <https://www.chevening.org/resource-hub/guidance/eligibility/>.
 19. Data APIs: ROR <https://ror.org>; OpenAlex <https://openalex.org>; Frankfurter <https://frankfurter.dev>.
 20. Repository evidence: evaluation, fine-tuning and testing reports; [takeover evidence ledger](takeover-evidence.md).
 
