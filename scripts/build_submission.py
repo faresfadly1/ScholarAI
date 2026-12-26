@@ -250,7 +250,7 @@ def main() -> None:
     ]
     (ft / "MODELS.md").write_text("\n".join(lines) + "\n")
 
-    # Source documents: four of the six official files have left the publisher's website.
+    # Source documents: four of the six official files do not open while the publisher's website is closed.
     manifest = (ROOT / "apps/api/knowledge/sources.yaml").read_text()
     names = re.findall(r"^    file: (\S+)", manifest, re.MULTILINE)
     hashes = re.findall(r"^    sha256: \"?(\w{64})", manifest, re.MULTILINE)

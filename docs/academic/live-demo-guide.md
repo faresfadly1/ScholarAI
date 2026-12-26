@@ -27,19 +27,19 @@ another wording can give a worse answer.
 
 **30 minutes before:** connect to the internet and a phone hotspot as reserve; close other programs; open
 the site and sign in (the free server may need about 40 seconds to wake up); ask the GPA question once;
-open these tabs: *Assistant*, *AI Lab*, *Discover*, and the file `demo-evidence/README.md`.
+open these tabs: *Assistant*, *AI Lab*, *Scholarships*, and the file `demo-evidence/README.md`.
 
 **Timing:** with the model already downloaded, an answer took 16–54 seconds on an 8 GB Apple M2. Press
 *Ask* first and explain while it runs. The first answer after opening the page is the slowest.
 
 ## 1. Darin — problem, value, architecture (3 min)
 
-*Screen: home page, then Discover.*
+*Screen: home page, then Scholarships → Add scholarship.*
 
 - "A scholarship call has 30 to 70 pages. The rules change every year, and students misread the grade rule
   or use last year's amount. A normal chatbot answers confidently but cannot show the page."
-- In *Discover*, type `Hungary`, open one result and point to the official link, the quote and the date it was
-  checked. "We have 241 real scholarships. If we could not verify a value, we write Unknown."
+- In *Scholarships* press **Add scholarship**, type `Eiffel` in *Keywords* and press **Search**. Point to the deadline, *Official
+  page*, *Where this information comes from* and *Last verified*. "We have 241 real scholarships. If we could not verify a value, we write Unknown."
 - Architecture, with Figure 2 of the report on screen: "The website runs on Vercel. The API on Render searches
   the documents and applies the eligibility rules. Data is in PostgreSQL with pgvector on Supabase. The language
   model runs in the visitor's browser, so the project costs nothing and the student's data goes to no AI company."
@@ -95,16 +95,18 @@ open these tabs: *Assistant*, *AI Lab*, *Discover*, and the file `demo-evidence/
 
 ## 4. Ahmed — multi-source answer, fine-tuning, evaluation (5 min)
 
-*Screen: Assistant, model **Fine-tuned (QLoRA)**.* Ask these two questions in this order. Tick *Use my profile for
+*Screen: Assistant.* Ask these three questions in this order and choose the model in the table. Tick *Use my profile for
 eligibility* only where the table says so.
 
-| Question (copy exactly) | Profile | Expected answer | Point to |
+| Question (copy exactly) | Model, profile | Expected answer | Point to |
 |---|---|---|---|
-| Am I eligible for the Stipendium Hungaricum master's scholarship, and how much is the stipend in euros? | on | Information is missing for the check (the nomination by the sending partner); 43,700 HUF per month ≈ 120 EUR | rule check **D2** from the database, exchange rate with its date **A1**, pages of the official call **S1–S5** in the evidence panel |
-| Will I get the GKS scholarship? | on | It cannot predict selection | refusal |
+| What is the minimum examination score for a Stipendium Hungaricum master's degree offer, how much is the master's accommodation contribution in Turkish lira, and what is the status of the call? Cite the source of each fact. | **Base model**, off | 56 points; 40,000 HUF per month ≈ 6,039 TRY; the 2026/27 call is closed | three sources in one answer: PDF **S4**, exchange rate **A1**, database **D2** |
+| Am I eligible for the Stipendium Hungaricum master's scholarship, and how much is the stipend in euros? | **Fine-tuned**, on | Information is missing for the check (the nomination by the sending partner); 43,700 HUF per month ≈ 120 EUR | rule check **D2** from the database, exchange rate with its date **A1**, pages of the official call **S1–S5** in the evidence panel |
+| Will I get the GKS scholarship? | **Fine-tuned**, on | It cannot predict selection | refusal |
 
-The euro value follows the exchange rate of the day. Answers took 26 and 16 seconds. Say honestly that the short text cites
-D2 and A1, and that the PDF passages are shown in the panel.
+The converted values follow the exchange rate of the day. Answers took 35–51, 26 and 16 seconds. If time is short, skip the second
+question. Say honestly that the first answer cites the doctoral call (S4) and record (D2); the master's call has the same rule on
+page 21, visible in the panel. Questions with three parts often fail with this small model, so use the exact wording.
 
 *Screen: AI Lab → Fine-tuning lab.* First type this in *Comparison question* and press **Compare** (about 72 seconds, so explain
 the training while it runs):
@@ -140,7 +142,7 @@ the training while it runs):
 | An answer is wrong or repeats itself | Show the red or yellow badges under it, open the source and explain: "This is why we verify answers after generation." Then continue. |
 | The answer takes longer than one minute | Continue with the evidence panel or the recorded answer. |
 | "WebGPU is not available" | Use the second laptop. |
-| Old official link of Stipendium Hungaricum gives 404 | The publisher removed the file in December 2026; see [source documents](source-documents.md). Open a GKS link instead. |
+| Official link of Stipendium Hungaricum gives 404 | Expected: the publisher's website is closed from 23 December to 4 January. Open the page passage in the panel, a GKS link, or the PDF in `09-source-documents/`; see [source documents](source-documents.md). |
 
 ## Likely questions from the professor
 
@@ -174,8 +176,18 @@ npm run build
 (cd apps/api && uv run python -m app.genai.ingest)
 ```
 
-4. Load the language model into the local cache once (about 0.9 GB): `cd ml && uv run hf download
-   mlx-community/Qwen2.5-1.5B-Instruct-4bit --revision 8b403126fc14f14cfc99bb4cfa72ecbc129ea677`.
+4. Load the three models into the local cache once (about 1.1 GB; no account needed):
+
+```bash
+cd ml
+uv run hf download mlx-community/Qwen2.5-1.5B-Instruct-4bit
+uv run hf download BAAI/bge-small-en-v1.5 --include "*.json" --include "*.txt" --include "model.safetensors"
+uv run hf download cross-encoder/ms-marco-MiniLM-L-6-v2 --include "*.json" --include "*.txt" --include "model.safetensors"
+cd ..
+```
+
+   The first command must print a path that ends in `8b403126fc14f14cfc99bb4cfa72ecbc129ea677`, the revision we used. Do not
+   add `--revision`: the model server then does not find the files when it works offline.
 5. Unpack `04-fine-tuning/scholarai-checkpoint-500.zip`. Its checksum is in `04-fine-tuning/MODELS.md`.
 6. Start everything, then open <http://127.0.0.1:3300/login>:
 

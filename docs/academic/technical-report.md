@@ -58,7 +58,7 @@ accepts an answer for a prompt it built itself (SHA-256 key).
 | PostgreSQL | 4 scholarships, 27 requirements, 16 funding items, 8 universities. Each requirement and funding row has a source page and an exact quote, checked against the extracted text at load time. Also user tracker rows, RAG traces and evaluation runs | Filtering, aggregation, deterministic eligibility, deadline status, `D#` evidence |
 | External APIs | ROR (research organisation registry), OpenAlex (research output), Frankfurter (ECB exchange rates) | University details, stipend conversion, `A#` evidence |
 
-**Example with all three sources** (public site, 26 December 2026, synthetic profile). *"Am I eligible for the Stipendium Hungaricum master's scholarship, and how much is the stipend in euros?"* The rule check reports missing information (D2), the answer gives HUF 43,700 per month ≈ EUR 120 (A1, rates of 24 December), and five passages of the official call (S1–S5) are shown as evidence but not cited in the short text.
+**Example with all three sources** (public site, 26 December 2026, base model). The question has three parts, and each part got its own citation: minimum examination score 56 points (S4, PDF call, page 20), HUF 40,000 ≈ TRY 6,039 (A1, rates of 24 December), call closed (D2, PostgreSQL). All are correct, but only 1 of 12 such questions gave a fully cited, correct answer.
 
 **Document processing.** PDF text is extracted with PyMuPDF in reading order. Our first `sort=True` setting mixed up table columns; we only noticed because catalog quotes failed verification. OCR is used as a fallback. We remove lines that repeat on ≥ 40 % of
 pages, join hyphenated words, normalise whitespace and detect near-duplicate pages. DOCX files are

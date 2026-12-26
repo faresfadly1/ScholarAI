@@ -436,8 +436,22 @@ Corrected in the documentation:
   cases. No conclusion changed.
 - The few-shot example of the advanced prompt can leak its invented values into answers (6 of 56 in E4). This was not reported.
 - LoRA alpha, epochs and the revision of the base weights were added to the fine-tuning report.
-- The publisher removed four source PDFs from its website. `source-documents.md` gives archive links with the same checksums, and
-  the submission package contains the files.
+- Four source PDFs did not open because the publisher's website is closed from 23 December to 4 January. `source-documents.md` gives
+  archive links with the same checksums and the current official documents, and the submission package contains the files.
+- The demo guide sent the first presenter to the wrong page for the 241 scholarships. The new steps were tested on the site.
+- The setup guide pinned the model revision in the download command. The model server then did not find the files offline. The
+  guide now has the commands that we tested, also for the two retrieval models.
+
+Final checks on the same day:
+
+| Check | Result |
+|---|---|
+| Local version with outside internet blocked (3 questions, Lab comparison) | started in 8 s, no contact with other servers; 2 of 3 answers correct (GPA rule with page 13, refusal to predict), the eligibility answer left out the stipend; in the Lab the fine-tuned answer was correct |
+| Local version from empty model cache: downloads without an account, adapter from the submission ZIP | worked after the correction above; same checksums as before |
+| Both browser models in a new Chrome profile, public site | downloaded without an account and answered (first answer 121 s including the download) |
+| One answer that cites PDF, database and API | found and repeated once with the same result; 1 of 12 wordings (13 attempts), see `demo-evidence/` section 0 |
+
+The last two model checks used a new profile and an empty cache on the same Mac, not a second physical laptop.
 
 Known limits seen again: the base model often repeats itself on WebGPU and then returns no valid JSON, and answers to long
 questions with several parts are unreliable with both models. The rule check, the citation check and the number check run on
