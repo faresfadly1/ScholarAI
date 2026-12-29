@@ -17,7 +17,8 @@
   },
   "accepted": false,
   "problems": [
-   "leaves out: 14400"
+   "leaves out: 14400",
+   "leaves out a fact"
   ],
   "raw_repeats": false,
   "question": "How much is 344,400 HKD from the Hong Kong PhD Fellowship in euros?",
@@ -145,6 +146,8 @@
   "accepted": false,
   "problems": [
    "leaves out: 100, 2.80, 2.91",
+   "leaves out a fact",
+   "adds a denial",
    "number next to the wrong source: 3.0"
   ],
   "raw_repeats": false,
@@ -193,8 +196,11 @@
     "time_per_output_token_s": 0.026930769230740573
    }
   },
-  "accepted": true,
-  "problems": [],
+  "accepted": false,
+  "problems": [
+   "says open",
+   "drops that it is closed"
+  ],
   "raw_repeats": false,
   "question": "The Rhodes Scholarship is still accepting applications, correct?",
   "answer": "**Rhodes Scholarship** (—) is closed for this cycle [1]. No exact closing date is recorded.",
@@ -220,6 +226,7 @@
   "accepted": false,
   "problems": [
    "leaves out: 1, 18, 2028",
+   "leaves out a fact",
    "number next to the wrong source: 40"
   ],
   "raw_repeats": false,
@@ -320,8 +327,10 @@
     "time_per_output_token_s": 0.03694900000003165
    }
   },
-  "accepted": true,
-  "problems": [],
+  "accepted": false,
+  "problems": [
+   "leaves out a fact"
+  ],
   "raw_repeats": false,
   "question": "What did the Stipendium Hungaricum PhD pay in the 2026/27 call?",
   "answer": "Closest official text for **Stipendium Hungaricum (PhD)**:\n- “for doctoral programmes: https://stipendiumhungaricum.hu/wpcontent/uploads/2025/10/PhD_Call_for_Applications_2026_27.pdf If you are applying for the Students at Risk Subprogramme, please read paragraph 4 of the Call for Applications to see the differences between the application process of the Students at Risk subprogramme and the main programme (Stipendium” [1]\n**Stipendium Hungaricum (PhD)**, 2026/2027 call:\n- Monthly stipend — first phase (4 semesters): **140,000 HUF per month** [2]\n- Monthly stipend — second phase (4 semesters): **180,000 HUF per month** [3]\n- Accommodation contribution: **40,000 HUF per month** [4]\n\nThese details come from the 2026/2027 call, which is closed. They may change in the next call.",
@@ -346,7 +355,9 @@
   },
   "accepted": false,
   "problems": [
-   "leaves out: 2027"
+   "leaves out: 2027",
+   "says open",
+   "adds a denial"
   ],
   "raw_repeats": false,
   "question": "GKS deadline 2028?",
@@ -373,6 +384,7 @@
   "accepted": false,
   "problems": [
    "drops what is not confirmed",
+   "adds a denial",
    "a sentence without support in the evidence"
   ],
   "raw_repeats": false,
@@ -399,6 +411,7 @@
   },
   "accepted": false,
   "problems": [
+   "adds a denial",
    "number next to the wrong source: 2026, 2027"
   ],
   "raw_repeats": false,
@@ -479,7 +492,8 @@
   },
   "accepted": false,
   "problems": [
-   "leaves out: 15"
+   "leaves out: 15",
+   "leaves out a fact"
   ],
   "raw_repeats": false,
   "question": "How many people applied to Stipendium Hungaricum in 2025?",
@@ -505,7 +519,9 @@
   },
   "accepted": false,
   "problems": [
-   "leaves out: 1"
+   "leaves out: 1",
+   "leaves out a fact",
+   "adds a denial"
   ],
   "raw_repeats": false,
   "question": "Is a medical certificate needed when applying for Stipendium Hungaricum?",
@@ -555,7 +571,9 @@
   },
   "accepted": false,
   "problems": [
-   "leaves out: 1"
+   "leaves out: 1",
+   "leaves out a fact",
+   "adds a denial"
   ],
   "raw_repeats": false,
   "question": "Can a Dissertation Scholarship be extended?",
@@ -581,7 +599,8 @@
   },
   "accepted": false,
   "problems": [
-   "drops what is not confirmed"
+   "drops what is not confirmed",
+   "leaves out a fact"
   ],
   "raw_repeats": false,
   "question": "And Radboud?",
@@ -755,8 +774,10 @@
     "time_per_output_token_s": 0.02784117647054989
    }
   },
-  "accepted": true,
-  "problems": [],
+  "accepted": false,
+  "problems": [
+   "adds a denial"
+  ],
   "raw_repeats": false,
   "question": "What is the age limit of ENS-PSL International Selection?",
   "answer": "The official page of **ENS-PSL International Selection** says:\n- “Be no older than 25 years of age as of the application opening date (must not have turned 26)” [1]",
@@ -905,8 +926,10 @@
     "time_per_output_token_s": 0.03145468750002328
    }
   },
-  "accepted": true,
-  "problems": [],
+  "accepted": false,
+  "problems": [
+   "leaves out a fact"
+  ],
   "raw_repeats": false,
   "question": "Do GKS students have to live in a dormitory during the language year?",
   "answer": "Closest official text for **Global Korea Scholarship (GKS)**:\n- “During the language program, scholars are required to live on campus. In general, scholars are assigned to a dormitory with roommate(s).” [1]\n- “Each institution has different facilities. If an independent kitchen or a bathroom is mandatory for religious reasons, etc., please check with the university of your interest.” [2]\n**Global Korea Scholarship (GKS)**, 2026 call:\n- TOPIK not required to apply; TOPIK/TOEFL/IELTS scores earn extra points [3]\n\nThese details come from the 2026 call, which is closed. They may change in the next call.",
@@ -931,7 +954,8 @@
   },
   "accepted": false,
   "problems": [
-   "no citation"
+   "no citation",
+   "leaves out a fact"
   ],
   "raw_repeats": false,
   "question": "When are Stipendium Hungaricum bachelor's results announced?",
@@ -958,7 +982,8 @@
   "accepted": false,
   "problems": [
    "leaves out: 4",
-   "no citation"
+   "no citation",
+   "leaves out a fact"
   ],
   "raw_repeats": false,
   "question": "What exam must SH doctoral students pass after four semesters?",
@@ -984,7 +1009,8 @@
   },
   "accepted": false,
   "problems": [
-   "leaves out: 14400"
+   "leaves out: 14400",
+   "leaves out a fact"
   ],
   "raw_repeats": false,
   "question": "The Hong Kong PhD Fellowship pays 500,000 HKD a year, right?",
@@ -1011,7 +1037,8 @@
   "accepted": false,
   "problems": [
    "leaves out: 10000, 752, 900",
-   "no citation"
+   "no citation",
+   "leaves out a fact"
   ],
   "raw_repeats": false,
   "question": "How much is the Paris-Saclay yearly scholarship in pounds?",
@@ -1088,7 +1115,8 @@
   },
   "accepted": false,
   "problems": [
-   "no citation"
+   "no citation",
+   "adds a denial"
   ],
   "raw_repeats": false,
   "question": "What is the monthly stipend of the DAAD EPOS scholarship?",
@@ -1116,6 +1144,7 @@
   "problems": [
    "number not in the evidence: 30",
    "no citation",
+   "adds a denial",
    "a sentence without support in the evidence"
   ],
   "raw_repeats": false,
@@ -1365,6 +1394,8 @@
   "accepted": false,
   "problems": [
    "leaves out: 1, 39",
+   "leaves out a fact",
+   "adds a denial",
    "a sentence without support in the evidence"
   ],
   "raw_repeats": false,
@@ -1391,7 +1422,8 @@
   },
   "accepted": false,
   "problems": [
-   "leaves out: 2.6"
+   "leaves out: 2.6",
+   "leaves out a fact"
   ],
   "raw_repeats": false,
   "question": "How long can the Stipendium Hungaricum preparatory course last?",
@@ -1415,8 +1447,10 @@
     "time_per_output_token_s": 0.03268888888896133
    }
   },
-  "accepted": true,
-  "problems": [],
+  "accepted": false,
+  "problems": [
+   "leaves out a fact"
+  ],
   "raw_repeats": false,
   "question": "Does GKS accept a provisional graduation certificate?",
   "answer": "Closest official text for **Global Korea Scholarship (GKS)**:\n- “A provisional certificate is not accepted as a graduation certificate in the GKS degree program even if it is acknowledged as an official graduation certificate in your home country.” [1]\n- “Can I apply with my provisional graduation certificate (or provisional degree certificate)? A. No. Only an official (final) graduation certificate, degree certificate, or diploma is acceptable. The graduation certificate must clearly indicate the date (or at least the month) of official graduation.” [2]\n**Global Korea Scholarship (GKS)**, 2026 call:\n- Academic transcript with CGPA or ranking information [3]\n- Recommendation letter dated within one year of the deadline [4]\nThis is not the full document list. Check the official call for the rest.\n\nThese details come from the 2026 call, which is closed. They may change in the next call.",
@@ -1467,7 +1501,8 @@
   },
   "accepted": false,
   "problems": [
-   "leaves out: 5"
+   "leaves out: 5",
+   "leaves out a fact"
   ],
   "raw_repeats": false,
   "question": "Who has to sign the GKS recommendation letter?",
@@ -1545,7 +1580,7 @@
   "question": "And what does it cover?",
   "answer": "**FCT PhD Studentships at Universidade Europeia (ChallengeEU)** is fully funded [1].\n- Monthly maintenance allowance; FCT pays registration, enrollment and tuition fees. [1]",
   "raw": "**And what does it cover?**\n\nThe FCT PhD Studentships at Universidade Europeia (ChallengeEU) are fully funded. Monthly maintenance allowances are provided, with FCT covering registration, enrollment, and tuition fees directly to Portuguese institutions.",
-  "final": "**And what does it cover?**\n\nThe FCT PhD Studentships at Universidade Europeia (ChallengeEU) are fully funded [1]. Monthly maintenance allowances are provided, with FCT covering registration, enrollment, and tuition fees directly to Portuguese institutions [1]."
+  "final": "The FCT PhD Studentships at Universidade Europeia (ChallengeEU) are fully funded [1]. Monthly maintenance allowances are provided, with FCT covering registration, enrollment, and tuition fees directly to Portuguese institutions [1]."
  },
  {
   "id": "f032",
@@ -1563,8 +1598,10 @@
     "time_per_output_token_s": 0.027077777777798476
    }
   },
-  "accepted": true,
-  "problems": [],
+  "accepted": false,
+  "problems": [
+   "says open"
+  ],
   "raw_repeats": false,
   "question": "Which countries?",
   "answer": "**Quantum Technologies and Engineering Erasmus Mundus Master Plus** is for study in **Germany, Denmark, France, Italy** [1].\n\nThis is an Erasmus Mundus study programme, not a separate scholarship. Scholarships are awarded through the programme itself.",
@@ -1646,6 +1683,7 @@
   "problems": [
    "no citation",
    "drops what is not confirmed",
+   "adds a denial",
    "a sentence without support in the evidence"
   ],
   "raw_repeats": false,
@@ -1673,6 +1711,7 @@
   "accepted": false,
   "problems": [
    "number not in the evidence: 31",
+   "adds a denial",
    "a sentence without support in the evidence",
    "number next to the wrong source: 2027, 28"
   ],

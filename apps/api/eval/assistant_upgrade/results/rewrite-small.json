@@ -17,7 +17,8 @@
   },
   "accepted": false,
   "problems": [
-   "leaves out: 14400"
+   "leaves out: 14400",
+   "leaves out a fact"
   ],
   "raw_repeats": false,
   "question": "How much is 344,400 HKD from the Hong Kong PhD Fellowship in euros?",
@@ -70,7 +71,8 @@
   "accepted": false,
   "problems": [
    "leaves out: 40000",
-   "no citation"
+   "no citation",
+   "leaves out a fact"
   ],
   "raw_repeats": false,
   "question": "Stipendium Hungaricum housing support in Turkish lira?",
@@ -151,7 +153,9 @@
   "accepted": false,
   "problems": [
    "leaves out: 100, 2.80, 2.91",
-   "no citation"
+   "no citation",
+   "leaves out a fact",
+   "adds a denial"
   ],
   "raw_repeats": false,
   "question": "The GKS minimum GPA is 3.0 out of 4.0, right?",
@@ -228,7 +232,9 @@
   "accepted": false,
   "problems": [
    "leaves out: 1, 18, 2028",
-   "no citation"
+   "no citation",
+   "leaves out a fact",
+   "adds a denial"
   ],
   "raw_repeats": false,
   "question": "Schwarzman accepts applicants up to 40, doesn't it?",
@@ -276,8 +282,10 @@
     "time_per_output_token_s": 0.014017241379278237
    }
   },
-  "accepted": true,
-  "problems": [],
+  "accepted": false,
+  "problems": [
+   "adds a denial"
+  ],
   "raw_repeats": false,
   "question": "What is the deadline of the Visegrad scholarship?",
   "answer": "**Visegrad Scholarship Program** (—) opens on **1 March 2027** [1]. The deadline is not published yet.",
@@ -331,7 +339,8 @@
   "accepted": false,
   "problems": [
    "leaves out: 4, 40000",
-   "no citation"
+   "no citation",
+   "leaves out a fact"
   ],
   "raw_repeats": false,
   "question": "What did the Stipendium Hungaricum PhD pay in the 2026/27 call?",
@@ -412,7 +421,8 @@
   "accepted": false,
   "problems": [
    "no citation",
-   "drops what is not confirmed"
+   "drops what is not confirmed",
+   "leaves out a fact"
   ],
   "raw_repeats": false,
   "question": "What happens if a Stipendium Hungaricum student fails the Hungarian language exam?",
@@ -436,8 +446,10 @@
     "time_per_output_token_s": 0.014900000000096583
    }
   },
-  "accepted": true,
-  "problems": [],
+  "accepted": false,
+  "problems": [
+   "leaves out a fact"
+  ],
   "raw_repeats": false,
   "question": "Can a GKS scholar withdraw in the first months, and what must be paid back?",
   "answer": "Closest official text for **Global Korea Scholarship (GKS)**:\n- “Important Notes regarding Scholarship Benefits ○ If a GKS scholar withdraws from the scholarship within the first 3 months after the enrollment to their university, one MUST return the full scholarship amount that he or she has received after being selected as a GKS scholar (entry airfare, settlement allowance, monthly allowance, tuition, etc.)” [1]\n- “Even if 3 months have passed since entering Korea, if the scholarship status changes, part of the already paid scholarship may be required to be repaid may be required to be repaid  or can be deducted from the next payment” [2]\n\nThese details come from the 2026 call, which is closed. They may change in the next call.",
@@ -511,7 +523,8 @@
   "accepted": false,
   "problems": [
    "leaves out: 1",
-   "no citation"
+   "no citation",
+   "leaves out a fact"
   ],
   "raw_repeats": false,
   "question": "Is a medical certificate needed when applying for Stipendium Hungaricum?",
@@ -535,8 +548,10 @@
     "time_per_output_token_s": 0.014949999999953435
    }
   },
-  "accepted": true,
-  "problems": [],
+  "accepted": false,
+  "problems": [
+   "leaves out a fact"
+  ],
   "raw_repeats": false,
   "question": "Until when may SH partial studies last?",
   "answer": "Closest official text for **Stipendium Hungaricum**:\n- “Partial studies must be completed until 30th of June 2026 at the latest.” [1]\n- “Those former Stipendium Hungaricum Scholarship Holders who were awarded scholarships for partial (exchange) studies and who - are now re-applying for partial (exchange) studies in the same cycle or lower level of education (non-degree studies, bachelor, master, one-tier master level) – (therefore, those Stipendium Hungaricum Scholarship Holders can apply for a higher level of …” [2]\n\nThese details come from the 2026/2027 call, which is closed. They may change in the next call.",
@@ -559,8 +574,10 @@
     "time_per_output_token_s": 0.015559722222219637
    }
   },
-  "accepted": true,
-  "problems": [],
+  "accepted": false,
+  "problems": [
+   "leaves out a fact"
+  ],
   "raw_repeats": false,
   "question": "Can a Dissertation Scholarship be extended?",
   "answer": "Closest official text for **Stipendium Hungaricum Dissertation Scholarship**:\n- “The duration of the awarded scholarship may not be extended. The Dissertation Scholarship will be available for the 2025/2026 spring semester application round as follows: The Dissertation Scholarship will be available to all eligible applicants for a minimum duration of 1 month and a maximum duration of 5 months.” [1]\n- “By law, doctoral programmes may not be extended even if the scholarship holder has successfully obtained their absolutorium and the only step left for them is to acquire their doctoral title by defending their thesis.” [2]\n\nThese details come from the spring 2025/2026 call, which is closed. They may change in the next call.",
@@ -589,7 +606,7 @@
   "question": "And Radboud?",
   "answer": "**Radboud Scholarship Programme** is partly funded [1].\n- Tuition reduced to €2,771 (amount to be confirmed), plus visa, residence permit and insurance costs. [1]",
   "raw": "And Radboud? Radboud Scholarship Programme is partly funded, with tuition reduced to €2,771 (amount to be confirmed), plus visa, residence permit and insurance costs.",
-  "final": "And Radboud? Radboud Scholarship Programme is partly funded, with tuition reduced to €2,771 (amount to be confirmed), plus visa, residence permit and insurance costs [1]."
+  "final": "Radboud Scholarship Programme is partly funded, with tuition reduced to €2,771 (amount to be confirmed), plus visa, residence permit and insurance costs [1]."
  },
  {
   "id": "d044",
@@ -634,6 +651,7 @@
   "accepted": false,
   "problems": [
    "number not in the evidence: 10, 11, 12",
+   "leaves out a fact",
    "a sentence without support in the evidence"
   ],
   "raw_repeats": true,
@@ -885,7 +903,8 @@
   },
   "accepted": false,
   "problems": [
-   "no citation"
+   "no citation",
+   "leaves out a fact"
   ],
   "raw_repeats": false,
   "question": "Does GKS buy the flight for someone who already lives in Korea?",
@@ -909,8 +928,10 @@
     "time_per_output_token_s": 0.01761176470601384
    }
   },
-  "accepted": true,
-  "problems": [],
+  "accepted": false,
+  "problems": [
+   "leaves out a fact"
+  ],
   "raw_repeats": false,
   "question": "Do GKS students have to live in a dormitory during the language year?",
   "answer": "Closest official text for **Global Korea Scholarship (GKS)**:\n- “During the language program, scholars are required to live on campus. In general, scholars are assigned to a dormitory with roommate(s).” [1]\n- “Each institution has different facilities. If an independent kitchen or a bathroom is mandatory for religious reasons, etc., please check with the university of your interest.” [2]\n**Global Korea Scholarship (GKS)**, 2026 call:\n- TOPIK not required to apply; TOPIK/TOEFL/IELTS scores earn extra points [3]\n\nThese details come from the 2026 call, which is closed. They may change in the next call.",
@@ -936,7 +957,8 @@
   "accepted": false,
   "problems": [
    "leaves out: 1",
-   "no citation"
+   "no citation",
+   "leaves out a fact"
   ],
   "raw_repeats": false,
   "question": "When are Stipendium Hungaricum bachelor's results announced?",
@@ -963,7 +985,8 @@
   "accepted": false,
   "problems": [
    "leaves out: 4",
-   "no citation"
+   "no citation",
+   "leaves out a fact"
   ],
   "raw_repeats": false,
   "question": "What exam must SH doctoral students pass after four semesters?",
@@ -989,7 +1012,8 @@
   },
   "accepted": false,
   "problems": [
-   "leaves out: 14400"
+   "leaves out: 14400",
+   "leaves out a fact"
   ],
   "raw_repeats": false,
   "question": "The Hong Kong PhD Fellowship pays 500,000 HKD a year, right?",
@@ -1123,7 +1147,8 @@
   "accepted": false,
   "problems": [
    "no citation",
-   "drops what is not confirmed"
+   "drops what is not confirmed",
+   "adds a denial"
   ],
   "raw_repeats": false,
   "question": "When is the Gates Cambridge deadline for 2029/30?",
@@ -1197,8 +1222,10 @@
     "time_per_output_token_s": 0.01338965517234314
    }
   },
-  "accepted": true,
-  "problems": [],
+  "accepted": false,
+  "problems": [
+   "adds a denial"
+  ],
   "raw_repeats": false,
   "question": "When does the Visegrad scholarship open?",
   "answer": "**Visegrad Scholarship Program** (—) opens on **1 March 2027** [1]. The deadline is not published yet.",
@@ -1345,7 +1372,8 @@
   },
   "accepted": false,
   "problems": [
-   "leaves out: 18, 36"
+   "leaves out: 18, 36",
+   "leaves out a fact"
   ],
   "raw_repeats": false,
   "question": "How many credits must a Stipendium Hungaricum student complete to keep the scholarship?",
@@ -1373,6 +1401,8 @@
   "problems": [
    "leaves out: 1, 39",
    "no citation",
+   "leaves out a fact",
+   "adds a denial",
    "a sentence without support in the evidence"
   ],
   "raw_repeats": false,
@@ -1400,7 +1430,8 @@
   "accepted": false,
   "problems": [
    "leaves out: 2.6, 36",
-   "no citation"
+   "no citation",
+   "leaves out a fact"
   ],
   "raw_repeats": false,
   "question": "How long can the Stipendium Hungaricum preparatory course last?",
@@ -1424,8 +1455,10 @@
     "time_per_output_token_s": 0.017545000000158326
    }
   },
-  "accepted": true,
-  "problems": [],
+  "accepted": false,
+  "problems": [
+   "leaves out a fact"
+  ],
   "raw_repeats": false,
   "question": "Does GKS accept a provisional graduation certificate?",
   "answer": "Closest official text for **Global Korea Scholarship (GKS)**:\n- “A provisional certificate is not accepted as a graduation certificate in the GKS degree program even if it is acknowledged as an official graduation certificate in your home country.” [1]\n- “Can I apply with my provisional graduation certificate (or provisional degree certificate)? A. No. Only an official (final) graduation certificate, degree certificate, or diploma is acceptable. The graduation certificate must clearly indicate the date (or at least the month) of official graduation.” [2]\n**Global Korea Scholarship (GKS)**, 2026 call:\n- Academic transcript with CGPA or ranking information [3]\n- Recommendation letter dated within one year of the deadline [4]\nThis is not the full document list. Check the official call for the rest.\n\nThese details come from the 2026 call, which is closed. They may change in the next call.",
@@ -1451,7 +1484,8 @@
   "accepted": false,
   "problems": [
    "no citation",
-   "drops what is not confirmed"
+   "drops what is not confirmed",
+   "leaves out a fact"
   ],
   "raw_repeats": false,
   "question": "Can a former GKS exchange student apply for the GKS degree program?",
@@ -1478,6 +1512,7 @@
   "accepted": false,
   "problems": [
    "leaves out: 5",
+   "leaves out a fact",
    "number next to the wrong source: 2026"
   ],
   "raw_repeats": false,
@@ -1531,6 +1566,7 @@
   "accepted": false,
   "problems": [
    "leaves out: 2027",
+   "leaves out a fact",
    "a sentence without support in the evidence"
   ],
   "raw_repeats": false,
@@ -1561,7 +1597,7 @@
   "question": "And what does it cover?",
   "answer": "**FCT PhD Studentships at Universidade Europeia (ChallengeEU)** is fully funded [1].\n- Monthly maintenance allowance; FCT pays registration, enrollment and tuition fees. [1]",
   "raw": "And what does it cover? FCT PhD Studentships at Universidade Europeia (ChallengeEU) is fully funded [1]. Monthly maintenance allowance; FCT pays registration, enrollment and tuition fees directly to the Portuguese institution.",
-  "final": "And what does it cover? FCT PhD Studentships at Universidade Europeia (ChallengeEU) is fully funded [1]. Monthly maintenance allowance; FCT pays registration, enrollment and tuition fees directly to the Portuguese institution."
+  "final": "FCT PhD Studentships at Universidade Europeia (ChallengeEU) is fully funded [1]. Monthly maintenance allowance; FCT pays registration, enrollment and tuition fees directly to the Portuguese institution."
  },
  {
   "id": "f032",

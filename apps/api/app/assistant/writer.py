@@ -83,10 +83,16 @@ UNSURE = re.compile(
     re.I,
 )
 ONLY = re.compile(r"\b(only|exclusively|solely)\b|yalnızca|sadece|فقط", re.I)
-STATUS = {
-    "open": re.compile(r"\b(is|are|still|now|currently) open\b|\baçık(tır)?\b|مفتوح", re.I),
-    "closed": re.compile(r"\bclosed\b|\bkapa(lı|ndı)|مغلق|أُغلق", re.I),
-}
+OPEN = re.compile(
+    r"\b(is|are|still|now|currently|remains?) (still |now |currently )?(open|accepting|available)\b|"
+    r"\baccept(s|ing) applications|\b(can|may) still apply|\baçık(tır)?\b|مفتوح",
+    re.I,
+)
+CLOSED = re.compile(
+    r"\bclosed\b|\b(no longer|not( currently)?) (open|accepting|available)|\bhas (ended|passed)\b|"
+    r"\bdeadline (\w+ ){0,3}was\b|\bkapa(lı|ndı)|مغلق|أُغلق",
+    re.I,
+)
 YES_NO = re.compile(r"^\W*(yes|no|evet|hayır|نعم|لا)\b[,.،]?", re.I)
 
 
@@ -126,7 +132,9 @@ def finish(text: str, answer: dict) -> str:
     A sentence gets the sources of the answer line it restates (same numbers, most shared words).
     A note such as "this call is closed" is part of the answer, so it is added back word for word.
     """
-    text = drop_repeats(text)
+    text = drop_repeats(
+        re.sub(r"^\W*[^.!?\n]{3,200}\?\W*\s", "", text.strip())
+    )  # the echoed question
     if YES_NO.search(text) and not YES_NO.search(answer["text"]):
         text = YES_NO.sub("", text, count=1).lstrip()  # the answer states the rule, not a yes or no
         text = text[:1].upper() + text[1:]
@@ -184,9 +192,36 @@ def _reversed(clean: str, answer: dict, evidence: str) -> list[str]:
         found.append("drops what is not confirmed")
     if ONLY.search(clean) and not ONLY.search(evidence):
         found.append("adds a restriction")
-    for status, pattern in STATUS.items():
-        if pattern.search(clean) and not pattern.search(evidence):
-            found.append(f"says {status}")
+    facts = answer["text"]
+    says_open = bool(OPEN.search(CLOSED.sub(" ", clean)))
+    if says_open and (CLOSED.search(facts) or not OPEN.search(evidence)):
+        found.append("says open")
+    if CLOSED.search(clean) and not CLOSED.search(evidence):
+        found.append("says closed")
+    if CLOSED.search(facts) and not CLOSED.search(clean):
+        found.append("drops that it is closed")
+    return found
+
+
+NEGATION = re.compile(r"\b(not|never|no|none|cannot|without)\b|n['’]t\b", re.I)
+
+
+def _loses_or_negates(clean: str, answer: dict, evidence: str) -> list[str]:
+    """A listed fact that is gone, or a "not" that no matching sentence of the evidence has."""
+    found, known = [], _stems(clean)
+    for line in answer["text"].splitlines():
+        stems = _stems(line)
+        if line.startswith("- ") and len(stems) > 2 and len(stems & known) < 0.4 * len(stems):
+            found.append("leaves out a fact")
+            break
+    denied = [_stems(x) for x in SENTENCE_END.split(evidence) if NEGATION.search(x)]
+    for sentence in SENTENCE_END.split(CLOSED.sub(" ", clean)):
+        stems = _stems(sentence)
+        if NEGATION.search(sentence) and not any(
+            len(stems & other) >= 0.6 * len(stems) for other in denied
+        ):
+            found.append("adds a denial")
+            break
     return found
 
 
@@ -228,6 +263,7 @@ def problems(text: str, answer: dict, question: str = "") -> list[str]:
     if ELIGIBLE.search(clean) and not ELIGIBLE.search(answer["text"]):
         found.append("claims eligibility the rule check did not give")
     found += [p for p in _reversed(clean, answer, evidence) if p not in found]
+    found += _loses_or_negates(clean, answer, evidence)
     if _unsupported(clean, evidence, question):
         found.append("a sentence without support in the evidence")
     if wrong := _misplaced(clean, answer):

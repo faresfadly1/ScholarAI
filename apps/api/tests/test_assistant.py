@@ -570,6 +570,10 @@ def test_citizens_of_the_host_country_are_not_told_yes(gks, monkeypatch):
         ("**X** is partly funded [1].\n- €500 a month. [1]", "X is open and pays €500 a month [1].", "open"),
         ("**X** is partly funded [1].\n- €500 a month. [1]",
          "X pays €500 a month [1]. Winning candidates usually show excellent leadership, volunteering and motivation.", "support"),
+        ("**X** is fully funded [1].\n- Academic fees and a tax-free maintenance stipend. [1]",
+         "X fully covers living costs [1].", "leaves out a fact"),
+        ("**X** is for study in **Germany** [1].\nScholarships are awarded through the programme itself.",
+         "Scholarships are not awarded through the programme itself. X is for study in Germany [1].", "denial"),
     ],
 )  # fmt: skip
 def test_drafts_that_change_the_meaning_are_rejected(evidence, draft, reason):
@@ -577,11 +581,29 @@ def test_drafts_that_change_the_meaning_are_rejected(evidence, draft, reason):
     assert any(reason in p for p in writer.problems(draft, answer))
 
 
+@pytest.mark.parametrize(
+    "draft, ok",
+    [
+        ("The Rhodes Scholarship is currently accepting applications [1].", False),
+        ("The Rhodes Scholarship accepts applications this cycle [1].", False),
+        ("The Rhodes Scholarship is offered this cycle [1].", False),
+        ("The Rhodes Scholarship is no longer accepting applications [1].", True),
+        ("The Rhodes Scholarship is closed for this cycle [1].", True),
+    ],
+)
+def test_a_draft_must_keep_the_status(draft, ok):
+    text = "**Rhodes Scholarship** is closed for this cycle [1]. No exact closing date is recorded."
+    answer = {"text": text, "lang": "en", "sources": [{"n": 1, "quote": "Applications closed."}]}
+    assert (writer.problems(writer.finish(draft, answer), answer) == []) is ok
+
+
 def test_an_added_yes_is_removed():
     answer = {"text": "Citizens of **Canada** meet the published nationality rule of **Lund** [1].",
               "lang": "en", "sources": [{"n": 1, "quote": "Outside the EU/EEA."}]}  # fmt: skip
     text = writer.finish("Yes, Canada meets the nationality rule of Lund [1].", answer)
     assert text.startswith("Canada meets") and writer.problems(text, answer) == []
+    echoed = "And Lund? Citizens of Canada meet the nationality rule of Lund [1]."
+    assert writer.finish(echoed, answer).startswith("Citizens")
 
 
 def test_rewording_is_offered_only_for_plain_facts(records):
