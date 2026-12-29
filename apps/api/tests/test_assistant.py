@@ -530,3 +530,31 @@ def test_eligibility_without_the_profile_lists_the_rules(gks):
         assert t("ask_profile", answer["lang"]) in answer["text"]
     unchecked = ask("Am I eligible for the KTH scholarship?")["text"]
     assert "fee-paying" in unchecked and "cannot check KTH Scholarship" in unchecked
+
+
+def test_names_are_matched_by_their_own_words(records):
+    add("sissa-geometry", "SISSA PhD Fellowships in Geometry", ["doctoral"], date(2027, 1, 25))
+    add("sissa-analysis", "SISSA PhD Fellowships in Mathematical Analysis", ["doctoral"], date(2027, 1, 26))  # fmt: skip
+    add("emjm-multiphase", "Multiphase Systems for Sustainable Engineering", ["master"], source_key="erasmus_mundus", countries=["DE", "FR"])  # fmt: skip
+    add("emjm-lexicography", "Master Erasmus Mundus in Lexicography", ["master"], source_key="erasmus_mundus")  # fmt: skip
+    text = ask("When does the SISSA geometry PhD close?")["text"]
+    assert "25 January 2027" in text and "26 January" not in text
+    text = ask("Which countries take part in the Erasmus Mundus master Multiphase Systems for Sustainable Engineering?")["text"]  # fmt: skip
+    assert "Germany" in text and "Lexicography" not in text
+    # An ordinary phrase from a name is not a name.
+    assert "SISSA" not in ask("Which PhD fellowships are open?")["text"].split("\n")[0]
+
+
+def test_personal_question_shows_the_rules_of_a_record(records):
+    add("ubc", "UBC International Scholars Program", ["bachelor"], None, declared_status="Closed",
+        eligibility=[{"text": "You must have finished high school after June 2026.", "url": "https://ubc.ca"}])  # fmt: skip
+    text = ask("I finished high school in 2024. Can I get the UBC International Scholars award?")["text"]  # fmt: skip
+    assert "closed" in text and "after June 2026" in text
+
+
+def test_citizens_of_the_host_country_are_not_told_yes(gks, monkeypatch):
+    rule = {"key": "catalog:gks", "title": "GKS", "quote": "You must not hold Korean citizenship.",
+            "url": None, "page": 12, "cycle": "2026", "level": None, "checked": None, "score": 1.0}  # fmt: skip
+    monkeypatch.setattr("app.assistant.engine.sentence_with", lambda *a: rule)
+    text = ask("Can a South Korean citizen apply for GKS?")["text"]
+    assert "do **not meet**" in text and "Korean citizenship" in text

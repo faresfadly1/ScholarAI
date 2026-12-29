@@ -147,7 +147,7 @@ ABOUT = {
     "levels": r"(what|which) (degree|study) (level|programme)|(what|which) levels?\b|"
     r"^\W*(is|are)\b.*\bfor (an? )?(phd|doctoral|master|bachelor|undergraduate)|hangi (derece|duzey)|اي (درجه|مرحله)",
     "provider": r"\b(who|which (university|organi[sz]ation|country|government|institution)) (offers|funds|runs|gives|provides|pays|organi[sz]es)|\bprovider\b|kim veriyor|من (يقدم|يمول)",
-    "country": r"(which|what) country|^\W*where is\b|hangi ulke|(اي|اين) (بلد|دوله)",
+    "country": r"(which|what) countr(y|ies)(?!.*\b(apply|eligib|citizen|national|accept|allowed|open to))|^\W*where is\b|hangi ulke(?!.*(basvur|vatandas))|(اي|اين) (بلد|دوله)",
 }
 RESULTS = re.compile(
     r"\bresults?\b.*\b(out|announced?|published|released)|announce\w* .*results?|sonuclar\w*|نتايج|النتيجه"
@@ -198,7 +198,7 @@ ALIASES = {  # other scripts and spellings → words that appear in the record n
     "isvicre hukumeti": "swiss government", "japon hukumeti": "mext", 
 }  # fmt: skip
 GENERIC = set(
-    """scholarship scholarships fellowship fellowships programme programmes program programs
+    """erasmus mundus joint course scholarship scholarships fellowship fellowships programme programmes program programs
     international excellence master masters master's phd doctoral doctorate study studies students
     student for of the and in at a an to all academic disciplines fee paying university universities
     prize part time award awards merit based global government postgraduate graduate undergraduate
@@ -447,6 +447,15 @@ def _pairs(name: str) -> set[str]:
     return {f"{a} {b}" for a, b in zip(words, words[1:]) if {a, b} - COMMON - {"of", "the", "for"}}
 
 
+LINKING = set("the a an of in at for and all to b".split())
+#: "PhD scholarship" and "master's students" name no scholarship, even if one record has the words.
+LOOSE = set(
+    """scholarship scholarships fellowship fellowships programme program school university student
+    students study studies phd doctoral master master's bachelor's graduate postgraduate research
+    international national global applications courses""".split()
+)
+
+
 @lru_cache(maxsize=4)
 def _unique_pairs(names: tuple[tuple[str, str], ...]) -> dict[str, str]:
     """Two words in a row that belong to one record only: "swedish institute", "world bank"."""
@@ -454,24 +463,42 @@ def _unique_pairs(names: tuple[tuple[str, str], ...]) -> dict[str, str]:
     for slug, name in names:
         for pair in _pairs(name):
             owners.setdefault(pair, set()).add(slug)
-    return {pair: next(iter(s)) for pair, s in owners.items() if len(s) == 1}
+    return {
+        pair: next(iter(s))
+        for pair, s in owners.items()
+        if len(s) == 1 and not set(pair.split()) & LINKING and set(pair.split()) - LOOSE
+    }
 
 
-def match_records(folded: str, records: list[dict]) -> list[str]:
+#: Words that say nothing about which scholarship is meant.
+COMMON = set("programme programmes program scholarship scholarships fellowship fellowships".split())
+
+
+EMJM_WORDS = set(
+    "erasmus mundus joint master master's masters degree programme course plus".split()
+)
+
+
+def match_records(folded: str, records: list[dict], compare: bool = False) -> list[str]:
     """Records named in the question: every scholarship with a word of its own, best match each."""
     for alias, words in ALIASES.items():
         if alias in folded:
             folded += " " + words
     asked = set(_tokens(folded))
     best: list[tuple[float, str, frozenset]] = []
+    hits: dict[str, frozenset] = {}
     for r in records:
         name, keys = _name_words(r["name"])
-        hit = name & asked
+        hit = hits[r["slug"]] = name & asked
         if not hit:
             continue
         coverage = len(hit) / len(name)
         curated = r["source_key"] != "erasmus_mundus"
-        if (curated and keys & asked) or (coverage >= 0.6 and len(hit) >= 2 and hit - GENERIC):
+        # All-ordinary names such as "Quantum Technologies and Engineering" need most of their words.
+        whole = coverage >= 0.8 and len(hit - EMJM_WORDS) >= 2
+        if (curated and keys & asked) or (
+            coverage >= 0.6 and len(hit) >= 2 and (hit - GENERIC or whole)
+        ):
             best.append(
                 (
                     len(keys & asked) + coverage,
@@ -479,6 +506,9 @@ def match_records(folded: str, records: list[dict]) -> list[str]:
                     keys & asked if curated and keys & asked else hit,
                 )
             )
+    # "SISSA geometry": a record that matches only some of another one's words is not meant.
+    own = {slug: hits[slug] - COMMON for _, slug, _ in best}
+    best = [x for x in best if not any(own[x[1]] < other for other in own.values())]
     taken = {slug for _, slug, _ in best}
     curated = tuple((r["slug"], r["name"]) for r in records if r["source_key"] != "erasmus_mundus")
     for pair, slug in _unique_pairs(curated).items():
@@ -491,7 +521,9 @@ def match_records(folded: str, records: list[dict]) -> list[str]:
     for score, slug, words in best:
         fresh = {w for w in words if w not in covered}
         tie = words and all(score >= covered.get(w, 0) - 0.35 for w in words)
-        if (fresh and (len(fresh) == len(words) or not chosen)) or (not fresh and tie):
+        # "Compare the Commonwealth master's and Commonwealth Shared": both have a word of their own.
+        other = compare and all(own.get(slug, words) - own.get(x, words) for x in chosen)
+        if (fresh and (len(fresh) == len(words) or not chosen)) or (not fresh and (tie or other)):
             chosen.append(slug)
             for w in words:
                 covered.setdefault(w, score)
@@ -564,7 +596,7 @@ def understand(question: str, records: list[dict], today: date | None = None) ->
         q.cycle = int(cycle[1])
     strong = [k for k, p in FAMILIES.items() if re.search(p["strong"], f)]
     q.families = strong
-    q.slugs = match_records(f, records)
+    q.slugs = match_records(f, records, q.compare)
     if "nationality" not in q.topics and (citizen := _citizen(f)) and not q.stats:
         kept = [x for x in q.topics if x not in ("deadline", "eligibility", "apply")]
         named = (q.slugs or strong) and not q.compare

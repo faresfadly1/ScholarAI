@@ -410,10 +410,15 @@ T: dict[str, tuple[str, str, str]] = {
         "التقديم على **{name}** ({cycle}) مفتوح حتى **{date}** {cite}.",
         "**{name}** ({cycle}) başvuruları **{date}** tarihine kadar açık {cite}.",
     ),
+    "opening_unknown": (
+        "The source does not say when applications open.",
+        "المصدر لا يذكر موعد فتح التقديم.",
+        "Kaynak, başvuruların ne zaman açılacağını belirtmiyor.",
+    ),
     "deadline_date": (
-        "The deadline for **{name}** ({cycle}) is **{date}** {cite}. The source does not say when applications open.",
-        "الموعد النهائي للتقديم على **{name}** ({cycle}) هو **{date}** {cite}. المصدر لا يذكر موعد فتح التقديم.",
-        "**{name}** ({cycle}) için son başvuru tarihi **{date}** {cite}. Kaynak, başvuruların ne zaman açılacağını belirtmiyor.",
+        "The deadline for **{name}** ({cycle}) is **{date}** {cite}.",
+        "الموعد النهائي للتقديم على **{name}** ({cycle}) هو **{date}** {cite}.",
+        "**{name}** ({cycle}) için son başvuru tarihi **{date}** {cite}.",
     ),
     "deadline_window": (
         "**{name}** ({cycle}) opens on **{opens}** and closes on **{date}** {cite}.",

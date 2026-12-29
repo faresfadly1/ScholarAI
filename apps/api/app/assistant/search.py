@@ -321,6 +321,16 @@ SPELLINGS = {
 }  # fmt: skip
 
 
+def sentence_with(db, keys: list[str], pattern: str) -> dict | None:
+    """The first sentence of the call that matches the pattern, as a source."""
+    for key in keys:
+        index = index_of(db, key)
+        for s in index.sentences if index else []:
+            if re.search(pattern, s.text, re.I):
+                return _source(index, s.page, s.text, 1.0)
+    return None
+
+
 def country_line(db, keys: list[str], country: str) -> dict | None:
     """The part of a country list in the call that names this country."""
     spelling = SPELLINGS.get(country, re.escape(country))

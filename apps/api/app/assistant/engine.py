@@ -32,6 +32,7 @@ from app.assistant.search import (
     document_list,
     english_query,
     search,
+    sentence_with,
     terms,
 )
 from app.assistant.texts import (
@@ -319,6 +320,7 @@ def _answer_deadline(d: Draft, tgt: Target, q: Query, today: date):
             d.say("deadline_open", name=name, cycle=cycle, date=day(end, lang), cite=cite)
         else:
             d.say("deadline_date", name=name, cycle=cycle, date=day(end, lang), cite=cite)
+            d.notes[t("opening_unknown", lang)] = True
         return
     if opens and opens > today:
         cite = d.cite(**(_record_source(r, "opens") or _any_source(r)))
@@ -410,8 +412,22 @@ def _old_cycle_note(d: Draft, tgt: Target, today: date):
 GRADE = re.compile(r"CGPA at least ([\d.]+) on a ([\d.]+) scale")
 
 
+#: How a call excludes citizens of its own country.
+HOST_CITIZENS = {
+    "HU": r"\bare Hungarian citizens|Hungarian dual citizenship",
+    "KR": r"(not|no) (hold|have|possess)\b[^.]*Korean (citizenship|nationality)",
+}
+
+
 def _answer_country(d: Draft, db, tgt: Target, q: Query) -> bool:
     """Whether the call's own country lists name the country asked about."""
+    host = HOST_CITIZENS.get(q.citizen) if q.citizen == tgt.catalog["host_country"] else None
+    if host and (rule := sentence_with(db, tgt.variant["kb"], host)):
+        source = {k: v for k, v in rule.items() if k != "score"}
+        cite = d.cite(**source)
+        d.say("country_rule_not", name=tgt.name, country=country_name(q.citizen), cite=cite)
+        d.lines.append(f"- “{source['quote']}” {cite}")
+        return True
     found = country_line(db, tgt.variant["kb"], CITIZEN_NAMES.get(q.citizen, "?"))
     country = country_name(q.citizen)
     if found:
@@ -420,7 +436,8 @@ def _answer_country(d: Draft, db, tgt: Target, q: Query) -> bool:
         d.notes[t("country_quota", d.lang)] = None
     else:
         d.say("country_not_listed", name=tgt.name, country=country)
-    if rules := _requirement_rows(tgt, ["nationality"], q):
+    rules = _requirement_rows(tgt, ["nationality"], q)
+    if rules and not (found and d.brief):  # the second call of a family has the same rule
         _bullets(d, tgt, [], rules)
     return bool(found or rules)
 
@@ -897,8 +914,14 @@ def _answer_target(d: Draft, db, tgt: Target, q: Query, profile, target_level, t
         d.say("level_only", name=tgt.name, levels=levels, asked=asked, cite=d.cite(**_any_source(tgt.record)))  # fmt: skip
     if q.stats:
         return bool(tgt.catalog) and _answer_passages(d, db, tgt, q)
+    if "country" in q.about and tgt.catalog and "countries" in q.folded:
+        q.about, topics = [], [*topics, "nationality"]  # "Which countries?" → who may apply
     if q.about and (not topics or topics == ["funding"]) and _answer_about(d, tgt, q):
         return True
+    if q.about_me and not topics and not tgt.catalog and (tgt.record or {}).get("eligibility"):
+        topics = ["eligibility"]  # "I finished school in 2024. Can I get it?"
+        if status(tgt.record, today)["status"] == "Closed":
+            _answer_deadline(d, tgt, q, today)
     if topics:
         _year_note(d, tgt, q)
     structured_topics = [x for x in topics if x in FUND_TOPICS or x in REQUIREMENT_TOPICS]
@@ -1248,7 +1271,15 @@ def _compose(db, question, rows, profile, target_level, context, lang, today) ->
     written = money.asked_amount(q.folded)
     foreign = bool(wanted or money.unsupported(q.folded))
     converting = foreign and bool(money.CONVERT.search(q.folded) or not written)
-    if q.levels or q.topics or q.year or foreign or q.compare or (q.continues and context):
+    if (
+        q.levels
+        or q.topics
+        or q.about
+        or q.year
+        or foreign
+        or q.compare
+        or (q.continues and context)
+    ):
         _apply_context(q, context)
     money_topics = set(FUND_TOPICS) | {"funding", "living"}
     if converting and not money_topics & set(q.topics):
