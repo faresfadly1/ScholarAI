@@ -301,7 +301,13 @@ export function AssistantPage() {
           void ask(text);
         }}
       >
-        <div className="composer-box">
+        <div
+          className="composer-box"
+          onMouseDown={(e) => {
+            // Send and Stop keep the focus, and with it the phone's keyboard, in the text box.
+            if ((e.target as Element).closest("button")) e.preventDefault();
+          }}
+        >
           <textarea
             ref={box}
             rows={1}
@@ -313,7 +319,13 @@ export function AssistantPage() {
             enterKeyHint="send"
             onChange={(e) => setText(e.target.value)}
             onFocus={() => typing(true)}
-            onBlur={() => typing(false)}
+            onBlur={() => {
+              // The bottom bar returns after the tap that took the focus, so buttons do not move
+              // away from under the finger.
+              setTimeout(() => {
+                if (document.activeElement !== box.current) typing(false);
+              }, 300);
+            }}
             onKeyDown={(e) => {
               if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
                 e.preventDefault();
@@ -719,7 +731,7 @@ function OptionsPanel({
         <p className="hint">
           {support.data && !support.data.ok
             ? `Not available here. ${support.data.reason} You do not need it to get answers.`
-            : "Downloads about 900 MB once and needs a recent computer or phone. Use Wi-Fi. Nothing leaves your device."}
+            : "Downloads about 900 MB once and needs a recent computer or phone. Use Wi-Fi. The rewriting stays on your device."}
         </p>
         <p>
           <Link href="/lab">AI Lab</Link> has the model, search and test settings.

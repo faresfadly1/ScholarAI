@@ -52,7 +52,7 @@ TOPICS = {
     r"\b(is|are|still)\b.*\bopen\b|son basvuru|ne zaman|\bacik mi\b|اخر موعد|موعد|متي|مفتوح",
     "stipend": r"\bstipends?\b|allowance|salary|per month|monthly|how much|\bmaas|\baylik|\bayda\b|"
     r"ne kadar|راتب|شهري|مبلغ",
-    "tuition": r"tuition|\bfees?\b|ogrenim ucret|\bharc\b|رسوم",
+    "tuition": r"tuition|(?<!application )(?<!processing )\bfees?\b|ogrenim ucret|\bharc\b|رسوم",
     "housing": r"accommodation|dorm|housing|\brent\b|konaklama|barinma|\byurt\b|سكن",
     "insurance": r"insurance|sigorta|تامين",
     "travel": r"\bflights?\b|airfare|\bplane\b|\btickets?\b|\bucak|\bbilet|طيران|تذكره|تذاكر",
@@ -89,6 +89,25 @@ SCHOLARSHIP_WORDS = re.compile(
 PROFILE_WORDS = re.compile(
     r"\bmy (profile|cv|documents?|application)\b|\b(am|do|can|would) i\b|\bfor me\b|\bsuit me\b|"
     r"profil|\bben(im)?\b|\bbana\b|\bmiyim\b|ملفي|سيرتي|\bلي\b|هل انا|هل يمكنني"
+)
+#: "Is it open to Syrians?", "does it accept Turkish students?"
+ACCEPTS = re.compile(
+    r"\b(open|available) (to|for) (\w+(ns|is|ese|ish|ians?)\b|students from|people from|citizens)|"
+    r"\baccepts? \w+ (students|applicants|citizens)"
+)
+RESULTS = re.compile(
+    r"\bresults?\b.*\b(out|announced?|published|released)|announce\w* .*results?|sonuclar\w*|نتايج|النتيجه"
+)
+#: Holding or applying for several at once: a rule of each scholarship, not a search.
+SEVERAL = re.compile(
+    r"\b(two|both|several|multiple|more than one)\b.*(at (the same time|once)|together|simultaneous)|"
+    r"\b(apply|applying) (to|for) (two|several|multiple|more than one)\b|combine|"
+    r"ayni anda|birden fazla burs|في نفس الوقت|اكثر من منح"
+)
+#: A personal condition that the list cannot filter by.
+PERSONAL = re.compile(
+    r"\bgpa\b|ortalama|معدل|\bi am from\b|\bi'?m from\b|\bfor \w+(ian|ish|ese|ani|cans?|ptians?|i) "
+    r"(students?|citizens?|nationals?|applicants?)\b|vatandas|ogrencileri icin|للطلاب ال|للمصريين"
 )
 FULL = re.compile(r"fully[- ]funded|full scholarship|tam burs|ممول\w* بالكامل|كامل\w* التمويل")
 OPEN = re.compile(r"\bopen\b|right now|currently|available now|\bacik|su an|مفتوح|الان|حاليا")
@@ -132,6 +151,11 @@ GENERIC = set(
     first year two full funded partial open young talent leaders leadership society urban rural
     climate change disaster risk burslari bursu burs""".split()
 )
+#: Words that start a sentence with a capital without being a name.
+NOT_NAMES = set(
+    """what which when where who why how are is does do can could will would should tell show list
+    give the this that my your any all best new next last open find help burs bursun hangi""".split()
+)
 STOP_COUNTRY_WORDS = {w for name in BY_NAME for w in fold(name).split()} | {
     "swiss", "swedish", "irish", "german", "french", "dutch", "italian", "japan", "japanese",
     "ireland", "toronto", "paris", "london",
@@ -170,6 +194,10 @@ MONTHS = [
 NAMED = re.compile(
     r"((?:[A-Z][\w'&-]+\s+){1,6})(?:Scholarships?|Fellowships?|Programmes?|Programs?|Grants?|Awards?|Prize)\b"
 )
+#: "Fulbright deadline", "the Fulbright bursu": one or more capitalised words before a topic word.
+NAMED_LOOSE = re.compile(
+    r"\b((?:[A-Z][\w&-]{2,}\s+){1,4})(?:scholarship|fellowship|grant|award|deadline|requirements|bursu)",
+)
 
 
 @dataclass
@@ -190,6 +218,7 @@ class Query:
     full: bool = False
     open: bool = False
     about_me: bool = False
+    personal: bool = False
     unknown_name: str | None = None
     related: bool = False
 
@@ -246,8 +275,15 @@ def understand(question: str, records: list[dict], today: date | None = None) ->
     q = Query(question=question, lang=detect_language(question), folded=f)
     q.levels = detect_levels(f)
     q.topics = [t for t, pattern in TOPICS.items() if re.search(pattern, f)]
+    if ACCEPTS.search(f):
+        q.topics = [t for t in q.topics if t not in ("deadline", "eligibility")] + ["nationality"]
+        q.topics = list(dict.fromkeys(q.topics))
+    if RESULTS.search(f):
+        q.topics = [t for t in q.topics if t != "deadline"]
     q.chances = bool(CHANCES.search(f))
-    q.search = bool(SEARCH.search(f))
+    several = bool(SEVERAL.search(f))
+    q.search = bool(SEARCH.search(f)) and not several
+    q.personal = bool(PERSONAL.search(f))
     q.full, q.open = bool(FULL.search(f)), bool(OPEN.search(f))
     q.about_me = bool(PROFILE_WORDS.search(f))
     q.related = bool(SCHOLARSHIP_WORDS.search(f) or q.topics)
@@ -267,4 +303,7 @@ def understand(question: str, records: list[dict], today: date | None = None) ->
         named = NAMED.search(question)
         if named:
             q.unknown_name = named[0].strip()
+        elif (loose := NAMED_LOOSE.search(question)) and not q.countries and not q.search:
+            words = [w for w in loose[1].split() if fold(w) not in GENERIC | NOT_NAMES]
+            q.unknown_name = " ".join(words) or None
     return q

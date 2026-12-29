@@ -331,6 +331,36 @@ def test_a_closed_call_date_does_not_rule_out_the_next_one(gks):
     assert not ask("What is the GKS deadline?", profile=profile)["used_profile"]
 
 
+@pytest.mark.parametrize(
+    "question", ["Fulbright scholarship deadline?", "What is the Fulbright deadline?"]
+)
+def test_a_named_scholarship_without_a_record_is_said_to_be_unknown(records, question):
+    out = ask(question)
+    assert out["kind"] == "none" and "Fulbright" in out["text"] and not out["sources"]
+
+
+@pytest.mark.parametrize(
+    "question", ["When is the deadline?", "Which scholarship deadline is next?"]
+)
+def test_ordinary_capitals_are_not_names(records, question):
+    assert "no verified record" not in ask(question)["text"]
+
+
+@pytest.mark.parametrize(
+    "question",
+    ["Scholarships for Egyptian students", "I have a 2.5 GPA, which scholarships can I get?"],
+)
+def test_a_list_says_which_conditions_it_did_not_check(records, question):
+    out = ask(question)
+    assert out["kind"] == "list" and "does not check grade or nationality" in out["text"]
+
+
+def test_questions_that_only_look_like_others(gks):
+    fee = ask("Is there an application fee for GKS?")
+    assert "Tuition" not in fee["text"]
+    assert ask("Can I apply to two scholarships at the same time?")["kind"] != "list"
+
+
 def test_programmes_are_not_counted_as_scholarships(records):
     add("some-programme", "Some Erasmus Mundus Master", ["master"], date(2027, 1, 9),
         source_key="erasmus_mundus", declared_status="Open")  # fmt: skip

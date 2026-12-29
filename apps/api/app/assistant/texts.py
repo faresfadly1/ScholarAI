@@ -387,6 +387,16 @@ T: dict[str, tuple[str, str, str]] = {
         "وهناك أيضًا {count} من البرامج الدراسية المطابقة التي تقدم منحًا خاصة بها.",
         "Ayrıca eşleşen {count} program da kendi bursunu sunuyor.",
     ),
+    "erasmus": (
+        "Erasmus Mundus is a group of joint master's degrees taught by several universities together. I have {count} of these programmes on record. Name one, or open the list.",
+        "إيراسموس موندوس مجموعة من برامج الماجستير المشتركة تقدمها عدة جامعات معًا. لدي {count} من هذه البرامج. اذكر اسم أحدها أو افتح القائمة.",
+        "Erasmus Mundus, birkaç üniversitenin birlikte yürüttüğü ortak yüksek lisans programlarıdır. Kayıtlarımda {count} program var. Birinin adını yazın veya listeyi açın.",
+    ),
+    "list_unchecked": (
+        "This list does not check grade or nationality rules. Open a scholarship to check your eligibility.",
+        "هذه القائمة لا تفحص شروط المعدل أو الجنسية. افتح أي منحة لفحص أهليتك.",
+        "Bu liste not ortalaması ve uyruk şartlarını kontrol etmez. Uygunluğunuzu görmek için bir bursu açın.",
+    ),
     "list_row": (
         "**{name}**, {place}: {funding}, {when} {cite}",
         "**{name}**، {place}: {funding}، {when} {cite}",

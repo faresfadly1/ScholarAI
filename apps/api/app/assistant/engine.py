@@ -511,6 +511,8 @@ def passages(db, q: Query, keys: list[str], limit: int = 2) -> list[dict]:
         return []
     ranked = get_reranker(None).rerank(query, found, 5)
     good = [c for c in ranked if c.scores.get("rerank", 0) >= PASSAGE_THRESHOLD]
+    if fee := re.search(r"(application|processing) fee", q.folded):
+        good = [c for c in good if fee[0] in fold(c.text)]
     if not good:
         return []
     documents = {
@@ -620,7 +622,15 @@ def _answer_target(d: Draft, db, tgt: Target, q: Query, profile, target_level, t
             source = _record_source(r, "funding")
             if source and r["funding_type"] != "unknown":
                 d.say("funding_line", name=tgt.name, funding=pick(FUNDING, r["funding_type"], d.lang), cite=d.cite(**source))  # fmt: skip
-                _quotes(d, r, "funding")
+                if r.get("funding_summary"):
+                    d.lines.append(f"“{r['funding_summary']}” {d.cite(**source)}")
+                else:
+                    _quotes(d, r, "funding")
+        if set(topics) == {"documents"} and not any(
+            re.search(r"document|transcript|letter|certificate|\bcv\b", e["text"], re.I)
+            for e in r.get("eligibility", [])
+        ):
+            return False  # other rules are no answer to "which documents"
         if set(topics) & (set(REQUIREMENT_TOPICS) | {"eligibility", "missing"}):
             _quotes(d, r, "eligibility")
     if not topics and len(d.lines) == before and _asks_detail(q, tgt):
@@ -767,6 +777,8 @@ def _answer_list(d: Draft, q: Query, records: dict, target_level: str | None, to
     if scholarships and programmes:
         d.lines.append("")
         d.say("list_programmes", count=programmes)
+    if q.personal or q.about_me:
+        d.notes[t("list_unchecked", d.lang)] = True
     d.link("link_discover", "/discover" + (f"?{urlencode(params)}" if params else ""))
 
 
@@ -835,6 +847,10 @@ def compose(
             level = pick(LEVEL, q.levels[0], d.lang) if q.levels else ""
             d.say("level_not_covered" if uncovered else "nothing_found", name=uncovered or "", level=level)  # fmt: skip
             d.link("link_discover", "/discover")
+    elif "erasmus" in q.folded and not q.levels and not q.search:
+        count = sum(r["source_key"] == "erasmus_mundus" for r in records.values())
+        d.say("erasmus", count=count)
+        d.link("link_discover", "/discover?kind=programme")
     elif q.unknown_name and not q.search:
         d.kind = "none"
         d.say("unknown_name", name=q.unknown_name)
