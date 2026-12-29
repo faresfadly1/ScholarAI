@@ -119,6 +119,7 @@ def make_handler(models: Path, libs: Path):
                     "messages": body["messages"],
                     "temperature": body.get("temperature", 0),
                     "max_tokens": body.get("max_tokens", 600),
+                    "repetition_penalty": body.get("repetition_penalty", 1),
                     # optional: the exact model the ScholarAI API asked for (published HF revision)
                     "model": body.get("webllm_model"),
                 }

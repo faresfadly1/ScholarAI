@@ -72,7 +72,7 @@ while (true) {
       messages: job.messages,
       temperature: job.temperature,
       top_p: 1,
-      repetition_penalty: 1,
+      repetition_penalty: job.repetition_penalty ?? 1,
       max_tokens: job.max_tokens,
     });
     result.latency_ms = Math.round(performance.now() - t);

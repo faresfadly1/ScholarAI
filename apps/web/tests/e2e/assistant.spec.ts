@@ -9,7 +9,7 @@ test.beforeAll(async ({ browser, baseURL }) => {
   const made = await context.request.post("/api/auth/register", {
     data: {
       name: "Assistant Student",
-      email: `assistant-${Date.now()}@example.com`,
+      email: `assistant-${crypto.randomUUID()}@example.com`,
       password: "TestingScholarAI!2027",
     },
   });

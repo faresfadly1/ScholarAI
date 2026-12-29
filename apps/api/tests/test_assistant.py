@@ -558,3 +558,27 @@ def test_citizens_of_the_host_country_are_not_told_yes(gks, monkeypatch):
     monkeypatch.setattr("app.assistant.engine.sentence_with", lambda *a: rule)
     text = ask("Can a South Korean citizen apply for GKS?")["text"]
     assert "do **not meet**" in text and "Korean citizenship" in text
+
+
+@pytest.mark.parametrize(
+    "evidence, draft, reason",
+    [
+        ("Your 3.4/5 **meets** the published minimum of **3.23/5.0** [1]. It is only one of the rules.",
+         "Your 3.4/5 is below the published minimum of 3.23/5.0 [1].", "not met"),
+        ("I could not confirm whether **Greece** is on the list. “For Greek citizens or graduates of a Greek university.” [1]",
+         "The scholarship is only for Greek citizens [1].", "not confirmed"),
+        ("**X** is partly funded [1].\n- €500 a month. [1]", "X is open and pays €500 a month [1].", "open"),
+        ("**X** is partly funded [1].\n- €500 a month. [1]",
+         "X pays €500 a month [1]. Winning candidates usually show excellent leadership, volunteering and motivation.", "support"),
+    ],
+)  # fmt: skip
+def test_drafts_that_change_the_meaning_are_rejected(evidence, draft, reason):
+    answer = {"text": evidence, "lang": "en", "sources": [{"n": 1, "quote": evidence}]}
+    assert any(reason in p for p in writer.problems(draft, answer))
+
+
+def test_an_added_yes_is_removed():
+    answer = {"text": "Citizens of **Canada** meet the published nationality rule of **Lund** [1].",
+              "lang": "en", "sources": [{"n": 1, "quote": "Outside the EU/EEA."}]}  # fmt: skip
+    text = writer.finish("Yes, Canada meets the nationality rule of Lund [1].", answer)
+    assert text.startswith("Canada meets") and writer.problems(text, answer) == []

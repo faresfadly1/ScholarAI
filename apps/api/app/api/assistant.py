@@ -50,6 +50,7 @@ class DraftInput(StrictModel):
     text: str = Field(min_length=1, max_length=4000)
     message_id: str | None = Field(None, max_length=36)
     answer: dict | None = None
+    question: str = Field("", max_length=600)  # only without message_id
     model: Literal["base", "finetuned"] | None = None  # shown under the answer
 
 
@@ -127,7 +128,7 @@ def chat(
                 yield _event("error", {"detail": "The answer could not be prepared. Please retry."})
                 return
             answer["mode"] = "evidence"
-            rewrite = answer["kind"] in writer.REWRITABLE and bool(answer["sources"])
+            rewrite = writer.may_reword(question, answer)
             yield _event("answer", _public(answer))
             saved = _store(own, user_id, body.conversation_id, question, answer) if store else {}
             done = {**saved, "context": answer["context"]}
@@ -173,12 +174,12 @@ def check_draft(
     """Checks text written by the model in the student's own browser. A stored message is compared
     with the stored evidence, never with evidence sent by the browser."""
     limit(request, "assistant-drafts", 30, user.id)
-    message = None
+    message, question = None, body.question
     if body.message_id:
         message = db.get(AssistantMessage, body.message_id)
         if not message or message.user_id != user.id:
             raise HTTPException(404, "Message not found")
-        answer = dict(message.answer)
+        answer, question = dict(message.answer), message.question
         answer["text"] = answer.get("evidence_text", answer["text"])
     else:
         answer = body.answer or {}
@@ -192,7 +193,7 @@ def check_draft(
             and isinstance(s.get("quote"), str)
         ]
     text = writer.finish(body.text, answer)
-    if writer.problems(text, answer):
+    if writer.problems(text, answer, question):
         return {"accepted": False}
     answer.update(evidence_text=answer["text"], text=text, mode="device", model=body.model)
     if message:
