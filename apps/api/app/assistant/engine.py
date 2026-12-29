@@ -113,6 +113,10 @@ REQUIREMENT_TOPICS = {
     "nationality": {"nationality"},
     "nomination": {"nomination"},
     "documents": {"document"},
+    "experience": {"experience"},
+    "family": {"family"},
+    "supervisor": {"supervisor"},
+    "degree": {"degree", "education"},
 }
 CLARIFY_TOPICS = (
     set(FUND_TOPICS)
@@ -135,6 +139,10 @@ RECORD_TOPICS = {
     r"fee-(paying|liable)|international (student|applicant)",
     "nomination": r"nominat|submitted by|backed by",
     "documents": r"document|transcript|letter|certificate|\bcv\b|proposal",
+    "experience": r"experience",
+    "family": r"spouse|child|famil|dependan?t|partner",
+    "supervisor": r"supervis|member of [\w ]*staff",
+    "degree": r"degree|honours|diploma|graduat",
 }
 QUICK_CHOICES = [
     "Stipendium Hungaricum",
@@ -422,11 +430,12 @@ HOST_CITIZENS = {
 
 def _answer_country(d: Draft, db, tgt: Target, q: Query) -> bool:
     """Whether the call's own country lists name the country asked about."""
-    host = HOST_CITIZENS.get(q.citizen) if q.citizen == tgt.catalog["host_country"] else None
+    host_country = tgt.catalog["host_country"]  # also for one of two passports
+    host = HOST_CITIZENS.get(host_country) if host_country in q.citizens else None
     if host and (rule := sentence_with(db, tgt.variant["kb"], host)):
         source = {k: v for k, v in rule.items() if k != "score"}
         cite = d.cite(**source)
-        d.say("country_rule_not", name=tgt.name, country=country_name(q.citizen), cite=cite)
+        d.say("country_rule_not", name=tgt.name, country=country_name(host_country), cite=cite)
         d.lines.append(f"- “{source['quote']}” {cite}")
         return True
     found = country_line(db, tgt.variant["kb"], CITIZEN_NAMES.get(q.citizen, "?"))
@@ -563,6 +572,10 @@ QUERY_WORDS = {
     "nomination": "nominated Sending Partner",
     "documents": "following documents compulsory submitted required application documents",
     "apply": "how to submit the online application",
+    "experience": "work experience",
+    "family": "family members accompanying persons spouse children additional contribution",
+    "supervisor": "supervisor statement acceptance",
+    "degree": "previous degree graduation certificate required",
     "funding": "provisions covered by the scholarship",
     "eligibility": "eligibility eligible criteria qualify qualified am",
 }
@@ -808,6 +821,12 @@ EXCLUDED = (
 )
 
 
+def _excluded(record: dict) -> set[str]:
+    """Citizenships that the record's own rule excludes."""
+    texts = " ".join(e["text"] for e in record.get("eligibility", []))
+    return set().union(*(c for p, c in EXCLUDED if re.search(p, texts, re.I)))
+
+
 def _record_country(d: Draft, tgt: Target, code: str) -> bool:
     """Compare one country with a rule such as "from outside the EU/EEA"."""
     for e in tgt.record.get("eligibility", []):
@@ -864,7 +883,12 @@ def _answer_record(d: Draft, tgt: Target, q: Query, topics: list[str], today: da
             d.say("duration", months=months, years=years, cite=d.cite(**_any_source(r)))
         else:
             _not_stated(d, tgt, ["duration"])
-    if q.citizen and "nationality" in topics:
+    if len(q.citizens) > 1 and "nationality" in topics:
+        if any(code in (bad or ()) for code in q.citizens for bad in [_excluded(r)]):
+            _record_country(d, tgt, next(c for c in q.citizens if c in _excluded(r)))
+            return
+        d.say("two_passports")  # then the rule itself, without a verdict
+    elif q.citizen and "nationality" in topics:
         if _record_country(d, tgt, q.citizen):
             topics = [x for x in topics if x != "nationality"]
         else:
@@ -913,6 +937,8 @@ def _answer_target(d: Draft, db, tgt: Target, q: Query, profile, target_level, t
         levels = ", ".join(pick(LEVEL, x, d.lang) for x in tgt.record["degree_levels"])
         asked = ", ".join(pick(LEVEL, x, d.lang) for x in q.levels)
         d.say("level_only", name=tgt.name, levels=levels, asked=asked, cite=d.cite(**_any_source(tgt.record)))  # fmt: skip
+    if q.stats and q.year and q.year >= today.year + 1 and _year_note(d, tgt, q):
+        return True
     if q.stats:
         return bool(tgt.catalog) and _answer_passages(d, db, tgt, q)
     if "country" in q.about and tgt.catalog and "countries" in q.folded:
@@ -969,24 +995,28 @@ def _answer_target(d: Draft, db, tgt: Target, q: Query, profile, target_level, t
                         + [r["label"] + " " + r["quote"] for r in rules])  # fmt: skip
         detail = empty or bool({"duration", "living"} & set(topics)) or bool(_uncovered(q, held))
         detail = detail or not (topics or not _asks_detail(q, tgt))
+        if rules and topics == ["gpa"]:
+            detail = False  # the minimum grades answer it better than any sentence
         found = False
         if "living" in topics and tgt.record and tgt.record.get("funding_summary"):
             found = _record_funding(d, tgt, ["living"])
         if detail and not {"apply"} & set(topics) and not found:
             found = _answer_passages(d, db, tgt, q)
-        if (funds or rules) and not (found and len(funds) + len(rules) > 3):
+        grades = sum(bool(GRADE.search(r["label"])) for r in rules)  # shown on one line
+        if (funds or rules) and not (found and len(funds) + len(rules) - max(0, grades - 1) > 3):
             current = not rules and not _wants_catalog_cycle(q, tgt) and _still_valid(tgt, funds)
             _facts_intro(d, tgt, q, current)
             _bullets(d, tgt, funds, rules, current)
             if not current:
                 _old_cycle_note(d, tgt, today)
-            if show_all_rules and q.about_me and profile is None:
+            if (show_all_rules or own_rules) and q.about_me and profile is None:
                 d.notes[t("ask_profile", d.lang)] = True
         elif found and "living" not in topics:
             _old_cycle_note(d, tgt, today)
     elif tgt.record and not dates_only:
         _answer_record(d, tgt, q, topics, today)
-        if q.about_me and len(d.lines) > before:
+        personal = not topics or q.citizens or {"eligibility", "missing"} & set(topics)
+        if q.about_me and personal and len(d.lines) > before:
             d.say("no_automatic_check", name=tgt.name)
     if not topics and len(d.lines) == before and _asks_detail(q, tgt):
         return False

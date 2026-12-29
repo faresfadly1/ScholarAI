@@ -72,7 +72,7 @@ def main():
     which, verbose = sys.argv[1], "-v" in sys.argv
     if which == "dev":
         from eval.assistant_upgrade.dev_cases import CASES as cases
-    elif which in ("holdout", "final"):
+    elif which in ("holdout", "final", "last"):
         cases = json.loads((HERE / f"{which}.json").read_text())["cases"]
     else:
         cases = json.loads((HERE / "cases.json").read_text())["cases"]

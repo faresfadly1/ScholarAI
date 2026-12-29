@@ -85,15 +85,21 @@ TOPICS = {
     "nomination": r"nominat|sending partner|aday goster|ترشيح",
     "documents": r"\bdocuments?\b|paperwork|\bpapers\b|certificates?|letters?\b|transcript|\bbelge|\bevrak|"
     r"mektu[bp]|مستند|وثيق|وثايق|اوراق|خطاب",
-    "apply": r"(how|where)\b.*\bapply|application (portal|link|page)|(nasil|nereden) basvur|"
+    "apply": r"\b(how (do|can|to|does|should|would|will)|where)\b.*\bapply|application (portal|link|page)|(nasil|nereden) basvur|"
     r"(كيف|اين|وين)\b.*(قدم|تقديم|تقدم)|رابط|\bweb ?site\b|\blink\b|\burl\b|web sitesi",
     "funding": r"\bcovers?\b|benefits?|what .*(pay|include)|funding\b|kapsi|karsil|imkan|"
     r"تغطي|تمويل|مزايا|\bpays?\b|\bworth\b|\bbenefit|fully[- ]funded|tam burslu",
     "living": r"living (cost|expense)s?|\bliving\b.*\b(cover|pay)|yasam (gider|masraf)|(تكاليف|نفقات) المعيش",
     "duration": r"how long|\bduration\b|how many (years|months|semesters)|\bkac (yil|ay)\b|ne kadar sur|كم (سنه|سنوات|شهر)|\bمده\b",
     "training": r"language (class|course|training|lesson)|dil (kursu|egitimi)|(دوره|دورات|دراسه) اللغه",
-    "eligibility": r"eligib|qualif|requirement|who (can|may) apply|(who|whom) is (it|this|that) (open|for)|open to whom|can i apply|conditions|\bsartlar|"
+    "eligibility": r"eligib|qualif|requirement|\bwhat (do|would|will) (i|we|you) need\b|\bwhat is needed\b|who (can|may) apply|(who|whom) is (it|this|that) (open|for)|open to whom|can i apply|conditions|\bsartlar|"
     r"\bsarti|kosul|uygun mu|kimler|شروط|موهل|يحق|متطلبات",
+    "experience": r"(work|working|professional|job|research) experience|years of experience|is (deneyimi|tecrubesi)|خبره",
+    "family": r"\bspouses?\b|\bwife\b|\bhusband\b|\bchild(ren)?\b|\bkids?\b|\bfamily\b|\bfamilies\b|\bdependan?ts?\b|"
+    r"\besim\b|\baile|\bcocuk|زوج|اطفال|عايل",
+    "supervisor": r"\bsupervisors?\b|danisman|مشرف",
+    "degree": r"degree (class|classification|result)|\bhono(u)?rs\b|with only (a|my) (bachelor|master)|"
+    r"(only|just) (have|hold) (a|my) (bachelor|master)",
     "missing": r"\bmissing\b|\beksik|ناقص|ينقص",
 }
 CHANCES = re.compile(
@@ -101,7 +107,7 @@ CHANCES = re.compile(
     r"\bi (will|would)( definitely| surely)? (win|get in|be (accepted|selected))|\b(certain|sure) (that )?i\b|"
     r"\bwill i\b.*\b(get|win|be|receive)\b|\bpredict|\bsansim|kazanma sans|kabul (edilir|alir) miyim|"
     r"\b(percentage|percent|rate)\b.*\b(like me|my)\b|\b(like me|me)\b.*\bwin\b|kesin.*kabul|"
-    r"kesin.*kazan|garanti|فرصتي|فرص (القبول|قبول)|احتمال|ضمان|مضمون|يتم قبولي|ساقبل|هل ساحصل"
+    r"kesin.*kazan|garanti|\bihtimalim|olasiligim|(نسبه|فرصه|احتمال\w*) (قبولي|نجاحي|فوزي)|فرصتي|فرص (القبول|قبول)|احتمال|ضمان|مضمون|يتم قبولي|ساقبل|هل ساحصل"
 )
 SEARCH = re.compile(
     r"\bscholarships\b|\bfellowships\b|\b(find|search|show|list|recommend|suggest|any)\b.*\b(scholarship|funding|grant)|"
@@ -134,7 +140,7 @@ ALLOWED = re.compile(
 ACCEPTS = re.compile(
     r"\w+ (ogrenci|vatandas)\w* .*basvur|"
     r"\bcan (an? )?\w+(ns?|is?|ese|ish) (students? |citizens? )?apply|(هل يمكن|يحق) لل\w+ التقديم|"
-    r"\b(open|available) (to|for) (\w+(ns|is|ese|ish|ians?)\b|students from|people from|citizens)|"
+    r"\b(open|available) (to|for) (?!applications|submissions|registrations)(\w+(ns|is|ese|ish|ians?)\b|students from|people from|citizens)|"
     r"\baccepts? \w+ (students|applicants|citizens)"
 )
 #: Statistics are not rules: "how many people apply from Egypt?" is no nationality question.
@@ -297,7 +303,7 @@ class Query:
     personal: bool = False
     unknown_name: str | None = None
     compare: bool = False
-    citizen: str | None = None  # code of the country whose citizens are asked about
+    citizens: list[str] = field(default_factory=list)
     stats: bool = False
     about: list[str] = field(default_factory=list)  # plain facts: levels, provider, country
     continues: bool = False
@@ -306,6 +312,10 @@ class Query:
     @property
     def level(self) -> str | None:
         return self.levels[0] if len(self.levels) == 1 else None
+
+    @property
+    def citizen(self) -> str | None:
+        return self.citizens[0] if self.citizens else None
 
 
 #: Words that never single out one scholarship, not even in a pair.
@@ -359,6 +369,29 @@ EU_WORDS = re.compile(
 def country_name(code: str) -> str:
     special = {"EU": "EU countries", "PS": "Palestine", "LB": "Lebanon", "VN": "Vietnam"}
     return special.get(code) or CITIZEN_NAMES.get(code, code)
+
+
+def _without_names(folded: str, names: list[str]) -> str:
+    """The question without the scholarship names in it: "France Excellence Eiffel" is no country."""
+    for name in names:
+        own = {w for w in re.findall(r"\w+", fold(name)) if len(w) > 2}
+        linking = "|".join(map(re.escape, sorted(own)))
+        run = rf"\b(?:{linking})(?:[\s'’-]+(?:(?:the|of|for|and|in|at)\s+)?(?:{linking}))+\b"
+        folded = re.sub(run, " ", folded)
+    return folded
+
+
+def _citizens(folded: str) -> list[str]:
+    """Every citizenship named. Two passports count twice: a rule may exclude either of them."""
+    found, text = [], folded
+    while (code := _citizen(text)) and code not in found and len(found) < 3:
+        found.append(code)
+        words = [w for w, c in (DEMONYMS | EUROPEANS).items() if c == code]
+        words += [n for c, n in CITIZEN_NAMES.items() if c == code]
+        words += [n for n, c in BY_NAME.items() if c == code]
+        for word in words:
+            text = re.sub(rf"\b{re.escape(fold(word))}(ns?|ans?|s)?\b", " ", text)
+    return found
 
 
 def _citizen(folded: str) -> str | None:
@@ -576,10 +609,20 @@ def understand(question: str, records: list[dict], today: date | None = None) ->
         f,
     ):
         q.topics = ["funding"]  # "is Eiffel 1,500 euros a month?"
+    if {"experience", "family", "supervisor"} & set(q.topics):
+        q.topics = [
+            t for t in q.topics if t not in ("stipend", "funding", "travel", "duration", "apply")
+        ]
+    elif re.search(r"\bwhat (does|do|will)\b.*\bpays?\b", f) and q.topics:
+        q.topics = list(
+            dict.fromkeys(["stipend", *q.topics])
+        )  # "what does it pay, and is rent included?"
     q.chances = bool(CHANCES.search(f))
     several = bool(SEVERAL.search(f))
+    slugs = match_records(f, records, q.compare)
+    people = _without_names(f, [r["name"] for r in records if r["slug"] in slugs])
     if "nationality" in q.topics:
-        q.citizen = _citizen(f)
+        q.citizens = _citizens(people)
     q.search = bool(SEARCH.search(f)) and not several
     q.personal = bool(PERSONAL.search(f))
     q.full, q.open = bool(FULL.search(f)), bool(OPEN.search(f))
@@ -596,12 +639,12 @@ def understand(question: str, records: list[dict], today: date | None = None) ->
         q.cycle = int(cycle[1])
     strong = [k for k, p in FAMILIES.items() if re.search(p["strong"], f)]
     q.families = strong
-    q.slugs = match_records(f, records, q.compare)
-    if "nationality" not in q.topics and (citizen := _citizen(f)) and not q.stats:
+    q.slugs = slugs
+    if "nationality" not in q.topics and (citizens := _citizens(people)) and not q.stats:
         kept = [x for x in q.topics if x not in ("deadline", "eligibility", "apply")]
         named = (q.slugs or strong) and not q.compare
         if ALLOWED.search(f) or (named and not kept):  # "I hold a British passport. Is X possible?"
-            q.topics, q.citizen = [*kept, "nationality"], citizen
+            q.topics, q.citizens = [*kept, "nationality"], citizens
     if not strong and not q.slugs and not q.search:
         q.families = [k for k, p in FAMILIES.items() if p["country"] and re.search(p["country"], f)]
     if "sh-dissertation" in q.families:

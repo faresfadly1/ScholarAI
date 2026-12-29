@@ -205,6 +205,10 @@ TOPIC = {
     "nomination": ("a nomination rule", "شرط الترشيح", "aday gösterilme şartı"),
     "documents": ("the required documents", "المستندات المطلوبة", "gerekli belgeler"),
     "duration": ("the duration", "المدة", "süre"),
+    "experience": ("work experience", "الخبرة العملية", "iş deneyimi"),
+    "family": ("support for family members", "دعم أفراد الأسرة", "aile üyeleri için destek"),
+    "supervisor": ("a rule about supervisors", "شرط المشرف", "danışman şartı"),
+    "degree": ("the previous degree needed", "الشهادة السابقة المطلوبة", "gereken önceki derece"),
     "funding": ("what it covers", "ما تغطيه المنحة", "neleri karşıladığı"),
     "eligibility": ("the eligibility rules", "شروط الأهلية", "uygunluk şartları"),
 }
@@ -291,6 +295,11 @@ T: dict[str, tuple[str, str, str]] = {
         "**{name}** is listed for {levels} study only, not {asked} {cite}.",
         "**{name}** مخصصة لمرحلة {levels} فقط، وليس {asked} {cite}.",
         "**{name}** yalnızca {levels} düzeyi için listeleniyor, {asked} için değil {cite}.",
+    ),
+    "two_passports": (
+        "With two citizenships, either one may exclude you. Please read the nationality rule closely:",
+        "عند وجود جنسيتين قد تمنعك إحداهما من التقديم. يُرجى قراءة شرط الجنسية بعناية:",
+        "İki vatandaşlığınız varsa biri başvurunuza engel olabilir. Lütfen uyruk şartını dikkatle okuyun:",
     ),
     "year_unknown": (
         "**{name}** {year} has not been published yet in the official sources I have. The newest call I know is {cycle}:",

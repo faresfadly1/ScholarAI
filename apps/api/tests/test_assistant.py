@@ -613,3 +613,38 @@ def test_rewording_is_offered_only_for_plain_facts(records):
     assert not offered("Who may apply for the Stipendium Hungaricum master's?")
     assert not offered("Stipendium Hungaricum yüksek lisans son başvuru tarihi ne zaman?")
     assert not offered("Compare the Stipendium Hungaricum and GKS deadlines")
+
+
+def test_two_passports(records):
+    add("radboud", "Radboud Scholarship Programme", ["master"], None,
+        eligibility=[{"text": "hold a non-EU/non-EEA passport.", "url": "https://ru.nl"}])  # fmt: skip
+    text = ask("I have Turkish and French citizenship. Can I get the Radboud scholarship?")["text"]
+    assert "do **not meet**" in text and "France" in text
+    text = ask("I hold Egyptian and Moroccan passports. Can I get the Radboud scholarship?")["text"]
+    assert "two citizenships" in text and "non-EU/non-EEA" in text
+
+
+def test_a_country_in_a_scholarship_name_is_not_a_nationality(records):
+    add("eiffel", "France Excellence Eiffel Scholarship", ["master", "doctoral"], date(2027, 1, 6))
+    text = ask("What is the deadline of the France Excellence Eiffel Scholarship?")["text"]
+    assert "6 January 2027" in text and "country list" not in text
+
+
+@pytest.mark.parametrize(
+    "question, topics",
+    [
+        ("Is Chevening open for applications right now?", ["deadline"]),
+        ("How much work experience does Chevening ask for?", ["experience"]),
+        ("Does Chevening pay for my wife?", ["family"]),
+        ("How many universities can I pick when I apply for GKS?", []),
+        ("What does GKS pay and is housing included?", ["stipend", "housing", "funding"]),
+        ("What do I need to apply for GKS, and when does it close?", ["deadline", "eligibility"]),
+    ],
+)
+def test_topics(question, topics):
+    assert understand(question, []).topics == topics
+
+
+def test_admission_chances_are_refused_in_every_language():
+    for question in ("كم نسبة قبولي في المنحة؟", "Bursu kazanma ihtimalim yüzde kaç?"):
+        assert understand(question, []).chances
