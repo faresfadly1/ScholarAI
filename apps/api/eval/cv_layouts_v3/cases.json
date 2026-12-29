@@ -1,0 +1,512 @@
+{
+ "_note": "Fictional people. Labels written by hand before any run. OPEN = missing evidence, unknown or manual review. 'absent' facts must not be extracted. Set 'dev' may be used to improve the code; set 'unseen' is run once per code version and never tuned on.",
+ "as_of": "2026-12-29",
+ "requirements": "## Requirements\n- Applicants must hold a bachelor's degree.\n- A minimum GPA of 3.0 out of 4.0 is required.\n- Applicants must have an IELTS score of at least 6.5.\n- Applicants must have at least two years of work experience.\n",
+ "cvs": [
+  {
+   "id": "A1",
+   "set": "dev",
+   "layout": "text",
+   "parts": [
+    "Omar Khaled Mansour\nAlexandria, Egypt | omar@example.com\nPROFESSIONAL EXPERIENCE\nNile Data Systems, Alexandria\nData Analyst\n03/2022 - 05/2025\nBuilt reports for the sales team.\nACADEMIC QUALIFICATIONS\nAlexandria University\nBSc in Statistics\n09/2017 - 06/2021\nCGPA: 3.31/4.00\nLANGUAGES\nArabic - Native\nEnglish - Fluent\n"
+   ],
+   "facts": {
+    "name": "Omar Khaled Mansour",
+    "location_country": "Egypt",
+    "degree": "Bachelor",
+    "degree_status": "completed",
+    "field_of_study": "Statistics",
+    "institution": "Alexandria University",
+    "gpa": 3.31,
+    "work_experience_months": 39,
+    "language_level:arabic": "NATIVE"
+   },
+   "absent": [
+    "ielts",
+    "toefl",
+    "nationality"
+   ],
+   "decisions": {
+    "degree": "SATISFIED",
+    "gpa": "SATISFIED",
+    "ielts": "OPEN",
+    "work_experience_months": "SATISFIED"
+   }
+  },
+  {
+   "id": "A2",
+   "set": "dev",
+   "layout": "docx-table",
+   "parts": [
+    [
+     "Ayşe Demir",
+     ""
+    ],
+    [
+     "Nationality",
+     "Turkish"
+    ],
+    [
+     "Date of birth",
+     "14 March 2003"
+    ],
+    [
+     "Education",
+     "B.Sc. Industrial Engineering, Gazi University, 2021 to 2026 (expected)"
+    ],
+    [
+     "GPA",
+     "2.71 / 4.00"
+    ],
+    [
+     "Work experience",
+     "Production Intern, Beko, June 2024 to August 2024"
+    ],
+    [
+     "Languages",
+     "Turkish (native), English (B2)"
+    ]
+   ],
+   "facts": {
+    "name": "Ayşe Demir",
+    "nationality": "Turkey",
+    "date_of_birth": "2003-03-14",
+    "degree": "Bachelor",
+    "degree_status": "in_progress",
+    "field_of_study": "Industrial Engineering",
+    "gpa": 2.71,
+    "work_experience_months": 3,
+    "language_level:english": "B2"
+   },
+   "absent": [
+    "ielts",
+    "toefl"
+   ],
+   "decisions": {
+    "degree": "OPEN",
+    "gpa": "NOT_SATISFIED",
+    "ielts": "OPEN",
+    "work_experience_months": "NOT_SATISFIED"
+   }
+  },
+  {
+   "id": "A3",
+   "set": "dev",
+   "layout": "pdf-two-column",
+   "parts": {
+    "left": [
+     "CONTACT",
+     "Lahore, Pakistan",
+     "sana@example.com",
+     "SKILLS",
+     "Python",
+     "SQL",
+     "Tableau",
+     "LANGUAGES",
+     "Urdu (native)",
+     "English (IELTS 7.5)",
+     "INTERESTS",
+     "Hiking"
+    ],
+    "right": [
+     "Sana Malik",
+     "Education and Training",
+     "MSc Data Science, LUMS University, 2023 – 2025",
+     "Bachelor of Science in Mathematics, Punjab University, 2018 – 2022",
+     "GPA: 3.8/4.0",
+     "Employment",
+     "Research Assistant, LUMS University, Sep 2023 – Jun 2025",
+     "Collected survey data and cleaned it.",
+     "Teaching Assistant, Punjab University, Jan 2022 – Jun 2022",
+     "Marked homework for two courses."
+    ]
+   },
+   "facts": {
+    "name": "Sana Malik",
+    "location_country": "Pakistan",
+    "degree": "Master",
+    "degree_status": "completed",
+    "field_of_study": "Data Science",
+    "gpa": 3.8,
+    "ielts": 7.5,
+    "work_experience_months": 28,
+    "language_level:urdu": "NATIVE"
+   },
+   "absent": [
+    "toefl",
+    "nationality"
+   ],
+   "decisions": {
+    "degree": "SATISFIED",
+    "gpa": "SATISFIED",
+    "ielts": "SATISFIED",
+    "work_experience_months": "SATISFIED"
+   }
+  },
+  {
+   "id": "A4",
+   "set": "dev",
+   "layout": "text",
+   "parts": [
+    "CURRICULUM VITAE\nName: Grace Wanjiru Otieno\nCitizenship: Kenyan\nEducation\n2015-2019: Bachelor of Education, Kenyatta University. Second class honours.\nWork History\n2020-2023: Secondary school teacher, Nairobi Girls School\nLanguage Skills\nEnglish C1, Swahili native\nReferees\nAvailable on request\n"
+   ],
+   "facts": {
+    "name": "Grace Wanjiru Otieno",
+    "nationality": "Kenya",
+    "degree": "Bachelor",
+    "degree_status": "completed",
+    "field_of_study": "Education",
+    "work_experience_months": 48,
+    "language_level:english": "C1",
+    "language_level:swahili": "NATIVE"
+   },
+   "absent": [
+    "ielts",
+    "toefl",
+    "gpa"
+   ],
+   "decisions": {
+    "degree": "SATISFIED",
+    "gpa": "OPEN",
+    "ielts": "OPEN",
+    "work_experience_months": "SATISFIED"
+   }
+  },
+  {
+   "id": "A5",
+   "set": "dev",
+   "layout": "text",
+   "parts": [
+    "Linh Nguyen\nEducation\nHanoi University of Science and Technology\nBachelor of Engineering (Mechatronics)\nGraduated: July 2024\nOverall GPA 3,45/4,0\nExperience\nAutomation Engineer at VinFast (August 2024 – present)\nTests\nTOEFL iBT: 96 (taken 12 May 2025)\n"
+   ],
+   "facts": {
+    "name": "Linh Nguyen",
+    "degree": "Bachelor",
+    "degree_status": "completed",
+    "field_of_study": "Mechatronics",
+    "gpa": 3.45,
+    "toefl": 96,
+    "work_experience_months": 28
+   },
+   "absent": [
+    "ielts",
+    "nationality"
+   ],
+   "decisions": {
+    "degree": "SATISFIED",
+    "gpa": "SATISFIED",
+    "ielts": "OPEN",
+    "work_experience_months": "SATISFIED"
+   }
+  },
+  {
+   "id": "A6",
+   "set": "dev",
+   "layout": "text",
+   "parts": [
+    "Tomás Rivera\nMexican citizen living in Mexico City, Mexico\nSummary\nI plan to take the IELTS and hope to score 7.0. I would like to study for a master's degree in Germany.\nEducation\nHigh school diploma, Colegio Madrid, 2020\nExperience\nNone yet\n"
+   ],
+   "facts": {
+    "name": "Tomás Rivera",
+    "nationality": "Mexico"
+   },
+   "absent": [
+    "ielts",
+    "toefl",
+    "gpa",
+    "degree",
+    "work_experience_months"
+   ],
+   "decisions": {
+    "degree": "OPEN",
+    "gpa": "OPEN",
+    "ielts": "OPEN",
+    "work_experience_months": "OPEN"
+   }
+  },
+  {
+   "id": "B1",
+   "set": "unseen",
+   "layout": "text",
+   "parts": [
+    "Yusuf Abdi Hassan\nMogadishu, Somalia\nyusuf.abdi@example.org\nNationality: Somali\nEMPLOYMENT HISTORY\nField Officer, Relief Aid Network\nFebruary 2021 – March 2024\nLogistics Assistant, Horn Freight\nJuly 2019 – January 2021\nEDUCATIONAL QUALIFICATIONS\nBachelor of Business Administration, SIMAD University\n2015 – 2019\nCumulative GPA: 3.12 out of 4.0\nLANGUAGE PROFICIENCY\nSomali: Mother tongue\nEnglish: C1\n"
+   ],
+   "facts": {
+    "name": "Yusuf Abdi Hassan",
+    "location_country": "Somalia",
+    "nationality": "Somalia",
+    "degree": "Bachelor",
+    "degree_status": "completed",
+    "field_of_study": "Business Administration",
+    "institution": "SIMAD University",
+    "gpa": 3.12,
+    "work_experience_months": 57,
+    "language_level:somali": "NATIVE",
+    "language_level:english": "C1"
+   },
+   "absent": [
+    "ielts",
+    "toefl"
+   ],
+   "decisions": {
+    "degree": "SATISFIED",
+    "gpa": "SATISFIED",
+    "ielts": "OPEN",
+    "work_experience_months": "SATISFIED"
+   }
+  },
+  {
+   "id": "B2",
+   "set": "unseen",
+   "layout": "docx-table",
+   "parts": [
+    [
+     "Curriculum Vitae",
+     ""
+    ],
+    [
+     "Name",
+     "Mariam Beridze"
+    ],
+    [
+     "Citizenship",
+     "Georgian"
+    ],
+    [
+     "Born",
+     "2 October 2001"
+    ],
+    [
+     "Education",
+     "2019-2023 Tbilisi State University, BA in Economics, GPA 3.74/4.0"
+    ],
+    [
+     "Experience",
+     "10/2023 - 12/2026 Junior Analyst, TBC Bank"
+    ],
+    [
+     "Language certificates",
+     "IELTS Academic: 7.0 (2025)"
+    ],
+    [
+     "Languages",
+     "Georgian (native), Russian (B1), English (C1)"
+    ]
+   ],
+   "facts": {
+    "name": "Mariam Beridze",
+    "nationality": "Georgia",
+    "date_of_birth": "2001-10-02",
+    "degree": "Bachelor",
+    "degree_status": "completed",
+    "field_of_study": "Economics",
+    "gpa": 3.74,
+    "ielts": 7.0,
+    "work_experience_months": 39,
+    "language_level:russian": "B1",
+    "language_level:georgian": "NATIVE"
+   },
+   "absent": [
+    "toefl"
+   ],
+   "decisions": {
+    "degree": "SATISFIED",
+    "gpa": "SATISFIED",
+    "ielts": "SATISFIED",
+    "work_experience_months": "SATISFIED"
+   }
+  },
+  {
+   "id": "B3",
+   "set": "unseen",
+   "layout": "pdf-two-column",
+   "parts": {
+    "left": [
+     "PERSONAL DETAILS",
+     "Citizenship: Indonesian",
+     "Bandung, Indonesia",
+     "dewi@example.com",
+     "LANGUAGES",
+     "Indonesian (native)",
+     "English (B2)",
+     "SOFTWARE",
+     "AutoCAD",
+     "MATLAB",
+     "Python"
+    ],
+    "right": [
+     "Dewi Lestari",
+     "PROFILE",
+     "Civil engineering student in the final year.",
+     "EDUCATION",
+     "B.Eng. Civil Engineering, Institut Teknologi Bandung, 2023 – present",
+     "GPA 2.95/4.00",
+     "WORK EXPERIENCE",
+     "Site Intern, Wijaya Karya, Jun 2025 – Aug 2025",
+     "Measured concrete strength on site.",
+     "ORGANISATIONS",
+     "Treasurer, Student Union, 2024 – 2025"
+    ]
+   },
+   "facts": {
+    "name": "Dewi Lestari",
+    "location_country": "Indonesia",
+    "nationality": "Indonesia",
+    "degree": "Bachelor",
+    "degree_status": "in_progress",
+    "field_of_study": "Civil Engineering",
+    "gpa": 2.95,
+    "work_experience_months": 3,
+    "language_level:english": "B2"
+   },
+   "absent": [
+    "ielts",
+    "toefl"
+   ],
+   "decisions": {
+    "degree": "OPEN",
+    "gpa": "NOT_SATISFIED",
+    "ielts": "OPEN",
+    "work_experience_months": "NOT_SATISFIED"
+   }
+  },
+  {
+   "id": "B4",
+   "set": "unseen",
+   "layout": "text",
+   "parts": [
+    "Pedro Almeida\nPorto, Portugal\nAcademic Background\nMaster in Bioinformatics | University of Porto | 09/2022 to 07/2024\nDegree in Biology | University of Coimbra | 09/2018 to 07/2021\nCareer\nBioinformatician | Gene Lab | 09/2024 to present\nLanguages\nPortuguese | Native\nEnglish | C2\n"
+   ],
+   "facts": {
+    "name": "Pedro Almeida",
+    "location_country": "Portugal",
+    "degree": "Master",
+    "degree_status": "completed",
+    "field_of_study": "Bioinformatics",
+    "work_experience_months": 27,
+    "language_level:portuguese": "NATIVE",
+    "language_level:english": "C2"
+   },
+   "absent": [
+    "ielts",
+    "toefl",
+    "gpa",
+    "nationality"
+   ],
+   "decisions": {
+    "degree": "SATISFIED",
+    "gpa": "OPEN",
+    "ielts": "OPEN",
+    "work_experience_months": "SATISFIED"
+   }
+  },
+  {
+   "id": "B5",
+   "set": "unseen",
+   "layout": "text",
+   "parts": [
+    "ÖZGEÇMİŞ\nMehmet Can Yıldız\nAnkara, Türkiye\nEĞİTİM\nLisans, Bilgisayar Mühendisliği, Hacettepe Üniversitesi, 2018 - 2022\nNot ortalaması: 3.05 / 4.00\nİŞ DENEYİMİ\nYazılım Mühendisi, Aselsan, Temmuz 2022 - Eylül 2025\nDİLLER\nTürkçe (anadil), İngilizce (B2)\n"
+   ],
+   "facts": {
+    "name": "Mehmet Can Yıldız",
+    "location_country": "Turkey",
+    "degree": "Bachelor",
+    "degree_status": "completed",
+    "gpa": 3.05,
+    "work_experience_months": 39,
+    "language_level:english": "B2",
+    "language_level:turkish": "NATIVE"
+   },
+   "absent": [
+    "ielts",
+    "toefl"
+   ],
+   "decisions": {
+    "degree": "SATISFIED",
+    "gpa": "SATISFIED",
+    "ielts": "OPEN",
+    "work_experience_months": "SATISFIED"
+   }
+  },
+  {
+   "id": "B6",
+   "set": "unseen",
+   "layout": "text",
+   "parts": [
+    "Chiamaka Eze\nI am a Nigerian nurse with a strong interest in public health.\nEDUCATION\nUniversity of Ibadan, Ibadan\nBachelor of Nursing Science (Honours), 2016 - 2021\nGrade: 4.2/5.0\nEXPERIENCE\nRegistered Nurse, University College Hospital, Ibadan\nNov. 2021 - Present\nCERTIFICATIONS\nIELTS Academic - Overall 8.0 (June 2026)\n"
+   ],
+   "facts": {
+    "name": "Chiamaka Eze",
+    "nationality": "Nigeria",
+    "degree": "Bachelor",
+    "degree_status": "completed",
+    "field_of_study": "Nursing",
+    "ielts": 8.0,
+    "work_experience_months": 61
+   },
+   "absent": [
+    "toefl"
+   ],
+   "decisions": {
+    "degree": "SATISFIED",
+    "gpa": "OPEN",
+    "ielts": "SATISFIED",
+    "work_experience_months": "SATISFIED"
+   }
+  },
+  {
+   "id": "B7",
+   "set": "unseen",
+   "layout": "text",
+   "parts": [
+    "Résumé\nKarim Bensalem\nAddress: 12 Rue Didouche, Algiers, Algeria\nObjective: to win a master's scholarship. Target IELTS: 7.0\nEducation\nLicence (Bachelor) in Physics, University of Algiers, expected June 2027\nAverage 13.4/20\nVolunteer Work\nTutor, Red Crescent, 2024 - 2025\n"
+   ],
+   "facts": {
+    "name": "Karim Bensalem",
+    "location_country": "Algeria",
+    "degree": "Bachelor",
+    "degree_status": "in_progress",
+    "field_of_study": "Physics"
+   },
+   "absent": [
+    "ielts",
+    "toefl",
+    "work_experience_months"
+   ],
+   "decisions": {
+    "degree": "OPEN",
+    "gpa": "OPEN",
+    "ielts": "OPEN",
+    "work_experience_months": "OPEN"
+   }
+  },
+  {
+   "id": "B8",
+   "set": "unseen",
+   "layout": "text",
+   "parts": [
+    "Hana Tesfaye | Addis Ababa, Ethiopia | hana@example.com\nEducation & Qualifications\nMSc, Environmental Science — Addis Ababa University — 2020–2022 — GPA: 3.9/4.0\nBSc, Chemistry — Hawassa University — 2015–2018\nProfessional Background\nEnvironmental Consultant — GreenPath — Jan 2023–Dec 2024\nLaboratory Technician — Hawassa Water — Sept 2018–Aug 2020\nLanguage\nAmharic: native speaker; English: TOEFL iBT 101\n"
+   ],
+   "facts": {
+    "name": "Hana Tesfaye",
+    "location_country": "Ethiopia",
+    "degree": "Master",
+    "degree_status": "completed",
+    "field_of_study": "Environmental Science",
+    "gpa": 3.9,
+    "toefl": 101,
+    "work_experience_months": 48,
+    "language_level:amharic": "NATIVE"
+   },
+   "absent": [
+    "ielts"
+   ],
+   "decisions": {
+    "degree": "SATISFIED",
+    "gpa": "SATISFIED",
+    "ielts": "OPEN",
+    "work_experience_months": "SATISFIED"
+   }
+  }
+ ]
+}

@@ -73,7 +73,7 @@ def options(user=Depends(current_user)):
     return {
         "hosted": writer.hosted_available(),
         "hosted_provider": settings.hosted_llm_provider_name or None,
-        "device_model": browser_model("base"),
+        "device_model": browser_model("base") if browser_model("base")["url"] else None,
         "stored": user.email != DEMO_EMAIL,
     }
 

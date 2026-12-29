@@ -9,6 +9,7 @@ import {
   type BrowserModel,
   getBrowserLlmState,
   onDeviceSupport,
+  OnDeviceUnsupported,
   subscribeBrowserLlm,
   unloadModel,
   writeOnDevice,
@@ -53,7 +54,7 @@ type Turn = {
 type Options = {
   hosted: boolean;
   hosted_provider: string | null;
-  device_model: BrowserModel;
+  device_model: BrowserModel | null;
   stored: boolean;
 };
 type Writer = "none" | "device" | "hosted";
@@ -170,7 +171,7 @@ export function AssistantPage() {
           control.signal,
         );
         if (!answer) update({ error: "The answer did not arrive. Try again." });
-        else if (rewrite && options.data) {
+        else if (rewrite && options.data?.device_model) {
           update({ stage: "writing" });
           const draft = await writeOnDevice(
             options.data.device_model,
@@ -193,7 +194,12 @@ export function AssistantPage() {
         if (!control.signal.aborted)
           update(
             answer
-              ? { note: `${(e as Error).message} You see the plain answer.` }
+              ? {
+                  note:
+                    e instanceof OnDeviceUnsupported || /storage space/.test((e as Error).message)
+                      ? (e as Error).message
+                      : "The AI on this device could not rewrite this answer, so you see it as it is in the sources.",
+                }
               : {
                   error: navigator.onLine
                     ? (e as Error).message
@@ -716,23 +722,27 @@ function OptionsPanel({
         </section>
       )}
       <More title="Advanced" open={device}>
-        <label className="check">
-          <input
-            type="checkbox"
-            checked={device}
-            disabled={!support.data?.ok && !device}
-            onChange={(e) => {
-              change({ writer: e.target.checked ? "device" : "none" });
-              if (!e.target.checked) void unloadModel();
-            }}
-          />
-          Rewrite answers with AI on this device
-        </label>
-        <p className="hint">
-          {support.data && !support.data.ok
-            ? `Not available here. ${support.data.reason} You do not need it to get answers.`
-            : "Downloads about 900 MB once and needs a recent computer or phone. Use Wi-Fi. The rewriting stays on your device."}
-        </p>
+        {options?.device_model && (
+          <>
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={device}
+                disabled={!support.data?.ok && !device}
+                onChange={(e) => {
+                  change({ writer: e.target.checked ? "device" : "none" });
+                  if (!e.target.checked) void unloadModel();
+                }}
+              />
+              Rewrite answers with AI on this device
+            </label>
+            <p className="hint">
+              {support.data && !support.data.ok
+                ? `Not available here. ${support.data.reason} You do not need it to get answers.`
+                : "Downloads about 900 MB once and needs a recent computer or phone. Use Wi-Fi. The rewriting stays on your device."}
+            </p>
+          </>
+        )}
         <p>
           <Link href="/lab">AI Lab</Link> has the model, search and test settings.
         </p>
