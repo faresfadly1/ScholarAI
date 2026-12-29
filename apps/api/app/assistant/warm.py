@@ -19,13 +19,18 @@ CALLS = list(dict.fromkeys(k for f in FAMILIES.values() for v in f for k in v["k
 
 
 def start():
-    """Runs once per process, after a response was sent. A failure only means a slower first answer."""
+    """Runs after the page was opened. A failure only means a slower first answer. The indexes are
+    loaded once per process; the daily exchange rates are looked up again when they have expired,
+    because their service can make the free server wait for eight seconds."""
     global _done
-    if _done or not _lock.acquire(blocking=False):
+    if not _lock.acquire(blocking=False):
         return
     started = time.monotonic()
     try:
         with SessionLocal() as db:
+            if _done:
+                money.rate(db, "EUR", "USD")
+                return
             store.rows(db)
             for key in CALLS:
                 search.index_of(db, key)

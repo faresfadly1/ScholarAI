@@ -664,3 +664,14 @@ def test_possessive_names(records):
 def test_admission_chances_are_refused_in_every_language():
     for question in ("كم نسبة قبولي في المنحة؟", "Bursu kazanma ihtimalim yüzde kaç?"):
         assert understand(question, []).chances
+
+
+def test_opening_the_page_renews_expired_exchange_rates(monkeypatch):
+    from app.assistant import warm
+
+    asked = []
+    monkeypatch.setattr(warm, "_done", True)
+    monkeypatch.setattr(warm.money, "rate", lambda db, a, b: asked.append((a, b)))
+    monkeypatch.setattr(warm.search, "index_of", lambda *a: pytest.fail("loaded twice"))
+    warm.start()
+    assert asked == [("EUR", "USD")]
