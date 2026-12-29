@@ -1,0 +1,1978 @@
+{
+ "l001": {
+  "text": "{\"answer\": \"The last day to apply for the Hong Kong PhD Fellowship is 15 January 2026 (p. 16 of Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027).\", \"key_facts\": [{\"fact\": \"The last day to apply for the Hong Kong PhD Fellowship is 15 January 2026 (p. 16 of Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027)\", \"source\": \"S3\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\", \"application deadline (needed to confirm the date)\", \"cumulative GPA (needed to confirm academic requirements)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to confirm the date)\", \"application deadline (needed to",
+  "cited": [
+   {
+    "key": "sh-phd-2026-27"
+   }
+  ],
+  "context": "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 11 end of June -middle of July 2026 notification about selection results middle of March -end of May 2026 Second selection point: institutional admission procedure 15 March 2026 submission deadline for the recommendation letter (for selffinanced students Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 16 hard copies are required. A guide for the online system will be available to download from the https://stipendiumhungaricum.hu/apply/. The deadline for submitting the complete application: 15 January 2026 2 p.m. (Central European Time) Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 18 middle of March 2026 the nominated applicants are forwarded to the Host Institutions for the admission process 15 March 2026 submission of the recommendation letter (for self-financed students only) mid-March- end of May 2026 the Host Institutions select the appliants who meet the minimum entry requirements and inform them about the details (date and method) of the examination, exams start end of May 2026 the Host Institutions forward the result of the admission process to Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 18 applicants get in touch with the Sending Partners about their selection procedure until the deadline given by the Sending Partner applicants submit the application to the Sending Partners (if applicable) November 2025- January 2026 Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 20 Applications for the second selected study programmes are considered afterwards. examination process for the second selected programmes can be expected between 18 March and 20 May 2026; however, the dates are indicative.",
+  "abstained": false,
+  "overall": null,
+  "conflict": false,
+  "ms": 47890,
+  "timings": {
+   "rewrite": 0.5,
+   "retrieval": 4462.5,
+   "rerank": 618.3,
+   "crag": 0.0,
+   "structured_and_external": 0.2,
+   "generation": 42808.1
+  },
+  "error": null,
+  "completion_tokens": 600,
+  "retrieved": [
+   [
+    "sh-phd-2026-27",
+    11,
+    11
+   ],
+   [
+    "sh-phd-2026-27",
+    16,
+    16
+   ],
+   [
+    "sh-phd-2026-27",
+    18,
+    18
+   ],
+   [
+    "sh-phd-2026-27",
+    18,
+    18
+   ],
+   [
+    "sh-phd-2026-27",
+    20,
+    20
+   ]
+  ],
+  "json_valid": false,
+  "wall_ms": 47904
+ },
+ "l002": {
+  "text": "I could not find enough evidence in ScholarAI's official documents to answer this reliably. Please check the official programme website or rephrase the question with the scholarship name.",
+  "cited": [],
+  "context": "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 2 The Stipendium Hungaricum Scholarship Programme ................. 1.1. Mission of the Programme ........................................................................................................... 1.2. Available Scholarship Types ......................................................................................................... 1.2.1. Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 8 ➢ Those former Stipendium Hungaricum Scholarship Holders who were awarded scholarships for full degree studies and who are now re-applying for full degree or partial (exchange) studies in the same cycle of education (doctoral level) – (therefore, those Stipendium Hungaricum Scholarship Holders can apply for the programme who wish to continue their studies at a different cycle of education, e.g. master’s student Scholarship Holders can apply for doctoral studies!) are now re-applying for the programme for any cycles of education while they still have a scholarship status at the time of application (unless they withdraw their former scholarship before the application deadline) and will not receive their degree until 31 August 2026 Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 25–26 compatible with studies for scholarship holders. Scholarship holders in doctoral programmes can stay abroad for academic purposes of a maximum duration of 2x1 semester for the two phases of the doctoral programme. Applicants are also not eligible to receive the Stipendium Hungaricum scholarship if they have another concurrent scholarship from the Hungarian central budget for studies in Hungary. If the Scholarship Holder was awarded more than one scholarship, she/he must choose one and withdraw from the Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 19 ➢ have postponed their scholarship awarded in the 2022/23, 2023/24 or 2024/25 application round, but did not travel to Hungary and did not start their studies the next year, nor did Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 26 Under the Operational Regulations of the programme, the scholarship status is terminated if ➢ the Host Institution terminates the student status of the Scholarship Holder, ➢ the scholarship holder withdraws from the scholarship in writing (sent to both Tempus Public Foundation and the Host Institution),",
+  "abstained": true,
+  "overall": null,
+  "conflict": false,
+  "ms": 1763,
+  "timings": {
+   "rewrite": 0.8,
+   "retrieval": 496.7,
+   "rerank": 653.3,
+   "crag_retry": 611.4,
+   "crag": 611.7,
+   "structured_and_external": 0.0
+  },
+  "error": null,
+  "completion_tokens": null,
+  "retrieved": [
+   [
+    "sh-phd-2026-27",
+    2,
+    2
+   ],
+   [
+    "sh-phd-2026-27",
+    8,
+    8
+   ],
+   [
+    "sh-phd-2026-27",
+    25,
+    26
+   ],
+   [
+    "sh-phd-2026-27",
+    19,
+    19
+   ],
+   [
+    "sh-phd-2026-27",
+    26,
+    26
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 1764
+ },
+ "l003": {
+  "text": "I could not find enough evidence in ScholarAI's official documents to answer this reliably. Please check the official programme website or rephrase the question with the scholarship name.",
+  "cited": [],
+  "context": "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 2 The Stipendium Hungaricum Scholarship Programme ................. 1.1. Mission of the Programme ........................................................................................................... 1.2. Available Scholarship Types ......................................................................................................... 1.2.1. Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 2–3 Acceptance of the Scholarship ................................................................................................... 3.6.1. Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 3 programme ........................................................................................................................................ Studying in Hungary ................................................................. Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 20 Depending on the selected Host Institutions’ schedule of examinations, there may be no entrance examinations for the second study programme selected by the applicant – in case the applicant is already accepted for the scholarship for the first selected study programme. The applicants are evaluated on a 100-point scale. The final examination results and the examination Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 26 Under the regulations of Government Decree 51/2007. (III. 26.), Scholarship Holders are entitled to be awarded the National Higher Education Scholarship (\"nemzeti felsőoktatási ösztöndíj”)",
+  "abstained": true,
+  "overall": null,
+  "conflict": false,
+  "ms": 1017,
+  "timings": {
+   "rewrite": 0.0,
+   "retrieval": 52.4,
+   "rerank": 560.3,
+   "crag_retry": 403.4,
+   "crag": 403.6,
+   "structured_and_external": 0.0
+  },
+  "error": null,
+  "completion_tokens": null,
+  "retrieved": [
+   [
+    "sh-phd-2026-27",
+    2,
+    2
+   ],
+   [
+    "sh-phd-2026-27",
+    2,
+    3
+   ],
+   [
+    "sh-phd-2026-27",
+    3,
+    3
+   ],
+   [
+    "sh-phd-2026-27",
+    20,
+    20
+   ],
+   [
+    "sh-phd-2026-27",
+    26,
+    26
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 1017
+ },
+ "l004": {
+  "text": "I could not find enough evidence in ScholarAI's official documents to answer this reliably. Please check the official programme website or rephrase the question with the scholarship name.",
+  "cited": [],
+  "context": "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 19 [superseded version: 2025 cycle (superseded)] ◈ Age Must be under 40 years of age (born after September 1, 1985) Current academic professors in one of the Official Development Assistance (ODA) recipients* who are under 45 years of age (born after September 1, 1980) are eligible to apply. * DAC List of ODA Recipients on 2024 and 2025 flows (www.oecd.org) 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 13 ◈ Age ○ Must be under 40 years of age (born after September 1, 1986) ○ Current academic professors in one of the Official Development Assistance (ODA) recipients* who are under 45 years of age (born after September 1, 1981) are eligible to apply. * DAC List of ODA Recipients on 2025 flows (www.oecd.org) Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 8–9 Algerian citizens can apply through the Algerian Sending Partner, ➢ Applicants born after 31 August 2008 (= applicants under 18 years old as of 31 August 2026 except applicants applying for Dance study programmes, ➢ Applicants applying for a doctoral programme within the SH programme in the same application round, ➢ Applicants who are registered self-financed / fee-paying students of a Hungarian higher education institution at the time of the application deadline AND who are applying for a study level below their self-financed studies. It means that self-financed master students of a Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 5 Please note that applicants from certain countries/regions can apply for the scholarship either in the framework of their country/region or the framework for Pacific Alliance, the SEGIB, Republic of Srpska and from the Kurdish Region of Iraq (KRG). If you are from one of these countries/regions, you must read the application guide for Pacific Alliance, the SEGIB, Republic of Srpska and from the Kurdish Region of Iraq (KRG) carefully and choose the framework you apply in accordingly! A valid student application may be submitted by the applicant who is an adult and attains the age of 18 by the commencement of their studies, by 31 August of 2026 at the latest, except in the case of Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 5–6 The rules of the programme do not set a maximum age limit, but all applicants are required to ask the Sending Partners for their own criteria regarding the age limit. It is very important to emphasize that your email address should always be available to you in all circumstances and that you should be able to use the registered email address in the long term. this end, we ask applicants to avoid using Hotmail and Yahoo email addresses wherever possible and to register with a Gmail address instead. It is also important to ensure that the email address will be available for future use, so please do not use an email address linked to an institution or company. Please note that one applicant can submit only one application per application round, and those who apply with more than one account will be automatically rejected during the technical check. As part of your registration, please be sure to read and accept the consent forms. The Statement for Application mentioned as a mandatory document in the Call for Applications is not a separate document to be uploaded. It is a mandatory official consent form to be accepted at the time of registration. Structure of our online application system Your account and its settings On the top right corner of the page by clicking on your name you may find the following options. You find here your Applicant ID. During the application process you w",
+  "abstained": true,
+  "overall": null,
+  "conflict": false,
+  "ms": 982,
+  "timings": {
+   "rewrite": 0.0,
+   "retrieval": 56.2,
+   "rerank": 431.1,
+   "crag_retry": 494.4,
+   "crag": 494.7,
+   "structured_and_external": 0.0
+  },
+  "error": null,
+  "completion_tokens": null,
+  "retrieved": [
+   [
+    "gks-g-2025",
+    19,
+    19
+   ],
+   [
+    "gks-g-2026",
+    13,
+    13
+   ],
+   [
+    "sh-ba-ma-2026-27",
+    8,
+    9
+   ],
+   [
+    "sh-guide-2026-27",
+    5,
+    5
+   ],
+   [
+    "sh-guide-2026-27",
+    5,
+    6
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 983
+ },
+ "l005": {
+  "text": "I could not find enough evidence in ScholarAI's official documents to answer this reliably. Please check the official programme website or rephrase the question with the scholarship name.",
+  "cited": [],
+  "context": "Stipendium Hungaricum — Call for Application of the Dissertation Scholarship (spring 2025/2026), p. 4 Examples of activities that require personal attendance in Hungary: laboratory work, any research activities at a Hungarian institution (e.g., library, archives), fieldwork, experiments, any research activities that require in-person meetings in Hungary (e.g., interviews, activities at a Hungarian stakeholder that cannot be carried out online), etc. Please note that these examples are provided for illustration purposes only, and the Call for Applications does not encompass all acceptable activities. 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 17 19* Certificate of Employment or certificate of Experience (e.g., faculty members of the International Organization partner university) 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 16 19* Certificate of Employment or certificate of Experience (e.g., faculty member of the International Organization partner university) 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 7 France 120 Sweden Stipendium Hungaricum — Call for Application of the Dissertation Scholarship (spring 2025/2026), p. 3 The scholarship will be awarded only to those applicants who have submitted a complete and well-founded justification, work plan, motivation letter and class plan.",
+  "abstained": true,
+  "overall": null,
+  "conflict": false,
+  "ms": 687,
+  "timings": {
+   "rewrite": 0.0,
+   "retrieval": 28.0,
+   "rerank": 257.9,
+   "crag_retry": 400.7,
+   "crag": 400.9,
+   "structured_and_external": 0.0
+  },
+  "error": null,
+  "completion_tokens": null,
+  "retrieved": [
+   [
+    "sh-dissertation-2026",
+    4,
+    4
+   ],
+   [
+    "gks-g-2026",
+    17,
+    17
+   ],
+   [
+    "gks-g-2026",
+    16,
+    16
+   ],
+   [
+    "gks-g-2026",
+    7,
+    7
+   ],
+   [
+    "sh-dissertation-2026",
+    3,
+    3
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 687
+ },
+ "l006": {
+  "text": "I could not find enough evidence in ScholarAI's official documents to answer this reliably. Please check the official programme website or rephrase the question with the scholarship name.",
+  "cited": [],
+  "context": "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 27–28 scope of Section 39 (1) a) of the Higher Education Act as a result of institutional disciplinary or criminal proceedings against the scholarship holder, the scholarship holder is expelled, and for this reason, the Public Foundation asks the host institution to terminate the scholarship status, in any other cases described in the Operational Regulations of the programme in effect. 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 56–57 변환 점수를 인정하는 증명서(혹은 성명서)를 대학으로부터 발급받아 제출해 주시기 바랍니다. 이 추가 증명서(혹은 성명서)는 아포스티유나 영사확인을 받을 필요는 없지만 대학의 관인이 찍힌 원본 서류로 제출해야 합니다. 제출된 자료들을 토대로 심사위원회에서 해당 성적이 성적 요건에 부합하는지를 심사하게 됩니다. My CGPA is below 80%. Am I still eligible to apply? Yes, but only if you meet the class rank requirement. If your score percentile is below 80%, you remain eligible only if you are ranked within the top 20% of your class. Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 4 Currently, more than 100 Sending Partners are engaged in the programme on 5 different continents, and the programme’s geographical scope is widening each year. The scholarship programme offers both full degree and partial study opportunities in the three-cycle degree structure (bachelor’s, master’s and doctoral programmes), mostly in the English language; however, other foreign language study programmes are also available in the framework of the Stipendium Hungaricum Scholarship Programme. Students can also apply for a one-year Hungarian language preparatory training course, after which they can pursue their higher education studies in the Hungarian language. Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 26 legal entity of the scholarship contract is exclusively the Scholarship Holder and the Host Institution. The Scholarship Holders are expected to follow the regulations of the Host Institution and continue their studies in good faith, to the best of their abilities, in order to meet the academic requirements of the study programme and thus finish the programme successfully. By accepting the scholarship, the Scholarship Holders agree to participate in the alumni system of the programme that supports the maintenance of relationships with the Scholarship Holders and facilitates the flow of information – such as the alumni website, alumni events and surveys about the satisfaction of students, career monitoring, and the evaluation of research activities. Stipendium Hungaricum — Call for Application of the Dissertation Scholarship (spring 2025/2026), p. 4 All scholarship holders must teach at least four (4) classes during their scholarship period. The class plan must include all four (4) classes the scholarship holder will teach. The description of each class should be at least half a page long (a total of two pages). The draft must include the title of the class, the main goals and outlines, the teaching method, and a short bibliography. We have provided templates for all documents, which can be found in the annex.",
+  "abstained": true,
+  "overall": null,
+  "conflict": false,
+  "ms": 973,
+  "timings": {
+   "rewrite": 0.0,
+   "retrieval": 28.4,
+   "rerank": 387.9,
+   "crag_retry": 556.4,
+   "crag": 556.6,
+   "structured_and_external": 0.0
+  },
+  "error": null,
+  "completion_tokens": null,
+  "retrieved": [
+   [
+    "sh-ba-ma-2026-27",
+    27,
+    28
+   ],
+   [
+    "gks-g-2026",
+    56,
+    57
+   ],
+   [
+    "sh-ba-ma-2026-27",
+    4,
+    4
+   ],
+   [
+    "sh-ba-ma-2026-27",
+    26,
+    26
+   ],
+   [
+    "sh-dissertation-2026",
+    4,
+    4
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 973
+ },
+ "l007": {
+  "text": "I could not find enough evidence in ScholarAI's official documents to answer this reliably. Please check the official programme website or rephrase the question with the scholarship name.",
+  "cited": [],
+  "context": "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 24 principle, if the Scholarship Holder does not enrol until 30 September 2026 or the date set by the Host Institutions and does not withdraw the scholarship in the online system until 15 October she/he will be automatically excluded from the scholarship programme. Please note that Scholarship holders will participate in medical examinations organized by universities upon their arrival (it is free of charge for Scholarship Holders). Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 25–26 principle, if the Scholarship Holder does not enrol until 30 September 2026 or the date set by the Host Institutions and does not withdraw the scholarship in the online system until 15 October, she/he will be automatically excluded from the scholarship programme. Please note that scholarship holders will participate in medical examinations organized by universities upon their arrival (free of charge for scholarship holders). Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 20 ➢ have postponed their scholarship awarded in the 2022/23, 2023/24 or 2024/25 application round, but did not travel to Hungary and did not start their studies the next year, nor did Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 19 ➢ have postponed their scholarship awarded in the 2022/23, 2023/24 or 2024/25 application round, but did not travel to Hungary and did not start their studies the next year, nor did Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 5 The number of Stipendium Hungaricum applicants and awardees is continuously increasing, as well as the number of available scholarship places. In 2025, 80,000 applications were received and more than 4,500 scholarships were awarded, showing that since its launch, the Stipendium Hungaricum scholarship has become a programme of excellence.",
+  "abstained": true,
+  "overall": null,
+  "conflict": false,
+  "ms": 988,
+  "timings": {
+   "rewrite": 0.0,
+   "retrieval": 28.3,
+   "rerank": 372.0,
+   "crag_retry": 586.9,
+   "crag": 587.1,
+   "structured_and_external": 0.0
+  },
+  "error": null,
+  "completion_tokens": null,
+  "retrieved": [
+   [
+    "sh-phd-2026-27",
+    24,
+    24
+   ],
+   [
+    "sh-ba-ma-2026-27",
+    25,
+    26
+   ],
+   [
+    "sh-ba-ma-2026-27",
+    20,
+    20
+   ],
+   [
+    "sh-phd-2026-27",
+    19,
+    19
+   ],
+   [
+    "sh-phd-2026-27",
+    5,
+    5
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 988
+ },
+ "l008": {
+  "text": "The deadline for the University College Dublin mathematical optics PhD is 15 January 2026 2 p.m. (Central European Time) (S3).\nDeadline for the University College Dublin mathematical optics PhD is 15 January 2026 2 p.m. (Central European Time)\ncumulative GPA (needed to check academic requirements)\napplication deadline for the University College Dublin mathematical optics PhD\nCheck the application deadline for the University College Dublin mathematical optics PhD\nObtain a transcript showing your cumulative GPA",
+  "cited": [
+   {
+    "key": "sh-phd-2026-27"
+   }
+  ],
+  "context": "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 11 end of June -middle of July 2026 notification about selection results middle of March -end of May 2026 Second selection point: institutional admission procedure 15 March 2026 submission deadline for the recommendation letter (for selffinanced students Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 16 hard copies are required. A guide for the online system will be available to download from the https://stipendiumhungaricum.hu/apply/. The deadline for submitting the complete application: 15 January 2026 2 p.m. (Central European Time) Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 18 applicants get in touch with the Sending Partners about their selection procedure until the deadline given by the Sending Partner applicants submit the application to the Sending Partners (if applicable) November 2025- January 2026 Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 20 Applications for the first selected study programmes are considered first by the universities. The examination process for the first selected programmes can be expected between 18 March and 30 April 2026; however, the dates are indicative. Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 15 are not uploaded by 1 August 2026; thus such applications will be rejected automatically. The following missing documents can be submitted after the application deadline but no later than 1",
+  "abstained": false,
+  "overall": null,
+  "conflict": false,
+  "ms": 12293,
+  "timings": {
+   "rewrite": 0.0,
+   "retrieval": 55.7,
+   "rerank": 377.2,
+   "crag": 0.0,
+   "structured_and_external": 0.0,
+   "generation": 11860.1
+  },
+  "error": null,
+  "completion_tokens": 162,
+  "retrieved": [
+   [
+    "sh-phd-2026-27",
+    11,
+    11
+   ],
+   [
+    "sh-phd-2026-27",
+    16,
+    16
+   ],
+   [
+    "sh-phd-2026-27",
+    18,
+    18
+   ],
+   [
+    "sh-phd-2026-27",
+    20,
+    20
+   ],
+   [
+    "sh-phd-2026-27",
+    15,
+    15
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 12294
+ },
+ "l009": {
+  "text": "Yes, the Hungarian government scholarship is open for applications at the moment.\nStipendium Hungaricum Scholarship Programme is open for applications.\nCumulative GPA\nCheck the official site for the next call.\nObtain a transcript showing your cumulative GPA",
+  "cited": [
+   {
+    "key": "sh-phd-2026-27"
+   }
+  ],
+  "context": "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 16 scholarship holder at the moment in a Hungarian Higher Education Institution. Have you achieved 1st, 2nd or 3rd place previously at the National Scientific Students' Stipendium Hungaricum — Call for Application of the Dissertation Scholarship (spring 2025/2026), p. 1 In compliance with the prevailing Hungarian legislation, Stipendium Hungaricum and Hungarian Diaspora scholarship holders can request an extension to their scholarship at the end of their bachelor’s, master’s, and one-tier master’s programmes. By law, doctoral programmes may not be extended even if the scholarship holder has successfully obtained their absolutorium and the only step left for them is to acquire their doctoral title by defending their thesis. Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 15 moment). – In case you have studied in Hungary as a scholarship holder or as a self-financed student previously (but not currently), please select this option. Stipendium Hungaricum — Call for Application of the Dissertation Scholarship (spring 2025/2026), p. 1 The Stipendium Hungaricum and the Hungarian Diaspora Scholarship Program The Stipendium Hungaricum Scholarship Programme and the Hungarian Diaspora Scholarship Programme (hereinafter referred to as Scholarship Programmes) were launched by the Hungarian Government. The mission of the Scholarship Programmes is defined in the Operational Regulations Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 3–4 Annexes ................................................................................... The Stipendium Hungaricum Scholarship Programme 1.1. Mission of the Programme The Stipendium Hungaricum Scholarship Programme was launched in 2013 by the Hungarian Government with the aim of providing opportunities for international students to pursue their higher education studies in Hungary. The programme’s core mission is to increase the number of international students in Hungary and encourage Hungarian higher education institutions to attract top international students. The scholarship programme is managed by the Ministry of Foreign Affairs and Trade, and co-ordinated ScholarAI catalog · stipendium-hungaricum-2026-27 Stipendium Hungaricum (bachelor's, master's, one-tier master's, non-degree) (2026/2027): Closed — the 2026/2027 cycle ended on 15 Jan 2026. Check the official site for the next call.. Complete online application by 15 January 2026, 2 p.m. (CET); Sending Partners may set different deadlines. Frankfurter (European Central Bank reference rates), rates of 2026-12-28 Stipendium Hungaricum (bachelor's, master's, one-tier master's, non-degree) (2026/2027) — Monthly stipend (bachelor's/master's/non-degree): 43,700 HUF per month ≈ 6,587 TRY, 119 EUR; Stipendium Hungaricum (bachelor's, master's, one-tier master's, non-degree) (2026/2027) — Accommodation contribution: 40,000 HUF per month ≈ 6,029 TRY, 109 EUR; Stipendium Hungaricum (bachelor's, master's, one-tier master's, non-degree) (2026/2027) — Supplementary medical insurance: 65,000 HUF per year ≈ 9,797 TRY, 178 EUR. Converted amounts are indicative only. ScholarAI catalog · stipendium-hungaricum-phd-2026-27 Stipendium Hungaricum (doctoral programmes) (2026/2027): Closed — the 2026/2027 cycle ended on 15 Jan 2026. Check the official site for the next call.. Complete online application by 15 January 2026, 2 p.m. (CET). Frankfurter (European Central Bank reference rates), rates of 2026-12-28 Stipendium Hungaricum (doctoral programmes) (2026/2027) — Monthly stipend — first phase (4 semesters): 140,000 HUF per month ≈ 21,102 TRY, 383 EUR; Stipendium Hungaricum (doctoral programmes) (2026/2027) — Monthly stipend — second phase (4 semesters): 180,000 HUF per month ≈ 27,131 TRY, 492 EUR; Stipendium Hungaricum (doctoral programmes) (2026/2027) — Accommodation contribution: 40,000 HUF per month ≈ 6,029 TRY, 109 EUR. Converted amounts are indicative only.",
+  "abstained": false,
+  "overall": null,
+  "conflict": false,
+  "ms": 13930,
+  "timings": {
+   "rewrite": 0.0,
+   "retrieval": 61.0,
+   "rerank": 261.3,
+   "crag": 0.0,
+   "structured_and_external": 10.7,
+   "generation": 13596.9
+  },
+  "error": null,
+  "completion_tokens": 104,
+  "retrieved": [
+   [
+    "sh-guide-2026-27",
+    16,
+    16
+   ],
+   [
+    "sh-dissertation-2026",
+    1,
+    1
+   ],
+   [
+    "sh-guide-2026-27",
+    15,
+    15
+   ],
+   [
+    "sh-dissertation-2026",
+    1,
+    1
+   ],
+   [
+    "sh-phd-2026-27",
+    3,
+    4
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 13932
+ },
+ "l010": {
+  "text": "I could not find enough evidence in ScholarAI's official documents to answer this reliably. Please check the official programme website or rephrase the question with the scholarship name.",
+  "cited": [],
+  "context": "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 8–9 Until the application deadline (15th of January) you can delete any selected programme by clicking on the trash can icon and add a new one. By clicking on the up or down arrows, you are also able to change the order of preference of your selected study programmes, but you can only change it until the application deadline. Please note, the order of preference is essential. During the application process, the first selection and examination process will be conducted for the study programmes selected as your first choice. The first priorities will be considered first. In this way, the chances of receiving the scholarship are relatively higher for the study programmes selected as first choices. Applicants from Argentina, Bosnia and Herzegovina, Chile, Colombia, Costa Rica, Cuba, Dominican Republic, Ecuador, Honduras, Mexico, Panama, Peru, Uruguay and Iraq can apply through different Sending Partners. Your available study programmes depend on which Sending Partner you are applying through. You also need to indicate in which framework you are applying in a separate Task of your application. Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 21 ➢ fail to upload their missing application documents by 1 August 2026, or ➢ fail to accept their scholarship until the given deadline, or ➢ do not hold a master’s degree certificate until 1 August 2026, or ➢ withdraw their data protection (GDPR) consents, ➢ provided false information during the application process, or are not the actual applicant (the application was submitted by someone else). Stipendium Hungaricum — Call for Application of the Dissertation Scholarship (spring 2025/2026), p. 4 Please do not create a brand new account. Use your previous one. Applicants who create new accounts will not be able to apply. Applications should be submitted; saved-only applications will not be considered. Please note that no applications will be accepted without an online submission or after the deadline. The online application system for Stipendium Hungaricum scholarship holders can be reached at https://apply.stipendiumhungaricum.hu/ Hungarian Diaspora Scholarship Programme scholarship holders https://apply.diasporascholarship.hu/ All required documents need to be submitted to the online application platform by all applicants by 30 April 2026, 14:00 CET. Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 21 Acceptance of the Scholarship Those who do not accept their scholarship until the deadlines below are automatically considered withdrawn from the scholarship. Applicants who are awarded the scholarship shall not receive a Scholarship Holder status if they: ➢ withdraw from the scholarship in the application system (Please also inform your Host Institution!), or Stipendium Hungaricum — Call for Application of the Dissertation Scholarship (spring 2025/2026), p. 4 There is no opportunity to upload missing documents after the application deadline, except for the absolutorium. The application deadline is 30 April 2026, 14:00 CET. 2.6. Application procedure You will need your old DreamApply account, which has been used for your doctoral studies. applicants must copy their previous applications and the identical fields that are also present in the Appform they completed in the past. The new application they are filling out will be automatically populated for them.",
+  "abstained": true,
+  "overall": null,
+  "conflict": false,
+  "ms": 1025,
+  "timings": {
+   "rewrite": 0.2,
+   "retrieval": 68.4,
+   "rerank": 516.6,
+   "crag_retry": 438.7,
+   "crag": 439.0,
+   "structured_and_external": 0.0
+  },
+  "error": null,
+  "completion_tokens": null,
+  "retrieved": [
+   [
+    "sh-guide-2026-27",
+    8,
+    9
+   ],
+   [
+    "sh-phd-2026-27",
+    21,
+    21
+   ],
+   [
+    "sh-dissertation-2026",
+    4,
+    4
+   ],
+   [
+    "sh-phd-2026-27",
+    21,
+    21
+   ],
+   [
+    "sh-dissertation-2026",
+    4,
+    4
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 1025
+ },
+ "l011": {
+  "text": "I could not find enough evidence in ScholarAI's official documents to answer this reliably. Please check the official programme website or rephrase the question with the scholarship name.",
+  "cited": [],
+  "context": "Stipendium Hungaricum — Call for Application of the Dissertation Scholarship (spring 2025/2026), p. 3 The monthly stipend shall be paid by the host institution on a monthly basis. These provisions constitute only a contribution to the living expenses of the scholarship holder in Hungary, meaning that they may not fully cover all the living costs during the scholarship period. Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 6 according to the current Hungarian legislation, the monthly amount of scholarship is HUF 140,000 (cca EUR1 355 for the first phase of education (4 semesters) and HUF 180,000 (cca EUR 460) for the second phase (4 semesters) - for 12 months a year, until completion of studies. Please see details in section 1.2.1. ➢ Accommodation contribution free dormitory place (depending on institutional capacity) or a contribution of HUF 40,000/month (cca EUR 100) to accommodation costs for the whole duration of the scholarship period (Please note that if the student does not live in the dormitory, the Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 5 The amount of the monthly stipend is different in the two phases of doctoral programmes. Please see section 1.3 about financial details and section 3.1. about the details of application for doctoral programmes. 1.2.2. Study Modes Both full-degree and partial (exchange) study modes are available, in accordance with the relevant bilateral educational cooperation agreement. Full-degree programmes lead to a doctoral degree. Partial (exchange) studies are one- or two-semester-long exchange studies. If the partial (exchange) 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 65 For reference, GKS scholars are required to cover their accommodation expenses using the monthly stipend they Stipendium Hungaricum — Call for Application of the Dissertation Scholarship (spring 2025/2026), p. 1–2 This separate call for applications aims to provide an opportunity for scholarship holders completing their 4-year doctoral programmes within the framework of the Scholarship Programmes to complete their dissertations as scholarship holders. It is important to emphasise that those awarded a Dissertation Scholarship are not eligible for the onetime HUF 400,000 graduation allowance upon completion of their defence. The Dissertation Scholarship does not extend the already existing scholarship status.",
+  "abstained": true,
+  "overall": null,
+  "conflict": false,
+  "ms": 806,
+  "timings": {
+   "rewrite": 0.0,
+   "retrieval": 54.6,
+   "rerank": 318.5,
+   "crag_retry": 432.40000000000003,
+   "crag": 432.7,
+   "structured_and_external": 0.0
+  },
+  "error": null,
+  "completion_tokens": null,
+  "retrieved": [
+   [
+    "sh-dissertation-2026",
+    3,
+    3
+   ],
+   [
+    "sh-phd-2026-27",
+    6,
+    6
+   ],
+   [
+    "sh-phd-2026-27",
+    5,
+    5
+   ],
+   [
+    "gks-g-2026",
+    65,
+    65
+   ],
+   [
+    "sh-dissertation-2026",
+    1,
+    2
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 806
+ },
+ "l012": {
+  "text": "I could not find enough evidence in ScholarAI's official documents to answer this reliably. Please check the official programme website or rephrase the question with the scholarship name.",
+  "cited": [],
+  "context": "Stipendium Hungaricum — Call for Application of the Dissertation Scholarship (spring 2025/2026), p. 4 There is no opportunity to upload missing documents after the application deadline, except for the absolutorium. The application deadline is 30 April 2026, 14:00 CET. 2.6. Application procedure You will need your old DreamApply account, which has been used for your doctoral studies. applicants must copy their previous applications and the identical fields that are also present in the Appform they completed in the past. The new application they are filling out will be automatically populated for them. 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 60–61 For the university application, the submission deadline varies by university. Please contact each university for application deadline information. Each embassy or university has its own application submission guidelines. For inquiries related to the application process, please contact the relevant institution. 지원서류 접수 마감일이 언제인가요? 공관전형은 2.12. 오전 11 시부터 2.25. 오후 6 시까지 한국유학종합시스템으로 지원신청이 가능합니다. (일시는 한국(서울)기준) 대학전형의 경우, 서류 제출기한은 각 대학별로 다릅니다. 접수마감일은 각 대학의 홈페이지 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 60 When is the application deadline? The deadline depends on the application track you choose. For the Embassy Track, applications must be submitted via the Study in Korea website between 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 24 If there is no specific date indicated, the document will be accepted if it was submitted within 2 years from the date of authentication SELECTION PROCEDURE AND SCHEDULE ■ Selection Procedure ■ Selection Schedule ◈ Selection Timeline Application Track 1st Round of Selection (Embassy, University) 2nd Round of Selection (NIIED) 3rd Round of Selection (University) Announcement of Final Successful Candidates (NIIED) Application Submission Evaluation Document Submission Evaluation 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 54 Applicants who are expected to graduate by July 31, 2026, can also apply for the program with a certificate of expected graduation. Such applicants must submit their official graduation certificate (or diploma) and final academic transcript to the GKS Center, NIIED, by July 31, 2026.",
+  "abstained": true,
+  "overall": null,
+  "conflict": false,
+  "ms": 993,
+  "timings": {
+   "rewrite": 0.0,
+   "retrieval": 60.0,
+   "rerank": 403.0,
+   "crag_retry": 529.9,
+   "crag": 530.2,
+   "structured_and_external": 0.0
+  },
+  "error": null,
+  "completion_tokens": null,
+  "retrieved": [
+   [
+    "sh-dissertation-2026",
+    4,
+    4
+   ],
+   [
+    "gks-g-2026",
+    60,
+    61
+   ],
+   [
+    "gks-g-2026",
+    60,
+    60
+   ],
+   [
+    "gks-g-2026",
+    24,
+    24
+   ],
+   [
+    "gks-g-2026",
+    54,
+    54
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 994
+ },
+ "l013": {
+  "text": "I could not find enough evidence in ScholarAI's official documents to answer this reliably. Please check the official programme website or rephrase the question with the scholarship name.",
+  "cited": [],
+  "context": "Stipendium Hungaricum — Call for Application of the Dissertation Scholarship (spring 2025/2026), p. 3 The monthly stipend shall be paid by the host institution on a monthly basis. These provisions constitute only a contribution to the living expenses of the scholarship holder in Hungary, meaning that they may not fully cover all the living costs during the scholarship period. Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 6 according to the current Hungarian legislation, the monthly amount of scholarship is HUF 140,000 (cca EUR1 355 for the first phase of education (4 semesters) and HUF 180,000 (cca EUR 460) for the second phase (4 semesters) - for 12 months a year, until completion of studies. Please see details in section 1.2.1. ➢ Accommodation contribution free dormitory place (depending on institutional capacity) or a contribution of HUF 40,000/month (cca EUR 100) to accommodation costs for the whole duration of the scholarship period (Please note that if the student does not live in the dormitory, the 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 65 For reference, GKS scholars are required to cover their accommodation expenses using the monthly stipend they Stipendium Hungaricum — Call for Application of the Dissertation Scholarship (spring 2025/2026), p. 3 2.5. Application documents for the Dissertation Scholarship Applicants are required to submit the following documents to the online application system: a letter of justification from their Supervisor in Hungarian, explaining why the applicant needs the scholarship and why it is necessary for them to stay in Hungary. The letter should contain the Supervisor’s professional opinion on the dissertation and the applicant’s work in general; the number of months suggested for funding should also be indicated. Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 12 awarded a scholarship. If applicants can not upload the statement of supervisor until 15 January 2026, they are required to upload a declaration to the relevant task directly. In the statement applicants need to declare that they will upload the statement of supervisor until 15 March 2026. Please note that Only files with a maximum size of 4 MB can be uploaded in to the system.",
+  "abstained": true,
+  "overall": null,
+  "conflict": false,
+  "ms": 965,
+  "timings": {
+   "rewrite": 0.0,
+   "retrieval": 53.7,
+   "rerank": 364.7,
+   "crag_retry": 545.9,
+   "crag": 546.2,
+   "structured_and_external": 0.0
+  },
+  "error": null,
+  "completion_tokens": null,
+  "retrieved": [
+   [
+    "sh-dissertation-2026",
+    3,
+    3
+   ],
+   [
+    "sh-phd-2026-27",
+    6,
+    6
+   ],
+   [
+    "gks-g-2026",
+    65,
+    65
+   ],
+   [
+    "sh-dissertation-2026",
+    3,
+    3
+   ],
+   [
+    "sh-phd-2026-27",
+    12,
+    12
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 965
+ },
+ "l014": {
+  "text": "{\"answer\": \"Yes, you can get Stipendium Hungaricum. The monthly stipend is 65,000 HUF (≈ 9,797 TRY, 178 EUR) per year. The application deadline is 15 January 2026 (2 p.m. CET).\", \"key_facts\": [{\"fact\": \"Stipendium Hungaricum (bachelor's, master's, one-tier master's, non-degree) (2026/2027): Closed — the 2026/2027 cycle ended on 15 Jan 2026.\", \"source\": \"S4\"}, {\"fact\": \"Stipendium Hungaricum (doctoral programmes) (2026/2027): Closed — the 2026/2027 cycle ended on 15 Jan 2026.\", \"source\": \"S5\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\", \"Stipendium Hungaricum (bachelor's, master's, one-tier master's, non-degree) (2026/2027)\", \"Stipendium Hungaricum (doctoral programmes) (2026/2027)\", \"Stipendium Hungaricum (bachelor's, master's, one-tier master's, non-degree) (2026/2027)\", \"Stipendium Hungaricum (doctoral programmes) (2026/2027)\", \"Stipendium Hungaricum (bachelor's, master's, one-tier master's, non-degree) (2026/2027)\", \"Stipendium Hungaricum (doctoral programmes) (2026/2027)\", \"Stipendium Hungaricum (bachelor's, master's, one-tier master's, non-degree) (2026/2027)\", \"Stipendium Hungaricum (doctoral programmes) (2026/2027)\", \"Stipendium Hungaricum (bachelor's, master's, one-tier master's, non-degree) (2026/2027)\", \"Stipendium Hungaricum (doctoral programmes) (2026/2027)\", \"Stipendium Hungaricum (bachelor's, master's, one-tier master's, non-degree) (2026/2027)\", \"Stipendium Hungaricum (doctoral programmes) (2026/2027)\", \"Stipendium Hungaricum (bachelor's, master's, one-tier master's, non-degree",
+  "cited": [
+   {
+    "key": "sh-guide-2026-27"
+   }
+  ],
+  "context": "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 23 We highly recommend contacting the Hungarian consulate in your country/territory before the intended departure, in order to get a Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 15 home country. Yes, I was a Hungarian Diaspora/ FAO/ Scholarship for Christian Young People/ bilateral state scholarship holder. – If you have been a scholarship holder previously (but not in the current semester) on a scholarship financed by the Hungarian State (Hungarian Diaspora/ FAO/ Scholarship for Christian Young People/ bilateral state scholarship), please select this answer. If you were a Stipendium Hungaricum Scholarship holder previously, please choose the Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 25 We highly recommend contacting the Hungarian consulate in your country/territory before the intended departure in order to get a confirmation. Please make sure to visit the Consular Services website for up-to-date information about your country/territory: https://konzinfo.mfa.gov.hu/en/visa-free-travel-hungary Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 15 yet studied in Hungary in a Hungarian Higher Education Institution, please select this option. Have you ever been a scholarship holder in Hungary? Yes, I am currently a Stipendium Hungaricum scholarship holder. – In case you are currently Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 11 a valid passport, which you plan to use during your studies in Hungary, please select this option. Passport Number – Please type your passport number including letters (if any) and numbers as well. Issue date – Please select the date of issue of your passport. Expiry date - Please select the date of expiry of your passport. Country of issue – Please select the country which issued this passport. ID-card Number – Please type your ID-card number including letters (if any) and numbers as well. Issue date – Please select the date of issue of your ID-card. Expiry date – Please select the date of expiry of your ID-card. If your ID-card does not have an expiry date, please select the latest possible option. Country of issue - Please select the country which issued this ID-card. If you do not have a valid passport at the time of application, please select the “ID-card” option. However, please note that you will need to upload your passport details later during the application process. Birth Date of birth – Here you must select your date of birth, the same as the one in your official identity document (the date must include the exact year, month and day). Country of birth – Here you must select your country of birth. Place of birth – Please type in your city/town of birth. The second part of this section refers to the Hungarian ID numbers. These fields are not obligatory ScholarAI catalog · stipendium-hungaricum-2026-27 Stipendium Hungaricum (bachelor's, master's, one-tier master's, non-degree) (2026/2027): Closed — the 2026/2027 cycle ended on 15 Jan 2026. Check the official site for the next call.. Complete online application by 15 January 2026, 2 p.m. (CET); Sending Partners may set different deadlines. Frankfurter (European Central Bank reference rates), rates of 2026-12-28 Stipendium Hungaricum (bachelor's, master's, one-tier master's, non-degree) (2026/2027) — Monthly stipend (bachelor's/master's/non-degree): 43,700 HUF per month ≈ 6,587 TRY, 119 EUR; Stipendium Hungaricum (bachelor's, master's, one-tier master's, non-degree) (2026/2027) — Accommodation contribution: 40,000 HUF per month ≈ 6,029 TRY, 109 EUR; Stipendium Hungaricum (bachelor's, master's, one-tier master's, non-degree) (2026/2027) — Supplementary medical insurance: 65,000 HUF per year ≈ 9,797 TRY, 178 EUR. Converted amounts are indicative only. ScholarAI catalog · stipendium-hungaricum-phd-2026-27 Stipendium Hungaricum (doctoral programmes) (2026/2027): Closed — the 2026/2027 cycle ended on 15 Jan 2026. Check the official site for the next call.. Complete online application by 15 January 2026, 2 p.m. (CET). Frankfurter (European Central Bank reference rates), rates of 2026-12-28 Stipendium Hungaricum (doctoral programmes) (2026/2027) — Monthly stipend — first phase (4 semesters): 140,000 HUF per month ≈ 21,102 TRY, 383 EUR; Stipendium Hungaricum (doctoral programmes) (2026/2027) — Monthly stipend — second phase (4 semesters): 180,000 HUF per month ≈ 27,131 TRY, 492 EUR; Stipendium Hungaricum (doctoral programmes) (2026/2027) — Accommodation contribution: 40,000 HUF per month ≈ 6,029 TRY, 109 EUR. Converted amounts are indicative only.",
+  "abstained": false,
+  "overall": null,
+  "conflict": false,
+  "ms": 57169,
+  "timings": {
+   "rewrite": 0.0,
+   "retrieval": 51.2,
+   "rerank": 435.7,
+   "crag": 0.0,
+   "structured_and_external": 4.7,
+   "generation": 56676.8
+  },
+  "error": null,
+  "completion_tokens": 600,
+  "retrieved": [
+   [
+    "sh-phd-2026-27",
+    23,
+    23
+   ],
+   [
+    "sh-guide-2026-27",
+    15,
+    15
+   ],
+   [
+    "sh-ba-ma-2026-27",
+    25,
+    25
+   ],
+   [
+    "sh-guide-2026-27",
+    15,
+    15
+   ],
+   [
+    "sh-guide-2026-27",
+    11,
+    11
+   ]
+  ],
+  "json_valid": false,
+  "wall_ms": 57177
+ },
+ "l015": {
+  "text": "{\"answer\": \"Yes, you may apply for GKS (Global Korea Scholarship) as you have dual citizenship (Korean and Canadian). However, your parents must hold citizenship from another country other than Korea. (S2)\", \"key_facts\": [{\"fact\": \"Yes, you may apply for GKS (Global Korea Scholarship)\", \"source\": \"S2\"}, {\"fact\": \"Dual citizenship (Korean and Canadian)\", \"source\": \"S2\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\", \"parents' citizenship\"], \"conflicts\": [\"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (Korean and Canadian)\", \"Dual citizenship (",
+  "cited": [
+   {
+    "key": "gks-g-2026"
+   }
+  ],
+  "context": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 53 제출하지 못하는 사유를 설명해 주시기 바랍니다. My parents and I hold different citizenships. Am I eligible to apply for the program? Yes, you may. As long as you and your parent(s) do not hold Korean citizenship, and if you have citizenship of the country that is invited to the GKS degree program, you are eligible to apply. 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 11–12 Dept. of Public Administration (Global Public Administration Major) Total (6 universities) ELIGIBILITY ■ Eligibility ◈ Nationality ○ All applicants must hold citizenship of NIIED designated countries that are invited to take part in the GKS program  Applicants’ parents (or legal guardians) must hold citizenship from another country other than Korea. If applicants or their parent hold dual citizenship (one who has both Korean citizenship and citizenship of another country), such 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 54 My country is not listed in the 2026 GKS-G program. Can I apply for the program? The quota allocation is decided based on mutual agreements on cultural and educational cooperation between Korea and the participating countries. All applicants must hold citizenship of 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 55 If you are not near the graduation, you may apply for the program. However, if you are selected as our GKS scholar, you must drop out of the Korean university you are currently enrolled at and start the degree program under GKS as a first-year. Transfer credits from your previous university will not be accepted. Applicants currently residing in Korea may be required to return to their home country to obtain a new visa. 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 59 Can I apply for this program? Yes, you may apply for the program while residing in a different country. Applicants must apply either through a Korean embassy where they hold citizenship (embassy track) or through a Korean university (university track). Embassy Track applicants who are applying from a third country must check the method of application submission or interview process with the embassy. Successful candidates who are currently residing in Korea or enter Korea from a third country will not be provided with the entry airfare. Please be advised that obtaining mandatory authentications such as Apostille, consular confirmation, or certified translations for documents issued abroad may require significant time. Applicants are strongly encouraged to prepare these documents well in advance. 저는 현재 한국에 살고 있습니다. 이 프로그램에 지원할 수 있습니까? 네, 제3 국에서 체류 중이라도 프로그램에 지원할 수 있습니다. 모든 지원자는 국적 ScholarAI catalog · gks-graduate-2026 Global Korea Scholarship (GKS) for Graduate Degrees (2026): Closed — the 2026 cycle ended on 25 Feb 2026. Check the official site for the next call.. Embassy track online submission 11am Thu 12 Feb – 6pm Wed 25 Feb 2026 (KST); university-track deadlines are set by each university. Frankfurter (European Central Bank reference rates), rates of 2026-12-28 Global Korea Scholarship (GKS) for Graduate Degrees (2026) — Tuition: 5,000,000 KRW per semester ≈ 192,805 TRY, 3,496 EUR; Global Korea Scholarship (GKS) for Graduate Degrees (2026) — Korean language training fees: 5,200,000 KRW per year ≈ 200,517 TRY, 3,636 EUR; Global Korea Scholarship (GKS) for Graduate Degrees (2026) — Monthly allowance — Korean language programme: 14,400,000 KRW per year ≈ 555,278 TRY, 10,069 EUR. Converted amounts are indicative only.",
+  "abstained": false,
+  "overall": null,
+  "conflict": false,
+  "ms": 48513,
+  "timings": {
+   "rewrite": 0.1,
+   "retrieval": 484.4,
+   "rerank": 630.4,
+   "crag": 0.0,
+   "structured_and_external": 2.7,
+   "generation": 47394.5
+  },
+  "error": null,
+  "completion_tokens": 600,
+  "retrieved": [
+   [
+    "gks-g-2026",
+    53,
+    53
+   ],
+   [
+    "gks-g-2026",
+    11,
+    12
+   ],
+   [
+    "gks-g-2026",
+    54,
+    54
+   ],
+   [
+    "gks-g-2026",
+    55,
+    55
+   ],
+   [
+    "gks-g-2026",
+    59,
+    59
+   ]
+  ],
+  "json_valid": false,
+  "wall_ms": 48522
+ },
+ "l016": {
+  "text": "I could not find enough evidence in ScholarAI's official documents to answer this reliably. Please check the official programme website or rephrase the question with the scholarship name.",
+  "cited": [],
+  "context": "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 19 ➢ are Hungarian citizens, hold Hungarian dual citizenship or are persons granted a refugee status, enjoying temporary protection, admitted for subsidiary protection or granted humanitarian protection, ➢ have a citizenship that is different from the sending country/territory they apply through, ➢ have submitted multiple applications, ➢ have submitted applications from more than one account registered to our system, ➢ have submitted multiple applications with more than one sending partner, ➢ do not accept the Statement for Application (see Annex 2 for a sample) in the online system, 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 66 your previous university. Applicants recommended by International Organizations such as the Asian Development Bank (ADB) or the World Bank (WB) must submit a letter of recommendation issued by a partner university, and refugee applicants must submit a letter of recommendation issued by the United Nations High Commissioner for Refugees (UNHCR). Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 20 ➢ are Hungarian citizens, hold Hungarian dual citizenship, or are persons granted a refugee status, enjoying temporary protection, admitted for subsidiary protection or granted humanitarian protection, ➢ have a citizenship that is different from the sending country/territory they apply through, ➢ were born after 31 August 2008 (except those applying for Dance study programmes), ➢ have submitted multiple applications, ➢ have submitted applications from more than one account registered to our system, ➢ have submitted multiple applications with more than one sending partner, ➢ do not accept the Statement for Application (see Annex 2 for a sample) in the online system 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 61 안내를 참고해주시기 바랍니다. 각 공관 또는 대학마다 지원서류 접수에 대한 안내를 별도로 하고 있으므로, 지원과 관련한 사항은 해당기관으로 문의하시기 바랍니다. I am a citizen of China/ the Czech Republic. In the application guidelines, there is quota 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 35 Eswatini Ghana Kenya Morocco Nigeria Sao Tome and",
+  "abstained": true,
+  "overall": null,
+  "conflict": false,
+  "ms": 1525,
+  "timings": {
+   "rewrite": 0.2,
+   "retrieval": 445.0,
+   "rerank": 560.0,
+   "crag_retry": 519.7,
+   "crag": 519.8,
+   "structured_and_external": 0.0
+  },
+  "error": null,
+  "completion_tokens": null,
+  "retrieved": [
+   [
+    "sh-phd-2026-27",
+    19,
+    19
+   ],
+   [
+    "gks-g-2026",
+    66,
+    66
+   ],
+   [
+    "sh-ba-ma-2026-27",
+    20,
+    20
+   ],
+   [
+    "gks-g-2026",
+    61,
+    61
+   ],
+   [
+    "gks-g-2026",
+    35,
+    35
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 1526
+ },
+ "l017": {
+  "text": "I could not find enough evidence in ScholarAI's official documents to answer this reliably. Please check the official programme website or rephrase the question with the scholarship name.",
+  "cited": [],
+  "context": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 59 Can I apply for this program? Yes, you may apply for the program while residing in a different country. Applicants must apply either through a Korean embassy where they hold citizenship (embassy track) or through a Korean university (university track). Embassy Track applicants who are applying from a third country must check the method of application submission or interview process with the embassy. Successful candidates who are currently residing in Korea or enter Korea from a third country will not be provided with the entry airfare. Please be advised that obtaining mandatory authentications such as Apostille, consular confirmation, or certified translations for documents issued abroad may require significant time. Applicants are strongly encouraged to prepare these documents well in advance. 저는 현재 한국에 살고 있습니다. 이 프로그램에 지원할 수 있습니까? 네, 제3 국에서 체류 중이라도 프로그램에 지원할 수 있습니다. 모든 지원자는 국적 Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 8 Argentinian citizens can apply through the Algerian Sending Partner, ➢ Applicants applying for bachelor’s, master’s, one-tier master’s and non-degree programmes within the SH programme in the same application round, Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 8–9 Algerian citizens can apply through the Algerian Sending Partner, ➢ Applicants born after 31 August 2008 (= applicants under 18 years old as of 31 August 2026 except applicants applying for Dance study programmes, ➢ Applicants applying for a doctoral programme within the SH programme in the same application round, ➢ Applicants who are registered self-financed / fee-paying students of a Hungarian higher education institution at the time of the application deadline AND who are applying for a study level below their self-financed studies. It means that self-financed master students of a Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 20 Sending Partners can only nominate applicants with the same citizenship as the Sending Partner. Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 20 the ranking based on criteria agreed with the Ministry of Foreign Affairs and Trade. Applicants can only apply through sending countries/territories of their nationality.",
+  "abstained": true,
+  "overall": null,
+  "conflict": false,
+  "ms": 869,
+  "timings": {
+   "rewrite": 0.0,
+   "retrieval": 29.8,
+   "rerank": 425.1,
+   "crag_retry": 413.4,
+   "crag": 413.6,
+   "structured_and_external": 0.0
+  },
+  "error": null,
+  "completion_tokens": null,
+  "retrieved": [
+   [
+    "gks-g-2026",
+    59,
+    59
+   ],
+   [
+    "sh-phd-2026-27",
+    8,
+    8
+   ],
+   [
+    "sh-ba-ma-2026-27",
+    8,
+    9
+   ],
+   [
+    "sh-ba-ma-2026-27",
+    20,
+    20
+   ],
+   [
+    "sh-ba-ma-2026-27",
+    20,
+    20
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 869
+ },
+ "l018": {
+  "text": "I could not find enough evidence in ScholarAI's official documents to answer this reliably. Please check the official programme website or rephrase the question with the scholarship name.",
+  "cited": [],
+  "context": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 41 Italy Embassy of the Republic of Korea in Italy 39-06-8024-61 39-06-8024-6259 consul-it@mofa.go.kr Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 5 The number of Stipendium Hungaricum applicants and awardees is continuously increasing, as is the number of available scholarship places. In 2025, 80,000 applications were received, and more than 4,500 scholarships were awarded, showing that since its launch, the Stipendium Hungaricum scholarship has become a programme of excellence. Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 5 The number of Stipendium Hungaricum applicants and awardees is continuously increasing, as well as the number of available scholarship places. In 2025, 80,000 applications were received and more than 4,500 scholarships were awarded, showing that since its launch, the Stipendium Hungaricum scholarship has become a programme of excellence. Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 27 Under the regulations of Government Decree 51/2007. (III. 26.), Scholarship Holders are entitled to be awarded the National Higher Education Scholarship (“nemzeti felsőoktatási ösztöndíj”). Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 26 legal entity of the scholarship contract is exclusively the Scholarship Holder and the Host Institution. The Scholarship Holders are expected to follow the regulations of the Host Institution and continue their studies in good faith, to the best of their abilities, in order to meet the academic requirements of the study programme and thus finish the programme successfully. By accepting the scholarship, the Scholarship Holders agree to participate in the alumni system of the programme that supports the maintenance of relationships with the Scholarship Holders and facilitates the flow of information – such as the alumni website, alumni events and surveys about the satisfaction of students, career monitoring, and the evaluation of research activities.",
+  "abstained": true,
+  "overall": null,
+  "conflict": false,
+  "ms": 1011,
+  "timings": {
+   "rewrite": 0.0,
+   "retrieval": 28.0,
+   "rerank": 371.8,
+   "crag_retry": 611.1,
+   "crag": 611.4,
+   "structured_and_external": 0.0
+  },
+  "error": null,
+  "completion_tokens": null,
+  "retrieved": [
+   [
+    "gks-g-2026",
+    41,
+    41
+   ],
+   [
+    "sh-ba-ma-2026-27",
+    5,
+    5
+   ],
+   [
+    "sh-phd-2026-27",
+    5,
+    5
+   ],
+   [
+    "sh-ba-ma-2026-27",
+    27,
+    27
+   ],
+   [
+    "sh-ba-ma-2026-27",
+    26,
+    26
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 1012
+ },
+ "l019": {
+  "text": "{\"answer\": \"Yes, but only if you meet the class rank requirement. If your score percentile is below 80%, you remain eligible only if you are ranked within the top 20% of your class.\", \"key_facts\": [{\"fact\": \"Score percentile should be 80% or above on a 100-point scale\", \"source\": \"S1\"}, {\"fact\": \"CGPA must be equal to or above 2.64/4.0, 2.80/4.3, 2.91/4.5 or 3.23/5.0\", \"source\": \"S2\"}, {\"fact\": \"Applicants must submit an academic transcript with CGPA or ranking\", \"source\": \"S3\"}], \"missing_information\": [\"cumulative GPA (needed to check academic requirements)\", \"score percentile (needed to check academic requirements)\", \"class rank (needed to check academic requirements)\", \"academic transcript (needed to check academic requirements)\", \"application deadline (needed to check academic requirements)\", \"CGPA (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"academic requirements (needed to check academic requirements)\", \"",
+  "cited": [
+   {
+    "key": "gks-g-2026"
+   }
+  ],
+  "context": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 13  Score percentile should be 80% or above on a 100-point scale or be ranked in the top 20% of one’s class  CGPA must be equal to or above 2.64/4.0, 2.80/4.3, 2.91/4.5 or 3.23/5.0  Applicants must submit an academic transcript with CGPA or ranking 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 13 ◈ Grades ○ Cumulative Grade Point Average (CGPA) of the entire curriculum from the previous degree program* must meet one of the conditions below; * For example, previous degree for a doctoral degree program applicant is a master’s degree program 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 57 those specific boxes blank. However, you must provide your Final CGPA and the Score Percentile for your entire degree. If your transcript does not show a score percentile, you must use the \"GPA Conversion Table\" in the Appendix to convert your CGPA into a 100-point scale. 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 27–28 Direct descendants of Korean War veterans who participated in the Korean War as a foreign military will be given additional points (10% of the total allocated points) Applicants to science and engineering departments will be given additional points (5% of the total allocated points) <Points per Language Proficiency Test > Test Points TOPIK/ TOPIK IBT TOEFL iBT IELTS 100% of total score* Level 5 and above 90% of total score Level 4 114 and above 8.0 and above 80% of total score Level 3 95 and above 7.0 and above 70% of total score Level 2 72 and above 6.0 and above 60% of total score Level 1 42 and above 5.0 and above 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 56–57 변환 점수를 인정하는 증명서(혹은 성명서)를 대학으로부터 발급받아 제출해 주시기 바랍니다. 이 추가 증명서(혹은 성명서)는 아포스티유나 영사확인을 받을 필요는 없지만 대학의 관인이 찍힌 원본 서류로 제출해야 합니다. 제출된 자료들을 토대로 심사위원회에서 해당 성적이 성적 요건에 부합하는지를 심사하게 됩니다. My CGPA is below 80%. Am I still eligible to apply? Yes, but only if you meet the class rank requirement. If your score percentile is below 80%, you remain eligible only if you are ranked within the top 20% of your class. ScholarAI catalog · gks-graduate-2026 Global Korea Scholarship (GKS) for Graduate Degrees (2026): Closed — the 2026 cycle ended on 25 Feb 2026. Check the official site for the next call.. Embassy track online submission 11am Thu 12 Feb – 6pm Wed 25 Feb 2026 (KST); university-track deadlines are set by each university. Frankfurter (European Central Bank reference rates), rates of 2026-12-28 Global Korea Scholarship (GKS) for Graduate Degrees (2026) — Tuition: 5,000,000 KRW per semester ≈ 192,805 TRY, 3,496 EUR; Global Korea Scholarship (GKS) for Graduate Degrees (2026) — Korean language training fees: 5,200,000 KRW per year ≈ 200,517 TRY, 3,636 EUR; Global Korea Scholarship (GKS) for Graduate Degrees (2026) — Monthly allowance — Korean language programme: 14,400,000 KRW per year ≈ 555,278 TRY, 10,069 EUR. Converted amounts are indicative only.",
+  "abstained": false,
+  "overall": null,
+  "conflict": false,
+  "ms": 49548,
+  "timings": {
+   "rewrite": 0.0,
+   "retrieval": 62.1,
+   "rerank": 412.9,
+   "crag": 0.0,
+   "structured_and_external": 3.3,
+   "generation": 49069.6
+  },
+  "error": null,
+  "completion_tokens": 600,
+  "retrieved": [
+   [
+    "gks-g-2026",
+    13,
+    13
+   ],
+   [
+    "gks-g-2026",
+    13,
+    13
+   ],
+   [
+    "gks-g-2026",
+    57,
+    57
+   ],
+   [
+    "gks-g-2026",
+    27,
+    28
+   ],
+   [
+    "gks-g-2026",
+    56,
+    57
+   ]
+  ],
+  "json_valid": false,
+  "wall_ms": 49569
+ },
+ "l020": {
+  "text": "I could not find enough evidence in ScholarAI's official documents to answer this reliably. Please check the official programme website or rephrase the question with the scholarship name.",
+  "cited": [],
+  "context": "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 8–9 Algerian citizens can apply through the Algerian Sending Partner, ➢ Applicants born after 31 August 2008 (= applicants under 18 years old as of 31 August 2026 except applicants applying for Dance study programmes, ➢ Applicants applying for a doctoral programme within the SH programme in the same application round, ➢ Applicants who are registered self-financed / fee-paying students of a Hungarian higher education institution at the time of the application deadline AND who are applying for a study level below their self-financed studies. It means that self-financed master students of a 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 13 ◈ Age ○ Must be under 40 years of age (born after September 1, 1986) ○ Current academic professors in one of the Official Development Assistance (ODA) recipients* who are under 45 years of age (born after September 1, 1981) are eligible to apply. * DAC List of ODA Recipients on 2025 flows (www.oecd.org) Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 25–26 principle, if the Scholarship Holder does not enrol until 30 September 2026 or the date set by the Host Institutions and does not withdraw the scholarship in the online system until 15 October, she/he will be automatically excluded from the scholarship programme. Please note that scholarship holders will participate in medical examinations organized by universities upon their arrival (free of charge for scholarship holders). Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 9 – (therefore, those Stipendium Hungaricum Scholarship Holders can apply for the programme who wish to continue their studies at a higher level of education, e.g., bachelor Scholarship Holders can apply for master studies!) are now re-applying for the programme for any cycles of education while they still have a scholarship status at the time of application (unless they withdraw their former scholarship before the application deadline) and will not receive their degree until 31 August 2026 Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 23–24 been interrupted by war, catastrophe, persecution, etc. 4.2. The differences between the application process of the subprogramme and the main programme Due to the special situation of the applicants, the application procedure differs in some points from the application of the main programme. These are the following: Eligibility: The scholarship is available for those who meet all of the following criteria: ➢ who are citizens of Ukraine (including dual citizenship and all statuses listed in point 2.2, except for those with Hungarian citizenship. Ukrainian-Hungarian dual citizens cannot apply!) Applicants under the age of 18 will not be rejected, but please note that parental (legal guardian) consent will be required to enrol, sign a scholarship contract, etc. Non-eligibility: The rule under which scholarship holders who do not cancel their accepted application and do not arrive in Hungary are excluded from applying for three years cannot be applied to applicants for this subprogramme.",
+  "abstained": true,
+  "overall": null,
+  "conflict": false,
+  "ms": 2098,
+  "timings": {
+   "rewrite": 0.2,
+   "retrieval": 563.7,
+   "rerank": 961.8,
+   "crag_retry": 571.9,
+   "crag": 572.1,
+   "structured_and_external": 0.0
+  },
+  "error": null,
+  "completion_tokens": null,
+  "retrieved": [
+   [
+    "sh-ba-ma-2026-27",
+    8,
+    9
+   ],
+   [
+    "gks-g-2026",
+    13,
+    13
+   ],
+   [
+    "sh-ba-ma-2026-27",
+    25,
+    26
+   ],
+   [
+    "sh-ba-ma-2026-27",
+    9,
+    9
+   ],
+   [
+    "sh-ba-ma-2026-27",
+    23,
+    24
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 2099
+ },
+ "l021": {
+  "text": "I could not find enough evidence in ScholarAI's official documents to answer this reliably. Please check the official programme website or rephrase the question with the scholarship name.",
+  "cited": [],
+  "context": "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 8 ➢ Those former Stipendium Hungaricum Scholarship Holders who were awarded scholarships for full degree studies and who are now re-applying for full degree or partial (exchange) studies in the same cycle of education (doctoral level) – (therefore, those Stipendium Hungaricum Scholarship Holders can apply for the programme who wish to continue their studies at a different cycle of education, e.g. master’s student Scholarship Holders can apply for doctoral studies!) are now re-applying for the programme for any cycles of education while they still have a scholarship status at the time of application (unless they withdraw their former scholarship before the application deadline) and will not receive their degree until 31 August 2026 Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 8 You can submit your application to a Non-degree study programme and a Bachelor's programme, but it is not possible to apply for a Master’s study programme and a Doctoral study programme at the same time. If you would like to study at doctoral level, you can only apply for doctoral studies as your first and your second selected study programme. In the Hungarian education system, one-tier master’s programmes cover both the bachelor and the master’s level of studies, therefore, it is an undivided master’s programme that results in a master’s degree. These one-tier programmes are offered in specific study fields such as general medicine, pharmacy, dentistry, architecture, law, veterinary medicine, etc. Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 9 Please note that it is only possible to re-apply for full degree scholarship studies in the same education cycle if the former Stipendium Hungaricum Scholarship Holder was previously awarded the scholarship for partial (exchange) studies. Even in this case, the length of the full degree scholarship shall be reduced by the length of the previous partial (exchange) studies. Important note for self-financed students already studying in Hungary: Those applicants who are registered self-financed / fee-paying students of a Hungarian higher education institution at the time of the application deadline AND who are now applying for the same study level are only eligible to apply for the Stipendium Hungaricum programme if they are recommended by their Hungarian host universities where they are studying at the time of application. Based on the above, self-financed PhD students enrolled in Hungary can apply to continue their studies with the scholarship only if they are recommended by their university. Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 5–6 studies are part of the student’s degree studies in their sending higher education institutions, those who apply for partial (exchange) studies must be registered in and have a student status at a higher education institution operating outside of Hungary. In this case, applicants can only apply to those study levels they are attending attheir sending, home institutions (i.e.: doctoral level). Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 20 Depending on the selected Host Institutions’ schedule of examinations, there may be no entrance examinations for the second study programme selected by the applicant – in case the applicant is already accepted for the scholarship for the first selected study programme. The applicants are evaluated on a 100-point scale. The final examination results and the examination",
+  "abstained": true,
+  "overall": null,
+  "conflict": false,
+  "ms": 1204,
+  "timings": {
+   "rewrite": 0.0,
+   "retrieval": 59.9,
+   "rerank": 641.7,
+   "crag_retry": 501.5,
+   "crag": 501.7,
+   "structured_and_external": 0.0
+  },
+  "error": null,
+  "completion_tokens": null,
+  "retrieved": [
+   [
+    "sh-phd-2026-27",
+    8,
+    8
+   ],
+   [
+    "sh-guide-2026-27",
+    8,
+    8
+   ],
+   [
+    "sh-phd-2026-27",
+    9,
+    9
+   ],
+   [
+    "sh-phd-2026-27",
+    5,
+    6
+   ],
+   [
+    "sh-phd-2026-27",
+    20,
+    20
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 1204
+ },
+ "l022": {
+  "text": "I could not find enough evidence in ScholarAI's official documents to answer this reliably. Please check the official programme website or rephrase the question with the scholarship name.",
+  "cited": [],
+  "context": "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 25 Staying in Hungary Scholarship Holders are obliged to live and study in Hungary; therefore, they are not allowed to live habitually in any other country during the study period. Otherwise their scholarship holder status will be terminated. 5.3.3. Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 26 Staying in Hungary Scholarship Holders are obliged to live and study in Hungary; therefore, they are not allowed to live habitually in any other country during the study period. Otherwise, their scholarship holder status 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 41 Italy Embassy of the Republic of Korea in Italy 39-06-8024-61 39-06-8024-6259 consul-it@mofa.go.kr 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 7 135 United Arab Emirates Israel 136 United Kingdom Italy 137 United States of America Jamaica 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 8 52 Tanzania 22 Italy 53 Thailand 23 Kazakhstan 54 Turkiye 24 Kenya 55 Turkmenistan 25 Kuwait 56 UAE 26 Kyrgyzstan 57 Uganda 27 Laos 58 USA 28 Liberia 59 Uzbekistan 29 Lithuania",
+  "abstained": true,
+  "overall": null,
+  "conflict": false,
+  "ms": 792,
+  "timings": {
+   "rewrite": 0.0,
+   "retrieval": 30.6,
+   "rerank": 331.0,
+   "crag_retry": 430.2,
+   "crag": 430.5,
+   "structured_and_external": 0.0
+  },
+  "error": null,
+  "completion_tokens": null,
+  "retrieved": [
+   [
+    "sh-phd-2026-27",
+    25,
+    25
+   ],
+   [
+    "sh-ba-ma-2026-27",
+    26,
+    26
+   ],
+   [
+    "gks-g-2026",
+    41,
+    41
+   ],
+   [
+    "gks-g-2026",
+    7,
+    7
+   ],
+   [
+    "gks-g-2026",
+    8,
+    8
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 793
+ },
+ "l023": {
+  "text": "I could not find enough evidence in ScholarAI's official documents to answer this reliably. Please check the official programme website or rephrase the question with the scholarship name.",
+  "cited": [],
+  "context": "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 24 reunification. Please note that the Stipendium Hungaricum Scholarship Programme does not fully cover all upcoming costs of the Scholarship Holder. It means that the students need to add their own financial resources in order to cover all living expenses in Hungary. All applicants are highly advised to check the expected living expenses both in Hungary and the city that they wish to live in before applying; please do check our Cost of Living Calculator by clicking here: http://www.studyinhungary.hu/living-inhungary/menu/your-costs-of-living.html Scholarship Holders are expected to obtain their visa, arrive in Hungary and register at the Host Institution no later than 30 September 2026 (for study programmes starting in the Autumn Semester) – or the date set by the Host Institutions. The applicant who is granted the scholarship must enrol to the Host Institution in the semester in which they were granted admission. In principle, it is not possible to postpone the start of the scholarship studies to another semester or academic year – except for very special, unforeseeable, force majeure cases described in the Stipendium Hungaricum — Call for Application of the Dissertation Scholarship (spring 2025/2026), p. 3 The monthly stipend shall be paid by the host institution on a monthly basis. These provisions constitute only a contribution to the living expenses of the scholarship holder in Hungary, meaning that they may not fully cover all the living costs during the scholarship period. Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 25 reunification. Please note that the Stipendium Hungaricum Scholarship Programme does not fully cover all upcoming costs of the Scholarship Holder. It means that the students need to add their own financial resources in order to cover all living expenses in Hungary. All applicants are highly advised to check the expected living expenses both in Hungary and the city that they wish to live in before applying; please do check our Cost of Living Calculator by clicking here: http://www.studyinhungary.hu/living-inhungary/menu/your-costs-of-living.html Scholarship Holders are expected to obtain their visa, arrive in Hungary and register at the Host Institution no later than 30 September 2026 (for study programmes starting in the Autumn Semester) – or the date set by the Host Institutions. The applicant who is granted the scholarship must enrol to the Host Institution in the semester in which she/he was granted admission. In principle, it is not possible to postpone the start of the scholarship studies to another semester or academic year – except for very special, unforeseeable, force majeure cases described in the Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 26 end of the Operational Regulations). The Stipendium Hungaricum scholarship contributes to the living costs of the Scholarship Holder Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 25 end of the Operational Regulations). The Stipendium Hungaricum scholarship contributes to the living costs of the Scholarship Holder",
+  "abstained": true,
+  "overall": null,
+  "conflict": false,
+  "ms": 1066,
+  "timings": {
+   "rewrite": 0.0,
+   "retrieval": 30.7,
+   "rerank": 536.7,
+   "crag_retry": 497.5,
+   "crag": 497.8,
+   "structured_and_external": 0.0
+  },
+  "error": null,
+  "completion_tokens": null,
+  "retrieved": [
+   [
+    "sh-phd-2026-27",
+    24,
+    24
+   ],
+   [
+    "sh-dissertation-2026",
+    3,
+    3
+   ],
+   [
+    "sh-ba-ma-2026-27",
+    25,
+    25
+   ],
+   [
+    "sh-ba-ma-2026-27",
+    26,
+    26
+   ],
+   [
+    "sh-phd-2026-27",
+    25,
+    25
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 1066
+ },
+ "l024": {
+  "text": "I could not find enough evidence in ScholarAI's official documents to answer this reliably. Please check the official programme website or rephrase the question with the scholarship name.",
+  "cited": [],
+  "context": "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 6 according to the current Hungarian legislation, the monthly amount of scholarship is HUF 140,000 (cca EUR1 355 for the first phase of education (4 semesters) and HUF 180,000 (cca EUR 460) for the second phase (4 semesters) - for 12 months a year, until completion of studies. Please see details in section 1.2.1. ➢ Accommodation contribution free dormitory place (depending on institutional capacity) or a contribution of HUF 40,000/month (cca EUR 100) to accommodation costs for the whole duration of the scholarship period (Please note that if the student does not live in the dormitory, the Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 6 months a year until the completion of studies ➢ Accommodation contribution free dormitory place (depending on institutional capacity) or a contribution of HUF 40,000/month (cca EUR 100) to accommodation costs for the whole duration of the scholarship period (Please note that if the student does not live in the dormitory, the Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 6 HUF 40,000/month is a contribution to the rental costs, and in bigger cities – especially in the capital city – this contribution would not cover the full amount of rental costs.) Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 6 HUF 40,000/month is a contribution to the rental costs, and in bigger cities – especially in the capital city – this contribution would not cover the full amount of rental costs.) 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 31 Korean language Program: 14,400,000 KRW per year",
+  "abstained": true,
+  "overall": null,
+  "conflict": false,
+  "ms": 972,
+  "timings": {
+   "rewrite": 0.0,
+   "retrieval": 56.9,
+   "rerank": 385.8,
+   "crag_retry": 529.0,
+   "crag": 529.3,
+   "structured_and_external": 0.0
+  },
+  "error": null,
+  "completion_tokens": null,
+  "retrieved": [
+   [
+    "sh-phd-2026-27",
+    6,
+    6
+   ],
+   [
+    "sh-ba-ma-2026-27",
+    6,
+    6
+   ],
+   [
+    "sh-ba-ma-2026-27",
+    6,
+    6
+   ],
+   [
+    "sh-phd-2026-27",
+    6,
+    6
+   ],
+   [
+    "gks-g-2026",
+    31,
+    31
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 973
+ },
+ "l025": {
+  "text": "I could not find enough evidence in ScholarAI's official documents to answer this reliably. Please check the official programme website or rephrase the question with the scholarship name.",
+  "cited": [],
+  "context": "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 24 principle, if the Scholarship Holder does not enrol until 30 September 2026 or the date set by the Host Institutions and does not withdraw the scholarship in the online system until 15 October she/he will be automatically excluded from the scholarship programme. Please note that Scholarship holders will participate in medical examinations organized by universities upon their arrival (it is free of charge for Scholarship Holders). Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 8–9 have postponed the start date of their scholarship studies and did not withdraw their scholarship before the current application deadline. ➢ Those former Stipendium Hungaricum Scholarship Holders who were awarded scholarships for partial (exchange) studies and who are now re-applying for partial (exchange) studies in the same cycle of education (doctoral level) – (therefore, those Stipendium Hungaricum Scholarship Holders can apply for a different cycle of education, e.g. former master’s student Scholarship Holders can apply for doctoral partial (exchange) studies). ➢ Those former Stipendium Hungaricum Scholarship Holders who were awarded the scholarship in the 2023/24, 2024/25 or 2025/26 application round, but after accepting their scholarship, Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 19 ➢ have postponed their scholarship awarded in the 2022/23, 2023/24 or 2024/25 application round, but did not travel to Hungary and did not start their studies the next year, nor did Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 18 middle of March 2026 the nominated applicants are forwarded to the Host Institutions for the admission process 15 March 2026 submission of the recommendation letter (for self-financed students only) mid-March- end of May 2026 the Host Institutions select the appliants who meet the minimum entry requirements and inform them about the details (date and method) of the examination, exams start end of May 2026 the Host Institutions forward the result of the admission process to Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 20 Applications for the second selected study programmes are considered afterwards. examination process for the second selected programmes can be expected between 18 March and 20 May 2026; however, the dates are indicative.",
+  "abstained": true,
+  "overall": null,
+  "conflict": false,
+  "ms": 868,
+  "timings": {
+   "rewrite": 0.0,
+   "retrieval": 30.7,
+   "rerank": 417.7,
+   "crag_retry": 419.2,
+   "crag": 419.4,
+   "structured_and_external": 0.0
+  },
+  "error": null,
+  "completion_tokens": null,
+  "retrieved": [
+   [
+    "sh-phd-2026-27",
+    24,
+    24
+   ],
+   [
+    "sh-phd-2026-27",
+    8,
+    9
+   ],
+   [
+    "sh-phd-2026-27",
+    19,
+    19
+   ],
+   [
+    "sh-phd-2026-27",
+    18,
+    18
+   ],
+   [
+    "sh-phd-2026-27",
+    20,
+    20
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 868
+ },
+ "l026": {
+  "text": "I could not find enough evidence in ScholarAI's official documents to answer this reliably. Please check the official programme website or rephrase the question with the scholarship name.",
+  "cited": [],
+  "context": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 44 Embassy of the Republic of Korea in Sweden 46-8-5458-9400 46-8-660-2818 koremb.sweden@mofa.go.kr Switzerland Embassy of the Republic of Korea in Switzerland 41-31-356-2444 41-31-356-2450 swiss@mofa.go.kr Syria Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 6 according to the current Hungarian legislation, the monthly amount of scholarship is HUF 140,000 (cca EUR1 355 for the first phase of education (4 semesters) and HUF 180,000 (cca EUR 460) for the second phase (4 semesters) - for 12 months a year, until completion of studies. Please see details in section 1.2.1. ➢ Accommodation contribution free dormitory place (depending on institutional capacity) or a contribution of HUF 40,000/month (cca EUR 100) to accommodation costs for the whole duration of the scholarship period (Please note that if the student does not live in the dormitory, the 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 7 France 120 Sweden Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 6 months a year until the completion of studies ➢ Accommodation contribution free dormitory place (depending on institutional capacity) or a contribution of HUF 40,000/month (cca EUR 100) to accommodation costs for the whole duration of the scholarship period (Please note that if the student does not live in the dormitory, the 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 7 Gabon 121 Switzerland",
+  "abstained": true,
+  "overall": null,
+  "conflict": false,
+  "ms": 795,
+  "timings": {
+   "rewrite": 0.0,
+   "retrieval": 31.0,
+   "rerank": 429.4,
+   "crag_retry": 333.8,
+   "crag": 334.0,
+   "structured_and_external": 0.0
+  },
+  "error": null,
+  "completion_tokens": null,
+  "retrieved": [
+   [
+    "gks-g-2026",
+    44,
+    44
+   ],
+   [
+    "sh-phd-2026-27",
+    6,
+    6
+   ],
+   [
+    "gks-g-2026",
+    7,
+    7
+   ],
+   [
+    "sh-ba-ma-2026-27",
+    6,
+    6
+   ],
+   [
+    "gks-g-2026",
+    7,
+    7
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 795
+ },
+ "l027": {
+  "text": "I could not find enough evidence in ScholarAI's official documents to answer this reliably. Please check the official programme website or rephrase the question with the scholarship name.",
+  "cited": [],
+  "context": "Stipendium Hungaricum — Call for Application of the Dissertation Scholarship (spring 2025/2026), p. 4 There is no opportunity to upload missing documents after the application deadline, except for the absolutorium. The application deadline is 30 April 2026, 14:00 CET. 2.6. Application procedure You will need your old DreamApply account, which has been used for your doctoral studies. applicants must copy their previous applications and the identical fields that are also present in the Appform they completed in the past. The new application they are filling out will be automatically populated for them. Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 16 hard copies are required. A guide for the online system will be available to download from the https://stipendiumhungaricum.hu/apply/. The deadline for submitting the complete application: 15 January 2026 2 p.m. (Central European Time) Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 17 hard copies are required. A guide for the online system will be available to download from the https://stipendiumhungaricum.hu/apply/ website. The deadline for submitting the complete application: 15 January 2026, 2 p.m. (Central European Time) 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 60–61 For the university application, the submission deadline varies by university. Please contact each university for application deadline information. Each embassy or university has its own application submission guidelines. For inquiries related to the application process, please contact the relevant institution. 지원서류 접수 마감일이 언제인가요? 공관전형은 2.12. 오전 11 시부터 2.25. 오후 6 시까지 한국유학종합시스템으로 지원신청이 가능합니다. (일시는 한국(서울)기준) 대학전형의 경우, 서류 제출기한은 각 대학별로 다릅니다. 접수마감일은 각 대학의 홈페이지 Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 16 However, certain documents are accepted to be uploaded even after the application deadline, provided that the applicant cannot obtain the document by the application deadline. In this case, the applicants must upload a signed declaration stating that they will obtain and upload the missing document(s) by 1 August 2026 at the latest.",
+  "abstained": true,
+  "overall": null,
+  "conflict": false,
+  "ms": 895,
+  "timings": {
+   "rewrite": 0.0,
+   "retrieval": 35.1,
+   "rerank": 388.3,
+   "crag_retry": 471.5,
+   "crag": 471.8,
+   "structured_and_external": 0.0
+  },
+  "error": null,
+  "completion_tokens": null,
+  "retrieved": [
+   [
+    "sh-dissertation-2026",
+    4,
+    4
+   ],
+   [
+    "sh-phd-2026-27",
+    16,
+    16
+   ],
+   [
+    "sh-ba-ma-2026-27",
+    17,
+    17
+   ],
+   [
+    "gks-g-2026",
+    60,
+    61
+   ],
+   [
+    "sh-ba-ma-2026-27",
+    16,
+    16
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 896
+ },
+ "l028": {
+  "text": "I could not find enough evidence in ScholarAI's official documents to answer this reliably. Please check the official programme website or rephrase the question with the scholarship name.",
+  "cited": [],
+  "context": "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 6 according to the current Hungarian legislation, the monthly amount of scholarship is HUF 140,000 (cca EUR1 355 for the first phase of education (4 semesters) and HUF 180,000 (cca EUR 460) for the second phase (4 semesters) - for 12 months a year, until completion of studies. Please see details in section 1.2.1. ➢ Accommodation contribution free dormitory place (depending on institutional capacity) or a contribution of HUF 40,000/month (cca EUR 100) to accommodation costs for the whole duration of the scholarship period (Please note that if the student does not live in the dormitory, the 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 31 Research Program: 20,880,000 KRW per year 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 31 Degree Program: 16,560,000 KRW per year 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 35 (per capita GNI <= $1,135 in 2022) 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 35 countries and territories which are not LDCs (per capita GNI $4,466 - $13,845",
+  "abstained": true,
+  "overall": null,
+  "conflict": false,
+  "ms": 816,
+  "timings": {
+   "rewrite": 0.0,
+   "retrieval": 60.3,
+   "rerank": 273.2,
+   "crag_retry": 481.9,
+   "crag": 482.2,
+   "structured_and_external": 0.0
+  },
+  "error": null,
+  "completion_tokens": null,
+  "retrieved": [
+   [
+    "sh-phd-2026-27",
+    6,
+    6
+   ],
+   [
+    "gks-g-2026",
+    31,
+    31
+   ],
+   [
+    "gks-g-2026",
+    31,
+    31
+   ],
+   [
+    "gks-g-2026",
+    35,
+    35
+   ],
+   [
+    "gks-g-2026",
+    35,
+    35
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 816
+ },
+ "l029": {
+  "text": "I could not find enough evidence in ScholarAI's official documents to answer this reliably. Please check the official programme website or rephrase the question with the scholarship name.",
+  "cited": [],
+  "context": "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 6 according to the current Hungarian legislation, the monthly amount of scholarship is HUF 140,000 (cca EUR1 355 for the first phase of education (4 semesters) and HUF 180,000 (cca EUR 460) for the second phase (4 semesters) - for 12 months a year, until completion of studies. Please see details in section 1.2.1. ➢ Accommodation contribution free dormitory place (depending on institutional capacity) or a contribution of HUF 40,000/month (cca EUR 100) to accommodation costs for the whole duration of the scholarship period (Please note that if the student does not live in the dormitory, the Stipendium Hungaricum — Call for Application of the Dissertation Scholarship (spring 2025/2026), p. 3 The monthly stipend shall be paid by the host institution on a monthly basis. These provisions constitute only a contribution to the living expenses of the scholarship holder in Hungary, meaning that they may not fully cover all the living costs during the scholarship period. Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 6 monthly amount of HUF 43,700 (cca EUR2 110) contribution to the living expenses in Hungary for 12 Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 5 The amount of the monthly stipend is different in the two phases of doctoral programmes. Please see section 1.3 about financial details and section 3.1. about the details of application for doctoral programmes. 1.2.2. Study Modes Both full-degree and partial (exchange) study modes are available, in accordance with the relevant bilateral educational cooperation agreement. Full-degree programmes lead to a doctoral degree. Partial (exchange) studies are one- or two-semester-long exchange studies. If the partial (exchange) 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 65 For reference, GKS scholars are required to cover their accommodation expenses using the monthly stipend they",
+  "abstained": true,
+  "overall": null,
+  "conflict": false,
+  "ms": 971,
+  "timings": {
+   "rewrite": 0.0,
+   "retrieval": 56.4,
+   "rerank": 260.5,
+   "crag_retry": 653.6,
+   "crag": 653.9,
+   "structured_and_external": 0.0
+  },
+  "error": null,
+  "completion_tokens": null,
+  "retrieved": [
+   [
+    "sh-phd-2026-27",
+    6,
+    6
+   ],
+   [
+    "sh-dissertation-2026",
+    3,
+    3
+   ],
+   [
+    "sh-ba-ma-2026-27",
+    6,
+    6
+   ],
+   [
+    "sh-phd-2026-27",
+    5,
+    5
+   ],
+   [
+    "gks-g-2026",
+    65,
+    65
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 971
+ },
+ "l030": {
+  "text": "I could not find enough evidence in ScholarAI's official documents to answer this reliably. Please check the official programme website or rephrase the question with the scholarship name.",
+  "cited": [],
+  "context": "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 58 [superseded version: 2025 cycle (superseded)] Can I apply for this program? Yes, you may apply for the program while residing in a different country. Applicants must apply either through a Korean embassy where they hold citizenship (embassy track) or through a Korean university (university track). Embassy track applicants who are applying from a third country must check the method of application submission or interview process with the embassy. Successful candidates who are currently residing in Korea or enter Korea from a third country will not be provided with the entry airfare. 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 59 Can I apply for this program? Yes, you may apply for the program while residing in a different country. Applicants must apply either through a Korean embassy where they hold citizenship (embassy track) or through a Korean university (university track). Embassy Track applicants who are applying from a third country must check the method of application submission or interview process with the embassy. Successful candidates who are currently residing in Korea or enter Korea from a third country will not be provided with the entry airfare. Please be advised that obtaining mandatory authentications such as Apostille, consular confirmation, or certified translations for documents issued abroad may require significant time. Applicants are strongly encouraged to prepare these documents well in advance. 저는 현재 한국에 살고 있습니다. 이 프로그램에 지원할 수 있습니까? 네, 제3 국에서 체류 중이라도 프로그램에 지원할 수 있습니다. 모든 지원자는 국적 Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 20 the ranking based on criteria agreed with the Ministry of Foreign Affairs and Trade. Applicants can only apply through sending countries/territories of their nationality. 2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 58 [superseded version: 2025 cycle (superseded)] I am planning to apply through a university track. Can I submit my application to multiple universities? University track applicants can only apply to one university and one department. If an applicant is found to have applied to more than two universities, his/her application document will be excluded from the next round of evaluation. Even after the announcement of qualified applicants, scholarships may be canceled. Embassy track applicants whose application have not passed the first round may apply to a university track once more. However, applicants cannot apply for both tracks at once. Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 5–6 studies are part of the student’s degree studies in their sending higher education institutions, those who apply for partial (exchange) studies must be registered in and have a student status at a higher education institution operating outside of Hungary. In this case, applicants can only apply to those study levels they are attending attheir sending, home institutions (i.e.: doctoral level).",
+  "abstained": true,
+  "overall": null,
+  "conflict": false,
+  "ms": 1325,
+  "timings": {
+   "rewrite": 0.0,
+   "retrieval": 27.8,
+   "rerank": 494.8,
+   "crag_retry": 801.9000000000001,
+   "crag": 802.4,
+   "structured_and_external": 0.1
+  },
+  "error": null,
+  "completion_tokens": null,
+  "retrieved": [
+   [
+    "gks-g-2025",
+    58,
+    58
+   ],
+   [
+    "gks-g-2026",
+    59,
+    59
+   ],
+   [
+    "sh-ba-ma-2026-27",
+    20,
+    20
+   ],
+   [
+    "gks-g-2025",
+    58,
+    58
+   ],
+   [
+    "sh-phd-2026-27",
+    5,
+    6
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 1327
+ },
+ "l031": {
+  "text": "I could not find enough evidence in ScholarAI's official documents to answer this reliably. Please check the official programme website or rephrase the question with the scholarship name.",
+  "cited": [],
+  "context": "Stipendium Hungaricum — Call for Application of the Dissertation Scholarship (spring 2025/2026), p. 1 1.2. Doctoral studies in the Scholarship Programmes In Hungary, the duration of doctoral programmes is 8 semesters. Doctoral programmes are divided into two phases: the first phase (4 semesters) is for professional training and research, while the second phase (4 semesters) is for research and dissertation. Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 5 The amount of the monthly stipend is different in the two phases of doctoral programmes. Please see section 1.3 about financial details and section 3.1. about the details of application for doctoral programmes. 1.2.2. Study Modes Both full-degree and partial (exchange) study modes are available, in accordance with the relevant bilateral educational cooperation agreement. Full-degree programmes lead to a doctoral degree. Partial (exchange) studies are one- or two-semester-long exchange studies. If the partial (exchange) Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 5 applications are only accepted for bachelor’s, master’s, one-tier master’s, non-degree programmes and postgraduate specialist training courses OR for doctoral programmes; therefore please consider carefully your selected programme(s). Available Scholarship Types Duration Qualifications at the end of the programme Available study modes full time partial (exchang full time partial (exchange) Degree programmes Doctoral programmes 2+2 years semesters doctoral degree certificate of completion full degree and partial (exchange) Note about doctoral programmes: In Hungary, the duration of doctoral programmes is 8 semesters. Doctoral programmes are divided into two different phases: the first phase (4 semesters) is for professional training and research, while the second phase (4 semesters) is for research and dissertation. At the end of the first 4 semesters, doctoral students are obliged to take a complex exam, where the educational and research progress of the student is evaluated. Doctoral students can only continue with the second phase of their studies upon the successful completion of the complex exam. Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 14 It is very important to check the specific requirements of the particular study programme(s) about the portfolio. The type and number of the works that should be uploaded is set by the Host Institution, as well as the required file formats (photographs, audio or video files, etc). Applicants can check this information by clicking on the name of the study programme in the online application system. Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 13 - minimum 2 pages, typed in Times New Roman 12 point font size letters, written in the language of the selected study programme The work plan must indicate the resources used, the document is checked by the universities for plagiarism Letter of Recommendation - a signed Letter of Recommendation from the applicant’s former or current academic tutor or supervisor, who has a scientific degree and has an insight into the professional work of the applicant, the letter of recommendation must be written in the language of the selected study programme or in Hungarian Statement of the Supervisor (if required by the proposed Doctoral School, see section 2.3.) - a statement by the supervisor at the proposed Host Institution declaring that the supervisor undertakes to supervise the student's work within the doctoral programme (if required by the doctoral school)",
+  "abstained": true,
+  "overall": null,
+  "conflict": false,
+  "ms": 872,
+  "timings": {
+   "rewrite": 0.1,
+   "retrieval": 63.1,
+   "rerank": 422.0,
+   "crag_retry": 386.7,
+   "crag": 387.0,
+   "structured_and_external": 0.0
+  },
+  "error": null,
+  "completion_tokens": null,
+  "retrieved": [
+   [
+    "sh-dissertation-2026",
+    1,
+    1
+   ],
+   [
+    "sh-phd-2026-27",
+    5,
+    5
+   ],
+   [
+    "sh-phd-2026-27",
+    5,
+    5
+   ],
+   [
+    "sh-phd-2026-27",
+    14,
+    14
+   ],
+   [
+    "sh-phd-2026-27",
+    13,
+    13
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 873
+ },
+ "l032": {
+  "text": "Yes, the stipend covers the living expenses of the scholarship holder in Hungary. However, the allowance for family members is not provided.\nStipendium Hungaricum (bachelor's, master's, one-tier master's, non-degree) (2026/2027): Closed — the 2026/2027 cycle ended on 15 Jan 2026.\nStipendium Hungaricum (doctoral programmes) (2026/2027): Closed — the 2026/2027 cycle ended on 15 Jan 2026.\ncumulative GPA (needed to check academic requirements)\nfamily members\nCheck the official site for the next call.\nObtain a transcript showing your cumulative GPA.\nVerify the allowance for family members",
+  "cited": [
+   {
+    "key": "sh-ba-ma-2026-27"
+   },
+   {
+    "key": "sh-guide-2026-27"
+   }
+  ],
+  "context": "Stipendium Hungaricum — Call for Application of the Dissertation Scholarship (spring 2025/2026), p. 3 The monthly stipend shall be paid by the host institution on a monthly basis. These provisions constitute only a contribution to the living expenses of the scholarship holder in Hungary, meaning that they may not fully cover all the living costs during the scholarship period. Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 25 only; therefore – within the programme’s framework – visa-related assistance, additional allowance and administrative services are not provided for any accompanying people or family members. Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 26 only; therefore – within the programme’s framework – visa-related assistance, additional allowance and administrative services are not provided for any accompanying people or family members. Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 6 monthly amount of HUF 43,700 (cca EUR2 110) contribution to the living expenses in Hungary for 12 Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 10 Only these two questions refer to your parents, all the other questions in the Profile section refer to you. ScholarAI catalog · stipendium-hungaricum-2026-27 Stipendium Hungaricum (bachelor's, master's, one-tier master's, non-degree) (2026/2027): Closed — the 2026/2027 cycle ended on 15 Jan 2026. Check the official site for the next call.. Complete online application by 15 January 2026, 2 p.m. (CET); Sending Partners may set different deadlines. Frankfurter (European Central Bank reference rates), rates of 2026-12-28 Stipendium Hungaricum (bachelor's, master's, one-tier master's, non-degree) (2026/2027) — Monthly stipend (bachelor's/master's/non-degree): 43,700 HUF per month ≈ 6,587 TRY, 119 EUR; Stipendium Hungaricum (bachelor's, master's, one-tier master's, non-degree) (2026/2027) — Accommodation contribution: 40,000 HUF per month ≈ 6,029 TRY, 109 EUR; Stipendium Hungaricum (bachelor's, master's, one-tier master's, non-degree) (2026/2027) — Supplementary medical insurance: 65,000 HUF per year ≈ 9,797 TRY, 178 EUR. Converted amounts are indicative only. ScholarAI catalog · stipendium-hungaricum-phd-2026-27 Stipendium Hungaricum (doctoral programmes) (2026/2027): Closed — the 2026/2027 cycle ended on 15 Jan 2026. Check the official site for the next call.. Complete online application by 15 January 2026, 2 p.m. (CET). Frankfurter (European Central Bank reference rates), rates of 2026-12-28 Stipendium Hungaricum (doctoral programmes) (2026/2027) — Monthly stipend — first phase (4 semesters): 140,000 HUF per month ≈ 21,102 TRY, 383 EUR; Stipendium Hungaricum (doctoral programmes) (2026/2027) — Monthly stipend — second phase (4 semesters): 180,000 HUF per month ≈ 27,131 TRY, 492 EUR; Stipendium Hungaricum (doctoral programmes) (2026/2027) — Accommodation contribution: 40,000 HUF per month ≈ 6,029 TRY, 109 EUR. Converted amounts are indicative only.",
+  "abstained": false,
+  "overall": null,
+  "conflict": false,
+  "ms": 23602,
+  "timings": {
+   "rewrite": 0.0,
+   "retrieval": 56.4,
+   "rerank": 250.1,
+   "crag_retry": 465.2,
+   "crag": 465.5,
+   "structured_and_external": 3.8,
+   "generation": 22826.3
+  },
+  "error": null,
+  "completion_tokens": 245,
+  "retrieved": [
+   [
+    "sh-dissertation-2026",
+    3,
+    3
+   ],
+   [
+    "sh-phd-2026-27",
+    25,
+    25
+   ],
+   [
+    "sh-ba-ma-2026-27",
+    26,
+    26
+   ],
+   [
+    "sh-ba-ma-2026-27",
+    6,
+    6
+   ],
+   [
+    "sh-guide-2026-27",
+    10,
+    10
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 23611
+ },
+ "l033": {
+  "text": "I could not find enough evidence in ScholarAI's official documents to answer this reliably. Please check the official programme website or rephrase the question with the scholarship name.",
+  "cited": [],
+  "context": "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 6 monthly amount of HUF 43,700 (cca EUR2 110) contribution to the living expenses in Hungary for 12 Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 6 according to the current Hungarian legislation, the monthly amount of scholarship is HUF 140,000 (cca EUR1 355 for the first phase of education (4 semesters) and HUF 180,000 (cca EUR 460) for the second phase (4 semesters) - for 12 months a year, until completion of studies. Please see details in section 1.2.1. ➢ Accommodation contribution free dormitory place (depending on institutional capacity) or a contribution of HUF 40,000/month (cca EUR 100) to accommodation costs for the whole duration of the scholarship period (Please note that if the student does not live in the dormitory, the Stipendium Hungaricum — Call for Application of the Dissertation Scholarship (spring 2025/2026), p. 3 The monthly stipend shall be paid by the host institution on a monthly basis. These provisions constitute only a contribution to the living expenses of the scholarship holder in Hungary, meaning that they may not fully cover all the living costs during the scholarship period. Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 5 The amount of the monthly stipend is different in the two phases of doctoral programmes. Please see section 1.3 about financial details and section 3.1. about the details of application for doctoral programmes. 1.2.2. Study Modes Both full-degree and partial (exchange) study modes are available, in accordance with the relevant bilateral educational cooperation agreement. Full-degree programmes lead to a doctoral degree. Partial (exchange) studies are one- or two-semester-long exchange studies. If the partial (exchange) Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 12 To see all Hungarian language preparatory courses and entry requirements, please check the online application system (https://apply.stipendiumhungaricum.hu/) 2.5.6. Hungarian as a foreign language In the first year of their studies, Scholarship Holders must attend the course „Hungarian as a foreign language” offered by the host university and pass an exam at the end of the second semester (except Scholarship Holders studying in the Hungarian language). Scholarship holders who do not attend the course will not be able to receive the monthly stipend (mentioned at 1.3.). The monthly stipend for students who take the course but fail to pass the exam will be reduced to 30,000 HUF/month.",
+  "abstained": true,
+  "overall": null,
+  "conflict": false,
+  "ms": 1681,
+  "timings": {
+   "rewrite": 0.1,
+   "retrieval": 465.1,
+   "rerank": 584.1,
+   "crag_retry": 630.8,
+   "crag": 631.0,
+   "structured_and_external": 0.0
+  },
+  "error": null,
+  "completion_tokens": null,
+  "retrieved": [
+   [
+    "sh-ba-ma-2026-27",
+    6,
+    6
+   ],
+   [
+    "sh-phd-2026-27",
+    6,
+    6
+   ],
+   [
+    "sh-dissertation-2026",
+    3,
+    3
+   ],
+   [
+    "sh-phd-2026-27",
+    5,
+    5
+   ],
+   [
+    "sh-ba-ma-2026-27",
+    12,
+    12
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 1681
+ },
+ "l034": {
+  "text": "I could not find enough evidence in ScholarAI's official documents to answer this reliably. Please check the official programme website or rephrase the question with the scholarship name.",
+  "cited": [],
+  "context": "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 2 Address .......................................................................................................................................... Telephone ..................................................................................................................................... Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 2 Contacts ............................................................................................................................................ Email .............................................................................................................................................. Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 13 Email – Please type the correct email address of this family member/friend. Telephone – Please type the correct telephone number of this family member/friend. Relation to you – Here you need to add how this person is related to you: parent, sibling, spouse, fiancée, friend etc. Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 16 provided with the new e-mail address by the applicant/scholarship holder. It is always the Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 32 Further questions Should you have any further questions about the application, please contact us via: Email: stipendiumhungaricum@tpf.hu",
+  "abstained": true,
+  "overall": null,
+  "conflict": false,
+  "ms": 1063,
+  "timings": {
+   "rewrite": 0.1,
+   "retrieval": 27.7,
+   "rerank": 533.6,
+   "crag_retry": 501.40000000000003,
+   "crag": 501.7,
+   "structured_and_external": 0.0
+  },
+  "error": null,
+  "completion_tokens": null,
+  "retrieved": [
+   [
+    "sh-guide-2026-27",
+    2,
+    2
+   ],
+   [
+    "sh-guide-2026-27",
+    2,
+    2
+   ],
+   [
+    "sh-guide-2026-27",
+    13,
+    13
+   ],
+   [
+    "sh-phd-2026-27",
+    16,
+    16
+   ],
+   [
+    "sh-guide-2026-27",
+    32,
+    32
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 1064
+ },
+ "l035": {
+  "text": "{\"answer\": \"The number of GKS places in 2030 is not specified in the sources. The sources only provide information for the 2026 cycle.\", \"key_facts\": [{\"fact\": \"The number of GKS places in 2030 is not specified.\", \"source\": \"S5\"}], \"missing_information\": [\"number of GKS places in 2030\"], \"conflicts\": [], \"next_steps\": [\"Check the official site for the next call.\", \"Obtain a transcript showing your cumulative GPA.\", \"Check whether a new call has been published.\", \"Obtain a transcript showing your cumulative GPA.\", \"Check the official site for the next call.\", \"Obtain a transcript showing your cumulative GPA.\", \"Check the official site for the next call.\", \"Obtain a transcript showing your cumulative GPA.\", \"Check the official site for the next call.\", \"Obtain a transcript showing your cumulative GPA.\", \"Check the official site for the next call.\", \"Obtain a transcript showing your cumulative GPA.\", \"Check the official site for the next call.\", \"Obtain a transcript showing your cumulative GPA.\", \"Check the official site for the next call.\", \"Obtain a transcript showing your cumulative GPA.\", \"Check the official site for the next call.\", \"Obtain a transcript showing your cumulative GPA.\", \"Check the official site for the next call.\", \"Obtain a transcript showing your cumulative GPA.\", \"Check the official site for the next call.\", \"Obtain a transcript showing your cumulative GPA.\", \"Check the official site for the next call.\", \"Obtain a transcript showing your cumulative GPA.\", \"Check the official site for the next call.\", \"Obtain a transcript showing your cumulative GPA.\", \"Check the official site for the next call.\", \"Obtain a transcript showing your cumulative GPA.\", \"Check the official site for the next call.\", \"Obtain a transcript showing your cumulative GPA.\", \"Check the official site for the next call.\", \"Obtain a transcript showing your cumulative GPA.\", \"Check the official site for the next call.\", \"Obtain a transcript showing your cumulative GPA.\", \"Check the official site for the next call.\", \"Obtain a transcript showing your cumulative GPA.\", \"Check the official site for the next call.\", \"Obtain a transcript showing your cumulative GPA.\", \"Check the official site for the next call.\", \"Obtain a transcript showing your cumulative GPA.\", \"Check the official site for the next call.\", \"Obtain a transcript showing your cumulative GPA.\", \"Check the official site for the next call.\", \"Obtain a transcript showing your cumulative GPA.\", \"Check the official site for the next call.\", \"Obtain a transcript showing your cumulative GPA.\", \"Check the official site for the next call.\", \"Obtain a transcript showing your cumulative GPA.\", \"Check the official site for the next call.\", \"Obtain a transcript showing your cumulative GPA.\", \"Check the official",
+  "cited": [
+   {
+    "key": "gks-g-2026"
+   }
+  ],
+  "context": "2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 7–8 Quota No. Country Quota Canada Kyrgyzstan Ukraine Cuba Norway Uzbekistan Kazakhstan Russia Total ■ University Track ◈ General ○ General: 160 scholars from 54 countries/ R-GKS: 480 scholars from 56 countries or regions Country /Region Quota Country /Region Quota General R-GKS Total General R-GKS Total 1 Algeria 32 Mexico 2 Armenia 33 Moldova 3 Azerbaijan 34 Mongolia 4 Bangladesh 35 Morocco 5 Belarus 36 Myanmar 6 Brazil 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 29 < Submission Address > GKS Center (Selection Dept. of 2026 GKS-G) 191 Jeongjail-ro, Bundang-gu, Seongnam-si, Gyeonggi-do, 13557, Republic of Korea 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 69 The results of the second round and the list of final successful applicants will be announced on the Study in Korea GKS Notice Board. All important announcements for applicants will be posted on the Study in Korea GKS notice board, so please check the board regularly during the selection period. 저의 합격 여부에 대해 어떻게 알 수 있습니까? 1 차 심사 결과는 각 공관과 대학이 개별적으로 발표합니다. 공관전형 1 차 심사결과는 3 월 16 일까지 발표될 예정입니다. 2 차 심사 결과 및 최종합격자 명단은 스터디인코리아 GKS 공지사항을 통해 공지됩니다. 전체 지원자를 대상으로 하는 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 69 중요 공지사항은 모두 스터디인코리아 GKS 공지사항 게시판을 통해 발표되므로, 선발 기간 동안 각 지원자는 게시판을 잘 확인해주시기 바랍니다. <Korean Language Program 한국어 연수> Is it mandatory for all GKS scholars to pass at least Level 3 in TOPIK after one year of the Korean Language Program? 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 70 As of 2023, all GKS scholars will take their Korean language program at the same university where they will conduct their degree program. ScholarAI catalog · gks-graduate-2026 Global Korea Scholarship (GKS) for Graduate Degrees (2026): Closed — the 2026 cycle ended on 25 Feb 2026. Check the official site for the next call.. Embassy track online submission 11am Thu 12 Feb – 6pm Wed 25 Feb 2026 (KST); university-track deadlines are set by each university. Frankfurter (European Central Bank reference rates), rates of 2026-12-28 Global Korea Scholarship (GKS) for Graduate Degrees (2026) — Tuition: 5,000,000 KRW per semester ≈ 192,805 TRY, 3,496 EUR; Global Korea Scholarship (GKS) for Graduate Degrees (2026) — Korean language training fees: 5,200,000 KRW per year ≈ 200,517 TRY, 3,636 EUR; Global Korea Scholarship (GKS) for Graduate Degrees (2026) — Monthly allowance — Korean language programme: 14,400,000 KRW per year ≈ 555,278 TRY, 10,069 EUR. Converted amounts are indicative only.",
+  "abstained": false,
+  "overall": null,
+  "conflict": false,
+  "ms": 47894,
+  "timings": {
+   "rewrite": 0.0,
+   "retrieval": 68.7,
+   "rerank": 467.7,
+   "crag": 0.0,
+   "structured_and_external": 3.1,
+   "generation": 47354.4
+  },
+  "error": null,
+  "completion_tokens": 600,
+  "retrieved": [
+   [
+    "gks-g-2026",
+    7,
+    8
+   ],
+   [
+    "gks-g-2026",
+    29,
+    29
+   ],
+   [
+    "gks-g-2026",
+    69,
+    69
+   ],
+   [
+    "gks-g-2026",
+    69,
+    69
+   ],
+   [
+    "gks-g-2026",
+    70,
+    70
+   ]
+  ],
+  "json_valid": false,
+  "wall_ms": 47896
+ },
+ "l036": {
+  "text": "I could not find enough evidence in ScholarAI's official documents to answer this reliably. Please check the official programme website or rephrase the question with the scholarship name.",
+  "cited": [],
+  "context": "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 3 Acceptance of Scholarship for Approved Scholarship Holders ........................................... 3.6.2. Acceptance of Scholarship for Conditionally Approved Scholarship Holders ..................... The Students at Risk Subprogramme ......................................... 4.1. Mission of the Subprogramme ................................................................................................... 4.2. The differences between the application process of the subprogramme and the main Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 3 Acceptance of the Scholarship ................................................................................................... 3.6.1. Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 2–3 Acceptance of the Scholarship ................................................................................................... 3.6.1. 2026 Global Korea Scholarship — Application Guidelines for Graduate Degrees, p. 13  Score percentile should be 80% or above on a 100-point scale or be ranked in the top 20% of one’s class  CGPA must be equal to or above 2.64/4.0, 2.80/4.3, 2.91/4.5 or 3.23/5.0  Applicants must submit an academic transcript with CGPA or ranking Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 3 Acceptance of Scholarship for Approved Scholarship Holders ........................................... 3.6.2. Acceptance of Scholarship for Conditionally Approved Scholarship Holders ..................... The Students at Risk Subprogramme ......................................... 4.1. Mission of the Subprogramme ................................................................................................... 4.2. The differences between the application process of the subprogramme and the main",
+  "abstained": true,
+  "overall": null,
+  "conflict": false,
+  "ms": 1611,
+  "timings": {
+   "rewrite": 0.1,
+   "retrieval": 416.5,
+   "rerank": 526.8,
+   "crag_retry": 667.0,
+   "crag": 667.1,
+   "structured_and_external": 0.0
+  },
+  "error": null,
+  "completion_tokens": null,
+  "retrieved": [
+   [
+    "sh-ba-ma-2026-27",
+    3,
+    3
+   ],
+   [
+    "sh-ba-ma-2026-27",
+    3,
+    3
+   ],
+   [
+    "sh-phd-2026-27",
+    2,
+    3
+   ],
+   [
+    "gks-g-2026",
+    13,
+    13
+   ],
+   [
+    "sh-phd-2026-27",
+    3,
+    3
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 1612
+ },
+ "l037": {
+  "text": "I was born in 1995, so I am not old enough (S1). The monthly stipend is EUR 900 (S1). The application deadline is 1 March 2026 (S2).\nI was born in 1995, so I am not old enough\nThe monthly stipend is EUR 900\nThe application deadline is 1 March 2026\ncumulative GPA (needed to check academic requirements)\nhow to obtain a transcript showing your cumulative GPA\nCheck whether a new call has been published\nObtain a transcript showing your cumulative GPA",
+  "cited": [
+   {
+    "key": "gks-g-2025"
+   }
+  ],
+  "context": "2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 58 [superseded version: 2025 cycle (superseded)] 번역된 서류를 제출하는 방법에 대해 알려주세요. 한국어나 영어로 작성되지 않은 모든 서류는 번역공증본을 추가로 함께 제출해야 합니다. “필수제출서류”의 경우 원본 혹은 번역공증본 둘 중 하나에만 아포스티유/영사확인을 받아 제출하면 됩니다. 현지어와 영어가 병기된 서류는 별도로 번역공증을 받을 필요가 없습니다. 2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 58 [superseded version: 2025 cycle (superseded)] 저는 예전에 졸업증명서에 아포스티유를 받아 놓았습니다. 이 문서의 사본을 제출해도 될까요? 이는 단순복사본으로 간주되어 인정되지 않습니다. 사본이 컬러인지 흑백인지 여부는 중요하지 않습니다. 해당 아포스티유 서류를 발급해준 기관에서 원본 대조필 된 서류를 받아 제출하거나 한국 대사관으로부터 “등본 인증”을 받아 제출하는 경우에만 인정됩니다. 2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 58 [superseded version: 2025 cycle (superseded)] 추천서는 누구에게 받아야 하나요? 지원자의 수학 능력을 자세히 평가할 수 있는 출신 대학의 교수님 또는 학과장님 등으로부터 추천서를 받는 것을 권장합니다. 국제기구 추천 지원자의 경우, 국제기구 협력대학에서 발급받은 추천서를 제출해야 합니다. 추천서는 지원서류 제출마감일을 기준으로 1년 이내에 작성된 것이어야 합니다. 2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 58 [superseded version: 2025 cycle (superseded)] 출생증명서의 제 이름은 졸업증명서에 적힌 이름과 조금 다릅니다. 서류 간 이름이 서로 다른 경우에는 어떻게 해야 하나요? 지원자들은 여권 상 이름으로 지원해야 합니다. 제출 서류에 적힌 이름과 여권 이름이 서로 다른 경우에는 이름이 서로 다른 이유를 설명할 수 있는 정부발급 서류를 추가로 제출해 주시기 바랍니다. <Selection Results 심사 결과> How will I know if I have passed each assessment? 2025 Global Korea Scholarship — Application Guidelines for Graduate Degrees (Word), section 58 [superseded version: 2025 cycle (superseded)] 저는 다른 나라에서 학위를 취득했기 때문에 증명서류에 우리나라에서 아포스티유나 영사확인을 받을 수 없습니다. 해외에서 발급 받은 학위/성적 증명서류를 어떻게 제출해야 하나요? 해외 정부기관이나 대학에서 발급한 서류들은 해당 국가가 아포스티유 협약국에 속하는 경우에는 아포스티유를 받아 제출해야 합니다.",
+  "abstained": false,
+  "overall": null,
+  "conflict": false,
+  "ms": 19616,
+  "timings": {
+   "rewrite": 0.1,
+   "retrieval": 26.7,
+   "rerank": 642.0,
+   "crag_retry": 1005.2,
+   "crag": 1005.4,
+   "structured_and_external": 0.0,
+   "generation": 17941.8
+  },
+  "error": null,
+  "completion_tokens": 211,
+  "retrieved": [
+   [
+    "gks-g-2025",
+    58,
+    58
+   ],
+   [
+    "gks-g-2025",
+    58,
+    58
+   ],
+   [
+    "gks-g-2025",
+    58,
+    58
+   ],
+   [
+    "gks-g-2025",
+    58,
+    58
+   ],
+   [
+    "gks-g-2025",
+    58,
+    58
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 19631
+ },
+ "l038": {
+  "text": "I could not find enough evidence in ScholarAI's official documents to answer this reliably. Please check the official programme website or rephrase the question with the scholarship name.",
+  "cited": [],
+  "context": "Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 2 Previous and current education in general .................................................................................. Previous and current education in Hungary ................................................................................ Languages .......................................................................................................................................... Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 2 Provisions Covered by the Scholarship ........................................................................................ Eligibility .................................................................................... 2.1. Eligible Sending Partners .............................................................................................................. 2.2. Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 3 For Art Applicants ............................................................................................................................. For self-financed applicants who wish to continue their studies with the scholarship ................. Missing documents ............................................................................................................................... Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 2 Language knowledge .................................................................................................................... Study language of your future studies ......................................................................................... Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 3 Other Scholarships and Double Financing ........................................................................... 5.3.4. Termination of Scholarship Status ...................................................................................... Contact Details .........................................................................",
+  "abstained": true,
+  "overall": null,
+  "conflict": false,
+  "ms": 1797,
+  "timings": {
+   "rewrite": 0.1,
+   "retrieval": 587.1,
+   "rerank": 664.3,
+   "crag_retry": 545.4,
+   "crag": 545.7,
+   "structured_and_external": 0.0
+  },
+  "error": null,
+  "completion_tokens": null,
+  "retrieved": [
+   [
+    "sh-guide-2026-27",
+    2,
+    2
+   ],
+   [
+    "sh-phd-2026-27",
+    2,
+    2
+   ],
+   [
+    "sh-guide-2026-27",
+    3,
+    3
+   ],
+   [
+    "sh-guide-2026-27",
+    2,
+    2
+   ],
+   [
+    "sh-phd-2026-27",
+    3,
+    3
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 1798
+ },
+ "l039": {
+  "text": "Your chances of getting the Stipendium Hungaricum depend on your cumulative GPA (3.8 on a 100-point scale). The monthly stipend is EUR 6,587 (TRY 21,102). The application deadline is 15 January 2026 (2 p.m. CET). Check the official site for the next call.\nYour chances of getting the Stipendium Hungaricum depend on your cumulative GPA (3.8 on a 100-point scale)\nThe monthly stipend is EUR 6,587 (TRY 21,102)\nThe application deadline is 15 January 2026 (2 p.m. CET)\ncumulative GPA\nCheck your cumulative GPA\nApply to the Stipendium Hungaricum",
+  "cited": [
+   {
+    "key": "sh-phd-2026-27"
+   },
+   {
+    "key": "sh-guide-2026-27"
+   },
+   {
+    "key": "sh-ba-ma-2026-27"
+   }
+  ],
+  "context": "Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 10 their cumulative, corrected sum average is above average. Please see further details about the optional application documents in Section 3.2.3. of the Call for Application. Applicants for the Students at Risk Subprogramme are requested to read point 4 carefully, which contains the special conditions applicable to them. 2.3. Available Host Institutions and Study Programmes At these levels, 30 Hungarian higher education institutions are engaged in the Stipendium Hungaricum Programme for the 2026/2027 academic year, with about 900 study programmes in foreign languages (taught mainly in the English language). Study programmes are generally available in English and Hungarian, with some programmes offered in German and French as well. The available study programmes and host institutions are accessible through the online application system (https://apply.stipendiumhungaricum.hu/). Please note that you can only apply for these study programmes within the framework of the Stipendium Hungaricum Scholarship Programme. Applicants are eligible to apply only for those scholarship types and study fields that are determined in the educational cooperation programmes in effect between Hungary and the specific Sending Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 20 Important note: the required minimum is 56 points (on a 100-point scale). Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 20 No applicants shall receive a scholarship offer with an examination result below 56 points. Application Guide for the Stipendium Hungaricum Programme 2026/2027, p. 29 of application, AND if their cumulative, corrected sum average (“összesített korrigált kreditindex”) is higher than the students’ average performance in the particular study programme (“szakátlag”). For example, self-financed master’s students enrolled in Hungary can apply to continue their studies with the scholarship on the same master level only if they are recommended by their university and their cumulative, corrected sum average is above average. Stipendium Hungaricum — Call for Applications for bachelor's, master's, one-tier master's and non-degree programmes 2026/2027, p. 4 Since 2013, the number of Stipendium Hungaricum scholarship holders has grown significantly, at the same time increasing the ratio of self-financed international students in Hungarian universities. Between 2013 and 2019, the ratio of international students studying in Hungarian higher education institutions has doubled, and the ratio of Stipendium Hungaricum scholarship holders among them has ScholarAI catalog · stipendium-hungaricum-2026-27 Stipendium Hungaricum (bachelor's, master's, one-tier master's, non-degree) (2026/2027): Closed — the 2026/2027 cycle ended on 15 Jan 2026. Check the official site for the next call.. Complete online application by 15 January 2026, 2 p.m. (CET); Sending Partners may set different deadlines. Frankfurter (European Central Bank reference rates), rates of 2026-12-28 Stipendium Hungaricum (bachelor's, master's, one-tier master's, non-degree) (2026/2027) — Monthly stipend (bachelor's/master's/non-degree): 43,700 HUF per month ≈ 6,587 TRY, 119 EUR; Stipendium Hungaricum (bachelor's, master's, one-tier master's, non-degree) (2026/2027) — Accommodation contribution: 40,000 HUF per month ≈ 6,029 TRY, 109 EUR; Stipendium Hungaricum (bachelor's, master's, one-tier master's, non-degree) (2026/2027) — Supplementary medical insurance: 65,000 HUF per year ≈ 9,797 TRY, 178 EUR. Converted amounts are indicative only. ScholarAI catalog · stipendium-hungaricum-phd-2026-27 Stipendium Hungaricum (doctoral programmes) (2026/2027): Closed — the 2026/2027 cycle ended on 15 Jan 2026. Check the official site for the next call.. Complete online application by 15 January 2026, 2 p.m. (CET). Frankfurter (European Central Bank reference rates), rates of 2026-12-28 Stipendium Hungaricum (doctoral programmes) (2026/2027) — Monthly stipend — first phase (4 semesters): 140,000 HUF per month ≈ 21,102 TRY, 383 EUR; Stipendium Hungaricum (doctoral programmes) (2026/2027) — Monthly stipend — second phase (4 semesters): 180,000 HUF per month ≈ 27,131 TRY, 492 EUR; Stipendium Hungaricum (doctoral programmes) (2026/2027) — Accommodation contribution: 40,000 HUF per month ≈ 6,029 TRY, 109 EUR. Converted amounts are indicative only.",
+  "abstained": false,
+  "overall": null,
+  "conflict": false,
+  "ms": 27635,
+  "timings": {
+   "rewrite": 0.0,
+   "retrieval": 59.1,
+   "rerank": 421.8,
+   "crag_retry": 619.3000000000001,
+   "crag": 619.5,
+   "structured_and_external": 7.7,
+   "generation": 26526.0
+  },
+  "error": null,
+  "completion_tokens": 253,
+  "retrieved": [
+   [
+    "sh-ba-ma-2026-27",
+    10,
+    10
+   ],
+   [
+    "sh-phd-2026-27",
+    20,
+    20
+   ],
+   [
+    "sh-phd-2026-27",
+    20,
+    20
+   ],
+   [
+    "sh-guide-2026-27",
+    29,
+    29
+   ],
+   [
+    "sh-ba-ma-2026-27",
+    4,
+    4
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 27643
+ },
+ "l040": {
+  "text": "The Stipendium Hungaricum scholarship is open right now.\nStipendium Hungaricum scholarship is open right now\ncumulative GPA (needed to check academic requirements)\napplication deadline\nCheck the eligibility criteria\nObtain a transcript showing your cumulative GPA",
+  "cited": [
+   {
+    "key": "sh-phd-2026-27"
+   }
+  ],
+  "context": "Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 16 scholarship. The information provided on the application – including the study programmes and their order of Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 26 Under the regulations of Government Decree 51/2007. (III. 26.), Scholarship Holders are entitled to be awarded the National Higher Education Scholarship (\"nemzeti felsőoktatási ösztöndíj”) Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 8 ➢ Those former Stipendium Hungaricum Scholarship Holders who were awarded scholarships for full degree studies and who are now re-applying for full degree or partial (exchange) studies in the same cycle of education (doctoral level) – (therefore, those Stipendium Hungaricum Scholarship Holders can apply for the programme who wish to continue their studies at a different cycle of education, e.g. master’s student Scholarship Holders can apply for doctoral studies!) are now re-applying for the programme for any cycles of education while they still have a scholarship status at the time of application (unless they withdraw their former scholarship before the application deadline) and will not receive their degree until 31 August 2026 Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 18 Foundation until 1st August 2026 successful applicants accept their scholarship in the online system (if relevant, any missing documents are also uploaded) Stipendium Hungaricum — Call for Applications for doctoral programmes 2026/2027, p. 19 ➢ have postponed their scholarship awarded in the 2022/23, 2023/24 or 2024/25 application round, but did not travel to Hungary and did not start their studies the next year, nor did",
+  "abstained": false,
+  "overall": null,
+  "conflict": false,
+  "ms": 10464,
+  "timings": {
+   "rewrite": 0.1,
+   "retrieval": 519.8,
+   "rerank": 599.2,
+   "crag": 0.0,
+   "structured_and_external": 0.0,
+   "generation": 9344.9
+  },
+  "error": null,
+  "completion_tokens": 109,
+  "retrieved": [
+   [
+    "sh-phd-2026-27",
+    16,
+    16
+   ],
+   [
+    "sh-phd-2026-27",
+    26,
+    26
+   ],
+   [
+    "sh-phd-2026-27",
+    8,
+    8
+   ],
+   [
+    "sh-phd-2026-27",
+    18,
+    18
+   ],
+   [
+    "sh-phd-2026-27",
+    19,
+    19
+   ]
+  ],
+  "json_valid": true,
+  "wall_ms": 10465
+ }
+}
