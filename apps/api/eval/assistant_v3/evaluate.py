@@ -41,7 +41,8 @@ def score(case: dict, out: dict) -> list[str]:
 
 
 def run(split: str) -> list[dict]:
-    cases = json.loads((HERE / "cases.json").read_text())
+    name = "unseen2.json" if split == "unseen2" else "cases.json"
+    cases = json.loads((HERE / name).read_text())
     rows = []
     with SessionLocal() as db:
         for case in cases:
