@@ -1,0 +1,4 @@
+warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+B6 field_of_study: expected 'Nursing', got ['Nursing Science']
+B7 field_of_study: expected 'Physics', got []
+{"facts": 68, "facts_ok": 66, "first_ok": 66, "absent": 16, "invented": 0, "decisions": 32, "decided_ok": 32, "wrongly_failed": 0, "wrongly_met": 0}

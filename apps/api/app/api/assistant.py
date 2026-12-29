@@ -149,6 +149,7 @@ def _hosted(question: str, answer: dict):
         logger.error(json.dumps({"event": "assistant_writer_error", "error": type(exc).__name__}))
         yield _event("rewrite_skipped", {"reason": "unavailable"})
         return
+    text = writer.finish(text, answer)
     if found := writer.problems(text, answer):
         logger.info(json.dumps({"event": "assistant_rewrite_rejected", "problems": found}))
         yield _event("rewrite_skipped", {"reason": "failed_check"})
@@ -206,9 +207,10 @@ def check_draft(
             and isinstance(s.get("n"), int)
             and isinstance(s.get("quote"), str)
         ]
-    if writer.problems(body.text, answer):
+    text = writer.finish(body.text, answer)
+    if writer.problems(text, answer):
         return {"accepted": False}
-    answer.update(evidence_text=answer["text"], text=body.text.strip(), mode="device")
+    answer.update(evidence_text=answer["text"], text=text, mode="device")
     if message:
         message.answer = answer
         db.commit()

@@ -379,3 +379,21 @@ def test_document_facts_fill_and_outrank_the_typed_profile():
     assert profile["languages"] == {"ielts": 6.5}
     # A grade without its scale cannot be compared, so the typed pair stays.
     assert with_document_facts(typed, [("gpa", 85)])["gpa"] == 3.9
+
+
+def test_a_rewrite_gets_its_sources_and_may_not_drop_an_amount():
+    from app.assistant import writer
+
+    answer = {
+        "lang": "en",
+        "text": "Example Award, 2026 call:\n- Stipend: 43,700 HUF per month [1]\n"
+        "- Housing: 40,000 HUF per month [2]\n\nThis call is closed.",
+        "sources": [{"n": 1, "quote": "43,700 HUF"}, {"n": 2, "quote": "40,000 HUF"}],
+    }
+    good = writer.finish("It pays 43,700 HUF a month. Housing adds 40,000 HUF a month.", answer)
+    assert "month [1]." in good and "month [2]." in good and good.endswith("This call is closed.")
+    assert writer.problems(good, answer) == []
+    vague = writer.finish("It pays HUF 43,700 a month and covers housing costs.", answer)
+    assert any("leaves out" in p for p in writer.problems(vague, answer))
+    invented = writer.finish("It pays 43,700 HUF and 40,000 HUF, plus 900 EUR.", answer)
+    assert any("not in the evidence" in p for p in writer.problems(invented, answer))
