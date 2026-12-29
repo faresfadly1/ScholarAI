@@ -85,6 +85,28 @@ def column_text(page):
     return ordered(main) + "\n" + ordered(sidebar)
 
 
+def cv_docx_lines(document):
+    """A CV in Word, in reading order. Many use a table with the label in the first column."""
+    from app.parsers.cv import heading
+
+    for item in document.iter_inner_content():
+        if not hasattr(item, "rows"):
+            yield item.text
+            continue
+        for row in item.rows:
+            cells = []
+            for cell in row.cells:  # a merged cell is returned once per column
+                value = cell.text.strip()
+                if value and value not in cells:
+                    cells.append(value)
+            if len(cells) == 2 and "\n" not in cells[0] and heading(cells[0]):
+                yield from cells
+            elif len(cells) == 2 and len(cells[0]) <= 30 and "\n" not in cells[0]:
+                yield f"{cells[0].rstrip(':')}: {cells[1]}"
+            elif cells:
+                yield from cells if any("\n" in c for c in cells) else [" | ".join(cells)]
+
+
 def parse_pages(data, mime, columns=False):
     pages = []
     if mime == "application/pdf":
@@ -101,9 +123,14 @@ def parse_pages(data, mime, columns=False):
                 pages.append({"page": i + 1, "text": normalize(text)})
     elif "wordprocessingml" in mime:
         document = Docx(io.BytesIO(data))
-        text = "\n".join(p.text for p in document.paragraphs)
-        for table in document.tables:
-            text += "\n" + "\n".join(" | ".join(c.text for c in row.cells) for row in table.rows)
+        if columns:
+            text = "\n".join(cv_docx_lines(document))
+        else:
+            text = "\n".join(p.text for p in document.paragraphs)
+            for table in document.tables:
+                text += "\n" + "\n".join(
+                    " | ".join(c.text for c in row.cells) for row in table.rows
+                )
         # DOCX layout is not paginated reliably; page 1 denotes the extracted text section.
         pages = [{"page": 1, "text": normalize(text)}]
     else:
@@ -126,20 +153,21 @@ DEGREE = (
     r"|B\.\s?Sc\.?|BSc|B\.\s?Eng\.?|BEng|B\.S\.|B\.A\.)(?![A-Za-z])"
 )
 PATTERNS = {
-    "gpa": r"(?:cumulative\s+)?GPA\s*[:=]?\s*(\d+(?:\.\d+)?)\s*(?:/|out of)\s*(\d+(?:\.\d+)?)",
+    "gpa": r"(?:(?:cumulative\s+)?C?GPA|grade point average|not ortalamas[ıi]|\bG?ANO)\s*[:=|]?\s*"
+    r"(\d+(?:[.,]\d+)?)\s*(?:/|out of)\s*(\d+(?:[.,]\d+)?)",
     "toefl": r"(?:TOEFL(?:\s+iBT)?(?:\s+Total)?\s*(?:Score)?|Total\s+Score)\s*[:=]?\s*(\d{2,3})",
     "ielts": r"(?:IELTS(?:\s+Academic)?(?:\s+Overall)?(?:\s+Band)?(?:\s+Score)?|Overall Band Score)\s*[:=]?\s*(\d(?:\.\d)?)",
     "graduation_date": r"(?:Expected\s+)?Graduation(?:\s+Date)?\s*:\s*(\d{4}-\d{2}-\d{2})",
     "test_date": r"Test Date\s*:\s*(\d{4}-\d{2}-\d{2})",
     "field_of_study": r"(?:Major|Field of Study|"
     + DEGREE
-    + r"(?:\s*\(Hons\))?\s+in)\s*:?\s*([^\n]+)",
+    + r"(?:\s*\(Hons\))?\s+in)\b\s*:?\s*([^\n]+)",
     "degree": DEGREE,
 }
 # A self-reported score in a CV names its test explicitly; a bare "Total Score" is not enough.
 CV_LANGUAGE = {
-    "toefl": r"TOEFL(?:\s+iBT)?(?:\s+Total)?(?:\s+Score)?\s*[:=(]?\s*(\d{2,3})",
-    "ielts": r"IELTS(?:\s+Academic)?(?:\s+Overall)?(?:\s+Band)?(?:\s+Score)?\s*[:=(]?\s*(\d(?:\.\d)?)",
+    "toefl": r"TOEFL(?:\s+iBT)?(?:\s+Total)?(?:\s+Score)?\s*[:=(|–-]?\s*(\d{2,3})",
+    "ielts": r"IELTS(?:\s+Academic)?\s*[:=(|–-]?\s*(?:Overall)?(?:\s+Band)?(?:\s+Score)?\s*[:=(|–-]?\s*(\d(?:\.\d)?)",
 }
 LANGUAGE_DOCUMENTS = {"toefl": "TOEFL certificate", "ielts": "IELTS certificate"}
 
@@ -171,7 +199,7 @@ SKILLS = [
 
 
 def extract_facts(pages, document_type, today=None):
-    from app.parsers.cv import cv_facts
+    from app.parsers.cv import PLANNED_TEST, cv_facts
 
     facts = []
     extras = {}
@@ -185,9 +213,13 @@ def extract_facts(pages, document_type, today=None):
                     continue
                 pattern = CV_LANGUAGE[key]
             for match in re.finditer(pattern, page["text"], re.I):
+                if document_type == "CV" and key in LANGUAGE_DOCUMENTS:
+                    start = page["text"].rfind("\n", 0, match.start()) + 1
+                    if PLANNED_TEST.search(page["text"][start : match.start()]):
+                        continue
                 value = match.group(match.lastindex or 1)
                 if key in {"gpa", "toefl", "ielts"}:
-                    value = float(match.group(1))
+                    value = float(match.group(1).replace(",", "."))
                 elif key == "degree":
                     # Every bachelor spelling is one level; the snippet keeps the original wording.
                     value = "Bachelor"
@@ -217,7 +249,7 @@ def extract_facts(pages, document_type, today=None):
                     facts.append(
                         ExtractedFact(
                             key="gpa_scale",
-                            value=float(match.group(2)),
+                            value=float(match.group(2).replace(",", ".")),
                             page=page["page"],
                             snippet=match.group(0),
                             confidence=0.96,

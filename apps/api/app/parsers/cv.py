@@ -7,6 +7,7 @@ never treated as an official certificate.
 """
 
 import re
+import unicodedata
 from datetime import date
 
 from app.schemas.contracts import ExtractedFact
@@ -68,19 +69,29 @@ LANGUAGE_NAMES = [
     "Filipino", "Mandarin", "Cantonese", "Berber", "Tigrinya", "Wolof", "Zulu", "Afrikaans",
 ]  # fmt: skip
 CEFR = r"\b([ABC][12])\b"
+# Matched against folded text: lower case, no accents, "&" read as "and".
 SECTIONS = {
-    "summary": r"summary|profile|about me|objective",
-    "contact": r"contact(?: information)?|personal (?:details|information)",
-    "education": r"education(?:al background)?|academic background",
-    "experience": r"(?:work |professional )?experience|employment(?: history)?|internships?",
-    "projects": r"projects?",
-    "certificates": r"certificates?|certifications?|courses|licen[cs]es",
-    "skills": r"(?:technical |soft |core )?skills|competencies",
-    "languages": r"languages?",
-    "research": r"research|publications?",
-    "awards": r"awards?|honou?rs|achievements",
-    "volunteering": r"volunteer(?:ing)?|activities",
-    "references": r"references?",
+    "summary": r"(?:professional |career |personal )?(?:summary|profile|statement|objective)s?|about me|ozet|hakkimda",
+    "contact": r"contact(?: information| details)?|personal (?:details|information|data)|iletisim|"
+    r"kisisel bilgiler",
+    "education": r"education(?:al)?(?: background| history| qualifications?| and (?:training|qualifications?))?|"
+    r"academic (?:background|qualifications?|history|record)|qualifications|studies|"
+    r"egitim(?: bilgileri| durumu)?|ogrenim|التعليم|المؤهلات(?: العلميه)?",
+    "experience": r"(?:(?:work|professional|relevant|career) )?(?:experiences?|history|background)|"
+    r"employment(?: history| record)?|work|career(?: history)?|internships?|"
+    r"(?:is|mesleki) deneyim(?:i|leri)?|deneyim(?:ler)?|is tecrubesi|stajlar?|الخبرات?(?: العمليه)?",
+    "projects": r"(?:(?:academic|personal|selected) )?projects?|projeler",
+    "certificates": r"(?:language )?certificates?|certifications?(?: and training)?|courses(?: and training)?|"
+    r"trainings?|licen[cs]es|(?:language )?tests?|test scores|sertifikalar?",
+    "skills": r"(?:(?:technical|soft|core|key|computer|digital|it) )?skills|competenc(?:ies|es)|software|"
+    r"yetenekler|beceriler|المهارات",
+    "languages": r"languages?(?: skills| proficiency)?|(?:yabanci )?dil(?:ler)?|اللغات",
+    "research": r"research(?: experience| interests)?|publications?|yayinlar",
+    "awards": r"(?:awards?|honou?rs|achievements|scholarships)(?: and (?:awards?|honou?rs|achievements|scholarships))?|oduller",
+    "volunteering": r"volunteer(?:ing)?(?: work| experience)?|voluntary work|(?:extracurricular )?activities|"
+    r"organi[sz]ations|memberships|gonullu\w*(?: calismalar\w*)?",
+    "interests": r"interests|hobbies(?: and interests)?|ilgi alanlari",
+    "references": r"refere(?:nces?|es)|referanslar",
 }
 MONTH = {
     m: i + 1
@@ -88,15 +99,68 @@ MONTH = {
         ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
     )
 }
+MONTH |= {
+    "oca": 1,
+    "sub": 2,
+    "nis": 4,
+    "haz": 6,
+    "tem": 7,
+    "agu": 8,
+    "eyl": 9,
+    "eki": 10,
+    "kas": 11,
+    "ara": 12,
+}  # Turkish; "mar" and "may" are the same in both languages
+OPEN_WORDS = (
+    r"present|current(?:ly)?|now|ongoing|today|expected|to date|in progress|halen|devam|günümüz"
+)
+_START = r"(?:(?P<m1>[^\W\d_]{3,9})\.?,?\s+|(?P<n1>0?[1-9]|1[0-2])[/.])?(?P<y1>(?:19|20)\d{2})"
+_END = r"(?:(?P<m2>[^\W\d_]{3,9})\.?,?\s+|(?P<n2>0?[1-9]|1[0-2])[/.])?(?P<y2>(?:19|20)\d{2})"
 DATE_RANGE = re.compile(
-    r"(?:(?P<m1>[A-Za-z]{3,9})\.?,?\s+)?(?P<y1>(?:19|20)\d{2})\s*[-–—]\s*(?:(?:(?P<m2>[A-Za-z]{3,9})\.?,?\s+)?"
-    r"(?P<y2>(?:19|20)\d{2})|(?P<open>present|current|now|ongoing|today|expected))",
+    rf"{_START}\s*(?:[-–—]|to|until)\s*(?:{_END}(?P<planned>\s*\(?expected)?|(?P<open>{OPEN_WORDS}))",
     re.I,
 )
-OPEN_START = re.compile(
-    r"(?P<m1>[A-Za-z]{3,9})\.?,?\s+(?P<y1>(?:19|20)\d{2})\s*[-–—]\s*(?P<open>present|current|now)",
+GRADUATED = re.compile(
+    r"(?P<planned>expected(?: graduation)?|graduating|anticipated)?\W*"
+    r"(?P<done>graduated|graduation(?: date)?|completed|awarded|conferred|mezuniyet)?\W*(?:in|:)?\s*"
+    r"(?P<m2>[^\W\d_]{3,9})?\.?,?\s*(?P<y2>(?:19|20)\d{2})",
     re.I,
 )
+DEGREE_WORD = re.compile(
+    r"(?<![A-Za-z])(?P<doctorate>ph\.?\s?d\b|doctor(?:ate)?\b(?! of medicine)|doktora)|"
+    r"(?P<master>master(?:'s|’s)?\b|m\.\s?sc\b|msc\b|m\.?\s?eng\b|m\.\s?a\.|mba\b|m\.?phil\b|"
+    r"y[üu]ksek lisans)|"
+    r"(?P<bachelor>undergraduate|bachelor(?:'s|’s)?\b|b\.?\s?sc\b|b\.?\s?eng\b|b\.\s?a\.|b\.\s?s\.|"
+    r"ba\b(?= (?:in|\())|bs\b(?= in)|bba\b|b\.?\s?tech\b|licence\b|lisans\b)",
+    re.I,
+)
+SCHOOL = (
+    r"universit|üniversite|institut|college|school|academy|akademi|polytechnic|politecnic|جامعة"
+)
+ROLE = (
+    r"intern|engineer|developer|assistant|analyst|manager|consultant|specialist|officer|researcher|"
+    r"technician|administrator|lead|designer|scientist|teacher|tutor|nurse|doctor|lecturer|editor|"
+    r"accountant|coordinator|supervisor|architect|programmer|director|clerk|representative|"
+    r"mühendis|uzman|stajyer|öğretmen|asistan"
+)
+SELF_LEVEL = r"native|mother tongue|first language|ana ?dil"
+#: A score someone hopes for is not a score.
+PLANNED_TEST = re.compile(
+    r"target|aim|goal|plan|hop(?:e|ing)|expect|prepar|will (?:take|sit)|going to|scheduled|booked|"
+    r"mock|practi[cs]e|hedef|objective",
+    re.I,
+)
+LOCAL_LANGUAGES = {
+    "Türkçe": "Turkish", "İngilizce": "English", "Almanca": "German", "Fransızca": "French",
+    "Arapça": "Arabic", "Rusça": "Russian", "İspanyolca": "Spanish", "İtalyanca": "Italian",
+    "Korece": "Korean", "Japonca": "Japanese", "Çince": "Chinese", "Farsça": "Persian",
+}  # fmt: skip
+
+
+def folded(text):
+    """Lower case without accents, so that "EĞİTİM", "Eğitim" and "egitim" are one word."""
+    text = unicodedata.normalize("NFKD", text.replace("ı", "i").replace("İ", "I")).lower()
+    return "".join(c for c in text if not unicodedata.combining(c))
 
 
 def collapse_spacing(line):
@@ -108,16 +172,26 @@ def collapse_spacing(line):
 
 def heading(line):
     text = line.strip().rstrip(":").strip()
-    if not text or len(text) > 40 or not (text.isupper() or text.istitle()):
+    if not text or len(text) > 45 or not (text[0].isupper() or not text[0].isascii()):
         return None
+    plain = re.sub(r"\s+", " ", folded(text).replace("&", "and"))
     for name, pattern in SECTIONS.items():
-        if re.fullmatch(pattern, text, re.I):
+        if re.fullmatch(pattern, plain):
             return name
     return None
 
 
 def month_number(word):
-    return MONTH.get((word or "")[:3].lower())
+    return MONTH.get(folded(word or "")[:3])
+
+
+def range_ends(match):
+    """((year, month or None), the same for the end or None while it is still going on)."""
+    g = match.groupdict()
+    start = (int(g["y1"]), int(g["n1"]) if g.get("n1") else month_number(g.get("m1")))
+    if not g.get("y2"):
+        return start, None
+    return start, (int(g["y2"]), int(g["n2"]) if g.get("n2") else month_number(g.get("m2")))
 
 
 def birth_date(text):
@@ -168,33 +242,39 @@ def cv_facts(pages, today=None):
     if not lines:
         return facts, extras
 
-    # Name: the first short line that looks like a person's name.
-    for page, line in lines[:6]:
-        words = line.split()
+    # Name: a labelled line, or the first short piece of the header that looks like a person's name.
+    title = r"curriculum vitae|resume|cv|ozgecmis|europass|personal details"
+    for page, line in lines[:8]:
+        labelled = re.match(r"(?:full )?name\s*:\s*(.+)$", line, re.I)
+        piece = (labelled.group(1) if labelled else re.split(r"\s*[|•]\s*", line)[0]).strip()
+        words = piece.split()
         if (
-            2 <= len(words) <= 4
-            and not re.search(r"[\d@/:|]", line)
-            and not heading(line)
-            and not re.fullmatch(r"(?:curriculum vitae|r[ée]sum[ée]|cv)(?: of)?", line, re.I)
+            2 <= len(words) <= 5
+            and not re.search(r"[\d@/:,]", piece)
+            and not heading(piece)
+            and not re.fullmatch(rf"(?:{title})(?: of)?", folded(piece))
+            and not re.search(SCHOOL + r"|\b(?:and|of|for|citizen)\b", piece, re.I)
             and all(w[:1].isupper() for w in words)
         ):
-            facts.append(fact("name", " ".join(w.capitalize() for w in words), page, line, 0.85))
+            name = " ".join(w.capitalize() for w in words) if piece.isupper() else piece
+            facts.append(fact("name", name, page, line, 0.85))
             break
-    # Location: a "City, Country" header line (often letter-spaced).
-    for page, line in lines[:8]:
-        collapsed = collapse_spacing(line)
-        match = re.search(r"([A-Za-zÀ-ÿ.'-]{2,40}),\s*([A-Za-zÀ-ÿ .'-]{2,40})$", collapsed)
-        if match and match.group(2).strip().lower() in COUNTRY_NAMES:
-            facts.append(
-                fact(
-                    "location_country",
-                    COUNTRY_NAMES[match.group(2).strip().lower()],
-                    page,
-                    line,
-                    0.85,
-                )
-            )
-            break
+    # Location: "City, Country" in the header, in a header made of pieces, or on a line of its own.
+    section = None
+    for index, (page, line) in enumerate(lines):
+        section = heading(line) or section
+        for piece in re.split(r"\s*[|•]\s*", collapse_spacing(line)):
+            match = re.search(r"([^\W\d_][^\W\d_.' -]{1,40}),\s*([^\W\d_][^\d,|]{1,40})$", piece)
+            country = COUNTRY_NAMES.get(match.group(2).strip().lower()) if match else None
+            whole = match and match.group(0) == piece
+            if country and (
+                index < 8 and section in (None, "contact") or whole and section == "contact"
+            ):
+                facts.append(fact("location_country", country, page, line, 0.85))
+                break
+        else:
+            continue
+        break
 
     text_all = "\n".join(line for _, line in lines)
     for page, line in lines:
@@ -207,27 +287,31 @@ def cv_facts(pages, today=None):
         if birth and (born := birth_date(birth.group(1))):
             facts.append(fact("date_of_birth", born, page, line, 0.9))
         nationality = re.search(
-            r"(?:nationality|citizenship)\s*:\s*([A-Za-z ]{3,30})|"
-            r"(?:\d{2}[- ]years?[- ]old|\bI am an?)\s+(" + "|".join(DEMONYMS) + r")\b",
+            r"(?:nationality|citizenship|uyru[gğ]u?)\s*:\s*([A-Za-zÀ-ÿ ]{3,30})|"
+            r"(?:\d{2}[- ]years?[- ]old|\bI am an?)\s+(" + "|".join(DEMONYMS) + r")\b|"
+            r"\b(" + "|".join(DEMONYMS) + r") (?:citizen|national)\b",
             line,
             re.I,
         )
         if nationality:
-            raw = (nationality.group(1) or nationality.group(2)).strip().lower()
+            raw = next(g for g in nationality.groups() if g).strip().lower()
             country = DEMONYMS.get(raw) or COUNTRY_NAMES.get(raw)
             if country:
                 facts.append(fact("nationality", country, page, line, 0.85))
-        for language in LANGUAGE_NAMES:
-            match = re.search(rf"\b{language}\b\s*[:(–-]\s*([^)\n]{{0,40}})", line)
+        spoken = [(x, x) for x in LANGUAGE_NAMES] + list(LOCAL_LANGUAGES.items())
+        for word, language in spoken:
+            match = re.search(
+                rf"\b{word}\b(?:\s*[:(|–-]\s*|\s+(?={CEFR}|{SELF_LEVEL}))([^),;\n]{{0,40}})", line
+            )
             if not match:
                 continue
-            detail = match.group(1)
+            detail = match.groups()[-1]
             level = re.search(CEFR, detail)
             value = (
                 level.group(1).upper()
                 if level
                 else "NATIVE"
-                if re.search(r"native|mother tongue", detail, re.I)
+                if re.search(SELF_LEVEL, detail, re.I)
                 else None
             )
             extras["languages"].append({"language": language, "level": value, "snippet": line})
@@ -246,56 +330,87 @@ def cv_facts(pages, today=None):
             entries.append((section, page, line))
 
     education = [(p, ln) for s, p, ln in entries if s == "education"]
-    for index, (page, line) in enumerate(education):
-        level = re.search(
-            r"\b(undergraduate|bachelor(?:'s)?|b\.?\s?sc|bsc|b\.?eng|beng|master(?:'s)?|m\.?\s?sc|"
-            r"msc|ph\.?d|doctor(?:ate)?)\b",
-            line,
-            re.I,
+    starts = [i for i, (_, ln) in enumerate(education) if DEGREE_WORD.search(ln)]
+    for number, index in enumerate(starts):
+        page, line = education[index]
+        level = DEGREE_WORD.search(line)
+        degree = level.lastgroup.capitalize()
+        # The entry runs to the next degree. A school named on the line above belongs to it when
+        # the CV puts the school first.
+        until = starts[number + 1] if number + 1 < len(starts) else len(education)
+        own = [ln for _, ln in education[index : min(until, index + 4)]]
+        above = education[index - 1][1] if index and index - 1 not in starts else ""
+        school_first = bool(re.search(SCHOOL, above, re.I)) and (
+            number == 0 or re.search(SCHOOL, education[starts[0] - 1][1] if starts[0] else "", re.I)
         )
-        if not level:
-            continue
-        word = level.group(1).lower()
-        degree = (
-            "Master"
-            if word.startswith("m")
-            else "Doctorate"
-            if word.startswith(("ph", "doc"))
-            else "Bachelor"
-        )
-        parts = [p.strip() for p in line.split(",")]
+        if school_first and number + 1 < len(starts) and len(own) > 1:
+            own = [x for i, x in enumerate(own) if i == 0 or not re.search(SCHOOL, x, re.I)]
         institution = next(
-            (p for p in parts if re.search(r"universit|institute|college|school|academy", p, re.I)),
+            (
+                piece.strip()
+                for ln in [line, *([above] if school_first else []), *own[1:]]
+                for piece in re.split(r"[,|]|\s[–—-]\s", ln)
+                if re.search(SCHOOL, piece, re.I)
+            ),
             "",
         )
+        institution = re.sub(r"^(?:19|20)\d{2}\s*[-–—]\s*(?:19|20)\d{2}\W*", "", institution)
         field = ""
         after = line[level.end() :].lstrip(".")
+        inner = re.match(
+            r"\s*of (?:science|engineering|arts|technology)\s*\(([^)\d]{4,60})\)", after, re.I
+        )
+        if inner and not re.match(r"hons?\b|honou?rs", inner.group(1), re.I):
+            field = inner.group(1).strip()
         field_match = re.match(
-            r"\s*(?:'s|’s)?\s*(?:degree\b)?\s*(?:\((?:hons?|honou?rs)\.?\))?\s*"
+            r"\s*(?:'s|’s|\))?\s*(?:degree\b)?\s*(?:\((?:hons?|honou?rs)\.?\))?\s*"
             r"(?:of science\b|of engineering\b|of arts\b)?\s*(?:\((?:hons?|honou?rs)\.?\))?\s*"
-            r"(?:,|\bin\b|\bof\b|-|–|:)?\s*([A-Za-z][^,|(\d]+)",
+            r"(?:,|\bin\b|\bof\b|-|–|:|\|)?\s*([^\W\d_][^,|(\d—]+)",
             after,
             re.I,
         )
-        if field_match and not re.search(
-            r"universit|institute|college|school|academy|^(?:at|from|degree|student|graduate|with|"
-            r"present|expected)\b|^(?:" + "|".join(MONTH) + r")[a-z]*\W*$",
-            field_match.group(1).strip(),
-            re.I,
+        if (
+            not field
+            and field_match
+            and not re.search(
+                SCHOOL + r"|^(?:at|from|degree|student|graduate|with|"
+                r"present|expected)\b|^(?:" + "|".join(MONTH) + r")[a-z]*\W*$",
+                field_match.group(1).strip(),
+                re.I,
+            )
         ):
             field = re.split(r"\s+(?:at|from)\s+|\s[-–—]\s", field_match.group(1))[0]
             # "Bachelor of Technology in Mechanical Engineering": the subject follows "in".
             field = re.split(r"\bin\s+", field)[-1].strip(" .:-–—")
-        dates_line = " ".join(ln for _, ln in education[index : index + 3])
-        dates = DATE_RANGE.search(dates_line)
+        span = next((m for ln in own if (m := DATE_RANGE.search(ln))), None)
+        if not span and above and not (number and index - 1 == starts[number - 1]):
+            span = DATE_RANGE.search(above) if school_first else None
+        single = None
+        if not span:
+            single = next(
+                (
+                    m
+                    for ln in own
+                    for m in GRADUATED.finditer(ln)
+                    if m.group("planned") or m.group("done")
+                ),
+                None,
+            )
+        end = range_ends(span)[1] if span else None
+        if single:
+            end = (int(single.group("y2")), month_number(single.group("m2")))
+        found = span or single
+        planned = bool(found and (found.group("planned") or span and span.group("open")))
         status = None
-        if dates and dates.group("open"):
+        if end:
+            # A date in the current year without a month is taken as completed, as before.
+            later = (end[0], end[1] or 1) > (today.year, today.month)
+            status = "in_progress" if later or planned else "completed"
+        elif planned:
             status = "in_progress"
-        elif dates and dates.group("y2"):
-            status = "completed" if int(dates.group("y2")) <= today.year else "in_progress"
         if (
             re.search(
-                r"final (?:semester|year)|currently (?:studying|completing|pursuing|enrolled)|"
+                r"final[- ](?:semester|year)|currently (?:studying|completing|pursuing|enrolled)|"
                 r"expected graduation|graduating in",
                 text_all,
                 re.I,
@@ -303,34 +418,37 @@ def cv_facts(pages, today=None):
             and status != "completed"
         ):
             status = "in_progress"
-        first = not extras["education"]
-        if first:
-            facts.append(fact("degree", degree, page, line, 0.9))
-        if first and field:
-            facts.append(fact("field_of_study", field, page, line, 0.9))
-        if first and institution:
-            facts.append(fact("institution", institution, page, line, 0.9))
-        if first and status:
-            snippet = dates.group(0) if dates else line
-            evidence_line = next(
-                (ln for _, ln in education[index : index + 3] if snippet in ln), line
-            )
-            facts.append(fact("degree_status", status, page, evidence_line, 0.85))
+        dates = found.group(0).strip(" ,.;:()") if found else ""
         extras["education"].append(
             {
                 "degree": degree,
                 "field": field,
                 "institution": institution,
-                "dates": dates.group(0) if dates else "",
+                "dates": dates,
                 "status": status,
                 "source_page": page,
-                "end_year": int(dates.group("y2")) if dates and dates.group("y2") else None,
-                "end_month": month_number(dates.group("m2"))
-                if dates and dates.group("y2")
-                else None,
+                "end_year": end[0] if end else None,
+                "end_month": end[1] if end else None,
                 "line": line,
+                "date_line": next((ln for ln in [*own, above] if dates and dates in ln), line),
             }
         )
+    # Requirements refer to the most recent degree. CVs list it first, unless the dates say
+    # otherwise ("oldest first" layouts).
+    if extras["education"] and all(e["end_year"] or e["status"] for e in extras["education"]):
+        extras["education"].sort(
+            key=lambda e: -(9999 if e["status"] == "in_progress" else e["end_year"])
+        )
+    if extras["education"]:
+        e = extras["education"][0]
+        facts.append(fact("degree", e["degree"], e["source_page"], e["line"], 0.9))
+        for key in ("field", "institution"):
+            if e[key]:
+                name = "field_of_study" if key == "field" else key
+                snippet = e["line"] if e[key] in e["line"] else e[key]
+                facts.append(fact(name, e[key], e["source_page"], snippet, 0.9))
+        if e["status"]:
+            facts.append(fact("degree_status", e["status"], e["source_page"], e["date_line"], 0.85))
     # The most recent (first listed) degree is the one level/field/status requirements refer to;
     # later degrees only add graduation years.
     reference = None
@@ -344,35 +462,63 @@ def cv_facts(pages, today=None):
                               entry["dates"] or entry["line"], 0.85))  # fmt: skip
 
     experience_lines = [(p, ln) for s, p, ln in entries if s == "experience"]
-    total_months = 0
     spans = []  # (first month index, month index after the last month)
+    ranges = {i: m for i, (_, ln) in enumerate(experience_lines) if (m := DATE_RANGE.search(ln))}
+    used = set()
+
+    def words_left(i):
+        """What a line says besides its dates."""
+        rest = DATE_RANGE.sub(" ", experience_lines[i][1])
+        return re.sub(r"[\W\d_]+", " ", rest).strip()
+
     for index, (page, line) in enumerate(experience_lines):
-        role = re.match(r"([^,|]{0,60}?(?:intern|engineer|developer|assistant|analyst|manager|"
-                        r"consultant|specialist|officer|researcher|technician|administrator|"
-                        r"lead|designer|scientist|teacher|tutor)\w*)(?:\s+(?:at|@)\s+[^,|]{2,60}?)?\s*[,|–-]",
-                        line, re.I)  # fmt: skip
-        if not role:
+        role = re.match(rf"[^,|]{{0,60}}?(?:{ROLE})\w*", line, re.I)
+        dated = index in ranges and index not in used
+        if dated and len(words_left(index)) >= 4:
+            title_at = index
+        elif dated:
+            # Dates on their own line: the job is named above them, or below when they come first.
+            before = [
+                i for i in (index - 1, index - 2) if i >= 0 and i not in used and i not in ranges
+            ]
+            below = [i for i in (index + 1,) if i < len(experience_lines) and i not in ranges]
+            named = [i for i in before + below if re.search(ROLE, experience_lines[i][1], re.I)]
+            candidates = named or before[:1] or below
+            if not candidates:
+                continue
+            title_at = candidates[0]
+            used.update(i for i in before if i >= title_at)
+        elif (
+            role
+            and index not in used
+            and not any(i in ranges and i not in used for i in (index + 1, index + 2))
+            and re.search(rf"(?:{ROLE})\w*(?:\s+(?:at|@)\s+[^,|]{{2,60}}?)?\s*[,|–-]", line, re.I)
+        ):
+            title_at = index  # a job without dates
+        else:
             continue
-        window = " ".join(ln for _, ln in experience_lines[index : index + 2])
-        span = DATE_RANGE.search(window) or OPEN_START.search(window)
+        span = ranges.get(index) if dated else None
+        used.update((title_at, index))
         months = None
         if span:
-            start_month = month_number(span.group("m1")) or 1
-            start = (int(span.group("y1")), start_month)
+            (year, month), end = range_ends(span)
+            begin = year * 12 + (month or 1) - 1
             # A closed range runs to the end of its last month (Jan-Dec 2025 = 12 months); an open
             # range counts the whole months elapsed until today.
-            if span.groupdict().get("open"):
-                end, inclusive = (today.year, today.month), 0
-            else:
-                end, inclusive = (int(span.group("y2")), month_number(span.group("m2")) or 12), 1
-            months = max(0, (end[0] - start[0]) * 12 + end[1] - start[1] + inclusive)
-            total_months += months
-            spans.append((start[0] * 12 + start[1] - 1, end[0] * 12 + end[1] - 1 + inclusive))
-        internship = bool(re.search(r"\bintern(?:ship)?\b", line, re.I))
+            stop = (
+                today.year * 12 + today.month - 1 if end is None else end[0] * 12 + (end[1] or 12)
+            )
+            stop = min(stop, max(begin, today.year * 12 + today.month))
+            months = max(0, stop - begin)
+            spans.append((begin, stop))
+        page, line = experience_lines[title_at]
+        internship = bool(re.search(r"\bintern(?:ship)?\b|stajyer", line, re.I))
         facts.append(fact("experience", line, page, line, 0.9))
         extras["experience"].append(
             {
-                "title": role.group(1).strip(),
+                "title": re.split(r"\s*[,|]|\s[–—-]\s", DATE_RANGE.sub("", line).strip(" :-–—|"))[
+                    0
+                ],
                 "line": line,
                 "dates": span.group(0) if span else "",
                 "months": months,
@@ -380,6 +526,11 @@ def cv_facts(pages, today=None):
                 "source_page": page,
             }
         )
+    # Two jobs at the same time count once.
+    total_months, reached = 0, 0
+    for begin, stop in sorted(spans):
+        total_months += max(0, stop - max(begin, reached))
+        reached = max(reached, stop)
     if extras["experience"] and any(e["months"] is not None for e in extras["experience"]):
         first = extras["experience"][0]
         facts.append(
@@ -403,7 +554,11 @@ def cv_facts(pages, today=None):
         upper_from = year * 12 + month - 1 if month else year * 12
 
         def after(start_index):
-            return sum(max(0, end - max(begin, start_index)) for begin, end in spans)
+            total, reached = 0, start_index
+            for begin, end in sorted(spans):
+                total += max(0, end - max(begin, reached))
+                reached = max(reached, end)
+            return total
 
         evidence = first_degree["dates"] or first_degree["line"]
         facts.append(fact("work_experience_months_after_degree", after(lower_from),

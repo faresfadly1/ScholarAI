@@ -31,7 +31,9 @@ def build(cv):
         page = pdf.new_page()
         for x, key in ((40, "left"), (230, "right")):
             for i, line in enumerate(cv["parts"][key]):
-                page.insert_text((x, 60 + i * 26), line, fontsize=10)
+                page.insert_text(
+                    (x, 60 + i * 26), line, fontsize=10, fontname="body", fontfile=FONT
+                )
         return pdf.tobytes(), "application/pdf"
     doc = Document()
     if cv["layout"] == "docx-table":
