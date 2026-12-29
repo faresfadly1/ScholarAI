@@ -1,9 +1,12 @@
 // The Assistant page answers without an AI model, on every device.
-import { expect, test, type Page } from "@playwright/test";
+import { type BrowserContext, expect, type Page, test } from "@playwright/test";
 
-async function signUp(page: Page) {
-  await page.goto("/login");
-  const made = await page.context().request.post("/api/auth/register", {
+// One account for the file: the API allows five registrations a minute.
+test.describe.configure({ mode: "serial" });
+let session: Awaited<ReturnType<BrowserContext["storageState"]>>;
+test.beforeAll(async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL });
+  const made = await context.request.post("/api/auth/register", {
     data: {
       name: "Assistant Student",
       email: `assistant-${Date.now()}@example.com`,
@@ -11,7 +14,10 @@ async function signUp(page: Page) {
     },
   });
   expect(made.status()).toBe(201);
-}
+  session = await context.storageState();
+  await context.close();
+});
+test.beforeEach(({ context }) => context.addCookies(session.cookies));
 const answers = (page: Page) => page.locator(".ask-answer");
 
 test("answers with sources, follow-ups, history and no model download", async ({ page }) => {
@@ -19,7 +25,6 @@ test("answers with sources, follow-ups, history and no model download", async ({
   page.on("request", (r) => {
     if (/huggingface|raw\.githubusercontent/.test(r.url())) outside.push(r.url());
   });
-  await signUp(page);
   await page.goto("/assistant");
   await page
     .getByLabel("Your question")
@@ -59,7 +64,6 @@ test("answers with sources, follow-ups, history and no model download", async ({
 });
 
 test("says plainly what it does not know", async ({ page }) => {
-  await signUp(page);
   await page.goto("/assistant?q=" + encodeURIComponent("What are my chances of winning GKS?"));
   await expect(answers(page).first()).toContainText("Nobody can promise or predict selection");
   await page.getByLabel("Your question").fill("What is the capital of France?");
@@ -68,7 +72,6 @@ test("says plainly what it does not know", async ({ page }) => {
 });
 
 test("a question can be stopped and a failed one repeated", async ({ page }) => {
-  await signUp(page);
   await page.goto("/assistant");
   let release = () => {};
   const held = new Promise<void>((resolve) => (release = resolve));
@@ -95,7 +98,6 @@ test("a question can be stopped and a failed one repeated", async ({ page }) => 
 });
 
 test("AI wording is optional and shows its size before any download", async ({ page }) => {
-  await signUp(page);
   await page.addInitScript(() => Object.defineProperty(navigator, "gpu", { value: undefined }));
   await page.goto("/assistant");
   await page.getByRole("button", { name: /AI wording: off/ }).click();
