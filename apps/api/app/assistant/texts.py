@@ -317,6 +317,31 @@ T: dict[str, tuple[str, str, str]] = {
         "لا يمكنني التأكد من النص المتاح لدي إن كانت **{country}** ضمن قائمة الدول في **{name}**. يُرجى مراجعة الصفحة الرسمية.",
         "**{country}** ülkesinin **{name}** ülke listesinde olup olmadığını elimdeki metinden doğrulayamıyorum. Lütfen resmî sayfadan kontrol edin.",
     ),
+    "country_rule_met": (
+        "Citizens of **{country}** meet the published nationality rule of **{name}** {cite}. The other rules still apply:",
+        "مواطنو **{country}** يستوفون شرط الجنسية المنشور في **{name}** {cite}. وتبقى الشروط الأخرى سارية:",
+        "**{country}** vatandaşları **{name}** için yayımlanan uyruk şartını karşılıyor {cite}. Diğer şartlar da geçerli:",
+    ),
+    "country_rule_not": (
+        "Citizens of **{country}** do **not meet** the published nationality rule of **{name}** {cite}:",
+        "مواطنو **{country}** **لا يستوفون** شرط الجنسية المنشور في **{name}** {cite}:",
+        "**{country}** vatandaşları **{name}** için yayımlanan uyruk şartını **karşılamıyor** {cite}:",
+    ),
+    "about_levels": (
+        "**{name}** is listed for: **{value}** {cite}.",
+        "**{name}** متاحة لمرحلة: **{value}** {cite}.",
+        "**{name}** şu düzeyler için listeleniyor: **{value}** {cite}.",
+    ),
+    "about_provider": (
+        "**{name}** is offered by **{value}** {cite}.",
+        "الجهة المانحة لـ **{name}**: **{value}** {cite}.",
+        "**{name}** bursunu veren kurum: **{value}** {cite}.",
+    ),
+    "about_country": (
+        "**{name}** is for study in **{value}** {cite}.",
+        "**{name}** للدراسة في **{value}** {cite}.",
+        "**{name}** şu ülkede öğrenim içindir: **{value}** {cite}.",
+    ),
     "is_programme": (
         "This is an Erasmus Mundus study programme, not a separate scholarship. Scholarships are awarded through the programme itself.",
         "هذا برنامج دراسي ضمن إيراسموس موندوس وليس منحة مستقلة. تُقدَّم المنح من خلال البرنامج نفسه.",

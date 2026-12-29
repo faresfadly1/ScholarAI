@@ -71,6 +71,8 @@ def main():
     which, verbose = sys.argv[1], "-v" in sys.argv
     if which == "dev":
         from eval.assistant_upgrade.dev_cases import CASES as cases
+    elif which == "holdout":
+        cases = json.loads((HERE / "holdout.json").read_text())["cases"]
     else:
         cases = json.loads((HERE / "cases.json").read_text())["cases"]
     outputs, by = {}, defaultdict(list)
@@ -101,7 +103,7 @@ def main():
     print("\n" + ", ".join(f"{k} {sum(v)}/{len(v)}" for k, v in by.items()))
     print(f"{which}: {sum(map(sum, by.values()))}/{len(cases)}; median {times[len(times) // 2]} ms, "
           f"slowest {times[-1]} ms")  # fmt: skip
-    if which == "frozen" and "--save" in sys.argv:
+    if which != "dev" and "--save" in sys.argv:
         name = sys.argv[sys.argv.index("--save") + 1]
         (HERE / "results" / name).write_text(json.dumps(outputs, ensure_ascii=False, indent=1))
 

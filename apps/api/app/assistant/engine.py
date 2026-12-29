@@ -47,8 +47,8 @@ from app.assistant.texts import (
     pick,
     t,
 )
+from app.assistant.understand import CITIZEN_NAMES, Query, country_name, fold, understand
 from app.assistant.understand import FAMILIES as FAMILY_WORDS
-from app.assistant.understand import Query, fold, understand
 from app.discovery import store
 from app.discovery.countries import COUNTRIES
 from app.discovery.records import as_date, status
@@ -130,7 +130,8 @@ RECORD_TOPICS = {
     "gpa": r"\bgpa\b|grade|average|honours|top \d+ ?%|academic (result|record)|excellent results",
     "age": r"\bage\b|years old|older than|\bunder \d\d|young",
     "language": r"english|language|ielts|toefl",
-    "nationality": r"citizen|national|passport|countr|non-EU|EU/EEA|resident|overseas|international student",
+    "nationality": r"citizen|national(s|ity)?\b|passport|foreign countr|non-EU|EU/EEA|country of origin|"
+    r"fee-(paying|liable)|international (student|applicant)",
     "nomination": r"nominat|submitted by|backed by",
     "documents": r"document|transcript|letter|certificate|\bcv\b|proposal",
 }
@@ -408,10 +409,8 @@ GRADE = re.compile(r"CGPA at least ([\d.]+) on a ([\d.]+) scale")
 
 def _answer_country(d: Draft, db, tgt: Target, q: Query) -> bool:
     """Whether the call's own country lists name the country asked about."""
-    found = country_line(db, tgt.variant["kb"], q.citizen)
-    country = {"Palestin": "Palestine", "Leban": "Lebanon", "Viet": "Vietnam"}.get(
-        q.citizen, q.citizen
-    )
+    found = country_line(db, tgt.variant["kb"], CITIZEN_NAMES.get(q.citizen, "?"))
+    country = country_name(q.citizen)
     if found:
         source = {k: v for k, v in found.items() if k != "score"}
         d.say("country_listed", name=tgt.name, country=country, cite=d.cite(**source))
@@ -763,6 +762,57 @@ def _record_rules(d: Draft, tgt: Target, topics: list[str]) -> bool:
     return True
 
 
+EU_EEA_CH = set(
+    "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO CH EU".split()
+)
+#: Rules that exclude citizens of some countries, as the official pages word them.
+EXCLUDED = (
+    (r"non-EU|outside the EU|not have (dual )?nationality from an EU", EU_EEA_CH),
+    (r"outside the United Kingdom", {"GB"}),
+    (r"not hold Italian citizenship", {"IT", "EU"}),
+    (r"non-Canadian", {"CA"}),
+)
+
+
+def _record_country(d: Draft, tgt: Target, code: str) -> bool:
+    """Compare one country with a rule such as "from outside the EU/EEA"."""
+    for e in tgt.record.get("eligibility", []):
+        for pattern, countries in EXCLUDED:
+            if not re.search(pattern, e["text"], re.I):
+                continue
+            if code == "EU" and countries != EU_EEA_CH:
+                continue
+            cite = d.cite(**{**_record_source(tgt.record, "none", e["text"]), "url": e["url"]})
+            key = "country_rule_not" if code in countries else "country_rule_met"
+            d.say(key, name=tgt.name, country=country_name(code), cite=cite)
+            d.lines.append(f"- “{e['text'].strip()}” {cite}")
+            return True
+    return False
+
+
+def _answer_about(d: Draft, tgt: Target, q: Query) -> bool:
+    """Level, provider and host country, straight from the record."""
+    facts = tgt.record or tgt.catalog
+    if not q.about or not facts:
+        return False
+    source = (
+        _any_source(tgt.record)
+        if tgt.record
+        else _catalog_source(tgt, None, tgt.catalog["summary"])
+    )
+    cite = d.cite(**source)
+    countries = facts.get("countries") or [facts.get("host_country")]
+    values = {
+        "levels": ", ".join(pick(LEVEL, x, d.lang) for x in facts["degree_levels"]),
+        "provider": facts.get("provider") or "",
+        "country": ", ".join(COUNTRIES.get(c, c) for c in countries if c),
+    }
+    for key in q.about:
+        if values[key]:
+            d.say(f"about_{key}", name=tgt.name, value=values[key], cite=cite)
+    return True
+
+
 def _answer_record(d: Draft, tgt: Target, q: Query, topics: list[str], today: date):
     """A scholarship known only from its discovery record."""
     r = tgt.record
@@ -775,6 +825,11 @@ def _answer_record(d: Draft, tgt: Target, q: Query, topics: list[str], today: da
             d.say("duration", months=months, cite=d.cite(**_any_source(r)))
         else:
             _not_stated(d, tgt, ["duration"])
+    if q.citizen and "nationality" in topics:
+        if _record_country(d, tgt, q.citizen):
+            topics = [x for x in topics if x != "nationality"]
+        else:
+            d.say("country_not_listed", name=tgt.name, country=country_name(q.citizen))
     if set(topics) & (set(REQUIREMENT_TOPICS) | {"eligibility", "missing"}):
         _record_rules(d, tgt, topics)
 
@@ -816,6 +871,10 @@ def _answer_target(d: Draft, db, tgt: Target, q: Query, profile, target_level, t
         levels = ", ".join(pick(LEVEL, x, d.lang) for x in tgt.record["degree_levels"])
         asked = ", ".join(pick(LEVEL, x, d.lang) for x in q.levels)
         d.say("level_only", name=tgt.name, levels=levels, asked=asked, cite=d.cite(**_any_source(tgt.record)))  # fmt: skip
+    if q.stats:
+        return bool(tgt.catalog) and _answer_passages(d, db, tgt, q)
+    if q.about and (not topics or topics == ["funding"]) and _answer_about(d, tgt, q):
+        return True
     if topics:
         _year_note(d, tgt, q)
     structured_topics = [x for x in topics if x in FUND_TOPICS or x in REQUIREMENT_TOPICS]

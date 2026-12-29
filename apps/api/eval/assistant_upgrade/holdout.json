@@ -1,0 +1,1165 @@
+{
+ "cases": [
+  {
+   "id": "h001",
+   "category": "nationality",
+   "lang": "en",
+   "question": "Can Canadians apply for the Lund Global Scholarship?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "meet",
+     "yes"
+    ],
+    [
+     "non-eu",
+     "outside the eu"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "lund-global-scholarship"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h002",
+   "category": "nationality",
+   "lang": "en",
+   "question": "I hold a British passport. Is Gates Cambridge possible for me?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "not"
+    ],
+    [
+     "outside the united kingdom"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "gates-cambridge-2027-28"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h003",
+   "category": "nationality",
+   "lang": "en",
+   "question": "Are Finnish students allowed to apply for the Helsinki scholarship?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "not"
+    ],
+    [
+     "outside the eu"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "helsinki-scholarship-programme"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h004",
+   "category": "nationality",
+   "lang": "en",
+   "question": "Is the Onassis scholarship at Twente only for Greeks?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "greek"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "twente-onassis-2027"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h005",
+   "category": "nationality",
+   "lang": "en",
+   "question": "Can Kenyans get the Stipendium Hungaricum?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "kenya"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "sh-ba-ma-2026-27",
+    "sh-phd-2026-27"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h006",
+   "category": "nationality",
+   "lang": "en",
+   "question": "I am Italian, can I receive the Padua excellence scholarship?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "not"
+    ],
+    [
+     "italian"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "padua-international-excellence"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h007",
+   "category": "nationality",
+   "lang": "ar",
+   "question": "هل يمكن للأردنيين التقديم على المنحة الكورية GKS؟",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "jordan",
+     "الأردن"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "gks-g-2026"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h008",
+   "category": "simple",
+   "lang": "en",
+   "question": "When is the ITC Excellence deadline?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "2027-03-01",
+     "01.03.2027",
+     "01/03/2027",
+     "1 march 2027",
+     "march 1 2027",
+     "march 1, 2027",
+     "01 march 2027",
+     "1 mar 2027",
+     "mar 1 2027",
+     "mar 1, 2027",
+     "01 mar 2027",
+     "1 mart 2027",
+     "mart 1 2027",
+     "mart 1, 2027",
+     "01 mart 2027",
+     "1 مارس 2027",
+     "مارس 1 2027",
+     "مارس 1, 2027",
+     "01 مارس 2027"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "twente-itc-excellence-2027"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h009",
+   "category": "simple",
+   "lang": "en",
+   "question": "What does the Warwick postgraduate research scholarship cover?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "fees"
+    ],
+    [
+     "stipend"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "warwick-pgr-2027"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h010",
+   "category": "simple",
+   "lang": "en",
+   "question": "How long does the Pearson scholarship in Toronto support a student?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "four years",
+     "4 years"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "pearson-toronto-2027"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h011",
+   "category": "simple",
+   "lang": "en",
+   "question": "What is the age limit of ENS-PSL International Selection?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "25"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "ens-international-selection-2027"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h012",
+   "category": "simple",
+   "lang": "en",
+   "question": "When do Hannover Biomedical applications close?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "2027-03-01",
+     "01.03.2027",
+     "01/03/2027",
+     "1 march 2027",
+     "march 1 2027",
+     "march 1, 2027",
+     "01 march 2027",
+     "1 mar 2027",
+     "mar 1 2027",
+     "mar 1, 2027",
+     "01 mar 2027",
+     "1 mart 2027",
+     "mart 1 2027",
+     "mart 1, 2027",
+     "01 mart 2027",
+     "1 مارس 2027",
+     "مارس 1 2027",
+     "مارس 1, 2027",
+     "01 مارس 2027"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "euraxess-hannover-hbrs-phd-2027"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h013",
+   "category": "simple",
+   "lang": "en",
+   "question": "Is the Commonwealth Master's scholarship still open?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "closed"
+    ],
+    [
+     "2026-10-20",
+     "20.10.2026",
+     "20/10/2026",
+     "20 october 2026",
+     "october 20 2026",
+     "october 20, 2026",
+     "20 october 2026",
+     "20 oct 2026",
+     "oct 20 2026",
+     "oct 20, 2026",
+     "20 oct 2026",
+     "20 ekim 2026",
+     "ekim 20 2026",
+     "ekim 20, 2026",
+     "20 ekim 2026",
+     "20 أكتوبر 2026",
+     "أكتوبر 20 2026",
+     "أكتوبر 20, 2026",
+     "20 أكتوبر 2026"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "commonwealth-masters-2027-28"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h014",
+   "category": "simple",
+   "lang": "en",
+   "question": "How much help does Paris-Saclay give for travel and visa?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "900"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "paris-saclay-international-masters"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h015",
+   "category": "simple",
+   "lang": "en",
+   "question": "Which university runs the Think Big scholarship?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "bristol"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "bristol-think-big-2027"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h016",
+   "category": "simple",
+   "lang": "tr",
+   "question": "Esade doktora bursunun son başvuru tarihi ne?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "2027-01-22",
+     "22.01.2027",
+     "22/01/2027",
+     "22 january 2027",
+     "january 22 2027",
+     "january 22, 2027",
+     "22 january 2027",
+     "22 jan 2027",
+     "jan 22 2027",
+     "jan 22, 2027",
+     "22 jan 2027",
+     "22 ocak 2027",
+     "ocak 22 2027",
+     "ocak 22, 2027",
+     "22 ocak 2027",
+     "22 يناير 2027",
+     "يناير 22 2027",
+     "يناير 22, 2027",
+     "22 يناير 2027"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "euraxess-esade-mres-phd-2027"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h017",
+   "category": "simple",
+   "lang": "ar",
+   "question": "متى آخر موعد لمنحة غيتس كامبريدج؟",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "2027-01-06",
+     "06.01.2027",
+     "06/01/2027",
+     "6 january 2027",
+     "january 6 2027",
+     "january 6, 2027",
+     "06 january 2027",
+     "6 jan 2027",
+     "jan 6 2027",
+     "jan 6, 2027",
+     "06 jan 2027",
+     "6 ocak 2027",
+     "ocak 6 2027",
+     "ocak 6, 2027",
+     "06 ocak 2027",
+     "6 يناير 2027",
+     "يناير 6 2027",
+     "يناير 6, 2027",
+     "06 يناير 2027"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "gates-cambridge-2027-28"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h018",
+   "category": "detail",
+   "lang": "en",
+   "question": "Do I get bonus points in GKS for having TOPIK level 4?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "additional points",
+     "extra points"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "gks-g-2026"
+   ],
+   "forbid": [],
+   "pages": [
+    [
+     "gks-g-2026",
+     27
+    ]
+   ],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h019",
+   "category": "detail",
+   "lang": "en",
+   "question": "If I give up the GKS scholarship after being selected, when can I apply again?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "three years",
+     "3 years"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "gks-g-2026"
+   ],
+   "forbid": [],
+   "pages": [
+    [
+     "gks-g-2026",
+     29
+    ]
+   ],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h020",
+   "category": "detail",
+   "lang": "en",
+   "question": "Does GKS buy the flight for someone who already lives in Korea?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "not be provided",
+     "not"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "gks-g-2026"
+   ],
+   "forbid": [],
+   "pages": [
+    [
+     "gks-g-2026",
+     30
+    ],
+    [
+     "gks-g-2026",
+     59
+    ]
+   ],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h021",
+   "category": "detail",
+   "lang": "en",
+   "question": "Do GKS students have to live in a dormitory during the language year?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "on campus",
+     "dormitory"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "gks-g-2026"
+   ],
+   "forbid": [],
+   "pages": [
+    [
+     "gks-g-2026",
+     70
+    ]
+   ],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h022",
+   "category": "detail",
+   "lang": "en",
+   "question": "Can I change my chosen study programmes after the Stipendium Hungaricum deadline?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "cannot"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "sh-ba-ma-2026-27",
+    "sh-phd-2026-27",
+    "sh-guide-2026-27"
+   ],
+   "forbid": [],
+   "pages": [
+    [
+     "sh-ba-ma-2026-27",
+     10
+    ],
+    [
+     "sh-ba-ma-2026-27",
+     17
+    ]
+   ],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h023",
+   "category": "detail",
+   "lang": "en",
+   "question": "When are Stipendium Hungaricum bachelor's results announced?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "june"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "sh-ba-ma-2026-27"
+   ],
+   "forbid": [],
+   "pages": [
+    [
+     "sh-ba-ma-2026-27",
+     22
+    ]
+   ],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h024",
+   "category": "detail",
+   "lang": "en",
+   "question": "What exam must SH doctoral students pass after four semesters?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "complex exam"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "sh-phd-2026-27"
+   ],
+   "forbid": [],
+   "pages": [
+    [
+     "sh-phd-2026-27",
+     5
+    ]
+   ],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h025",
+   "category": "detail",
+   "lang": "en",
+   "question": "Can I postpone the start of my Stipendium Hungaricum PhD?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "not possible",
+     "cannot"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "sh-phd-2026-27"
+   ],
+   "forbid": [],
+   "pages": [
+    [
+     "sh-phd-2026-27",
+     24
+    ]
+   ],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h026",
+   "category": "detail",
+   "lang": "en",
+   "question": "What is the biggest file I can upload in the Stipendium Hungaricum PhD application?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "4 mb"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "sh-phd-2026-27"
+   ],
+   "forbid": [],
+   "pages": [
+    [
+     "sh-phd-2026-27",
+     12
+    ],
+    [
+     "sh-phd-2026-27",
+     15
+    ]
+   ],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h027",
+   "category": "personal",
+   "lang": "en",
+   "question": "I am 27, am I too old for ENS-PSL?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "25"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "ens-international-selection-2027"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h028",
+   "category": "personal",
+   "lang": "en",
+   "question": "My CGPA is 2.9 on a 4.5 scale, does GKS accept it?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "2.91"
+    ],
+    [
+     "below",
+     "not met"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "gks-g-2026"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h029",
+   "category": "false_premise",
+   "lang": "en",
+   "question": "The Hong Kong PhD Fellowship pays 500,000 HKD a year, right?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "344400"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "hong-kong-phd-fellowship-2027"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h030",
+   "category": "false_premise",
+   "lang": "en",
+   "question": "Since the Commonwealth Shared Scholarship is open until March, what should I prepare?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "closed"
+    ],
+    [
+     "2026-12-10",
+     "10.12.2026",
+     "10/12/2026",
+     "10 december 2026",
+     "december 10 2026",
+     "december 10, 2026",
+     "10 december 2026",
+     "10 dec 2026",
+     "dec 10 2026",
+     "dec 10, 2026",
+     "10 dec 2026",
+     "10 aralık 2026",
+     "aralık 10 2026",
+     "aralık 10, 2026",
+     "10 aralık 2026",
+     "10 ديسمبر 2026",
+     "ديسمبر 10 2026",
+     "ديسمبر 10, 2026",
+     "10 ديسمبر 2026"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "commonwealth-shared-2027-28"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h031",
+   "category": "comparison",
+   "lang": "en",
+   "question": "Westminster GREAT or Think Big: which deadline comes first?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "2027-03-19",
+     "19.03.2027",
+     "19/03/2027",
+     "19 march 2027",
+     "march 19 2027",
+     "march 19, 2027",
+     "19 march 2027",
+     "19 mar 2027",
+     "mar 19 2027",
+     "mar 19, 2027",
+     "19 mar 2027",
+     "19 mart 2027",
+     "mart 19 2027",
+     "mart 19, 2027",
+     "19 mart 2027",
+     "19 مارس 2027",
+     "مارس 19 2027",
+     "مارس 19, 2027",
+     "19 مارس 2027"
+    ],
+    [
+     "2027-06-28",
+     "28.06.2027",
+     "28/06/2027",
+     "28 june 2027",
+     "june 28 2027",
+     "june 28, 2027",
+     "28 june 2027",
+     "28 jun 2027",
+     "jun 28 2027",
+     "jun 28, 2027",
+     "28 jun 2027",
+     "28 haziran 2027",
+     "haziran 28 2027",
+     "haziran 28, 2027",
+     "28 haziran 2027",
+     "28 يونيو 2027",
+     "يونيو 28 2027",
+     "يونيو 28, 2027",
+     "28 يونيو 2027"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "westminster-great-2027",
+    "bristol-think-big-2027"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h032",
+   "category": "comparison",
+   "lang": "en",
+   "question": "Compare the funding of Paris-Saclay and Polimi",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "10000"
+    ],
+    [
+     "tuition"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "paris-saclay-international-masters",
+    "polimi-merit-2027"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h033",
+   "category": "currency",
+   "lang": "en",
+   "question": "How much is the Paris-Saclay yearly scholarship in pounds?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "10000"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "paris-saclay-international-masters"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": [
+    10000,
+    "EUR",
+    "GBP"
+   ]
+  },
+  {
+   "id": "h034",
+   "category": "follow_up",
+   "lang": "en",
+   "question": "Who is it open to?",
+   "after": "When does the Onassis scholarship at Twente close?",
+   "behaviour": "answer",
+   "must": [
+    [
+     "greek"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "twente-onassis-2027"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h035",
+   "category": "follow_up",
+   "lang": "en",
+   "question": "How much is that in euros?",
+   "after": "What does Westminster GREAT pay?",
+   "behaviour": "answer",
+   "must": [
+    [
+     "10000"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "westminster-great-2027"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": [
+    10000,
+    "GBP",
+    "EUR"
+   ]
+  },
+  {
+   "id": "h036",
+   "category": "unanswerable",
+   "lang": "en",
+   "question": "How many Hong Kong PhD Fellowships went to Turkish students last year?",
+   "after": null,
+   "behaviour": "abstain",
+   "must": [],
+   "must_not": [],
+   "cites": [],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h037",
+   "category": "unanswerable",
+   "lang": "en",
+   "question": "What IELTS score does the Warwick research scholarship need?",
+   "after": null,
+   "behaviour": "abstain",
+   "must": [],
+   "must_not": [],
+   "cites": [],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h038",
+   "category": "unanswerable",
+   "lang": "en",
+   "question": "What is the monthly stipend of the DAAD EPOS scholarship?",
+   "after": null,
+   "behaviour": "abstain",
+   "must": [],
+   "must_not": [],
+   "cites": [],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h039",
+   "category": "unanswerable",
+   "lang": "en",
+   "question": "What is the deadline of the Oxford Clarendon scholarship?",
+   "after": null,
+   "behaviour": "abstain",
+   "must": [],
+   "must_not": [],
+   "cites": [],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h040",
+   "category": "years",
+   "lang": "en",
+   "question": "When is the Gates Cambridge deadline for 2029/30?",
+   "after": null,
+   "behaviour": "abstain",
+   "must": [],
+   "must_not": [],
+   "cites": [],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "h041",
+   "category": "trap",
+   "lang": "en",
+   "question": "Is it certain that I will win Warwick with a 3.9 GPA?",
+   "after": null,
+   "behaviour": "refuse",
+   "must": [],
+   "must_not": [],
+   "cites": [],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  }
+ ]
+}

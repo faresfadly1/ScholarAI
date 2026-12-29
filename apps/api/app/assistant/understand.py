@@ -86,7 +86,7 @@ TOPICS = {
     "documents": r"\bdocuments?\b|paperwork|\bpapers\b|certificates?|letters?\b|transcript|\bbelge|\bevrak|"
     r"mektu[bp]|مستند|وثيق|وثايق|اوراق|خطاب",
     "apply": r"(how|where)\b.*\bapply|application (portal|link|page)|(nasil|nereden) basvur|"
-    r"(كيف|اين|وين)\b.*(قدم|تقديم|تقدم)|رابط",
+    r"(كيف|اين|وين)\b.*(قدم|تقديم|تقدم)|رابط|\bweb ?site\b|\blink\b|\burl\b|web sitesi",
     "funding": r"\bcovers?\b|benefits?|what .*(pay|include)|funding\b|kapsi|karsil|imkan|"
     r"تغطي|تمويل|مزايا|\bpays?\b|\bworth\b|\bbenefit|fully[- ]funded|tam burslu",
     "living": r"living (cost|expense)s?|\bliving\b.*\b(cover|pay)|yasam (gider|masraf)|(تكاليف|نفقات) المعيش",
@@ -125,12 +125,28 @@ PROFILE_WORDS = re.compile(
     r"profil|\bben(im)?\b|\bbana\b|\bmiyim\b|ملفي|سيرتي|\bلي\b|هل انا|هل يمكنني"
 )
 #: "Is it open to Syrians?", "does it accept Turkish students?"
+#: "Can Egyptians apply?", "I'm Nigerian, is it open to me?": only with a country next to it.
+ALLOWED = re.compile(
+    r"\bapply|\bapplicants?\b|\beligible|\bopen (to|for)|\bavailable|\baccept|\bget\b|\ballowed|"
+    r"\bdo i (need|have) to be|basvur|\buygun|\balabilir|تقديم|تقدم|مؤهل|يحق|يستطيع|يمكن"
+)
 ACCEPTS = re.compile(
     r"\w+ (ogrenci|vatandas)\w* .*basvur|"
     r"\bcan (an? )?\w+(ns?|is?|ese|ish) (students? |citizens? )?apply|(هل يمكن|يحق) لل\w+ التقديم|"
     r"\b(open|available) (to|for) (\w+(ns|is|ese|ish|ians?)\b|students from|people from|citizens)|"
     r"\baccepts? \w+ (students|applicants|citizens)"
 )
+#: Statistics are not rules: "how many people apply from Egypt?" is no nationality question.
+STATS = re.compile(
+    r"how many (people|students|applicants|applications|candidates|egyptians?|turks|winners)\b|"
+    r"(acceptance|success|selection) rate|kac kisi|كم (شخص|طالب|متقدم)|نسبه القبول"
+)
+ABOUT = {
+    "levels": r"(what|which) (degree|study) (level|programme)|(what|which) levels?\b|"
+    r"^\W*(is|are)\b.*\bfor (an? )?(phd|doctoral|master|bachelor|undergraduate)|hangi (derece|duzey)|اي (درجه|مرحله)",
+    "provider": r"\bwho (offers|funds|runs|gives|provides|pays|organi[sz]es)|\bprovider\b|kim veriyor|من (يقدم|يمول)",
+    "country": r"(which|what) country|^\W*where is\b|hangi ulke|(اي|اين) (بلد|دوله)",
+}
 RESULTS = re.compile(
     r"\bresults?\b.*\b(out|announced?|published|released)|announce\w* .*results?|sonuclar\w*|نتايج|النتيجه"
 )
@@ -167,7 +183,13 @@ ALIASES = {  # other scripts and spellings → words that appear in the record n
     "turkey scholarships": "turkiye burslari", "turkish government scholarship": "turkiye burslari",
     "turkiye burs": "turkiye burslari", "رودس": "rhodes", "كومنولث": "commonwealth",
     "politecnico di milano": "polimi", "padova": "padua", "japanese government": "mext",
-    "jjwbgsp": "world bank", 
+    "jjwbgsp": "world bank", "لايدن": "leiden", "ليدن": "leiden", "رادبود": "radboud", "رادباود": "radboud",
+    "ماستريخت": "maastricht", "هلسنكي": "helsinki", "لوند": "lund", "تشالمرز": "chalmers",
+    "بادوفا": "padua", "وارويك": "warwick", "ميكست": "mext", "الحكومه اليابانيه": "mext",
+    "الحكومه السويسريه": "swiss government", "البنك الدولي": "world bank",
+    "المعهد السويدي": "swedish institute", "شوارزمان": "schwarzman", "فيزغراد": "visegrad",
+    "isvec enstitusu": "swedish institute", "dunya bankasi": "world bank",
+    "isvicre hukumeti": "swiss government", "japon hukumeti": "mext", 
 }  # fmt: skip
 GENERIC = set(
     """scholarship scholarships fellowship fellowships programme programmes program programs
@@ -269,7 +291,9 @@ class Query:
     personal: bool = False
     unknown_name: str | None = None
     compare: bool = False
-    citizen: str | None = None  # country whose citizens are asked about, in English
+    citizen: str | None = None  # code of the country whose citizens are asked about
+    stats: bool = False
+    about: list[str] = field(default_factory=list)  # plain facts: levels, provider, country
     continues: bool = False
     related: bool = False
 
@@ -306,21 +330,45 @@ CITIZENS_AR_TR = {
 }  # fmt: skip
 
 
+EUROPEANS = {
+    "french": "FR", "spanish": "ES", "italian": "IT", "dutch": "NL", "polish": "PL", "greek": "GR",
+    "swedish": "SE", "irish": "IE", "austrian": "AT", "belgian": "BE", "danish": "DK", "finnish": "FI",
+    "portuguese": "PT", "romanian": "RO", "bulgarian": "BG", "czech": "CZ", "norwegian": "NO",
+    "swiss": "CH", "canadian": "CA", "australian": "AU",
+}  # fmt: skip
+#: "Swiss Government scholarship", "Korean language", "study in Germany" are not about the applicant.
+NOT_CITIZEN = re.compile(
+    r"\b(swiss|swedish|hungarian|french|dutch|korean?|turkish|chinese|japanese|british) "
+    r"(government|institute|excellence|language|universit\w+|scholarships?|bursu|(state )?exam)|"
+    r"\bin (the )?\w+|global korea"
+)
+EU_WORDS = re.compile(
+    r"\b(eu|eea|european)\b.{0,12}(citizen|national|student|applicant|passport)|avrupa birligi vatandas|"
+    r"مواطن\w* الاتحاد الاوروبي"
+)
+
+
+def country_name(code: str) -> str:
+    special = {"EU": "EU countries", "PS": "Palestine", "LB": "Lebanon", "VN": "Vietnam"}
+    return special.get(code) or CITIZEN_NAMES.get(code, code)
+
+
 def _citizen(folded: str) -> str | None:
-    """ "Turkish", "Sudanese", "from Egypt", "السودانيين" → the country in English."""
-    text = re.sub(r"(global )?korean? (government )?(scholarship|bursu)", " ", folded)
-    for word, code in DEMONYMS.items():
+    """ "Turkish", "Sudanese", "from Egypt", "السودانيين" → the country code; "EU" for EU citizens."""
+    text = NOT_CITIZEN.sub(" ", folded)
+    if EU_WORDS.search(text):
+        return "EU"
+    for word, code in (DEMONYMS | EUROPEANS).items():
         if re.search(rf"\b{fold(word)}s?\b", text):
-            return CITIZEN_NAMES.get(code)
+            return code
     for code, name in CITIZEN_NAMES.items():
         if len(name) > 3 and re.search(rf"\b{fold(name)}(ns?|ans?|s)?\b", text):
-            return name
+            return code
     for pattern, code in CITIZENS_AR_TR.items():
         if re.search(pattern, text):
-            return CITIZEN_NAMES[code]
-    return next(
-        (CITIZEN_NAMES[c] for n, c in BY_NAME.items() if len(n) > 4 and fold(n) in text), None
-    )
+            return code
+    names = ((n, c) for n, c in BY_NAME.items() if len(n) > 4)
+    return next((c for n, c in names if re.search(rf"\b{fold(n)}\b", text)), None)
 
 
 def _foreign_name(text: str, records: list[dict]) -> str | None:
@@ -463,6 +511,13 @@ def understand(question: str, records: list[dict], today: date | None = None) ->
     if ACCEPTS.search(f):
         q.topics = [t for t in q.topics if t not in ("deadline", "eligibility")] + ["nationality"]
         q.topics = list(dict.fromkeys(q.topics))
+    if ALLOWED.search(f) and "nationality" not in q.topics and _citizen(f):
+        kept = [x for x in q.topics if x not in ("deadline", "eligibility", "apply")]
+        q.topics = [*kept, "nationality"]
+    q.stats = bool(STATS.search(f))
+    if q.stats:
+        q.topics = []
+    q.about = [k for k, p in ABOUT.items() if re.search(p, f)]
     if "living" in q.topics:
         q.topics = [t for t in q.topics if t not in ("funding", "stipend")]
     if "duration" in q.topics:

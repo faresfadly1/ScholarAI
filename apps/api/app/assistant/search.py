@@ -398,9 +398,9 @@ def search(db, question: str, query: str, keys: list[str], limit: int = 5) -> li
     out, seen = [], set()
     for probability, (_, index, s) in ranked:
         same = re.sub(r"\W+", "", s.text.lower())[:120]
-        if same in seen:
+        if any(same in other for other in seen):  # also the answer of a question already shown
             continue
-        seen.add(same)
+        seen.add(re.sub(r"\W+", "", s.text.lower()))
         quote = s.text if len(s.text) <= MAX_CHARS else s.text[:MAX_CHARS].rsplit(" ", 1)[0] + " …"
         out.append(_source(index, s.page, quote, round(probability, 4)))
     return out[:limit]
