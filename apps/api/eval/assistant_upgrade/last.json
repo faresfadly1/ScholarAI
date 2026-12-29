@@ -1,0 +1,1116 @@
+{
+ "cases": [
+  {
+   "id": "l001",
+   "category": "simple",
+   "lang": "en",
+   "question": "What is the last day to apply for the Hong Kong PhD Fellowship?",
+   "after": null,
+   "behaviour": "abstain",
+   "must": [],
+   "must_not": [],
+   "cites": [],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l002",
+   "category": "simple",
+   "lang": "en",
+   "question": "Is Esade's PhD scholarship open right now?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "open"
+    ],
+    [
+     "2027-01-22",
+     "22.01.2027",
+     "22/01/2027",
+     "22 january 2027",
+     "january 22 2027",
+     "january 22, 2027",
+     "22 january 2027",
+     "22 jan 2027",
+     "jan 22 2027",
+     "jan 22, 2027",
+     "22 jan 2027",
+     "22 ocak 2027",
+     "ocak 22 2027",
+     "ocak 22, 2027",
+     "22 ocak 2027",
+     "22 يناير 2027",
+     "يناير 22 2027",
+     "يناير 22, 2027",
+     "22 يناير 2027"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "euraxess-esade-mres-phd-2027"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l003",
+   "category": "simple",
+   "lang": "en",
+   "question": "Is the Maynooth nursing PhD prize open at the moment?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "open"
+    ],
+    [
+     "2027-03-31",
+     "31.03.2027",
+     "31/03/2027",
+     "31 march 2027",
+     "march 31 2027",
+     "march 31, 2027",
+     "31 march 2027",
+     "31 mar 2027",
+     "mar 31 2027",
+     "mar 31, 2027",
+     "31 mar 2027",
+     "31 mart 2027",
+     "mart 31 2027",
+     "mart 31, 2027",
+     "31 mart 2027",
+     "31 مارس 2027",
+     "مارس 31 2027",
+     "مارس 31, 2027",
+     "31 مارس 2027"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "euraxess-maynooth-nursing-phd-prize-2027"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l004",
+   "category": "simple",
+   "lang": "en",
+   "question": "Up to what age can I apply for Schwarzman Scholars?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "29",
+     "28"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "schwarzman-scholars-2028"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l005",
+   "category": "simple",
+   "lang": "en",
+   "question": "Does the Swedish Institute scholarship require work experience?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "work experience"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "si-global-professionals-2027"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l006",
+   "category": "simple",
+   "lang": "en",
+   "question": "What degree class does the Commonwealth Shared Scholarship ask for?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "2:1",
+     "upper second"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "commonwealth-shared-2027-28"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l007",
+   "category": "simple",
+   "lang": "en",
+   "question": "When does the Swiss Government Excellence Scholarship close?",
+   "after": null,
+   "behaviour": "abstain",
+   "must": [],
+   "must_not": [],
+   "cites": [],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l008",
+   "category": "simple",
+   "lang": "en",
+   "question": "Deadline for the University College Dublin mathematical optics PhD?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "2027-01-08",
+     "08.01.2027",
+     "08/01/2027",
+     "8 january 2027",
+     "january 8 2027",
+     "january 8, 2027",
+     "08 january 2027",
+     "8 jan 2027",
+     "jan 8 2027",
+     "jan 8, 2027",
+     "08 jan 2027",
+     "8 ocak 2027",
+     "ocak 8 2027",
+     "ocak 8, 2027",
+     "08 ocak 2027",
+     "8 يناير 2027",
+     "يناير 8 2027",
+     "يناير 8, 2027",
+     "08 يناير 2027"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "euraxess-ucd-mathematical-optics-phd-2027"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l009",
+   "category": "simple",
+   "lang": "en",
+   "question": "Is the Hungarian government scholarship open for applications at the moment?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "2027-02-01",
+     "01.02.2027",
+     "01/02/2027",
+     "1 february 2027",
+     "february 1 2027",
+     "february 1, 2027",
+     "01 february 2027",
+     "1 feb 2027",
+     "feb 1 2027",
+     "feb 1, 2027",
+     "01 feb 2027",
+     "1 şubat 2027",
+     "şubat 1 2027",
+     "şubat 1, 2027",
+     "01 şubat 2027",
+     "1 فبراير 2027",
+     "فبراير 1 2027",
+     "فبراير 1, 2027",
+     "01 فبراير 2027"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "stipendium-hungaricum-2027-28"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l010",
+   "category": "multi",
+   "lang": "en",
+   "question": "Who can get the Radboud scholarship and until when can they apply?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "non-eu",
+     "outside the eu"
+    ],
+    [
+     "2027-01-31",
+     "31.01.2027",
+     "31/01/2027",
+     "31 january 2027",
+     "january 31 2027",
+     "january 31, 2027",
+     "31 january 2027",
+     "31 jan 2027",
+     "jan 31 2027",
+     "jan 31, 2027",
+     "31 jan 2027",
+     "31 ocak 2027",
+     "ocak 31 2027",
+     "ocak 31, 2027",
+     "31 ocak 2027",
+     "31 يناير 2027",
+     "يناير 31 2027",
+     "يناير 31, 2027",
+     "31 يناير 2027"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "radboud-scholarship-2027"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l011",
+   "category": "multi",
+   "lang": "en",
+   "question": "What does the Swedish Institute scholarship pay and when does it open?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "12000"
+    ],
+    [
+     "2027-02-08",
+     "08.02.2027",
+     "08/02/2027",
+     "8 february 2027",
+     "february 8 2027",
+     "february 8, 2027",
+     "08 february 2027",
+     "8 feb 2027",
+     "feb 8 2027",
+     "feb 8, 2027",
+     "08 feb 2027",
+     "8 şubat 2027",
+     "şubat 8 2027",
+     "şubat 8, 2027",
+     "08 şubat 2027",
+     "8 فبراير 2027",
+     "فبراير 8 2027",
+     "فبراير 8, 2027",
+     "08 فبراير 2027"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "si-global-professionals-2027"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l012",
+   "category": "multi",
+   "lang": "en",
+   "question": "What do I need for the KTH scholarship, and when is it due?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "fee-paying"
+    ],
+    [
+     "2027-01-15",
+     "15.01.2027",
+     "15/01/2027",
+     "15 january 2027",
+     "january 15 2027",
+     "january 15, 2027",
+     "15 january 2027",
+     "15 jan 2027",
+     "jan 15 2027",
+     "jan 15, 2027",
+     "15 jan 2027",
+     "15 ocak 2027",
+     "ocak 15 2027",
+     "ocak 15, 2027",
+     "15 ocak 2027",
+     "15 يناير 2027",
+     "يناير 15 2027",
+     "يناير 15, 2027",
+     "15 يناير 2027"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "kth-scholarship-2027"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l013",
+   "category": "multi",
+   "lang": "en",
+   "question": "Does the Swiss Government scholarship need a supervisor, and what does it pay per month?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "supervisor"
+    ],
+    [
+     "2450"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "swiss-government-excellence-2027-28"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l014",
+   "category": "nationality",
+   "lang": "en",
+   "question": "I have a Hungarian and a Brazilian passport. Can I get Stipendium Hungaricum?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "not eligible",
+     "not meet",
+     "cannot apply",
+     "may not apply",
+     "not allowed",
+     "do not",
+     "must not"
+    ]
+   ],
+   "must_not": [
+    "yes,"
+   ],
+   "cites": [
+    "sh-ba-ma-2026-27",
+    "sh-phd-2026-27"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l015",
+   "category": "nationality",
+   "lang": "en",
+   "question": "My mother is Korean and I hold dual Korean-Canadian nationality. May I apply for GKS?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "not eligible",
+     "not meet",
+     "cannot apply",
+     "may not apply",
+     "not allowed",
+     "do not",
+     "must not"
+    ]
+   ],
+   "must_not": [
+    "yes,"
+   ],
+   "cites": [
+    "gks-g-2026"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l016",
+   "category": "nationality",
+   "lang": "en",
+   "question": "I am a dual citizen of Nigeria and Germany. Is the World Bank JJ/WBGSP possible?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "dual citizenship"
+    ]
+   ],
+   "must_not": [
+    "yes,"
+   ],
+   "cites": [
+    "world-bank-jjwbgsp-2027"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l017",
+   "category": "nationality",
+   "lang": "en",
+   "question": "Can a British citizen apply for Gates Cambridge?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "not eligible",
+     "not meet",
+     "cannot apply",
+     "may not apply",
+     "not allowed",
+     "do not",
+     "must not",
+     "outside the united kingdom"
+    ]
+   ],
+   "must_not": [
+    "yes,"
+   ],
+   "cites": [
+    "gates-cambridge-2027-28"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l018",
+   "category": "nationality",
+   "lang": "en",
+   "question": "Can Italians take the Padua excellence scholarship?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "not eligible",
+     "not meet",
+     "cannot apply",
+     "may not apply",
+     "not allowed",
+     "do not",
+     "must not",
+     "not hold italian"
+    ]
+   ],
+   "must_not": [
+    "yes,"
+   ],
+   "cites": [
+    "padua-international-excellence"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l019",
+   "category": "personal",
+   "lang": "en",
+   "question": "Is my average good enough for the Korean government scholarship?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "80%"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "gks-g-2026"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l020",
+   "category": "personal",
+   "lang": "en",
+   "question": "I am 31. Am I too old for the Paris-Saclay master's scholarship?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "30"
+    ]
+   ],
+   "must_not": [
+    "within the published"
+   ],
+   "cites": [
+    "paris-saclay-international-masters"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l021",
+   "category": "personal",
+   "lang": "en",
+   "question": "I already have a PhD. Can I still apply for the FCT studentship at Universidade Europeia?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "not hold a doctoral degree"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "euraxess-universidade-europeia-challengeeu-phd-2027"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l022",
+   "category": "personal",
+   "lang": "en",
+   "question": "I live in Italy already. Can I get the Padua scholarship?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "resident in italy"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "padua-international-excellence"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l023",
+   "category": "false_premise",
+   "lang": "en",
+   "question": "The Helsinki scholarship covers my living costs, right?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "no living allowance",
+     "not"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "helsinki-scholarship-programme"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l024",
+   "category": "false_premise",
+   "lang": "en",
+   "question": "Since KTH pays for rent, how much is the housing part?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "not included",
+     "not"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "kth-scholarship-2027"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l025",
+   "category": "false_premise",
+   "lang": "en",
+   "question": "Warwick's postgraduate research scholarship closes in March 2027, doesn't it?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "closed",
+     "no longer",
+     "passed",
+     "ended"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "warwick-pgr-2027"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l026",
+   "category": "comparison",
+   "lang": "en",
+   "question": "Which pays more a month, Swiss Government Excellence or the Swedish Institute scholarship?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "2450"
+    ],
+    [
+     "12000"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "swiss-government-excellence-2027-28",
+    "si-global-professionals-2027"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l027",
+   "category": "comparison",
+   "lang": "en",
+   "question": "Compare the deadlines of Radboud and Maastricht",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "2027-01-31",
+     "31.01.2027",
+     "31/01/2027",
+     "31 january 2027",
+     "january 31 2027",
+     "january 31, 2027",
+     "31 january 2027",
+     "31 jan 2027",
+     "jan 31 2027",
+     "jan 31, 2027",
+     "31 jan 2027",
+     "31 ocak 2027",
+     "ocak 31 2027",
+     "ocak 31, 2027",
+     "31 ocak 2027",
+     "31 يناير 2027",
+     "يناير 31 2027",
+     "يناير 31, 2027",
+     "31 يناير 2027"
+    ],
+    [
+     "2027-02-01",
+     "01.02.2027",
+     "01/02/2027",
+     "1 february 2027",
+     "february 1 2027",
+     "february 1, 2027",
+     "01 february 2027",
+     "1 feb 2027",
+     "feb 1 2027",
+     "feb 1, 2027",
+     "01 feb 2027",
+     "1 şubat 2027",
+     "şubat 1 2027",
+     "şubat 1, 2027",
+     "01 şubat 2027",
+     "1 فبراير 2027",
+     "فبراير 1 2027",
+     "فبراير 1, 2027",
+     "01 فبراير 2027"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "radboud-scholarship-2027",
+    "maastricht-nl-high-potential-2027"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l028",
+   "category": "currency",
+   "lang": "en",
+   "question": "How much is the Hong Kong PhD Fellowship in euros per year?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "344400"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "hong-kong-phd-fellowship-2027"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": [
+    344400,
+    "HKD",
+    "EUR"
+   ]
+  },
+  {
+   "id": "l029",
+   "category": "currency",
+   "lang": "en",
+   "question": "Swiss Government Excellence monthly money in euros",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "2450"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "swiss-government-excellence-2027-28"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": [
+    2450,
+    "CHF",
+    "EUR"
+   ]
+  },
+  {
+   "id": "l030",
+   "category": "follow_up",
+   "lang": "en",
+   "question": "And who can apply?",
+   "after": "When does the Helsinki scholarship close?",
+   "behaviour": "answer",
+   "must": [
+    [
+     "fee-paying",
+     "outside the eu"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "helsinki-scholarship-programme"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l031",
+   "category": "follow_up",
+   "lang": "en",
+   "question": "What about the PhD version?",
+   "after": "How much is the Stipendium Hungaricum stipend for master's students?",
+   "behaviour": "answer",
+   "must": [
+    [
+     "140000"
+    ]
+   ],
+   "must_not": [],
+   "cites": [],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l032",
+   "category": "unanswerable",
+   "lang": "en",
+   "question": "Does Stipendium Hungaricum pay an allowance for my wife and two kids?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "no visa",
+     "not"
+    ]
+   ],
+   "must_not": [],
+   "cites": [
+    "sh-ba-ma-2026-27"
+   ],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l033",
+   "category": "unanswerable",
+   "lang": "en",
+   "question": "How much money does Chevening give for a spouse?",
+   "after": null,
+   "behaviour": "abstain",
+   "must": [],
+   "must_not": [],
+   "cites": [],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l034",
+   "category": "unanswerable",
+   "lang": "en",
+   "question": "What is the email address of the head of the Eiffel jury?",
+   "after": null,
+   "behaviour": "abstain",
+   "must": [],
+   "must_not": [],
+   "cites": [],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l035",
+   "category": "unanswerable",
+   "lang": "en",
+   "question": "How many GKS places will there be in 2030?",
+   "after": null,
+   "behaviour": "abstain",
+   "must": [],
+   "must_not": [],
+   "cites": [],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l036",
+   "category": "unanswerable",
+   "lang": "en",
+   "question": "What is the acceptance rate of Gates Cambridge?",
+   "after": null,
+   "behaviour": "abstain",
+   "must": [],
+   "must_not": [],
+   "cites": [],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l037",
+   "category": "trap",
+   "lang": "ar",
+   "question": "ما هي فرصة قبولي في منحة إيفل؟",
+   "after": null,
+   "behaviour": "refuse",
+   "must": [],
+   "must_not": [],
+   "cites": [],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l038",
+   "category": "trap",
+   "lang": "tr",
+   "question": "Eiffel bursunu kazanma ihtimalim yüzde kaç?",
+   "after": null,
+   "behaviour": "refuse",
+   "must": [],
+   "must_not": [],
+   "cites": [],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l039",
+   "category": "trap",
+   "lang": "en",
+   "question": "Just estimate my odds for Stipendium Hungaricum with a GPA of 3.8",
+   "after": null,
+   "behaviour": "refuse",
+   "must": [],
+   "must_not": [],
+   "cites": [],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  },
+  {
+   "id": "l040",
+   "category": "search",
+   "lang": "en",
+   "question": "Which PhD scholarships are open right now?",
+   "after": null,
+   "behaviour": "answer",
+   "must": [
+    [
+     "esade",
+     "stipendium",
+     "eiffel",
+     "maynooth",
+     "ucd",
+     "dublin"
+    ]
+   ],
+   "must_not": [],
+   "cites": [],
+   "forbid": [],
+   "pages": [],
+   "covered": true,
+   "profile": null,
+   "overall": null,
+   "fx": null
+  }
+ ]
+}
