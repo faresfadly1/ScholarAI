@@ -18,7 +18,8 @@
     "ielts",
     "toefl",
     "nationality"
-   ]
+   ],
+   "set": "third_party"
   },
   {
    "id": "europass",
@@ -38,7 +39,8 @@
     "gpa",
     "ielts",
     "toefl"
-   ]
+   ],
+   "set": "third_party"
   },
   {
    "id": "aberdeen",
@@ -50,6 +52,83 @@
     "field_of_study": "Film, Visual Culture and Arts Management",
     "institution": "University of Aberdeen",
     "work_experience_months": 71
+   },
+   "absent": [
+    "gpa",
+    "ielts",
+    "toefl",
+    "nationality"
+   ],
+   "set": "third_party"
+  },
+  {
+   "id": "molly",
+   "set": "third_party_2",
+   "url": "https://www.abdn.ac.uk/uploads/careers/resources/documents/5683.pdf",
+   "facts": {
+    "name": "Molly Preston",
+    "degree": "Master",
+    "degree_status": "completed",
+    "field_of_study": "Psychological Studies",
+    "institution": "University of Aberdeen",
+    "work_experience_months": 47
+   },
+   "absent": [
+    "gpa",
+    "ielts",
+    "toefl",
+    "nationality"
+   ]
+  },
+  {
+   "id": "oscar",
+   "set": "third_party_2",
+   "url": "https://www.abdn.ac.uk/uploads/careers/resources/documents/4443.pdf",
+   "facts": {
+    "name": "Oscar Robinson",
+    "location_country": "United Kingdom",
+    "degree": "Bachelor",
+    "degree_status": "in_progress",
+    "field_of_study": "Computing Science",
+    "institution": "University of Aberdeen",
+    "work_experience_months": 83
+   },
+   "absent": [
+    "gpa",
+    "ielts",
+    "toefl",
+    "nationality"
+   ]
+  },
+  {
+   "id": "sarah",
+   "set": "third_party_2",
+   "url": "https://www.abdn.ac.uk/uploads/careers/resources/documents/4183.pdf",
+   "facts": {
+    "name": "Sarah Danestone",
+    "degree_status": "completed",
+    "field_of_study": "Archaeology and History",
+    "institution": "University of Aberdeen",
+    "work_experience_months": 40
+   },
+   "absent": [
+    "gpa",
+    "ielts",
+    "toefl",
+    "nationality"
+   ]
+  },
+  {
+   "id": "flora",
+   "set": "third_party_2",
+   "url": "https://www.abdn.ac.uk/uploads/careers/resources/documents/4185.pdf",
+   "facts": {
+    "name": "Flora Cruickshank",
+    "degree": "Master",
+    "degree_status": "in_progress",
+    "field_of_study": "Biomedical Sciences",
+    "institution": "University of Aberdeen",
+    "work_experience_months": 24
    },
    "absent": [
     "gpa",

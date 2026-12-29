@@ -58,12 +58,12 @@ def same(expected, got):
     return str(got).strip().lower() == str(expected).strip().lower()
 
 
-def third_party(folder):
-    """Real files made by others: python -m eval.cv_layouts_v3.evaluate third_party <folder>"""
+def third_party(which, folder):
+    """Real files made by others: python -m eval.cv_layouts_v3.evaluate third_party|third_party_2 <folder>"""
     data = json.loads((HERE / "third_party.json").read_text())
     n = {"facts": 0, "facts_ok": 0, "absent": 0, "invented": 0}
     problems = []
-    for cv in data["cvs"]:
+    for cv in (c for c in data["cvs"] if c["set"] == which):
         content = (Path(folder) / f"{cv['id']}.pdf").read_bytes()
         pages = parse_pages(content, "application/pdf", columns=True)
         found = {}
@@ -131,6 +131,6 @@ def run(which):
 
 if __name__ == "__main__":
     which = sys.argv[1] if len(sys.argv) > 1 else "dev"
-    counts, wrong = third_party(sys.argv[2]) if which == "third_party" else run(which)
+    counts, wrong = third_party(which, sys.argv[2]) if which.startswith("third") else run(which)
     print("\n".join(wrong))
     print(json.dumps(counts))

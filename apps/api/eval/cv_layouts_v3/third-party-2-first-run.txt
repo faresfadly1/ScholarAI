@@ -1,0 +1,12 @@
+warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+molly work_experience_months: expected 47, got None
+oscar location_country: expected 'United Kingdom', got None
+sarah degree_status: expected 'completed', got None
+sarah field_of_study: expected 'Archaeology and History', got None
+sarah institution: expected 'University of Aberdeen', got None
+sarah work_experience_months: expected 40, got None
+flora degree_status: expected 'in_progress', got None
+flora field_of_study: expected 'Biomedical Sciences', got ['packages']
+flora institution: expected 'University of Aberdeen', got None
+flora work_experience_months: expected 24, got None
+{"facts": 24, "facts_ok": 14, "absent": 16, "invented": 0}
