@@ -355,7 +355,9 @@ def test_a_list_says_which_conditions_it_did_not_check(records, question):
     assert out["kind"] == "list" and "does not check grade or nationality" in out["text"]
 
 
-def test_questions_that_only_look_like_others(gks):
+def test_questions_that_only_look_like_others(gks, monkeypatch):
+    # The search in the official texts needs the ML packages, which the CI job does not install.
+    monkeypatch.setattr("app.assistant.engine.passages", lambda *a, **k: [])
     fee = ask("Is there an application fee for GKS?")
     assert "Tuition" not in fee["text"]
     assert ask("Can I apply to two scholarships at the same time?")["kind"] != "list"
@@ -397,3 +399,22 @@ def test_a_rewrite_gets_its_sources_and_may_not_drop_an_amount():
     assert any("leaves out" in p for p in writer.problems(vague, answer))
     invented = writer.finish("It pays 43,700 HUF and 40,000 HUF, plus 900 EUR.", answer)
     assert any("not in the evidence" in p for p in writer.problems(invented, answer))
+
+
+@pytest.mark.parametrize(
+    ("question", "levels"),
+    [
+        ("Which open scholarships can I apply for with a bachelor's degree?", ["master"]),
+        ("I have a master's, what can I apply for?", ["doctoral"]),
+        ("After my bachelor's, are there PhD scholarships?", ["doctoral"]),
+        ("Which bachelor's scholarships are open?", ["bachelor"]),
+        ("Does Hungary have a master's scholarship?", ["master"]),
+        ("معي بكالوريوس، ما المنح المفتوحة؟", ["master"]),
+        ("Lisans mezunuyum, hangi burslara başvurabilirim?", ["master"]),
+        ("Yüksek lisans bursları", ["master"]),
+    ],
+)
+def test_a_degree_the_student_has_is_not_the_degree_they_want(question, levels):
+    from app.assistant.understand import detect_levels, fold
+
+    assert detect_levels(fold(question)) == levels

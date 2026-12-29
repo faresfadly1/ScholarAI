@@ -42,7 +42,8 @@ export function Prose({
         b.type === "ul" ? (
           <ul key={i}>
             {b.lines.map((l, j) => (
-              <li key={j}>
+              // An English quote inside an Arabic answer keeps its own direction.
+              <li key={j} dir={lang === "ar" && /^[“"]?[A-Za-z]/.test(l) ? "ltr" : undefined}>
                 <Inline text={l} onCite={onCite} />
               </li>
             ))}

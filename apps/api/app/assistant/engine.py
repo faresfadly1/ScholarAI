@@ -129,6 +129,7 @@ class Draft:
     kind: str = "facts"
     notes: dict = field(default_factory=dict)  # shown once, at the end
     used_profile: bool = False
+    brief: bool = False
 
     def cite(self, **source) -> str:
         for known in self.sources:
@@ -561,7 +562,7 @@ def passages(db, q: Query, keys: list[str], limit: int = 2) -> list[dict]:
 
 
 def _answer_passages(d: Draft, db, tgt: Target, q: Query) -> bool:
-    if not tgt.variant:
+    if not tgt.variant or d.brief:
         return False
     found = [p for p in passages(db, q, tgt.variant["kb"]) if p not in d.sources]
     if not found:
@@ -826,6 +827,7 @@ def compose(
         _apply_context(q, context)
     d = Draft(lang=q.lang)
     targets: list[Target] = []
+    unanswered: list[Target] = []
     named = bool(q.families or q.slugs)
     if q.chances:
         d.kind = "refuse"
@@ -833,9 +835,10 @@ def compose(
         d.link("link_applications", "/applications")
     elif named:
         targets, uncovered = targets_for(db, q, records)
-        unanswered = []
         for tgt in targets:
             part = len(d.lines)
+            # The level was not named and one level is answered: no long quotes about the other.
+            d.brief = bool(part) and not q.levels and len(q.families) == 1
             if d.lines:
                 d.lines.append("")
             if not _answer_target(d, db, tgt, q, profile, target_level, today):
@@ -872,7 +875,7 @@ def compose(
         d.link("link_discover", "/discover")
     if d.notes:
         d.lines += ["", *d.notes]
-    for tgt in targets[:2]:
+    for tgt in [x for x in targets if x not in unanswered or len(unanswered) == len(targets)][:2]:
         official = (tgt.record or {}).get("official_url") or (tgt.catalog or {}).get("official_url")
         if official and urlsplit(official).scheme in {"http", "https"}:
             d.link("link_official", official, "official")

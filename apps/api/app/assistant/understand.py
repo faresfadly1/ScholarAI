@@ -42,8 +42,26 @@ LEVELS = {
 }
 
 
+# A degree the student already has: "with a bachelor's degree" is a question about the next level.
+_BACHELOR = r"(?:bachelor'?s?|undergraduate|b\.?sc|بكالوريوس)"
+_MASTER = r"(?:master'?s?|m\.?sc|ماجستير)"
+_HAVE = (
+    r"(?:\b(?:with|have|has|hold|holding|got|finished|completed|after)(?: (?:a|an|my|only|just|the))*"
+    r"|(?:معي|لدي|عندي|معاي|حاصل على|حاصله على|بعد|انهيت|بشهاده)(?: (?:شهاده|درجه))?) ?(?:ال)?"
+)
+_NOT_A_COURSE = r"(?! ?(?:'s)? ?(?:scholarship|program|course|option|level|stud|call|track|منح))"
+HELD = {
+    "bachelor": rf"{_HAVE}{_BACHELOR}(?: degree)?{_NOT_A_COURSE}(?!\w)|(?<!yuksek )\blisans (?:mezun|diploma|derece)",
+    "master": rf"{_HAVE}{_MASTER}(?: degree)?{_NOT_A_COURSE}(?!\w)|\byuksek lisans (?:mezun|diploma|derece)",
+}
+NEXT_LEVEL = {"bachelor": "master", "master": "doctoral"}
+
+
 def detect_levels(folded: str) -> list[str]:
-    return [level for level, pattern in LEVELS.items() if re.search(pattern, folded)]
+    held = [level for level, pattern in HELD.items() if re.search(pattern, folded)]
+    asked = re.sub("|".join(HELD[x] for x in held), " ", folded) if held else folded
+    levels = [level for level, pattern in LEVELS.items() if re.search(pattern, asked)]
+    return levels or ([NEXT_LEVEL[held[-1]]] if held else [])
 
 
 # Checked in this order; the answer follows the same order.
