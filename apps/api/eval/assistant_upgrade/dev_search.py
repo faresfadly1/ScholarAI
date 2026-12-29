@@ -102,7 +102,9 @@ def main():
             if "-v" in sys.argv and not ok:
                 print(f"\n{question} -> {hits[:1]} shown {len(visible)}")
                 for r in ranked[:3]:
-                    print(f"   {r['score']:.2f} {r.get('similarity', 0):.2f} p{r['page']} {r['quote'][:170]}")
+                    print(
+                        f"   {r['score']:.2f} {r.get('similarity', 0):.2f} p{r['page']} {r['quote'][:170]}"
+                    )
         wrong = [
             u
             for u, k in UNANSWERED

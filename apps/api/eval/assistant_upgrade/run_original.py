@@ -2,7 +2,7 @@
 
 The model is the public one (WebLLM q4f16_1 on WebGPU) served by ml/webllm_bridge.py:
     LLM_BACKEND=llamacpp LLM_LOCAL_URL=http://127.0.0.1:8095/base/v1 \
-      python -m eval.assistant_upgrade.run_original base
+      python -m eval.assistant_upgrade.run_original base [final]
 """
 
 import json
@@ -72,9 +72,11 @@ def visible(trace: dict) -> dict:
 
 def main():
     variant = sys.argv[1]
-    path = HERE / "results" / f"original-{variant}.json"
+    questions = sys.argv[2] if len(sys.argv) > 2 else "cases"
+    suffix = "" if questions == "cases" else f"-{questions}"
+    path = HERE / "results" / f"original-{variant}{suffix}.json"
     done = json.loads(path.read_text()) if path.exists() else {}
-    cases = json.loads((HERE / "cases.json").read_text())["cases"]
+    cases = json.loads((HERE / f"{questions}.json").read_text())["cases"]
     for case in cases:
         if case["id"] in done:
             continue

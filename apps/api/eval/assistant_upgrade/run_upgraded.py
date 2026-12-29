@@ -1,6 +1,6 @@
 """Runs a question set through the upgraded assistant (evidence answers, no language model):
 
-python -m eval.assistant_upgrade.run_upgraded dev|frozen [-v]
+python -m eval.assistant_upgrade.run_upgraded dev|frozen|holdout|final [-v] [--save name]
 """
 
 import json
@@ -72,8 +72,8 @@ def main():
     which, verbose = sys.argv[1], "-v" in sys.argv
     if which == "dev":
         from eval.assistant_upgrade.dev_cases import CASES as cases
-    elif which == "holdout":
-        cases = json.loads((HERE / "holdout.json").read_text())["cases"]
+    elif which in ("holdout", "final"):
+        cases = json.loads((HERE / f"{which}.json").read_text())["cases"]
     else:
         cases = json.loads((HERE / "cases.json").read_text())["cases"]
     outputs, by = {}, defaultdict(list)

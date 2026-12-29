@@ -3,6 +3,7 @@ cited discovery record, and the rule engine must give the expected verdict."""
 
 import json
 import re
+import sys
 from pathlib import Path
 
 from sqlalchemy import select
@@ -20,7 +21,8 @@ def norm(text):
 
 
 def main():
-    cases = json.loads(Path(__file__).with_name("cases.json").read_text())["cases"]
+    name = sys.argv[1] if len(sys.argv) > 1 else "cases"  # cases | holdout | final
+    cases = json.loads(Path(__file__).with_name(f"{name}.json").read_text())["cases"]
     with SessionLocal() as db:
         pages = {}
         for key, page, text in db.execute(
