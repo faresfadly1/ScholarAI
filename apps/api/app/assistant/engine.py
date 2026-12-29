@@ -87,6 +87,7 @@ FUND_TOPICS = {
     "housing": r"accommodation|dorm",
     "insurance": r"insurance",
     "travel": r"airfare|flight|travel",
+    "training": r"language training",
 }
 REQUIREMENT_TOPICS = {
     "gpa": {"gpa"},
@@ -448,6 +449,7 @@ def _own_value(row: dict, profile: dict) -> str:
 QUERY_WORDS = {
     "stipend": "monthly stipend allowance amount",
     "tuition": "tuition fee exemption",
+    "training": "language training course",
     "housing": "accommodation dormitory contribution",
     "insurance": "medical insurance",
     "travel": "airfare flight ticket travel costs",

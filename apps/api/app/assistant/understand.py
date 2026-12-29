@@ -51,7 +51,7 @@ TOPICS = {
     "deadline": r"\bdeadline|due date|last (day|date)|\bclos(e|es|ing)\b|until when|\bwhen (is|are|does|do|will|can|should|was)\b|^when\b|"
     r"\b(is|are|still)\b.*\bopen\b|son basvuru|ne zaman|\bacik mi\b|اخر موعد|موعد|متي|مفتوح",
     "stipend": r"\bstipends?\b|allowance|salary|per month|monthly|how much|\bmaas|\baylik|\bayda\b|"
-    r"ne kadar|راتب|شهري|مبلغ",
+    r"ne kadar|راتب|شهري|سنوي|مبلغ|كم (تدفع|يدفع|تعطي)",
     "tuition": r"tuition|(?<!application )(?<!processing )\bfees?\b|ogrenim ucret|\bharc\b|رسوم",
     "housing": r"accommodation|dorm|housing|\brent\b|konaklama|barinma|\byurt\b|سكن",
     "insurance": r"insurance|sigorta|تامين",
@@ -67,20 +67,22 @@ TOPICS = {
     "apply": r"(how|where)\b.*\bapply|application (portal|link|page)|(nasil|nereden) basvur|"
     r"(كيف|اين|وين)\b.*(قدم|تقديم|تقدم)|رابط",
     "funding": r"\bcovers?\b|benefits?|what .*(pay|include)|funding\b|kapsi|karsil|imkan|"
-    r"تغطي|تمويل|مزايا",
+    r"تغطي|تمويل|مزايا|living (cost|expense)s?|fully[- ]funded|tam burslu",
+    "training": r"language (class|course|training|lesson)|dil (kursu|egitimi)|(دوره|دورات|دراسه) اللغه",
     "eligibility": r"eligib|qualif|requirement|who can apply|can i apply|conditions|\bsartlar|"
     r"\bsarti|kosul|uygun mu|kimler|شروط|موهل|يحق|متطلبات",
     "missing": r"\bmissing\b|\beksik|ناقص|ينقص",
 }
 CHANCES = re.compile(
-    r"\bchances?\b|probab|likelihood|how likely|guarantee|\bodds\b|"
+    r"\bchances?\b|probab|likelihood|how likely|guarantee|\bpromise\b|تضمن|\bodds\b|"
     r"\bwill i\b.*\b(get|win|be|receive)\b|\bpredict|\bsansim|kazanma sans|kabul (edilir|alir) miyim|"
     r"kesin.*kazan|garanti|فرصتي|فرص (القبول|قبول)|احتمال|ضمان|مضمون|يتم قبولي|ساقبل|هل ساحصل"
 )
 SEARCH = re.compile(
     r"\bscholarships\b|\bfellowships\b|\b(find|search|show|list|recommend|suggest|any)\b.*\b(scholarship|funding|grant)|"
     r"\bburslar|\bburs(u|lari)? (var|bul|oner|ara)|hangi burs|(oner|listele|goster)\w*\b.*burs|"
-    r"burs\w*.*(hangileri|oner|listele|var mi)|المنح\b|منح\b|\bمنحا\b|ابحث|اقترح|رشح لي"
+    r"burs\w*.*(hangileri|oner|listele|var mi)|المنح\b|منح\b|\bمنحا\b|ابحث|اقترح|رشح لي|"
+    r"\b(any|which|what)\b.*\bfully[- ]funded"
 )
 SCHOLARSHIP_WORDS = re.compile(
     r"scholarship|fellowship|grant|funding|studentship|\bburs|منح|appl(y|ication)|basvur|تقديم|"
@@ -126,7 +128,7 @@ FAMILIES = {
     },
 }
 ALIASES = {  # other scripts and spellings → words that appear in the record names
-    "تشيفنينج": "chevening", "شيفنينج": "chevening", "تشيفنينغ": "chevening", "ايفل": "eiffel",
+    "تشيفنينج": "chevening", "شيفنينج": "chevening", "تشيفنينغ": "chevening", "ايفل": "eiffel", "eyfel": "eiffel",
     "المنح التركيه": "turkiye burslari", "المنحه التركيه": "turkiye burslari",
     "turkey scholarships": "turkiye burslari", "turkish government scholarship": "turkiye burslari",
     "turkiye burs": "turkiye burslari", "رودس": "rhodes", "كومنولث": "commonwealth",
@@ -278,6 +280,8 @@ def understand(question: str, records: list[dict], today: date | None = None) ->
     if ACCEPTS.search(f):
         q.topics = [t for t in q.topics if t not in ("deadline", "eligibility")] + ["nationality"]
         q.topics = list(dict.fromkeys(q.topics))
+    if "training" in q.topics:
+        q.topics = [t for t in q.topics if t not in ("language", "funding", "tuition")]
     if RESULTS.search(f):
         q.topics = [t for t in q.topics if t != "deadline"]
     q.chances = bool(CHANCES.search(f))
@@ -288,6 +292,8 @@ def understand(question: str, records: list[dict], today: date | None = None) ->
     q.about_me = bool(PROFILE_WORDS.search(f))
     q.related = bool(SCHOLARSHIP_WORDS.search(f) or q.topics)
     q.countries = [c for c, pattern in COUNTRY_WORDS.items() if re.search(pattern, f)]
+    if re.search(r"sending partner", f) and q.countries:
+        q.topics = [t for t in q.topics if t != "nomination"] + ["nationality"]
     q.fields = [name for name, pattern in FIELD_WORDS.items() if re.search(pattern, f)]
     q.period = _period(f, today)
     years = [int(y) for y in re.findall(r"\b(20[2-3]\d)\b", f)]
