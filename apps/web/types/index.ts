@@ -280,6 +280,8 @@ export type DiscoveryItem = {
   name: string;
   provider: string;
   summary?: string | null;
+  /** A study programme may award scholarships; a scholarship is the award itself. */
+  kind: "scholarship" | "programme";
   source_key: string;
   countries: string[];
   country_names: string[];
@@ -315,6 +317,7 @@ export type DiscoveryResult = {
   page_size: number;
   catalog_total: number;
   facets: Record<
+    | "kind"
     | "status"
     | "level"
     | "funding"

@@ -1,40 +1,28 @@
 "use client";
-import {
-  AlertCircle,
-  Check,
-  CircleHelp,
-  FileSearch,
-  LoaderCircle,
-  X,
-  Sparkles,
-} from "lucide-react";
+import { LoaderCircle, X } from "lucide-react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Button } from "./button";
 import { label } from "@/lib/utils";
-export function Badge({ status, children }: { status?: string; children?: React.ReactNode }) {
-  const good = ["SATISFIED", "Processed", "Ready", "Completed", "eligible"].includes(status || "");
-  const bad = ["NOT_SATISFIED", "Failed", "Critical", "not_eligible"].includes(status || "");
-  return (
-    <span className={`badge ${good ? "badge-green" : bad ? "badge-red" : "badge-amber"}`}>
-      {good ? <Check size={12} /> : bad ? <AlertCircle size={12} /> : <CircleHelp size={12} />}{" "}
-      {children || label(status || "")}
-    </span>
-  );
+
+const GOOD = ["SATISFIED", "Processed", "Ready", "Completed", "eligible"];
+const BAD = ["NOT_SATISFIED", "Failed", "Critical", "not_eligible"];
+export function Badge({ status = "", children }: { status?: string; children?: React.ReactNode }) {
+  const tone = GOOD.includes(status) ? "green" : BAD.includes(status) ? "red" : "amber";
+  return <span className={`badge badge-${tone}`}>{children || label(status)}</span>;
 }
-export function Loading({ text = "Loading your workspace…" }: { text?: string }) {
+export function Loading({ text = "Loading…" }: { text?: string }) {
   return (
-    <div className="state" role="status">
-      <LoaderCircle className="spin" size={28} />
-      <p>{text}</p>
+    <div className="loading" role="status">
+      <LoaderCircle className="spin" size={22} aria-hidden />
+      {text}
     </div>
   );
 }
 export function ErrorState({ error, retry }: { error: Error | null; retry?: () => void }) {
   return (
     <div className="state" role="alert">
-      <AlertCircle size={30} />
-      <h3>We couldn’t load this</h3>
-      <p>{error?.message || "Please try again."}</p>
+      <h2>This could not be loaded</h2>
+      <p>{error?.message || "Check your connection and try again."}</p>
       {retry && (
         <Button variant="outline" onClick={retry}>
           Try again
@@ -49,46 +37,69 @@ export function Empty({
   children,
 }: {
   title: string;
-  description: string;
+  description?: string;
   children?: React.ReactNode;
 }) {
   return (
     <div className="state">
-      <FileSearch size={32} />
-      <h3>{title}</h3>
-      <p>{description}</p>
+      <h2>{title}</h2>
+      {description && <p>{description}</p>}
       {children}
     </div>
   );
 }
 export function PageHeader({
-  eyebrow,
   title,
   description,
+  before,
   children,
 }: {
-  eyebrow?: string;
   title: string;
-  description?: string;
+  description?: React.ReactNode;
+  before?: React.ReactNode;
   children?: React.ReactNode;
 }) {
   return (
-    <div className="page-heading">
+    <div className="page-head">
       <div>
-        {eyebrow && <div className="eyebrow">{eyebrow}</div>}
+        {before}
         <h1>{title}</h1>
         {description && <p>{description}</p>}
       </div>
-      <div className="actions">{children}</div>
+      {children && <div className="actions">{children}</div>}
     </div>
   );
 }
 export function Disclaimer() {
   return (
-    <p className="disclaimer">
-      <Sparkles size={14} /> Fit Score measures alignment with published requirements. It is not an
-      admission probability.
+    <p className="hint">
+      The Fit Score shows how well your evidence matches the published requirements. It is not a
+      chance of admission.
     </p>
+  );
+}
+export function More({
+  title,
+  open,
+  children,
+  onOpen,
+}: {
+  title: React.ReactNode;
+  open?: boolean;
+  children: React.ReactNode;
+  onOpen?: () => void;
+}) {
+  return (
+    <details
+      className="more"
+      open={open}
+      onToggle={(e) => {
+        if (e.currentTarget.open) onOpen?.();
+      }}
+    >
+      <summary>{title}</summary>
+      <div className="more-body">{children}</div>
+    </details>
   );
 }
 export function Modal({
@@ -96,30 +107,40 @@ export function Modal({
   onOpenChange,
   title,
   description,
+  side = false,
   children,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   title: string;
   description?: string;
+  /** Slide-over panel instead of a centred dialog. */
+  side?: boolean;
   children: React.ReactNode;
 }) {
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className="modal-overlay" />
-        <DialogPrimitive.Content className="modal">
+        <DialogPrimitive.Content
+          className={side ? "sheet" : "modal"}
+          {...(description ? {} : { "aria-describedby": undefined })}
+        >
           <div className="modal-head">
-            <DialogPrimitive.Title>{title}</DialogPrimitive.Title>
+            <DialogPrimitive.Title asChild>
+              <h2>{title}</h2>
+            </DialogPrimitive.Title>
             <DialogPrimitive.Close asChild>
-              <Button variant="ghost" size="icon" aria-label="Close dialog">
+              <Button variant="ghost" size="icon" aria-label="Close">
                 <X size={20} />
               </Button>
             </DialogPrimitive.Close>
           </div>
-          <DialogPrimitive.Description className="muted">
-            {description || "Review the details below."}
-          </DialogPrimitive.Description>
+          {description && (
+            <DialogPrimitive.Description className="muted">
+              {description}
+            </DialogPrimitive.Description>
+          )}
           {children}
         </DialogPrimitive.Content>
       </DialogPrimitive.Portal>

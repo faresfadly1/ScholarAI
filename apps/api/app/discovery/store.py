@@ -168,7 +168,9 @@ def search(
         "relevance": lambda r: (
             -sum(t in r["_name"] for t in terms),
             STATUS_ORDER[r["status"]],
-            # Within the same availability, funding confirmed by the official page comes first.
+            # Within the same availability: scholarships before study programmes, and funding
+            # confirmed by the official page before funding that is not stated.
+            kind(r) != "scholarship",
             r.get("funding_type", "unknown") == "unknown",
             *deadline_key(r),
             r["_name"],

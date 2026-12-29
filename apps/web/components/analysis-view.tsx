@@ -2,452 +2,343 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { useMutation, useQuery } from "@tanstack/react-query";
-import { Radar, RadarChart, PolarGrid, PolarAngleAxis, ResponsiveContainer } from "recharts";
-import {
-  CalendarDays,
-  Download,
-  Printer,
-  RefreshCw,
-  FlaskConical,
-  FileCheck2,
-  Flag,
-  CheckCircle2,
-  ChevronDown,
-  ExternalLink,
-  Route,
-  Sparkles,
-  AlertTriangle,
-  HelpCircle,
-  Trash2,
-} from "lucide-react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { ChevronLeft } from "lucide-react";
 import { api, downloadJson } from "@/lib/api";
-import { formatDate, label } from "@/lib/utils";
-import type { Analysis, Category, Evaluation } from "@/types";
+import { fetchApplications } from "@/lib/applications";
+import { formatDate } from "@/lib/utils";
+import type { Analysis, Evaluation, Task } from "@/types";
+import { nextAction, onlyToCheck, plain, STATUS_WORDS } from "@/lib/fit";
+import { Questions } from "./assistant";
+import { daysText } from "./entry";
+import { FitMaths, Verdict } from "./fit";
+import { useTaskStatus } from "./planning";
 import { Button } from "./ui/button";
-import { Badge, Disclaimer, Empty, ErrorState, Loading, Modal, PageHeader } from "./ui/common";
-import { Assistant } from "./assistant";
-import { EligibilityBanner, FitMaths, FitSummary, OpenRequirements } from "./fit";
-import { categoryOf, fitOf, onlyToCheck, requirementKind, statusLabel } from "@/lib/fit";
-export function AlignmentChart({ categories }: { categories: Record<string, Category> }) {
-  // Only scored categories are drawn: an unscored category is unknown, not zero.
-  const data = Object.entries(categories)
-    .filter(([, c]) => c.score !== null)
-    .map(([name, c]) => ({ category: label(name), score: c.score ?? 0 }));
-  if (data.length < 3)
-    return (
-      <p className="muted chart-note">
-        The chart needs at least three scored categories; see the category list below.
-      </p>
-    );
-  return (
-    <div
-      className="radar-chart"
-      role="img"
-      aria-label={Object.entries(categories)
-        .map(([k, c]) => `${k}: ${c.score === null ? "not scored" : Math.round(c.score)}`)
-        .join(", ")}
-    >
-      <ResponsiveContainer width="100%" height={280}>
-        <RadarChart data={data} outerRadius="68%">
-          <PolarGrid stroke="#e2e8e3" />
-          <PolarAngleAxis dataKey="category" tick={{ fill: "#68766c", fontSize: 12 }} />
-          <Radar
-            dataKey="score"
-            stroke="#247658"
-            fill="#409571"
-            fillOpacity={0.18}
-            strokeWidth={2}
-          />
-        </RadarChart>
-      </ResponsiveContainer>
-    </div>
-  );
-}
+import { ErrorState, Loading, Modal, More, PageHeader } from "./ui/common";
+
+const Back = () => (
+  <Link href="/applications" className="back-link">
+    <ChevronLeft size={18} aria-hidden /> My applications
+  </Link>
+);
 export function AnalysisPage({ id }: { id: string }) {
-  const router = useRouter();
-  const [tab, setTab] = useState("overview"),
-    [why, setWhy] = useState<string | null>(null),
-    [deleting, setDeleting] = useState(false);
+  const router = useRouter(),
+    client = useQueryClient();
+  const [deleting, setDeleting] = useState(false);
   const q = useQuery({
     queryKey: ["analysis", id],
     queryFn: () => api<Analysis>(`/analyses/${id}`),
-    refetchInterval: (query) => (query.state.data?.status === "Processing" ? 2000 : false),
+    refetchInterval: (query) => (query.state.data?.status === "Processing" ? 1500 : false),
   });
+  const done = q.data?.status === "Completed";
+  const tasks = useQuery({
+    queryKey: ["roadmap", id],
+    queryFn: () => api<Task[]>(`/analyses/${id}/roadmap`),
+    enabled: done,
+  });
+  const mine = useQuery({ queryKey: ["applications"], queryFn: fetchApplications });
+  const history =
+    mine.data?.items.find((i) => i.analysis?.history.some((h) => h.id === id))?.analysis?.history ||
+    [];
   const rerun = useMutation({
     mutationFn: () => api<Analysis>(`/analyses/${id}/rerun`, { method: "POST" }),
-    onSuccess: (a) => router.push(`/analysis/${a.id}`),
+    onSuccess: (a) => {
+      client.invalidateQueries({ queryKey: ["applications"] });
+      router.push(`/analysis/${a.id}`);
+    },
   });
   const remove = useMutation({
     mutationFn: () => api(`/analyses/${id}`, { method: "DELETE" }),
-    onSuccess: () => router.push("/analyses"),
+    onSuccess: () => {
+      client.invalidateQueries({ queryKey: ["applications"] });
+      router.push("/applications");
+    },
   });
   if (q.isLoading) return <Loading />;
-  if (q.error) return <ErrorState error={q.error} retry={() => q.refetch()} />;
+  if (q.error || !q.data) return <ErrorState error={q.error} retry={() => q.refetch()} />;
   const a = q.data;
-  if (!a) return null;
   if (a.status === "Processing")
     return (
       <>
-        <PageHeader
-          title="Reading your application"
-          description="We’re comparing the scholarship’s requirements with your saved evidence."
-        />
-        <Loading text="Checking requirements, scoring alignment, and building your roadmap…" />
+        <PageHeader before={<Back />} title={a.snapshot.scholarship?.name || "Checking"} />
+        <Loading text="Comparing the requirements with your documents…" />
       </>
     );
   if (a.status === "Failed")
     return (
       <>
-        <ErrorState error={new Error(a.error || "Analysis failed")} retry={() => rerun.mutate()} />
-        {rerun.error && <p className="error-message">{rerun.error.message}</p>}
+        <PageHeader before={<Back />} title={a.snapshot.scholarship?.name || "Eligibility check"} />
+        <ErrorState
+          error={new Error(rerun.error?.message || a.error || "The check did not finish.")}
+          retry={() => rerun.mutate()}
+        />
       </>
     );
   const r = a.result,
     s = a.snapshot.scholarship;
-  const fit = fitOf(r);
-  const evaluations = why ? r.evaluations.filter((e) => categoryOf(e) === why) : [];
+  const newest = !history.length || history[0].id === id;
   return (
     <>
       <PageHeader
-        eyebrow={`APPLICATION ANALYSIS · VERSION ${a.version}`}
+        before={<Back />}
         title={s.name}
-        description={`${s.university || "Scholarship application"} · ${s.country || "Country not specified"}`}
-      >
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => downloadJson(a, `scholarai-analysis-${id}.json`)}
-        >
-          <Download size={15} /> Export JSON
+        description={
+          <>
+            {s.deadline ? `Deadline ${formatDate(s.deadline)}` : "No deadline stated"}
+            {r.closed
+              ? ", applications closed"
+              : r.days_remaining !== null && r.days_remaining >= 0
+                ? `, ${daysText(r.days_remaining)}`
+                : ""}
+          </>
+        }
+      />
+      {!newest && (
+        <p className="notice is-due">
+          This is an older check from {formatDate(a.created_at)}.{" "}
+          <Link href={`/analysis/${history[0].id}`}>Open the latest</Link>
+        </p>
+      )}
+      <Verdict result={r} />
+      <div className="actions">
+        <Button disabled={rerun.isPending} variant="outline" onClick={() => rerun.mutate()}>
+          {rerun.isPending ? "Checking…" : "Check again"}
         </Button>
-        <Button variant="outline" size="sm" asChild>
-          <Link href={`/analysis/${id}/report`}>
-            <Printer size={15} /> Report
-          </Link>
+        <Button asChild variant="outline">
+          <Link href={`/analysis/${id}/simulate`}>Try “what if”</Link>
         </Button>
-        <Button
-          size="sm"
-          variant="outline"
-          disabled={rerun.isPending}
-          onClick={() => rerun.mutate()}
-        >
-          <RefreshCw size={15} /> Rerun analysis
+        <Button asChild variant="outline">
+          <Link href={`/analysis/${id}/report`}>Report</Link>
         </Button>
-      </PageHeader>
-      <div className="detail-meta">
-        <span>
-          <CalendarDays size={15} /> Deadline: {formatDate(s.deadline)}
-        </span>
-        {r.days_remaining !== null && (
-          <span className={r.closed ? "deadline-closed" : "deadline-count"}>
-            {r.closed ? "Applications closed" : `${r.days_remaining} days remaining`}
-          </span>
+        {s.source_url && (
+          <Button asChild variant="ghost">
+            <a href={s.source_url} target="_blank" rel="noreferrer">
+              Official page
+            </a>
+          </Button>
         )}
-        <span>Analyzed {formatDate(a.created_at)}</span>
-        <span>Profile v{a.snapshot.profile_version}</span>
       </div>
-      {rerun.error && <p className="error-message">{rerun.error.message}</p>}
-      <EligibilityBanner result={r} />
-      <div className="analysis-stats">
-        <FitSummary result={r} />
-        <div className="panel compact-stat">
-          <FileCheck2 size={22} />
-          <strong>
-            {r.documents_complete}
-            <small> / {r.documents_required}</small>
-          </strong>
-          <span>Required documents</span>
-        </div>
-        <div className="panel compact-stat">
-          <Flag size={22} />
-          <strong>{r.critical_gaps}</strong>
-          <span>Mandatory requirements not met</span>
-        </div>
-      </div>
-      <Disclaimer />
-      <div className="analysis-tabs tabs">
-        {[
-          { id: "overview", label: "Overview" },
-          { id: "evidence", label: "Requirements & evidence" },
-          { id: "gaps", label: "Gaps & next steps" },
-          { id: "assistant", label: "Application assistant" },
-        ].map((t) => (
-          <button className={tab === t.id ? "active" : ""} key={t.id} onClick={() => setTab(t.id)}>
-            {t.id === "assistant" && <Sparkles size={15} />} {t.label}
-          </button>
-        ))}
-      </div>
-      {tab === "overview" && (
-        <div className="analysis-columns">
-          <section className="panel">
-            <div className="panel-heading">
-              <div>
-                <h2>Your alignment profile</h2>
-                <p>Six dimensions. One transparent picture.</p>
-              </div>
-            </div>
-            <AlignmentChart categories={r.categories} />
-            <div className="category-list">
-              {Object.entries(r.categories).map(([key, c]) => (
-                <div className="category-row" key={key}>
-                  <span>{label(key)}</span>
-                  <div className={`bar-track${c.score === null ? " unscored" : ""}`}>
-                    <div style={{ width: `${c.score || 0}%` }} />
-                  </div>
-                  <strong
-                    title={c.score === null ? "No decided requirement in this category" : undefined}
-                  >
-                    {c.score === null ? "Not scored" : Math.round(c.score)}
-                  </strong>
-                  <button className="why-button" onClick={() => setWhy(key)}>
-                    Why? <HelpCircle size={13} />
-                  </button>
-                </div>
-              ))}
-            </div>
-            <details className="score-explanation">
-              <summary>
-                How this score is calculated <ChevronDown size={14} />
-              </summary>
-              <FitMaths result={r} />
-            </details>
-          </section>
-          <div className="stack">
-            <OpenRequirements result={r} />
-            <section className="panel">
-              <div className="panel-heading">
-                <h2>
-                  <CheckCircle2 size={19} className="green-text" /> Your strengths
-                </h2>
-                <span className="count-pill">{r.strengths.length}</span>
-              </div>
-              <div className="insight-list">
-                {r.strengths.slice(0, 4).map((strength, i) => (
-                  <div key={i}>
-                    <CheckCircle2 size={16} />
-                    <div>
-                      <h3>{strength.title}</h3>
-                      <p>{strength.description}</p>
-                      <span>{strength.evidence[0]?.source || "Source requirement"}</span>
-                    </div>
-                  </div>
-                ))}
-                {!r.strengths.length && (
-                  <p>Verified strengths will appear as supporting evidence is added.</p>
-                )}
-              </div>
-            </section>
-            <section className="panel">
-              <div className="panel-heading">
-                <h2>
-                  <Flag size={19} /> Give these your attention
-                </h2>
-              </div>
-              <div className="insight-list gaps-list">
-                {r.gaps.slice(0, 3).map((g, i) => (
-                  <div key={i}>
-                    <AlertTriangle size={16} />
-                    <div>
-                      <h3>{g.title}</h3>
-                      <p>{g.description}</p>
-                      <Badge status={g.priority}>{g.priority}</Badge>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <Button variant="ghost" onClick={() => setTab("gaps")}>
-                View all gaps
-              </Button>
-            </section>
-            <div className="simulation-prompt">
-              <FlaskConical size={25} />
-              <div>
-                <h3>A little improvement. A different picture?</h3>
-                <p>Explore changes without editing your real evidence.</p>
-              </div>
-              <Button variant="outline" asChild>
-                <Link href={`/analysis/${id}/simulate`}>Try What-If</Link>
-              </Button>
-            </div>
-          </div>
-        </div>
+      {rerun.error && (
+        <p className="error-message" role="alert">
+          {rerun.error.message}
+        </p>
       )}
-      {tab === "evidence" && (
-        <section className="panel">
-          <div className="panel-heading">
-            <div>
-              <h2>Every decision, explained</h2>
-              <p>
-                Requirement → evidence → deterministic evaluation.{" "}
-                {r.status_counts &&
-                  Object.entries(r.status_counts)
-                    .filter(([, n]) => n)
-                    .map(([k, n]) => `${n} ${k}`)
-                    .join(" · ")}
-              </p>
-            </div>
-            <span className="tiny-tag">{s.source_type}</span>
-          </div>
-          <div className="evaluation-list">
-            {r.evaluations
-              .filter((e) => !onlyToCheck(e))
-              .map((e, i) => (
-                <EvidenceRow evaluation={e} key={i} />
+      <Requirements
+        evaluations={r.evaluations}
+        tasks={tasks.data || []}
+        documents={
+          r.documents_required > 0
+            ? `${r.documents_complete} of ${r.documents_required} required documents found`
+            : ""
+        }
+      />
+      <div>
+        <More title="Ask about this result">
+          <Questions analysisId={id} />
+        </More>
+        <More title="How the Fit Score is calculated">
+          <FitMaths result={r} />
+        </More>
+        <More title="Earlier checks and data">
+          {history.length > 1 && (
+            <ul>
+              {history.map((h) => (
+                <li key={h.id}>
+                  {h.id === id ? (
+                    <strong>
+                      Check {h.version}, {formatDate(h.created_at)} (shown)
+                    </strong>
+                  ) : (
+                    <Link href={`/analysis/${h.id}`}>
+                      Check {h.version}, {formatDate(h.created_at)}
+                    </Link>
+                  )}
+                </li>
               ))}
-          </div>
-          {r.evaluations.some(onlyToCheck) && (
-            <details className="to-check" open={r.evaluations.every(onlyToCheck)}>
-              <summary>
-                Check these yourself
-                <span className="count-pill">{r.evaluations.filter(onlyToCheck).length}</span>
-              </summary>
-              <p className="muted">
-                Statements from the official source that no rule can decide. They are not scored,
-                and they keep the result from being shown as eligible until you have read them.
-              </p>
-              <div className="evaluation-list">
-                {r.evaluations.filter(onlyToCheck).map((e, i) => (
-                  <EvidenceRow evaluation={e} key={i} />
-                ))}
-              </div>
-            </details>
+            </ul>
           )}
-        </section>
-      )}
-      {tab === "gaps" && (
-        <div className="stack">
-          <div className="split">
-            <div>
-              <h2>Your application, a step stronger</h2>
-              <p className="muted">
-                Prioritized by impact, urgency, and feasibility. Ordering is a planning heuristic.
-              </p>
-            </div>
-            <Button asChild>
-              <Link href={`/roadmap/${id}`}>
-                <Route size={16} /> Open roadmap
-              </Link>
+          <p className="hint">
+            Check {a.version}, made on {formatDate(a.created_at)} with version{" "}
+            {a.snapshot.profile_version} of your profile and scoring method{" "}
+            {r.scoring_version || "1.0"}.
+          </p>
+          <div className="actions">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => downloadJson(a, `scholarai-analysis-${id}.json`)}
+            >
+              Download data (JSON)
+            </Button>
+            <Button variant="ghost" size="sm" onClick={() => setDeleting(true)}>
+              Delete this check
             </Button>
           </div>
-          {r.recommendations.map((g, i) => (
-            <section className="panel recommendation-card" key={i}>
-              <span className="recommendation-number">{String(i + 1).padStart(2, "0")}</span>
-              <div>
-                <Badge status={g.priority}>{g.priority} priority</Badge>
-                <h3>{g.title}</h3>
-                <p>{g.description}</p>
-                <div className="detail-meta">
-                  <span>Impact: {g.impact}/100</span>
-                  <span>Urgency: {g.urgency}/100</span>
-                  <span>Feasibility: {g.feasibility}/100</span>
-                  {g.historical && <span>Historical application</span>}
-                </div>
-              </div>
-            </section>
-          ))}
-          {!r.recommendations.length && (
-            <Empty
-              title="No unresolved requirements"
-              description="All evaluated criteria are satisfied based on this snapshot. Check the official source before applying."
-            />
-          )}
-        </div>
-      )}
-      {tab === "assistant" && <Assistant analysisId={id} />}
-      <div className="analysis-bottom">
-        <span>
-          Snapshot preserved · Scoring v{r.scoring_version || "1.0"} ·{" "}
-          {a.snapshot.model_metadata.provider === "mock"
-            ? "Local deterministic mode"
-            : "AI-assisted extraction"}
-        </span>
-        <button className="text-link muted" onClick={() => setDeleting(true)}>
-          <Trash2 size={13} /> Delete analysis
-        </button>
+        </More>
       </div>
-      <Modal
-        open={!!why}
-        onOpenChange={(v) => !v && setWhy(null)}
-        title={`${label(why || "")} alignment`}
-        description={
-          fit.legacy
-            ? "Scores come from the requirement evaluations below (earlier scoring method)."
-            : "Only Met and Not met decisions are scored. Missing evidence and review items are not counted as failures."
-        }
-      >
-        {evaluations.length ? (
-          evaluations.map((e, i) => <EvidenceRow evaluation={e} key={i} />)
-        ) : (
-          <p>
-            No requirements were supplied for this category. It is excluded from the weighted score.
-          </p>
-        )}
-      </Modal>
       <Modal
         open={deleting}
         onOpenChange={setDeleting}
-        title="Delete this analysis?"
-        description="This removes the saved snapshot, roadmap, simulations, and chat. Your original documents remain."
+        title="Delete this check?"
+        description="The result, its tasks, simulations and questions are deleted. Your documents stay."
       >
-        {remove.error && <p className="error-message">{remove.error.message}</p>}
-        <Button variant="destructive" disabled={remove.isPending} onClick={() => remove.mutate()}>
-          Delete analysis
-        </Button>
+        {remove.error && (
+          <p className="error-message" role="alert">
+            {remove.error.message}
+          </p>
+        )}
+        <div className="actions">
+          <Button variant="destructive" disabled={remove.isPending} onClick={() => remove.mutate()}>
+            Delete
+          </Button>
+          <Button variant="outline" onClick={() => setDeleting(false)}>
+            Keep
+          </Button>
+        </div>
       </Modal>
     </>
   );
 }
-export function EvidenceRow({ evaluation: e }: { evaluation: Evaluation }) {
+
+const GROUPS: { title: string; note?: string; test: (e: Evaluation) => boolean }[] = [
+  { title: "Not met", test: (e) => e.status === "NOT_SATISFIED" },
+  {
+    title: "Still open",
+    note: "Not counted against you. Tick what you have taken care of.",
+    test: (e) =>
+      ["MISSING_EVIDENCE", "UNCERTAIN", "MANUAL_REVIEW"].includes(e.status) && !onlyToCheck(e),
+  },
+  { title: "Met", test: (e) => e.status === "SATISFIED" },
+];
+function Requirements({
+  evaluations,
+  tasks,
+  documents,
+}: {
+  evaluations: Evaluation[];
+  tasks: Task[];
+  documents: string;
+}) {
+  const taskOf = (e: Evaluation) => tasks.find((t) => t.data.criterion_id === e.criterion.id);
+  const read = evaluations.filter(onlyToCheck);
+  const other = evaluations.filter((e) => e.status === "NOT_APPLICABLE");
   return (
-    <details className="evidence-row">
-      <summary>
-        <span className="evidence-title">
-          <span className="tiny-tag">{requirementKind(e.criterion)}</span>
-          <strong>{e.criterion.title}</strong>
-        </span>
-        <Badge status={e.status}>{statusLabel(e)}</Badge>
-        <ChevronDown size={16} />
-      </summary>
-      <div className="evidence-body">
+    <>
+      {GROUPS.map((g) => {
+        const list = evaluations.filter(g.test);
+        if (!list.length) return null;
+        return (
+          <section className="section" key={g.title} aria-label={g.title}>
+            <div className="section-head">
+              <h2>
+                {g.title} ({list.length})
+              </h2>
+              {g.title === "Still open" && <span className="muted">{documents}</span>}
+            </div>
+            {g.note && <p className="muted">{g.note}</p>}
+            <div>
+              {list.map((e, i) => (
+                <EvidenceRow evaluation={e} task={taskOf(e)} key={i} />
+              ))}
+            </div>
+          </section>
+        );
+      })}
+      {read.length + other.length > 0 && (
         <div>
-          <span className="eyebrow">SCHOLARSHIP REQUIREMENT</span>
+          {read.length > 0 && (
+            <More
+              title={`Read these yourself (${read.length})`}
+              open={read.length === evaluations.length}
+            >
+              <p className="muted">
+                Statements from the official page that no rule can check. They are not scored.
+              </p>
+              <div>
+                {read.map((e, i) => (
+                  <EvidenceRow evaluation={e} key={i} />
+                ))}
+              </div>
+            </More>
+          )}
+          {other.length > 0 && (
+            <More title={`Does not apply to you (${other.length})`}>
+              <div>
+                {other.map((e, i) => (
+                  <EvidenceRow evaluation={e} key={i} />
+                ))}
+              </div>
+            </More>
+          )}
+        </div>
+      )}
+    </>
+  );
+}
+
+export function EvidenceRow({ evaluation: e, task }: { evaluation: Evaluation; task?: Task }) {
+  const action = nextAction(e);
+  const mark = useTaskStatus();
+  const status = mark.isPending ? mark.variables.status : task?.status;
+  const done = status === "Completed";
+  const open = e.status !== "SATISFIED" && e.status !== "NOT_APPLICABLE";
+  const tone =
+    e.status === "SATISFIED" ? "tone-good" : e.status === "NOT_SATISFIED" ? "tone-bad" : "tone-due";
+  return (
+    <div className={`need-row${done ? " is-done" : ""}`}>
+      {task && (
+        <input
+          type="checkbox"
+          aria-label={`Taken care of: ${plain(e.criterion.title)}`}
+          checked={done}
+          disabled={mark.isPending}
+          onChange={() => mark.mutate({ id: task.id, status: done ? "Not Started" : "Completed" })}
+        />
+      )}
+      <details className="need">
+        <summary>
+          <span className="need-title">
+            <span>{plain(e.criterion.title)}</span>
+            {open && !done && (
+              <small>
+                <span className={tone}>{STATUS_WORDS[e.status]}</span>
+                {!e.criterion.mandatory && !e.criterion.conditions?.unread && ", preferred only"}
+              </small>
+            )}
+          </span>
+        </summary>
+        <div className="need-body">
+          <p>{plain(e.reason)}</p>
+          {action && (
+            <p>
+              <Link href={action.href}>{action.text}</Link>
+            </p>
+          )}
+          <h4>The official wording</h4>
           <blockquote>{e.criterion.source_text}</blockquote>
           {e.criterion.source_url && (
-            <a href={e.criterion.source_url} target="_blank" rel="noreferrer" className="text-link">
-              Official source: {sourceHost(e.criterion.source_url)} <ExternalLink size={13} />
+            <a href={e.criterion.source_url} target="_blank" rel="noreferrer">
+              {sourceHost(e.criterion.source_url)}
             </a>
           )}
-        </div>
-        <div>
-          <span className="eyebrow">YOUR EVIDENCE</span>
-          {e.evidence.length ? (
-            e.evidence.map((f, i) => (
-              <div key={i}>
-                <blockquote>{f.snippet}</blockquote>
-                <span className="evidence-source">
-                  {f.source}
-                  {f.page ? ` · Page ${f.page}` : ""}
-                  {f.corrected_at ? ` · User-corrected value: ${String(f.value)}` : ""}
-                </span>
-              </div>
-            ))
-          ) : (
-            <p className="muted">No supporting evidence found.</p>
+          {e.evidence.length > 0 && (
+            <>
+              <h4>In your documents</h4>
+              {e.evidence.map((f, i) => (
+                <div key={i}>
+                  <blockquote>{f.snippet}</blockquote>
+                  <span className="hint">
+                    {f.source}
+                    {f.page ? `, page ${f.page}` : ""}
+                    {f.corrected_at ? `, corrected by you to ${String(f.value)}` : ""}
+                  </span>
+                </div>
+              ))}
+            </>
           )}
         </div>
-        <div className="evaluation-reason">
-          <strong>Reason</strong>
-          <p>{e.reason}</p>
-          <span>
-            {Math.round(e.confidence * 100)}% evidence confidence ·{" "}
-            {e.counted_in_score === false || e.score === null
-              ? "Not counted in the Fit Score"
-              : `Criterion score ${Math.round(e.score)}/100`}
-          </span>
-        </div>
-      </div>
-    </details>
+      </details>
+    </div>
   );
 }
 function sourceHost(url: string) {
@@ -455,6 +346,6 @@ function sourceHost(url: string) {
     const u = new URL(url);
     return u.hostname.replace(/^www\./, "") + (/\.pdf$/i.test(u.pathname) ? " (PDF)" : "");
   } catch {
-    return "link";
+    return "Official page";
   }
 }

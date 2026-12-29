@@ -1,42 +1,59 @@
 "use client";
-import { useForm } from "react-hook-form";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import {
-  GraduationCap,
-  Languages,
-  Code2,
-  Microscope,
-  UserRound,
-  Compass,
-  Save,
-  CheckCircle2,
-} from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import type { Profile } from "@/types";
+import { ProfileHeader } from "./profile-nav";
 import { Button } from "./ui/button";
-import { Loading, ErrorState, PageHeader } from "./ui/common";
+import { ErrorState, Loading, PageHeader } from "./ui/common";
+
 export function ProfilePage({ onboarding = false }: { onboarding?: boolean }) {
   const q = useQuery({
     queryKey: ["profile"],
     queryFn: () => api<{ data: Profile; version: number }>("/profile"),
   });
-  if (q.isLoading) return <Loading />;
-  if (q.error) return <ErrorState error={q.error} retry={() => q.refetch()} />;
   return (
     <>
-      <PageHeader
-        eyebrow="THE FOUNDATION OF YOUR APPLICATION"
-        title={onboarding ? "Let’s get to know you." : "My academic profile"}
-        description="Your profile adds context. Uploaded documents provide the evidence for eligibility checks."
-      />
-      {q.data && <ProfileEditor data={q.data.data} onboarding={onboarding} />}
+      {onboarding ? (
+        <PageHeader
+          title="Tell us what you are looking for"
+          description="You can change this at any time."
+        >
+          <Button asChild variant="ghost">
+            <Link href="/dashboard">Skip for now</Link>
+          </Button>
+        </PageHeader>
+      ) : (
+        <ProfileHeader />
+      )}
+      {q.isLoading ? (
+        <Loading />
+      ) : q.error ? (
+        <ErrorState error={q.error} retry={() => q.refetch()} />
+      ) : (
+        q.data && <ProfileEditor data={q.data.data} onboarding={onboarding} />
+      )}
     </>
   );
 }
+
+const LINES = ["research", "experience"];
+const LISTS = [
+  "skills",
+  "research",
+  "experience",
+  "courses",
+  "target_fields",
+  "preferred_countries",
+] as const;
+type ListKey = (typeof LISTS)[number];
+const number = (v: number | null | undefined) =>
+  v === undefined || v === null || Number.isNaN(v) ? null : v;
+
 function ProfileEditor({ data, onboarding }: { data: Profile; onboarding: boolean }) {
-  const [section, setSection] = useState(0);
   const router = useRouter(),
     client = useQueryClient();
   const { register, handleSubmit } = useForm<Profile>({
@@ -46,36 +63,34 @@ function ProfileEditor({ data, onboarding }: { data: Profile; onboarding: boolea
       target_degree: data.target_degree || "Master's",
     },
   });
-  const [lists, setLists] = useState<Record<string, string>>(() =>
-    Object.fromEntries(
-      ["skills", "research", "experience", "courses", "target_fields", "preferred_countries"].map(
-        (k) => [
+  const [lists, setLists] = useState(
+    () =>
+      Object.fromEntries(
+        LISTS.map((k) => [
           k,
-          ((data[k as keyof Profile] as string[]) || []).join(
-            k === "research" || k === "experience" ? "\n" : ", ",
-          ),
-        ],
-      ),
-    ),
+          ((data[k] as string[] | undefined) || []).join(LINES.includes(k) ? "\n" : ", "),
+        ]),
+      ) as Record<ListKey, string>,
   );
-  const mutation = useMutation({
+  const save = useMutation({
     mutationFn: (v: Profile) =>
       api("/profile", {
         method: "PUT",
         body: JSON.stringify({
           ...v,
           ...Object.fromEntries(
-            Object.entries(lists).map(([k, v]) => [
+            LISTS.map((k) => [
               k,
-              v
-                .split(k === "research" || k === "experience" ? "\n" : ",")
+              lists[k]
+                .split(LINES.includes(k) ? "\n" : ",")
                 .map((s) => s.trim())
                 .filter(Boolean),
             ]),
           ),
-          gpa: Number.isNaN(v.gpa) ? null : v.gpa,
-          english_score: Number.isNaN(v.english_score) ? null : v.english_score,
-          graduation_year: Number.isNaN(v.graduation_year) ? null : v.graduation_year,
+          gpa: number(v.gpa),
+          gpa_scale: number(v.gpa_scale) ?? 4,
+          english_score: number(v.english_score),
+          graduation_year: number(v.graduation_year),
           date_of_birth: v.date_of_birth || null,
           graduation_date: v.graduation_date || null,
           test_date: v.test_date || null,
@@ -86,104 +101,108 @@ function ProfileEditor({ data, onboarding }: { data: Profile; onboarding: boolea
       if (onboarding) router.push("/documents");
     },
   });
-  const tabs = [
-    { name: "Personal", icon: UserRound },
-    { name: "Academic", icon: GraduationCap },
-    { name: "Languages", icon: Languages },
-    { name: "Skills & research", icon: Microscope },
-    { name: "Experience & goals", icon: Compass },
-  ];
-  const listField = (key: string, title: string, placeholder: string, multiline = false) => (
+  const list = (key: ListKey, title: string, placeholder: string) => {
+    const props = {
+      value: lists[key],
+      placeholder,
+      onChange: (e: { target: { value: string } }) => setLists({ ...lists, [key]: e.target.value }),
+    };
+    return LINES.includes(key) ? (
+      <label>
+        {title}, one per line
+        <textarea rows={4} {...props} />
+      </label>
+    ) : (
+      <label>
+        {title}, separated by commas
+        <input {...props} />
+      </label>
+    );
+  };
+  const goal = (
+    <fieldset>
+      <legend>What I am looking for</legend>
+      <div className="form-grid">
+        <label>
+          Study level
+          <select {...register("target_degree")}>
+            <option>Master&apos;s</option>
+            <option>PhD</option>
+            <option>Bachelor&apos;s</option>
+          </select>
+        </label>
+        {list("target_fields", "Subjects", "Data science, energy")}
+      </div>
+      {list("preferred_countries", "Countries", "Germany, Türkiye, South Korea")}
+    </fieldset>
+  );
+  const nationality = (
     <label>
-      {title}
-      {multiline ? (
-        <textarea
-          value={lists[key]}
-          onChange={(e) => setLists({ ...lists, [key]: e.target.value })}
-          placeholder={placeholder}
-          rows={5}
-        />
-      ) : (
-        <input
-          value={lists[key]}
-          onChange={(e) => setLists({ ...lists, [key]: e.target.value })}
-          placeholder={placeholder}
-        />
-      )}
-      <span className="field-hint">
-        {multiline
-          ? "One item per line. Include only genuine experience."
-          : "Separate items with commas."}
-      </span>
+      Nationality
+      <input {...register("nationality")} placeholder="Egypt" />
+    </label>
+  );
+  const birth = (
+    <label>
+      Date of birth
+      <input {...register("date_of_birth")} type="date" autoComplete="bday" />
     </label>
   );
   return (
-    <div className="profile-layout">
-      <nav className="profile-nav">
-        {tabs.map((tab, i) => (
-          <button
-            className={section === i ? "active" : ""}
-            key={tab.name}
-            onClick={() => setSection(i)}
-          >
-            <tab.icon size={19} />
-            <span>{tab.name}</span>
-          </button>
-        ))}
-        <div className="profile-tip">
-          <Code2 size={22} />
-          <strong>Your evidence matters.</strong>
-          <p>
-            Profile details are self-reported. Upload certificates and transcripts to support exact
-            eligibility checks.
-          </p>
-        </div>
-      </nav>
-      <form className="panel profile-form" onSubmit={handleSubmit((v) => mutation.mutate(v))}>
-        <div className="panel-heading">
-          <div>
-            <h2>{tabs[section].name} information</h2>
-            <p>Keep your information accurate and up to date.</p>
-          </div>
-          <span className="tiny-tag">{section + 1} OF 5</span>
-        </div>
-        <div className="form-grid">
-          {section === 0 && (
-            <>
+    <form className="form" onSubmit={handleSubmit((v) => save.mutate(v))}>
+      {!onboarding && (
+        <p className="hint">
+          Your <Link href="/documents">documents</Link> count first. What you type here is used when
+          no document shows it.
+        </p>
+      )}
+      {onboarding ? (
+        <>
+          {goal}
+          <fieldset>
+            <legend>About me</legend>
+            <div className="form-grid">
+              {nationality}
+              {birth}
+            </div>
+            <p className="hint">Some scholarships have age or nationality rules.</p>
+          </fieldset>
+        </>
+      ) : (
+        <>
+          <fieldset>
+            <legend>About me</legend>
+            <div className="form-grid">
               <label>
                 Full name
                 <input {...register("full_name")} autoComplete="name" />
               </label>
+              {birth}
+              {nationality}
               <label>
-                Date of birth
-                <input {...register("date_of_birth")} type="date" />
+                Country I live in
+                <input {...register("country_of_residence")} placeholder="Türkiye" />
               </label>
+            </div>
+          </fieldset>
+          {goal}
+          <fieldset>
+            <legend>Education</legend>
+            <div className="form-grid">
               <label>
-                Nationality
-                <input {...register("nationality")} placeholder="e.g. Canadian" />
-              </label>
-              <label>
-                Country of residence
-                <input {...register("country_of_residence")} placeholder="e.g. Canada" />
-              </label>
-            </>
-          )}
-          {section === 1 && (
-            <>
-              <label>
-                Current university
-                <input {...register("university")} placeholder="Your university" />
+                University
+                <input {...register("university")} />
               </label>
               <label>
                 Degree
                 <input {...register("degree")} placeholder="Bachelor of Engineering" />
               </label>
               <label>
-                Field of study
-                <input {...register("field_of_study")} placeholder="Computer Engineering" />
+                Subject
+                <input {...register("field_of_study")} placeholder="Computer engineering" />
               </label>
               <label>
-                Expected graduation date
+                Graduation date (or expected)
                 <input {...register("graduation_date")} type="date" />
               </label>
               <label>
@@ -191,15 +210,17 @@ function ProfileEditor({ data, onboarding }: { data: Profile; onboarding: boolea
                 <input
                   {...register("gpa", { valueAsNumber: true })}
                   type="number"
+                  inputMode="decimal"
                   min="0"
                   step="0.01"
                 />
               </label>
               <label>
-                GPA scale
+                Highest possible GPA
                 <input
                   {...register("gpa_scale", { valueAsNumber: true })}
                   type="number"
+                  inputMode="decimal"
                   min="1"
                   max="100"
                   step="0.01"
@@ -210,23 +231,21 @@ function ProfileEditor({ data, onboarding }: { data: Profile; onboarding: boolea
                 <input
                   {...register("graduation_year", { valueAsNumber: true })}
                   type="number"
+                  inputMode="numeric"
                   min="1900"
                   max="2200"
                 />
               </label>
-              {listField(
-                "courses",
-                "Relevant coursework",
-                "Machine Learning, Linear Algebra, Algorithms",
-              )}
-            </>
-          )}
-          {section === 2 && (
-            <>
+            </div>
+            {list("courses", "Relevant courses", "Machine learning, linear algebra")}
+          </fieldset>
+          <fieldset>
+            <legend>English test</legend>
+            <div className="form-grid">
               <label>
-                English test
+                Test
                 <select {...register("english_test")}>
-                  <option value="">Select a test</option>
+                  <option value="">None yet</option>
                   <option>TOEFL</option>
                   <option>IELTS</option>
                   <option>Other</option>
@@ -237,6 +256,7 @@ function ProfileEditor({ data, onboarding }: { data: Profile; onboarding: boolea
                 <input
                   {...register("english_score", { valueAsNumber: true })}
                   type="number"
+                  inputMode="decimal"
                   min="0"
                   max="120"
                   step="0.5"
@@ -246,81 +266,31 @@ function ProfileEditor({ data, onboarding }: { data: Profile; onboarding: boolea
                 Test date
                 <input {...register("test_date")} type="date" />
               </label>
-              <div className="info-box">
-                Upload your language certificate under Documents. A self-reported score alone is not
-                used to satisfy a certificate requirement.
-              </div>
-            </>
-          )}
-          {section === 3 && (
-            <>
-              {listField(
-                "skills",
-                "Technical skills & tools",
-                "Python, Machine Learning, Docker, AWS",
-              )}
-              {listField(
-                "research",
-                "Research projects, publications & interests",
-                "Computer Vision graduation project",
-                true,
-              )}
-            </>
-          )}
-          {section === 4 && (
-            <>
-              {listField(
-                "experience",
-                "Internships, employment & volunteer work",
-                "Role, organization, dates, and your contribution",
-                true,
-              )}
-              <label>
-                Target degree
-                <select {...register("target_degree")}>
-                  <option>Master&apos;s</option>
-                  <option>PhD</option>
-                  <option>Bachelor&apos;s</option>
-                </select>
-              </label>
-              {listField("target_fields", "Target fields", "Artificial Intelligence, Data Science")}
-              {listField(
-                "preferred_countries",
-                "Preferred countries",
-                "Germany, Netherlands, Canada",
-              )}
-            </>
-          )}
-        </div>
-        <div className="form-footer">
-          {mutation.error && (
-            <p className="error-message" role="alert">
-              {mutation.error.message}
-            </p>
-          )}
-          {mutation.isSuccess && (
-            <span className="success-text">
-              <CheckCircle2 size={16} /> Profile saved
-            </span>
-          )}
-          <div className="actions">
-            {section > 0 && (
-              <Button type="button" variant="outline" onClick={() => setSection(section - 1)}>
-                Previous
-              </Button>
-            )}
-            {section < 4 && (
-              <Button type="button" variant="outline" onClick={() => setSection(section + 1)}>
-                Next section
-              </Button>
-            )}
-            <Button type="submit" disabled={mutation.isPending}>
-              <Save size={16} />
-              {mutation.isPending ? "Saving…" : onboarding ? "Save & continue" : "Save profile"}
-            </Button>
-          </div>
-        </div>
-      </form>
-    </div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Skills and experience</legend>
+            {list("skills", "Skills", "Python, statistics, Docker")}
+            {list("research", "Research and publications", "")}
+            {list("experience", "Jobs, internships and volunteering", "")}
+          </fieldset>
+        </>
+      )}
+      {save.error && (
+        <p className="error-message" role="alert">
+          {save.error.message}
+        </p>
+      )}
+      <div className="form-save">
+        <Button type="submit" disabled={save.isPending}>
+          {save.isPending ? "Saving…" : onboarding ? "Save and continue" : "Save profile"}
+        </Button>
+        {save.isSuccess && !onboarding && (
+          <span className="success-text" role="status">
+            Saved
+          </span>
+        )}
+      </div>
+    </form>
   );
 }

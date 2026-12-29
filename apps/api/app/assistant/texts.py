@@ -306,6 +306,11 @@ T: dict[str, tuple[str, str, str]] = {
         "بناءً على ملفك، هناك **شرط واحد على الأقل غير مستوفى** في {name} ({cycle}).",
         "Profilinize göre {name} ({cycle}) için **en az bir şart karşılanmıyor**.",
     ),
+    "verdict_dates": (
+        "The {cycle} call for {name} is closed, and **your graduation date is after its cut-off**. The next call will set a new date, so this does not rule you out.",
+        "دورة {cycle} من {name} مغلقة، و**تاريخ تخرجك بعد الموعد الذي حددته**. ستحدد الدورة القادمة تاريخًا جديدًا، لذلك هذا لا يستبعدك.",
+        "{name} için {cycle} çağrısı kapandı ve **mezuniyet tarihiniz o çağrının sınırından sonra**. Yeni çağrı yeni bir tarih belirleyecek; bu sizi elemez.",
+    ),
     "verdict_open": (
         "No rule rules you out for {name} ({cycle}), but **some information is still missing or must be checked by you**.",
         "لا يوجد شرط يستبعدك من {name} ({cycle})، لكن **ما زالت هناك معلومات ناقصة أو تحتاج إلى مراجعتك**.",
@@ -371,6 +376,16 @@ T: dict[str, tuple[str, str, str]] = {
         "{count} matching {what}. Nearest deadlines first:",
         "عدد النتائج المطابقة: {count} ({what}). الأقرب موعدًا أولًا:",
         "{count} sonuç bulundu ({what}). En yakın son tarih önce:",
+    ),
+    "list_intro_programmes": (
+        "No separate scholarship matches, but {count} degree programmes that offer their own scholarships do ({what}):",
+        "لا توجد منحة مستقلة مطابقة، لكن هناك {count} من البرامج الدراسية التي تقدم منحًا خاصة بها ({what}):",
+        "Eşleşen ayrı bir burs yok, ancak kendi bursunu sunan {count} program var ({what}):",
+    ),
+    "list_programmes": (
+        "Another {count} degree programmes that match also offer their own scholarships.",
+        "وهناك أيضًا {count} من البرامج الدراسية المطابقة التي تقدم منحًا خاصة بها.",
+        "Ayrıca eşleşen {count} program da kendi bursunu sunuyor.",
     ),
     "list_row": (
         "**{name}**, {place}: {funding}, {when} {cite}",

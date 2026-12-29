@@ -1,4 +1,5 @@
-import { TrackerPage } from "@/components/discover";
+import { redirect } from "next/navigation";
+/** Kept for old bookmarks: everything saved is now in one list. */
 export default function Page() {
-  return <TrackerPage />;
+  redirect("/applications");
 }

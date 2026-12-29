@@ -29,6 +29,33 @@ export function scoreText(fit: Pick<Fit, "value">) {
   return fit.value === null ? "—" : String(Math.round(fit.value));
 }
 
+/** Below half of the requirements a single number says little, so the range is shown instead. */
+export const EARLY_COVERAGE = 50;
+export function isEarly(fit: { status: string; coverage?: number; legacy?: boolean }) {
+  return !fit.legacy && fit.status === "provisional" && (fit.coverage ?? 100) < EARLY_COVERAGE;
+}
+export function rangeText(range: { min: number; max: number }) {
+  return `${Math.round(range.min)} to ${Math.round(range.max)}`;
+}
+/** Fit Score for a list row. */
+export function shortFit(fit: Pick<Fit, "status" | "value" | "range" | "coverage">) {
+  if (typeof fit.value !== "number") return "";
+  if (isEarly(fit) && fit.range) return `Fit Score open, ${rangeText(fit.range)}`;
+  return `Fit Score ${Math.round(fit.value)}${fit.status === "provisional" ? ", provisional" : ""}`;
+}
+
+const VALUE = "([\\d.]+(?:\\s*/\\s*[\\d.]+)?%?)";
+/** Requirement and task titles in everyday words instead of ">=" and "Provide evidence". */
+export function plain(title: string) {
+  return title
+    .replace(new RegExp(`>=\\s*${VALUE}`, "g"), "$1 or higher")
+    .replace(new RegExp(`<=\\s*${VALUE}`, "g"), "$1 or lower")
+    .replace(/^Provide evidence: /, "Add proof: ")
+    .replace(/^Review: /, "Check: ")
+    .replace(/document\(s\)/g, "documents")
+    .replace(/(\d+) × (.+)$/, "$2 ($1)");
+}
+
 export function fitStatusLabel(fit: FitView) {
   if (fit.legacy) return "Earlier method";
   if (fit.status === "insufficient") return "Unavailable";
@@ -60,6 +87,15 @@ export const STATUS_LABELS: Record<Evaluation["status"], string> = {
   UNCERTAIN: "Unknown",
   MANUAL_REVIEW: "Manual review required",
   NOT_APPLICABLE: "Not applicable",
+};
+/** Shorter wording for the result page. */
+export const STATUS_WORDS: Record<Evaluation["status"], string> = {
+  SATISFIED: "Met",
+  NOT_SATISFIED: "Not met",
+  MISSING_EVIDENCE: "Not shown in your documents",
+  UNCERTAIN: "Unclear",
+  MANUAL_REVIEW: "Needs your own check",
+  NOT_APPLICABLE: "Does not apply",
 };
 
 export function statusLabel(e: Evaluation) {
@@ -99,4 +135,20 @@ export function requirementKind(c: {
  * listed after the requirements that were evaluated, so a long page stays readable. */
 export function onlyToCheck(e: { status: string; criterion: { category: string } }) {
   return e.status === "MANUAL_REVIEW" && e.criterion.category === "other";
+}
+
+/** Where the student can fix an open or unmet requirement. Nothing is offered when only the
+ * official source can answer. */
+export function nextAction(e: Evaluation): { text: string; href: string } | null {
+  if (e.status !== "MISSING_EVIDENCE" && e.status !== "UNCERTAIN") return null;
+  const { category, criterion_type: type, title } = e.criterion;
+  if (type === "document_required" || category === "documents")
+    return { text: `Add this document`, href: "/documents" };
+  if (["nationality", "age"].includes(category))
+    return { text: "Fill this in on your profile", href: "/profile" };
+  if (category === "language" || /toefl|ielts|language/i.test(title))
+    return { text: "Add your language certificate", href: "/documents" };
+  if (["academic", "degree", "field_of_study", "graduation"].includes(category))
+    return { text: "Add your transcript or degree certificate", href: "/documents" };
+  return { text: "Add a document that shows this", href: "/documents" };
 }

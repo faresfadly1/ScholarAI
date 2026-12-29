@@ -23,9 +23,10 @@ from app.auth.security import current_user
 from app.core.config import settings
 from app.core.limits import limit
 from app.db.session import SessionLocal, get_db
-from app.genai.profiles import eligibility_profile, target_level
+from app.genai.llm import browser_model
+from app.genai.profiles import eligibility_profile, target_level, with_document_facts
 from app.models.assistant import AssistantConversation, AssistantMessage
-from app.models.entities import Profile, utcnow
+from app.models.entities import Document, DocumentFact, Profile, utcnow
 from app.schemas.contracts import StrictModel
 
 router = APIRouter(prefix="/api/assistant", tags=["Assistant"])
@@ -72,6 +73,7 @@ def options(user=Depends(current_user)):
     return {
         "hosted": writer.hosted_available(),
         "hosted_provider": settings.hosted_llm_provider_name or None,
+        "device_model": browser_model("base"),
         "stored": user.email != DEMO_EMAIL,
     }
 
@@ -87,7 +89,17 @@ def chat(
     profile, level = None, None
     if body.use_profile:
         row = db.scalar(select(Profile).where(Profile.user_id == user.id))
-        data = row.data if row else {}
+        facts = db.execute(
+            select(DocumentFact.key, DocumentFact.value)
+            .join(Document, Document.id == DocumentFact.document_id)
+            .where(
+                DocumentFact.user_id == user.id,
+                Document.status == "Processed",
+                Document.document_type != "Scholarship guide",
+            )
+            .order_by(DocumentFact.verified.desc(), DocumentFact.confidence.desc())
+        ).all()
+        data = with_document_facts(row.data if row else {}, [tuple(f) for f in facts])
         profile, level = eligibility_profile(data), target_level(data)
     user_id, store = user.id, user.email != DEMO_EMAIL
     question = re.sub(r"\s+", " ", body.question).strip()
@@ -105,9 +117,8 @@ def chat(
                 yield _event("error", {"detail": "The answer could not be prepared. Please retry."})
                 return
             answer["mode"] = "evidence"
-            answer["used_profile"] = profile is not None
             rewrite = answer["kind"] in writer.REWRITABLE and bool(answer["sources"])
-            private = profile is not None and not body.share_profile
+            private = answer["used_profile"] and not body.share_profile
             yield _event("answer", _public(answer))
             if body.writer == "hosted" and rewrite and not private and writer.hosted_available():
                 yield from _hosted(question, answer)

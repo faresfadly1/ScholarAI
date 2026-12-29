@@ -229,7 +229,6 @@ export function GroundedAssistant() {
   return (
     <>
       <PageHeader
-        eyebrow="GROUNDED · CITED · LOCAL MODEL"
         title="Scholarship assistant"
         description="Ask about official scholarship documents, the verified catalog and public data. Check the cited evidence before acting on an answer."
       />

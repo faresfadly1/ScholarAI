@@ -30,6 +30,7 @@ import {
 } from "@/lib/browser-llm";
 import { OnDeviceGate, OnDeviceStatus } from "./on-device";
 import type { AskResult, Evidence, RetrievedItem, StructuredAnswer } from "@/types/genai";
+import Link from "next/link";
 import { Button } from "./ui/button";
 import { ErrorState, Loading, PageHeader } from "./ui/common";
 import { CheckBadges, EvidenceList } from "./grounded-assistant";
@@ -50,10 +51,13 @@ export function LabPage() {
   return (
     <>
       <PageHeader
-        eyebrow="SENG 378 · GENERATIVE AI"
-        title="AI Research & Evaluation Lab"
-        description="Inspect every stage of ScholarAI's generative-AI pipeline: ingestion, chunking, retrieval, reranking, prompting, fine-tuning and evaluation."
-      />
+        title="AI lab"
+        description="For evaluators: how ScholarAI's documents, retrieval, prompts and fine-tuned models work, and how they scored. Students do not need this page."
+      >
+        <Button asChild variant="outline">
+          <Link href="/lab/assistant">Original lab assistant</Link>
+        </Button>
+      </PageHeader>
       <div className="list-toolbar">
         <div className="tabs lab-tabs" role="tablist">
           {TABS.map((t) => (

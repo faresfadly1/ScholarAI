@@ -102,6 +102,7 @@ def applications(user=Depends(current_user), db: Session = Depends(get_db)):
                 "href": f"/discover/{tracked['slug']}",
                 "stage": tracked["tracking"]["status"],
                 "notes": tracked["tracking"]["notes"],
+                "checklist": tracked["tracking"]["checklist"],
                 "scholarship": mine,
             }
         )
@@ -127,6 +128,7 @@ def applications(user=Depends(current_user), db: Session = Depends(get_db)):
                 "href": f"/discover/{s.slug}",
                 "stage": saved.status,
                 "notes": saved.notes,
+                "checklist": saved.checklist or {},
                 "scholarship": None,
             }
         )
@@ -156,6 +158,7 @@ def applications(user=Depends(current_user), db: Session = Depends(get_db)):
                 "href": f"/discover/{slug}" if row else f"/scholarships/{s.id}",
                 "stage": data.get("stage"),
                 "notes": "",
+                "checklist": {},
                 "scholarship": s,
             }
         )

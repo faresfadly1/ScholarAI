@@ -332,7 +332,7 @@ def evaluate(
                         confidence=0.5,
                     )
                 passed = verdict
-            shown = ", ".join(str(e["value"]) for e in entries)
+            shown = ", ".join(dict.fromkeys(str(e["value"]) for e in entries))
             reason = f"Evidence: {shown}. Accepted: {', '.join(map(str, options))}."
             related = (
                 conditions["related_accepted"]  # the extractor read the sentence

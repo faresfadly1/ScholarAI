@@ -1,9 +1,10 @@
 import { Suspense } from "react";
-import { GroundedAssistant } from "@/components/grounded-assistant";
+import { AssistantPage } from "@/components/chat";
+export const metadata = { title: "AI assistant" };
 export default function Page() {
   return (
     <Suspense>
-      <GroundedAssistant />
+      <AssistantPage />
     </Suspense>
   );
 }

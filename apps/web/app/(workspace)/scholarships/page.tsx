@@ -1,9 +1,5 @@
-import { Suspense } from "react";
-import { ScholarshipsPage } from "@/components/scholarships";
+import { redirect } from "next/navigation";
+/** Kept for old bookmarks: everything saved is now in one list. */
 export default function Page() {
-  return (
-    <Suspense>
-      <ScholarshipsPage />
-    </Suspense>
-  );
+  redirect("/applications");
 }

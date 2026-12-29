@@ -1,24 +1,15 @@
 "use client";
-import { useState, useRef } from "react";
+import { useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import {
-  FileText,
-  Upload,
-  Search,
-  Download,
-  Trash2,
-  RefreshCw,
-  ShieldCheck,
-  Eye,
-  Check,
-  FileCheck2,
-} from "lucide-react";
+import { LoaderCircle } from "lucide-react";
 import { api } from "@/lib/api";
 import { uploadDocument } from "@/lib/uploads";
 import { formatDate, label } from "@/lib/utils";
 import type { Document, Fact } from "@/types";
+import { ProfileHeader } from "./profile-nav";
 import { Button } from "./ui/button";
-import { Badge, Empty, ErrorState, Loading, Modal, PageHeader } from "./ui/common";
+import { ErrorState, Loading, Modal } from "./ui/common";
+
 export const documentTypes = [
   "CV",
   "Transcript",
@@ -36,245 +27,190 @@ export const documentTypes = [
   "Scholarship guide",
   "Other",
 ];
+const MAX_MB = process.env.NEXT_PUBLIC_FREE_DEPLOYMENT_MODE === "true" ? 4 : 15;
+
 export function DocumentsPage() {
   const client = useQueryClient(),
     input = useRef<HTMLInputElement>(null);
-  const [type, setType] = useState("CV"),
-    [search, setSearch] = useState(""),
+  const [chosen, setType] = useState<string | null>(null),
     [selected, setSelected] = useState<string | null>(null),
-    [remove, setRemove] = useState<Document | null>(null),
-    [notice, setNotice] = useState("");
-  const query = useQuery({
+    [removing, setRemoving] = useState<Document | null>(null);
+  const q = useQuery({
     queryKey: ["documents"],
     queryFn: () => api<Document[]>("/documents"),
-    refetchInterval: 3000,
+    // Ask again only while something is being read.
+    refetchInterval: (query) =>
+      query.state.data?.some((d) => d.status === "Processing") ? 2500 : false,
   });
+  const refresh = () => {
+    client.invalidateQueries({ queryKey: ["documents"] });
+    client.invalidateQueries({ queryKey: ["applications"] });
+  };
+  const docs = q.data || [];
+  const hasCv = docs.some((d) => d.document_type === "CV" && d.status !== "Failed");
+  const type = chosen || (hasCv ? "Transcript" : "CV");
   const upload = useMutation({
     mutationFn: (file: File) => uploadDocument(file, type),
     onSuccess: () => {
-      client.invalidateQueries({ queryKey: ["documents"] });
-      setNotice("Document uploaded. We’re extracting your evidence.");
+      setType(null);
+      refresh();
     },
   });
-  const deletion = useMutation({
-    mutationFn: (id: string) => api<{ message: string }>(`/documents/${id}`, { method: "DELETE" }),
-    onSuccess: (data) => {
-      client.invalidateQueries({ queryKey: ["documents"] });
-      setRemove(null);
-      setNotice(data.message);
+  const remove = useMutation({
+    mutationFn: (id: string) => api(`/documents/${id}`, { method: "DELETE" }),
+    onSuccess: () => {
+      setRemoving(null);
+      refresh();
     },
   });
   const reprocess = useMutation({
     mutationFn: (id: string) => api(`/documents/${id}/reprocess`, { method: "POST" }),
-    onSuccess: () => client.invalidateQueries({ queryKey: ["documents"] }),
+    onSuccess: refresh,
   });
-  const docs =
-    query.data?.filter((d) =>
-      `${d.filename} ${d.document_type}`.toLowerCase().includes(search.toLowerCase()),
-    ) || [];
+  const error = upload.error || reprocess.error;
   return (
     <>
-      <PageHeader
-        eyebrow="YOUR APPLICATION, BACKED BY EVIDENCE"
-        title="My documents"
-        description="A secure home for the documents that tell your story."
-      />
-      <div
-        className="upload-panel"
+      <ProfileHeader />
+      <section
+        className="dropzone"
+        aria-label="Add a document"
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => {
           e.preventDefault();
           if (e.dataTransfer.files[0]) upload.mutate(e.dataTransfer.files[0]);
         }}
       >
-        <div className="upload-symbol">
-          <Upload size={27} />
-        </div>
-        <div>
-          <h2>Bring your evidence together</h2>
-          <p>
-            Drop a document here, or choose a file. PDF, DOCX, PNG, JPG · up to{" "}
-            {process.env.NEXT_PUBLIC_FREE_DEPLOYMENT_MODE === "true" ? "4" : "15"} MB
-          </p>
-          <div className="upload-actions">
-            <label className="sr-only" htmlFor="document-type">
-              Document type
-            </label>
-            <select id="document-type" value={type} onChange={(e) => setType(e.target.value)}>
+        <h2>{hasCv || q.isLoading ? "Add a document" : "Start with your CV"}</h2>
+        <div className="dropzone-row">
+          <label className="field">
+            This file is my
+            <select value={type} onChange={(e) => setType(e.target.value)}>
               {documentTypes.map((t) => (
                 <option key={t}>{t}</option>
               ))}
             </select>
-            <Button disabled={upload.isPending} onClick={() => input.current?.click()}>
-              <Upload size={16} />
-              {upload.isPending ? "Uploading…" : "Choose file"}
-            </Button>
-            <input
-              ref={input}
-              type="file"
-              accept=".pdf,.docx,.png,.jpg,.jpeg"
-              className="sr-only"
-              onChange={(e) => {
-                if (e.target.files?.[0]) upload.mutate(e.target.files[0]);
-                e.target.value = "";
-              }}
-            />
-          </div>
-        </div>
-        <span className="upload-secure">
-          <ShieldCheck size={15} /> Only you can access your files
-        </span>
-      </div>
-      {(upload.error || deletion.error || reprocess.error) && (
-        <p className="error-message" role="alert">
-          {(upload.error || deletion.error || reprocess.error)?.message}
-        </p>
-      )}
-      {notice && (
-        <p className="info-box" role="status">
-          {notice}
-        </p>
-      )}
-      <section className="panel">
-        <div className="panel-heading">
-          <h2>
-            Document library <span className="count-pill">{query.data?.length || 0}</span>
-          </h2>
-          <div className="search-box">
-            <Search size={16} />
-            <input
-              placeholder="Search documents…"
-              aria-label="Search documents"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-          </div>
-        </div>
-        {query.isLoading ? (
-          <Loading />
-        ) : query.error ? (
-          <ErrorState error={query.error} retry={() => query.refetch()} />
-        ) : docs.length ? (
-          <div className="table-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>Document</th>
-                  <th>Type</th>
-                  <th>Status</th>
-                  <th>Uploaded</th>
-                  <th>
-                    <span className="sr-only">Actions</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {docs.map((d) => (
-                  <tr key={d.id}>
-                    <td>
-                      <div className="document-name">
-                        <span className="file-icon">
-                          <FileText size={20} />
-                        </span>
-                        <div>
-                          <button onClick={() => setSelected(d.id)}>{d.filename}</button>
-                          <span>
-                            {(d.file_size / 1024).toFixed(0)} KB
-                            {d.page_count
-                              ? ` · ${d.page_count} ${d.mime_type.includes("word") ? "text section" : "page"}${d.page_count > 1 ? "s" : ""}`
-                              : ""}
-                          </span>
-                        </div>
-                      </div>
-                    </td>
-                    <td>{d.document_type}</td>
-                    <td>
-                      <Badge status={d.status} />
-                      {d.error && <span className="field-error">{d.error}</span>}
-                    </td>
-                    <td>{formatDate(d.created_at)}</td>
-                    <td>
-                      <div className="actions">
-                        <button
-                          className="icon-button"
-                          aria-label={`Review ${d.filename}`}
-                          title="Review extracted facts"
-                          onClick={() => setSelected(d.id)}
-                        >
-                          <Eye size={17} />
-                        </button>
-                        <a
-                          className="icon-button"
-                          href={`/api/documents/${d.id}/download`}
-                          aria-label={`Download ${d.filename}`}
-                        >
-                          <Download size={17} />
-                        </a>
-                        {d.status === "Failed" && (
-                          <button
-                            className="icon-button"
-                            aria-label="Retry processing"
-                            onClick={() => reprocess.mutate(d.id)}
-                          >
-                            <RefreshCw size={17} />
-                          </button>
-                        )}
-                        <button
-                          className="icon-button"
-                          aria-label={`Delete ${d.filename}`}
-                          onClick={() => setRemove(d)}
-                        >
-                          <Trash2 size={17} />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ) : (
-          <Empty
-            title={search ? "No matching documents" : "Your evidence starts here"}
-            description="Upload your CV, transcript, and language certificate. You can review and correct extracted facts."
+          </label>
+          <Button disabled={upload.isPending} onClick={() => input.current?.click()}>
+            {upload.isPending ? "Uploading…" : "Choose file"}
+          </Button>
+          <input
+            ref={input}
+            type="file"
+            aria-label="File"
+            tabIndex={-1}
+            accept=".pdf,.docx,.png,.jpg,.jpeg"
+            className="sr-only"
+            onChange={(e) => {
+              if (e.target.files?.[0]) upload.mutate(e.target.files[0]);
+              e.target.value = "";
+            }}
           />
-        )}
+        </div>
+        <p className="hint">
+          PDF, Word or photo, up to {MAX_MB} MB. Only you can open your files, and you can delete
+          them at any time.
+        </p>
       </section>
-      <p className="disclaimer">
-        <ShieldCheck size={15} /> Private storage. You control your documents and can delete them at
-        any time.
-      </p>
+      {error && (
+        <p className="error-message" role="alert">
+          {error.message}
+        </p>
+      )}
+      {q.isLoading ? (
+        <Loading />
+      ) : q.error ? (
+        <ErrorState error={q.error} retry={() => q.refetch()} />
+      ) : (
+        docs.length > 0 && (
+          <section aria-label="My documents">
+            <ul aria-live="polite">
+              {docs.map((d) => (
+                <li className="doc" key={d.id}>
+                  <div>
+                    <h3 className="wrap">{d.document_type}</h3>
+                    <p className="muted wrap">
+                      {d.filename}, added {formatDate(d.created_at)}
+                    </p>
+                    {d.status === "Processing" && (
+                      <p className="muted">
+                        <LoaderCircle size={16} className="spin" aria-hidden /> Reading…
+                      </p>
+                    )}
+                    {d.status === "Failed" && (
+                      <p className="tone-bad">{d.error || "This file could not be read."}</p>
+                    )}
+                  </div>
+                  <div className="actions">
+                    {d.status === "Failed" ? (
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        disabled={reprocess.isPending}
+                        onClick={() => reprocess.mutate(d.id)}
+                      >
+                        Try again
+                      </Button>
+                    ) : (
+                      d.status === "Processed" && (
+                        <Button size="sm" variant="outline" onClick={() => setSelected(d.id)}>
+                          Check what we read
+                          <span className="sr-only"> in {d.filename}</span>
+                        </Button>
+                      )
+                    )}
+                    <Button asChild size="sm" variant="ghost">
+                      <a href={`/api/documents/${d.id}/download`}>
+                        Download<span className="sr-only"> {d.filename}</span>
+                      </a>
+                    </Button>
+                    <Button size="sm" variant="ghost" onClick={() => setRemoving(d)}>
+                      Delete<span className="sr-only"> {d.filename}</span>
+                    </Button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      )}
       <Modal
+        side
         open={!!selected}
         onOpenChange={(open) => !open && setSelected(null)}
-        title="Review extracted evidence"
-        description="Check each fact against its source. Corrections apply to future analyses."
+        title="What we read"
+        description="Correct anything that is wrong. Your next eligibility check uses the corrected value."
       >
         {selected && <DocumentReview id={selected} />}
       </Modal>
       <Modal
-        open={!!remove}
-        onOpenChange={(open) => !open && setRemove(null)}
+        open={!!removing}
+        onOpenChange={(open) => !open && setRemoving(null)}
         title="Delete this document?"
-        description="The original file and extracted facts will be deleted. Historical analysis snapshots remain until you delete those analyses or your account."
+        description="The file and everything read from it are deleted. Results you already have stay until you delete them."
       >
-        <p>{remove?.filename}</p>
+        <p className="wrap">{removing?.filename}</p>
+        {remove.error && (
+          <p className="error-message" role="alert">
+            {remove.error.message}
+          </p>
+        )}
         <div className="actions">
-          <Button variant="outline" onClick={() => setRemove(null)}>
-            Keep document
-          </Button>
           <Button
             variant="destructive"
-            disabled={deletion.isPending}
-            onClick={() => remove && deletion.mutate(remove.id)}
+            disabled={remove.isPending}
+            onClick={() => removing && remove.mutate(removing.id)}
           >
-            Delete document
+            Delete
+          </Button>
+          <Button variant="outline" onClick={() => setRemoving(null)}>
+            Keep
           </Button>
         </div>
       </Modal>
     </>
   );
 }
+
 function DocumentReview({ id }: { id: string }) {
   const q = useQuery({
     queryKey: ["document", id],
@@ -282,33 +218,31 @@ function DocumentReview({ id }: { id: string }) {
   });
   if (q.isLoading) return <Loading />;
   if (q.error) return <ErrorState error={q.error} retry={() => q.refetch()} />;
+  const warnings = q.data?.extraction.warnings;
   return (
-    <div className="fact-list">
-      <div className="info-box">
-        <FileCheck2 size={18} />
-        {q.data?.filename} · {q.data?.status}
-      </div>
-      {Array.isArray(q.data?.extraction.warnings) &&
-        q.data.extraction.warnings.map((warning, i) => (
-          <p key={i} className="error-message">
-            {String(warning)}
+    <>
+      {Array.isArray(warnings) &&
+        warnings.map((w, i) => (
+          <p key={i} className="notice is-due">
+            {String(w)}
           </p>
         ))}
       {q.data?.facts?.length ? (
         q.data.facts.map((f) => <FactEditor key={f.id} fact={f} documentId={id} />)
       ) : (
-        <Empty
-          title="No structured facts extracted"
-          description="Processing may still be running, or this document may need manual review. Source documents remain available to download."
-        />
+        <p>
+          Nothing could be read from this file. If it is a scan, try a sharper photo or the original
+          PDF.
+        </p>
       )}
-    </div>
+    </>
   );
 }
+
 function FactEditor({ fact, documentId }: { fact: Fact; documentId: string }) {
   const client = useQueryClient();
   const [value, setValue] = useState(String(fact.value));
-  const mutation = useMutation({
+  const save = useMutation({
     mutationFn: () =>
       api(`/documents/${documentId}/facts/${fact.id}`, {
         method: "PATCH",
@@ -316,40 +250,37 @@ function FactEditor({ fact, documentId }: { fact: Fact; documentId: string }) {
       }),
     onSuccess: () => client.invalidateQueries({ queryKey: ["document", documentId] }),
   });
+  const changed = value !== String(fact.value);
   return (
-    <div className="fact-editor">
-      <div className="split">
-        <strong>{label(fact.key)}</strong>
-        <span className="muted">
-          {fact.verified
-            ? "User verified"
-            : `${Math.round(fact.confidence * 100)}% extraction confidence`}{" "}
-          · Page {fact.page}
-        </span>
-      </div>
-      <blockquote>{fact.snippet}</blockquote>
+    <form
+      className="field"
+      onSubmit={(e) => {
+        e.preventDefault();
+        save.mutate();
+      }}
+    >
+      <label htmlFor={`fact-${fact.id}`}>{label(fact.key)}</label>
       <div className="inline-edit">
-        <input
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-          aria-label={`Correct ${label(fact.key)}`}
-        />
+        <input id={`fact-${fact.id}`} value={value} onChange={(e) => setValue(e.target.value)} />
         <Button
           size="sm"
           variant="outline"
-          disabled={mutation.isPending}
-          onClick={() => mutation.mutate()}
+          type="submit"
+          disabled={save.isPending || (fact.verified && !changed)}
         >
-          <Check size={14} /> Verify
+          {changed ? "Save" : fact.verified ? "Confirmed" : "Correct"}
         </Button>
       </div>
-      {fact.corrected_at && (
-        <small>
-          Original extraction: {String(fact.original_value)} · Corrected{" "}
-          {formatDate(fact.corrected_at)}
-        </small>
+      <span className="hint">
+        {!fact.verified && fact.confidence < 0.7 && <strong>Please check this one. </strong>}
+        Page {fact.page}: “{fact.snippet}”
+        {fact.corrected_at && ` We first read ${String(fact.original_value)}.`}
+      </span>
+      {save.error && (
+        <span className="field-error" role="alert">
+          {save.error.message}
+        </span>
       )}
-      {mutation.error && <p className="error-message">{mutation.error.message}</p>}
-    </div>
+    </form>
   );
 }

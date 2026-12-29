@@ -73,13 +73,58 @@ COUNTRIES = {
 }
 
 
+# How people write a nationality in English, next to the country names above.
+DEMONYMS = {
+    "turkish": "TR",
+    "egyptian": "EG",
+    "pakistani": "PK",
+    "japanese": "JP",
+    "moroccan": "MA",
+    "sudanese": "SD",
+    "jordanian": "JO",
+    "tunisian": "TN",
+    "ukrainian": "UA",
+    "syrian": "SY",
+    "iraqi": "IQ",
+    "iranian": "IR",
+    "indian": "IN",
+    "indonesian": "ID",
+    "nigerian": "NG",
+    "kenyan": "KE",
+    "ghanaian": "GH",
+    "ethiopian": "ET",
+    "bangladeshi": "BD",
+    "vietnamese": "VN",
+    "kazakh": "KZ",
+    "uzbek": "UZ",
+    "azerbaijani": "AZ",
+    "georgian": "GE",
+    "palestinian": "PS",
+    "lebanese": "LB",
+    "algerian": "DZ",
+    "libyan": "LY",
+    "yemeni": "YE",
+    "afghan": "AF",
+    "nepali": "NP",
+    "chinese": "CN",
+    "south korean": "KR",
+    "hungarian": "HU",
+    "german": "DE",
+    "american": "US",
+    "british": "GB",
+    "saudi": "SA",
+    "brazilian": "BR",
+    "mexican": "MX",
+}
+
+
 def to_iso2(nationality: str | None) -> str | None:
     if not nationality:
         return None
     value = nationality.strip()
     if len(value) == 2 and value.isalpha():
         return value.upper()
-    return COUNTRIES.get(value.lower())
+    return COUNTRIES.get(value.lower()) or DEMONYMS.get(value.lower())
 
 
 def degree_key(degree: str | None) -> str | None:
@@ -101,6 +146,28 @@ def degree_key(degree: str | None) -> str | None:
     if "high" in text or "secondary" in text:
         return "high-school"
     return None
+
+
+def with_document_facts(data: dict | None, facts: list[tuple[str, object]]) -> dict:
+    """Profile data with the values read from the student's own documents. As in the eligibility
+    analysis, a document outranks what was typed for grades, language tests and graduation."""
+    out = dict(data or {})
+    found: dict = {}
+    for key, value in facts:
+        if value not in (None, ""):
+            found.setdefault(key, value)
+    if found.get("gpa") is not None and found.get("gpa_scale") is not None:
+        out["gpa"], out["gpa_scale"] = found["gpa"], found["gpa_scale"]
+    for test in ("ielts", "toefl"):
+        if found.get(test) is not None:
+            out["english_test"], out["english_score"] = test, found[test]
+            break
+    if found.get("graduation_date"):
+        out["graduation_date"] = found["graduation_date"]
+    for key in ("degree", "nationality", "date_of_birth"):
+        if found.get(key) and not out.get(key):
+            out[key] = found[key]
+    return out
 
 
 def eligibility_profile(data: dict | None) -> dict:

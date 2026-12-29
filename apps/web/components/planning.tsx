@@ -2,551 +2,431 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import {
-  Check,
-  Circle,
-  CircleDashed,
-  FlaskConical,
-  Route,
-  Sparkles,
-  CalendarDays,
-  Columns3,
-} from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 import { api } from "@/lib/api";
+import { eligibilityText, fetchApplications } from "@/lib/applications";
 import { formatDate, label } from "@/lib/utils";
-import {
-  compareFit,
-  ELIGIBILITY_LABELS,
-  fitOf,
-  fitStatusLabel,
-  scoreText,
-  type FitView,
-} from "@/lib/fit";
+import { compareFit, fitOf, type FitView, isEarly, plain, scoreText, shortFit } from "@/lib/fit";
 import type { Analysis, Simulation, Task } from "@/types";
+import { Score } from "./fit";
 import { Button } from "./ui/button";
-import { Badge, Disclaimer, Empty, ErrorState, Loading, PageHeader } from "./ui/common";
-import { ScoreRing } from "./dashboard";
-export function SimulationPage({ id }: { id: string }) {
-  const [toefl, setToefl] = useState(""),
-    [ielts, setIelts] = useState(""),
-    [gpa, setGpa] = useState(""),
-    [letters, setLetters] = useState(""),
-    [skills, setSkills] = useState(""),
-    [research, setResearch] = useState(""),
-    [graduation, setGraduation] = useState("");
-  const q = useQuery({
-    queryKey: ["analysis", id],
-    queryFn: () => api<Analysis>(`/analyses/${id}`),
+import { Empty, ErrorState, Loading, PageHeader } from "./ui/common";
+
+const Back = ({ href, text }: { href: string; text: string }) => (
+  <Link href={href} className="back-link">
+    <ChevronLeft size={18} aria-hidden /> {text}
+  </Link>
+);
+
+// --------------------------------------------------------------------------------------- tasks
+export const BOILERPLATE =
+  / Check the source requirement and upload genuine supporting evidence\.$|^Historical application: /g;
+export function useTaskStatus() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, status }: { id: string; status: Task["status"] }) =>
+      api(`/roadmap/tasks/${id}`, { method: "PATCH", body: JSON.stringify({ status }) }),
+    // Stay pending until the lists are fresh, so the tick does not jump back.
+    onSettled: () =>
+      Promise.all([
+        client.invalidateQueries({ queryKey: ["roadmap"] }),
+        client.invalidateQueries({ queryKey: ["applications"] }),
+      ]),
   });
-  const run = useMutation({
-    mutationFn: () =>
-      api<Simulation>(`/analyses/${id}/simulate`, {
-        method: "POST",
-        body: JSON.stringify({
-          ...(toefl ? { toefl: Number(toefl) } : {}),
-          ...(ielts ? { ielts: Number(ielts) } : {}),
-          ...(gpa ? { gpa: Number(gpa) } : {}),
-          ...(letters ? { recommendation_letters: Number(letters) } : {}),
-          ...(skills
-            ? {
-                skills: skills
-                  .split(",")
-                  .map((s) => s.trim())
-                  .filter(Boolean),
-              }
-            : {}),
-          ...(research ? { research: research.split("\n").filter(Boolean) } : {}),
-          ...(graduation ? { graduation_date: graduation } : {}),
-        }),
-      }),
-  });
-  if (q.isLoading) return <Loading />;
-  if (q.error) return <ErrorState error={q.error} retry={() => q.refetch()} />;
-  const a = q.data;
-  if (!a) return null;
-  const current: FitView = run.data?.current_fit
-    ? { ...run.data.current_fit, legacy: false }
-    : fitOf(a.result);
-  const simulated: FitView = run.data?.simulated_fit
-    ? { ...run.data.simulated_fit, legacy: false }
-    : current;
+}
+export function TaskList({ tasks, limit = Infinity }: { tasks: Task[]; limit?: number }) {
+  const [all, setAll] = useState(false);
+  const update = useTaskStatus();
+  const sorted = [...tasks].sort(
+    (a, b) =>
+      Number(a.status === "Completed") - Number(b.status === "Completed") ||
+      (b.data.priority_score || 0) - (a.data.priority_score || 0),
+  );
+  const shown = all ? sorted : sorted.slice(0, limit);
   return (
     <>
-      <PageHeader
-        eyebrow="EXPLORE WHAT’S POSSIBLE"
-        title="A small change. A clearer picture."
-        description="Test hypothetical improvements and see how your application alignment changes."
-      >
-        <Button variant="outline" asChild>
-          <Link href={`/analysis/${id}`}>Back to analysis</Link>
-        </Button>
-      </PageHeader>
-      <div className="simulation-label">
-        <FlaskConical size={18} />
-        <strong>SIMULATION ONLY</strong>
-        <span>Your real profile and document evidence stay unchanged.</span>
-      </div>
-      <div className="simulation-layout">
-        <form
-          className="panel padded form-stack"
-          onSubmit={(e) => {
-            e.preventDefault();
-            run.mutate();
-          }}
-        >
-          <h2>Build a scenario</h2>
-          <p className="muted">Leave an input blank to keep its original evidence.</p>
-          <div className="form-grid">
-            <label>
-              TOEFL score
+      {update.error && (
+        <p className="error-message" role="alert">
+          {update.error.message}
+        </p>
+      )}
+      <ul className="tasks">
+        {shown.map((t) => {
+          const status =
+            update.isPending && update.variables.id === t.id ? update.variables.status : t.status;
+          const done = status === "Completed";
+          return (
+            <li key={t.id} className={done ? "is-done" : ""}>
               <input
-                type="number"
-                min="0"
-                max="120"
-                value={toefl}
-                onChange={(e) => setToefl(e.target.value)}
-                placeholder="e.g. 100"
+                id={`task-${t.id}`}
+                type="checkbox"
+                checked={done}
+                disabled={update.isPending}
+                onChange={() =>
+                  update.mutate({ id: t.id, status: done ? "Not Started" : "Completed" })
+                }
               />
-            </label>
-            <label>
-              IELTS score
-              <input
-                type="number"
-                min="0"
-                max="9"
-                step="0.5"
-                value={ielts}
-                onChange={(e) => setIelts(e.target.value)}
-                placeholder="e.g. 7.5"
-              />
-            </label>
-            <label>
-              GPA (same scale)
-              <input
-                type="number"
-                min="0"
-                max="100"
-                step="0.01"
-                value={gpa}
-                onChange={(e) => setGpa(e.target.value)}
-                placeholder="e.g. 3.8"
-              />
-            </label>
-            <label>
-              Recommendation letters
-              <input
-                type="number"
-                min="0"
-                max="10"
-                value={letters}
-                onChange={(e) => setLetters(e.target.value)}
-                placeholder="e.g. 2"
-              />
-            </label>
-          </div>
-          <label>
-            Graduation date
-            <input type="date" value={graduation} onChange={(e) => setGraduation(e.target.value)} />
-          </label>
-          <label>
-            Scenario skills
-            <input
-              value={skills}
-              onChange={(e) => setSkills(e.target.value)}
-              placeholder="Python, Machine Learning, PyTorch"
-            />
-            <span className="field-hint">
-              Comma-separated. Replaces the scenario’s skills list.
-            </span>
-          </label>
-          <label>
-            Scenario research
-            <textarea
-              rows={3}
-              value={research}
-              onChange={(e) => setResearch(e.target.value)}
-              placeholder="Computer Vision research project"
-            />
-            <span className="field-hint">One item per line. Hypothetical evidence only.</span>
-          </label>
-          {run.error && <p className="error-message">{run.error.message}</p>}
-          <Button disabled={run.isPending} type="submit">
-            <FlaskConical size={16} />
-            {run.isPending ? "Evaluating scenario…" : "Run simulation"}
-          </Button>
-        </form>
-        <div className="stack">
-          <section className="panel padded">
-            <div className="eyebrow">{a.snapshot.scholarship.name}</div>
-            <h2>The potential difference</h2>
-            <div className="score-comparison">
               <div>
-                <ScoreRing
-                  score={current.value}
-                  size={104}
-                  provisional={current.status === "provisional"}
-                />
-                <span>Current fit · {fitStatusLabel(current)}</span>
-              </div>
-              <span className="simulation-plus">→</span>
-              <div>
-                <ScoreRing
-                  score={simulated.value}
-                  size={104}
-                  provisional={simulated.status === "provisional"}
-                />
-                <span>Simulated fit · {fitStatusLabel(simulated)}</span>
-              </div>
-            </div>
-            {run.data ? (
-              <>
-                <div className="score-difference">
-                  {run.data.difference === null ? (
-                    <small>No comparable score: one side has no decided requirement.</small>
-                  ) : (
-                    <>
-                      {run.data.difference > 0 ? "+" : ""}
-                      {run.data.difference} <small>fit score points</small>
-                    </>
-                  )}
-                </div>
-                {simulated.range && simulated.status === "provisional" && (
-                  <p className="muted">
-                    Simulated range {Math.round(simulated.range.min)}–
-                    {Math.round(simulated.range.max)} · evidence coverage {simulated.coverage}%
-                  </p>
+                <label htmlFor={`task-${t.id}`}>{plain(t.data.title)}</label>
+                {!done && (
+                  <p className="muted">{plain(t.data.description.replace(BOILERPLATE, ""))}</p>
                 )}
-                <p className="muted">
-                  Eligibility:{" "}
-                  {run.data.current_eligibility && (
-                    <>
-                      <span>{run.data.current_eligibility}</span> →{" "}
-                    </>
-                  )}
-                  <strong>{run.data.eligibility}</strong>
-                </p>
-                <div className="simulation-categories">
-                  {Object.entries(run.data.categories).map(([k, c]) => (
-                    <div key={k}>
-                      <span>{label(k)}</span>
-                      <span>{fmt(run.data.current_categories[k]?.score)}</span>
-                      <strong>{fmt(c.score)}</strong>
-                    </div>
-                  ))}
-                </div>
-                <p className="field-hint">{run.data.qualitative_method}</p>
-                {run.data.difference === 0 && (
-                  <p className="info-box">
-                    This change does not increase requirement fulfillment. Scores are capped once a
-                    requirement is satisfied.
-                  </p>
-                )}
-              </>
-            ) : (
-              <p className="muted center">Adjust your scenario and run a simulation to compare.</p>
-            )}
-          </section>
-          <div className="info-box">
-            <Sparkles size={19} />
-            <p>
-              These results describe evidence alignment. They do not predict selection, and
-              hypothetical qualifications must never be presented as real achievements.
-            </p>
-          </div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      {sorted.length > shown.length && (
+        <div>
+          <button type="button" className="link-button" onClick={() => setAll(true)}>
+            Show {sorted.length - shown.length} more
+          </button>
         </div>
-      </div>
-      <Disclaimer />
+      )}
     </>
   );
 }
+
 export function RoadmapPage({ id }: { id?: string }) {
-  const client = useQueryClient();
-  const [filter, setFilter] = useState("All tasks");
   const q = useQuery({
     queryKey: ["roadmap", id || "all"],
     queryFn: () => api<Task[]>(id ? `/analyses/${id}/roadmap` : "/roadmap"),
   });
-  const update = useMutation({
-    mutationFn: ({ id, status }: { id: string; status: Task["status"] }) =>
-      api(`/roadmap/tasks/${id}`, { method: "PATCH", body: JSON.stringify({ status }) }),
-    onSuccess: () => client.invalidateQueries({ queryKey: ["roadmap"] }),
-  });
-  const tasks = q.data || [],
-    done = tasks.filter((t) => t.status === "Completed").length;
-  const filtered = tasks
-    .filter((t) => filter === "All tasks" || t.status === filter)
-    .sort((a, b) => (b.data.priority_score || 0) - (a.data.priority_score || 0));
+  const mine = useQuery({ queryKey: ["applications"], queryFn: fetchApplications });
+  const items = mine.data?.items || [];
+  // Only the newest check of each scholarship has current tasks.
+  const groups = (id ? [id] : items.flatMap((i) => (i.analysis ? [i.analysis.id] : [])))
+    .map((analysis) => ({
+      analysis,
+      name: items.find((i) => i.analysis?.history.some((h) => h.id === analysis))?.name,
+      tasks: (q.data || []).filter((t) => t.analysis_id === analysis),
+    }))
+    .filter((g) => g.tasks.length);
   return (
     <>
       <PageHeader
-        eyebrow="ONE STEP CLOSER"
-        title="Your application roadmap"
-        description="Turn application gaps into a plan. Focus on what matters next."
-      >
-        {id && (
-          <Button variant="outline" asChild>
-            <Link href={`/analysis/${id}`}>Back to analysis</Link>
-          </Button>
-        )}
-      </PageHeader>
-      <div className="roadmap-progress panel">
-        <span className="stat-icon green">
-          <Route size={24} />
-        </span>
-        <div>
-          <h2>
-            {done} of {tasks.length} steps completed
-          </h2>
-          <p>Every completed step brings more clarity to your application.</p>
-        </div>
-        <div className="roadmap-progress-bar">
-          <div className="bar-track">
-            <div style={{ width: `${tasks.length ? (done / tasks.length) * 100 : 0}%` }} />
-          </div>
-          <strong>{tasks.length ? Math.round((done / tasks.length) * 100) : 0}%</strong>
-        </div>
-      </div>
-      <div className="tabs roadmap-tabs">
-        {["All tasks", "Not Started", "In Progress", "Completed"].map((f) => (
-          <button className={filter === f ? "active" : ""} key={f} onClick={() => setFilter(f)}>
-            {f}
-          </button>
-        ))}
-      </div>
-      {update.error && <p className="error-message">{update.error.message}</p>}
-      {q.isLoading ? (
+        before={
+          <Back
+            href={id ? `/analysis/${id}` : "/applications"}
+            text={id ? "Result" : "My applications"}
+          />
+        }
+        title="Tasks"
+      />
+      {q.isLoading || mine.isLoading ? (
         <Loading />
       ) : q.error ? (
         <ErrorState error={q.error} retry={() => q.refetch()} />
-      ) : filtered.length ? (
-        <div className="stack">
-          {filtered.map((t) => (
-            <div
-              className={`panel roadmap-task ${t.status === "Completed" ? "completed" : ""}`}
-              key={t.id}
-            >
-              <span className="task-state-icon">
-                {t.status === "Completed" ? (
-                  <Check size={21} />
-                ) : t.status === "In Progress" ? (
-                  <CircleDashed size={21} />
-                ) : (
-                  <Circle size={21} />
-                )}
-              </span>
-              <div className="roadmap-task-body">
-                <div className="split">
-                  <Badge status={t.data.priority}>{t.data.priority} priority</Badge>
-                  <span className="muted">{label(t.data.category)}</span>
-                </div>
-                <h3>{t.data.title}</h3>
-                <p>{t.data.description}</p>
-                <div className="detail-meta">
-                  <span>
-                    <CalendarDays size={14} />
-                    {formatDate(t.data.deadline)}
-                  </span>
-                  {t.data.historical && <span>Historical · deadline passed</span>}
-                  <Link className="text-link" href={`/analysis/${t.analysis_id}`}>
-                    View evidence
-                  </Link>
-                </div>
-              </div>
-              <select
-                value={t.status}
-                aria-label={`Status: ${t.data.title}`}
-                disabled={update.isPending}
-                onChange={(e) =>
-                  update.mutate({ id: t.id, status: e.target.value as Task["status"] })
-                }
-              >
-                <option>Not Started</option>
-                <option>In Progress</option>
-                <option>Completed</option>
-              </select>
-            </div>
-          ))}
-        </div>
+      ) : groups.length ? (
+        groups.map((g) => (
+          <section className="section" key={g.analysis}>
+            <h2>
+              <Link href={`/analysis/${g.analysis}`}>{g.name || "Scholarship"}</Link>
+            </h2>
+            <TaskList tasks={g.tasks} />
+          </section>
+        ))
       ) : (
         <Empty
-          title={tasks.length ? "No tasks in this view" : "Your roadmap starts with an analysis"}
-          description="We generate prioritized tasks from missing evidence and unmet requirements."
+          title="No tasks yet"
+          description="Check your eligibility for a scholarship. Whatever is missing becomes a task here."
         >
           <Button asChild variant="outline">
-            <Link href="/scholarships">Choose a scholarship</Link>
+            <Link href="/applications">My applications</Link>
           </Button>
         </Empty>
       )}
     </>
   );
 }
-export function ComparePage() {
-  const [selected, setSelected] = useState<string[]>([]),
-    [sort, setSort] = useState("score");
-  const q = useQuery({ queryKey: ["analyses"], queryFn: () => api<Analysis[]>("/analyses") });
-  const compare = useMutation({
-    mutationFn: () =>
-      api<Analysis[]>("/compare", { method: "POST", body: JSON.stringify(selected) }),
+
+// ------------------------------------------------------------------------------------- what if
+type Form = {
+  toefl: string;
+  ielts: string;
+  gpa: string;
+  recommendation_letters: string;
+  graduation_date: string;
+  skills: string;
+  research: string;
+};
+const NUMBERS: { name: keyof Form; label: string; max: number; step: string }[] = [
+  { name: "gpa", label: "GPA, on your own scale", max: 100, step: "0.01" },
+  { name: "ielts", label: "IELTS score", max: 9, step: "0.5" },
+  { name: "toefl", label: "TOEFL score", max: 120, step: "1" },
+  { name: "recommendation_letters", label: "Recommendation letters", max: 10, step: "1" },
+];
+export function SimulationPage({ id }: { id: string }) {
+  const [form, setForm] = useState<Partial<Form>>({});
+  const set = (name: keyof Form) => (e: { target: { value: string } }) =>
+    setForm({ ...form, [name]: e.target.value });
+  const q = useQuery({
+    queryKey: ["analysis", id],
+    queryFn: () => api<Analysis>(`/analyses/${id}`),
   });
-  const rows = [...(compare.data || [])].sort((a, b) =>
-    sort === "score"
-      ? compareFit(a.result, b.result)
-      : sort === "documents"
-        ? (b.result.documents_required
-            ? b.result.documents_complete / b.result.documents_required
-            : 0) -
-          (a.result.documents_required
-            ? a.result.documents_complete / a.result.documents_required
-            : 0)
-        : (a.snapshot.scholarship.deadline || "9999").localeCompare(
-            b.snapshot.scholarship.deadline || "9999",
-          ),
+  const run = useMutation({
+    mutationFn: () => {
+      const body: Record<string, unknown> = {};
+      for (const n of NUMBERS) if (form[n.name]) body[n.name] = Number(form[n.name]);
+      if (form.graduation_date) body.graduation_date = form.graduation_date;
+      if (form.skills?.trim())
+        body.skills = form.skills
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean);
+      if (form.research?.trim()) body.research = form.research.split("\n").filter((s) => s.trim());
+      return api<Simulation>(`/analyses/${id}/simulate`, {
+        method: "POST",
+        body: JSON.stringify(body),
+      });
+    },
+  });
+  if (q.isLoading) return <Loading />;
+  if (q.error || !q.data) return <ErrorState error={q.error} retry={() => q.refetch()} />;
+  const a = q.data;
+  const view = (fit: Simulation["current_fit"], fallback: FitView): FitView =>
+    fit ? { ...fit, legacy: false } : fallback;
+  const current = view(run.data?.current_fit, fitOf(a.result));
+  const after = view(run.data?.simulated_fit, current);
+  const empty = !Object.values(form).some((v) => v?.trim());
+  return (
+    <>
+      <PageHeader
+        before={<Back href={`/analysis/${id}`} text="Result" />}
+        title="What if?"
+        description={`See how a change would affect your result for ${a.snapshot.scholarship.name}. Nothing in your profile changes.`}
+      />
+      <form
+        className="form"
+        onSubmit={(e) => {
+          e.preventDefault();
+          run.mutate();
+        }}
+      >
+        <div className="form-grid">
+          {NUMBERS.map((n) => (
+            <label key={n.name}>
+              {n.label}
+              <input
+                type="number"
+                inputMode="decimal"
+                min="0"
+                max={n.max}
+                step={n.step}
+                value={form[n.name] || ""}
+                onChange={set(n.name)}
+              />
+            </label>
+          ))}
+          <label>
+            Graduation date
+            <input
+              type="date"
+              value={form.graduation_date || ""}
+              onChange={set("graduation_date")}
+            />
+          </label>
+          <label>
+            Skills
+            <input
+              value={form.skills || ""}
+              onChange={set("skills")}
+              placeholder="Python, statistics"
+            />
+          </label>
+        </div>
+        <label>
+          Research, one per line
+          <textarea rows={2} value={form.research || ""} onChange={set("research")} />
+        </label>
+        <p className="hint">Fill in only what you want to change.</p>
+        {run.error && (
+          <p className="error-message" role="alert">
+            {run.error.message}
+          </p>
+        )}
+        <div>
+          <Button disabled={run.isPending || empty} type="submit">
+            {run.isPending ? "Calculating…" : "Show the difference"}
+          </Button>
+        </div>
+      </form>
+      {run.data && (
+        <section className="section" aria-live="polite" aria-labelledby="diff">
+          <h2 id="diff">
+            {run.data.difference === null
+              ? "The two results cannot be compared"
+              : run.data.difference === 0
+                ? "No change to your Fit Score"
+                : `${run.data.difference > 0 ? "+" : ""}${run.data.difference} points`}
+          </h2>
+          <div className="actions" style={{ gap: 48 }}>
+            <Score
+              text="Now"
+              value={current.value}
+              range={current.status === "provisional" ? current.range : null}
+              early={isEarly(current)}
+            />
+            <Score
+              text="With this change"
+              value={after.value}
+              range={after.status === "provisional" ? after.range : null}
+              early={isEarly(after)}
+            />
+          </div>
+          <p>
+            Eligibility
+            {run.data.current_eligibility && run.data.current_eligibility !== run.data.eligibility
+              ? ` goes from “${run.data.current_eligibility}” to “${run.data.eligibility}”.`
+              : `: ${run.data.eligibility}.`}
+          </p>
+          <div className="table-scroll" tabIndex={0} role="region" aria-label="Score by category">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Category</th>
+                  <th scope="col">Now</th>
+                  <th scope="col">With this change</th>
+                </tr>
+              </thead>
+              <tbody>
+                {Object.entries(run.data.categories).map(([k, c]) => (
+                  <tr key={k}>
+                    <th scope="row">{label(k)}</th>
+                    <td>{fmt(run.data.current_categories[k]?.score)}</td>
+                    <td>{fmt(c.score)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="hint">
+            A calculation, not a prediction. In your application, state only what you have achieved.
+          </p>
+        </section>
+      )}
+    </>
+  );
+}
+
+// ------------------------------------------------------------------------------ compare results
+export function ComparePage() {
+  const [selected, setSelected] = useState<string[]>([]);
+  const mine = useQuery({ queryKey: ["applications"], queryFn: fetchApplications });
+  const options = (mine.data?.items || []).flatMap((i) =>
+    i.analysis?.status === "Completed" ? [{ id: i.analysis.id, item: i, a: i.analysis }] : [],
+  );
+  const q = useQuery({
+    queryKey: ["compare", [...selected].sort().join()],
+    queryFn: () => api<Analysis[]>("/compare", { method: "POST", body: JSON.stringify(selected) }),
+    enabled: selected.length > 1,
+  });
+  const rows = selected.length > 1 ? [...(q.data || [])] : [];
+  rows.sort((a, b) => compareFit(a.result, b.result));
+  const cell = (name: string, value: (a: Analysis) => React.ReactNode) => (
+    <tr key={name}>
+      <th scope="row">{name}</th>
+      {rows.map((a) => (
+        <td key={a.id}>{value(a)}</td>
+      ))}
+    </tr>
   );
   return (
     <>
       <PageHeader
-        eyebrow="SIDE BY SIDE, WITH PERSPECTIVE"
-        title="Compare your opportunities"
-        description="Compare up to four saved analyses by measurable application criteria."
+        before={<Back href="/applications" text="My applications" />}
+        title="Compare results"
       />
-      <section className="panel padded">
-        <div className="split">
-          <h2>Select analyses</h2>
-          <span className="tiny-tag">{selected.length} / 4 SELECTED</span>
-        </div>
-        {q.isLoading ? (
-          <Loading />
-        ) : q.error ? (
-          <ErrorState error={q.error} retry={() => q.refetch()} />
-        ) : q.data?.length ? (
-          <>
-            <div className="compare-select">
-              {q.data
-                .filter((a) => a.status === "Completed")
-                .map((a) => (
-                  <label key={a.id}>
-                    <input
-                      type="checkbox"
-                      checked={selected.includes(a.id)}
-                      disabled={!selected.includes(a.id) && selected.length >= 4}
-                      onChange={(e) =>
-                        setSelected(
-                          e.target.checked
-                            ? [...selected, a.id]
-                            : selected.filter((i) => i !== a.id),
-                        )
-                      }
-                    />
-                    <span>
-                      {a.snapshot.scholarship.name}
-                      <small>
-                        Version {a.version} · {formatDate(a.created_at)}
-                      </small>
-                    </span>
-                    <strong>{scoreText(fitOf(a.result))}</strong>
-                  </label>
-                ))}
-            </div>
-            <Button
-              disabled={!selected.length || compare.isPending}
-              onClick={() => compare.mutate()}
-            >
-              <Columns3 size={17} /> Compare selected
-            </Button>
-          </>
-        ) : (
-          <Empty
-            title="Nothing to compare yet"
-            description="Analyze a scholarship to start building your comparison."
-          />
-        )}
-        {compare.error && <p className="error-message">{compare.error.message}</p>}
-      </section>
-      {rows.length > 0 && (
-        <section className="panel comparison-panel">
-          <div className="panel-heading">
-            <h2>Your comparison</h2>
-            <label className="inline-label">
-              Sort by
-              <select value={sort} onChange={(e) => setSort(e.target.value)}>
-                <option value="score">Fit Score</option>
-                <option value="deadline">Deadline</option>
-                <option value="documents">Document completeness</option>
-              </select>
+      {mine.isLoading ? (
+        <Loading />
+      ) : mine.error ? (
+        <ErrorState error={mine.error} retry={() => mine.refetch()} />
+      ) : options.length < 2 ? (
+        <Empty
+          title="You need two results"
+          description="Check your eligibility for at least two scholarships to compare them."
+        >
+          <Button asChild variant="outline">
+            <Link href="/applications">My applications</Link>
+          </Button>
+        </Empty>
+      ) : (
+        <fieldset className="check-list section">
+          <legend className="muted">Choose two to four.</legend>
+          {options.map(({ id, item, a }) => (
+            <label key={id} className="check">
+              <input
+                type="checkbox"
+                checked={selected.includes(id)}
+                disabled={!selected.includes(id) && selected.length >= 4}
+                onChange={(e) =>
+                  setSelected(
+                    e.target.checked ? [...selected, id] : selected.filter((x) => x !== id),
+                  )
+                }
+              />
+              {item.name}
+              {a.fit && <span className="muted">{shortFit(a.fit)}</span>}
             </label>
-          </div>
-          <div className="table-scroll">
-            <table className="compare-table">
-              <thead>
-                <tr>
-                  <th>Application criteria</th>
-                  {rows.map((a) => (
-                    <th key={a.id}>
-                      <Link href={`/analysis/${a.id}`}>{a.snapshot.scholarship.name}</Link>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th>Eligibility</th>
-                  {rows.map((a) => (
-                    <td key={a.id}>
-                      {(a.result.eligibility_status &&
-                        ELIGIBILITY_LABELS[a.result.eligibility_status]) ||
-                        a.result.eligibility}
-                    </td>
-                  ))}
-                </tr>
-                <tr className="comparison-score">
-                  <th>Overall Fit Score</th>
-                  {rows.map((a) => (
-                    <td key={a.id}>
-                      {scoreText(fitOf(a.result))}
-                      <small>/100</small>
-                      <span className="compare-fit-note">
-                        {fitStatusLabel(fitOf(a.result))}
-                        {fitOf(a.result).range && fitOf(a.result).status === "provisional"
-                          ? ` · range ${Math.round(fitOf(a.result).range!.min)}–${Math.round(fitOf(a.result).range!.max)}`
-                          : ""}
-                        {!fitOf(a.result).legacy ? ` · coverage ${fitOf(a.result).coverage}%` : ""}
-                      </span>
-                    </td>
-                  ))}
-                </tr>
-                {["academic", "research", "technical", "language", "experience", "documents"].map(
-                  (c) => (
-                    <tr key={c}>
-                      <th>{label(c)}</th>
-                      {rows.map((a) => (
-                        <td key={a.id}>{fmt(a.result.categories[c]?.score, "Not scored")}</td>
-                      ))}
-                    </tr>
-                  ),
-                )}
-                <tr>
-                  <th>Documents complete</th>
-                  {rows.map((a) => (
-                    <td key={a.id}>
-                      {a.result.documents_complete} / {a.result.documents_required}
-                    </td>
-                  ))}
-                </tr>
-                <tr>
-                  <th>Deadline</th>
-                  {rows.map((a) => (
-                    <td key={a.id}>{formatDate(a.snapshot.scholarship.deadline)}</td>
-                  ))}
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
+          ))}
+        </fieldset>
       )}
-      <Disclaimer />
+      {q.isFetching && <Loading text="Comparing…" />}
+      {q.error && (
+        <p className="error-message" role="alert">
+          {q.error.message}
+        </p>
+      )}
+      {rows.length > 0 && !q.isFetching && (
+        <div className="table-scroll" tabIndex={0} role="region" aria-label="Comparison">
+          <table className="compare-table">
+            <thead>
+              <tr>
+                <td />
+                {rows.map((a) => (
+                  <th key={a.id} scope="col">
+                    <Link href={`/analysis/${a.id}`}>{a.snapshot.scholarship.name}</Link>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {cell("Eligibility", (a) => eligibilityText(a.result))}
+              {cell("Fit Score", (a) => {
+                const fit = fitOf(a.result);
+                return (
+                  <>
+                    <strong>
+                      {fit.value === null
+                        ? "Not available"
+                        : isEarly(fit)
+                          ? "Too early"
+                          : scoreText(fit)}
+                    </strong>
+                    {fit.status === "provisional" && fit.range && (
+                      <span className="hint">
+                        {" "}
+                        provisional, {Math.round(fit.range.min)} to {Math.round(fit.range.max)}
+                      </span>
+                    )}
+                  </>
+                );
+              })}
+              {cell("Deadline", (a) => formatDate(a.snapshot.scholarship.deadline))}
+              {cell(
+                "Required documents",
+                (a) => `${a.result.documents_complete} of ${a.result.documents_required}`,
+              )}
+              {["academic", "research", "technical", "language", "experience", "documents"].map(
+                (c) => cell(label(c), (a) => fmt(a.result.categories[c]?.score)),
+              )}
+            </tbody>
+          </table>
+        </div>
+      )}
     </>
   );
 }
-function fmt(value: number | null | undefined, empty = "Not scored") {
-  return value === null || value === undefined ? empty : Math.round(value);
+function fmt(value: number | null | undefined) {
+  return value === null || value === undefined ? "Not scored" : Math.round(value);
 }

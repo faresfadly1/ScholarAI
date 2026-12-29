@@ -39,7 +39,6 @@ export function AdminPage() {
   return (
     <>
       <PageHeader
-        eyebrow="HUMAN VERIFICATION"
         title="Scholarship review"
         description="Inspect original sources, correct criteria, and verify extracted requirements."
       />

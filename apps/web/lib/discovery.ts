@@ -2,6 +2,7 @@
 import type { DiscoveryFacet } from "@/types";
 
 export const LIST_FILTERS = [
+  "kind",
   "status",
   "level",
   "funding",

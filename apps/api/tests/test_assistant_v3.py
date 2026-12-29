@@ -11,6 +11,7 @@ from app.assistant.engine import compose
 from app.assistant.understand import detect_language, understand
 from app.db.session import SessionLocal
 from app.models.discovery import DiscoveryScholarship
+from app.models.knowledge import CatalogRequirement, CatalogScholarship
 
 TODAY = date(2026, 12, 29)
 
@@ -48,6 +49,30 @@ def records(database):
     add("stipendium-hungaricum-phd-2027-28", "Stipendium Hungaricum Doctoral Scholarship",
         ["doctoral"], date(2027, 2, 15), declared_status="Open")  # fmt: skip
     add("radboud-2027", "Radboud Scholarship Programme", ["master"], None, countries=["NL"])
+
+
+@pytest.fixture
+def gks(records):
+    """The real 2026 rules that matter here: a closed call with a graduation cut-off."""
+    with SessionLocal() as db:
+        row = CatalogScholarship(
+            slug="gks-graduate-2026", name="Global Korea Scholarship (GKS)", provider="NIIED",
+            host_country="KR", degree_levels=["master"], cycle="2026",
+            application_deadline=date(2026, 3, 1), official_url="https://example.org/gks",
+            source_key="gks-g-2026", summary="", last_verified_at=TODAY,
+        )  # fmt: skip
+        db.add(row)
+        db.flush()
+        for rule in (
+            {"kind": "graduation", "label": "Degree by 31 July 2026", "operator": "<=",
+             "value_text": "2026-07-31"},
+            {"kind": "gpa", "label": "CGPA at least 2.64", "operator": ">=", "value_num": 2.64,
+             "scale": 4},
+        ):  # fmt: skip
+            db.add(
+                CatalogRequirement(scholarship_id=row.id, source_page=12, source_quote="q", **rule)
+            )
+        db.commit()
 
 
 def ask(question, **kw):
@@ -224,13 +249,16 @@ def hosted(monkeypatch, pieces):
 QUESTION = "When is the Stipendium Hungaricum master's deadline?"
 
 
-def test_hosted_is_off_without_a_key_and_without_consent(signed_in, records, monkeypatch):
+def test_hosted_is_off_without_a_key_and_without_consent(signed_in, records, gks, monkeypatch):
     assert signed_in.get("/api/assistant/options").json()["hosted"] is False
     assert chat(signed_in, QUESTION, writer="hosted")[-2][1]["mode"] == "evidence"
     calls = hosted(monkeypatch, ["unused"])
     chat(signed_in, QUESTION)
-    chat(signed_in, QUESTION, writer="hosted", use_profile=True)  # no consent to share the profile
+    mine = "Am I eligible for the GKS master's?"
+    chat(signed_in, mine, writer="hosted", use_profile=True)  # no consent to share the profile
     assert calls == []
+    chat(signed_in, mine, writer="hosted", use_profile=True, share_profile=True)
+    assert len(calls) == 1
 
 
 def test_hosted_rewrite_is_streamed_and_checked(signed_in, records, monkeypatch):
@@ -291,3 +319,33 @@ def test_demo_account_is_not_stored(signed_in, records, monkeypatch):
 def test_sign_in_is_required(client):
     assert client.post("/api/assistant/chat", json={"question": "hello"}).status_code == 401
     assert client.get("/api/assistant/conversations").status_code == 401
+
+
+def test_a_closed_call_date_does_not_rule_out_the_next_one(gks):
+    profile, level = (
+        {"gpa": 3.6, "gpa_scale": 4, "expected_graduation": date(2027, 6, 1), "degree": "bachelor"},
+        "master",
+    )
+    out = ask("Am I eligible for the GKS master's?", profile=profile, target_level=level)
+    assert "does not rule you out" in out["text"] and out["used_profile"]
+    assert not ask("What is the GKS deadline?", profile=profile)["used_profile"]
+
+
+def test_programmes_are_not_counted_as_scholarships(records):
+    add("some-programme", "Some Erasmus Mundus Master", ["master"], date(2027, 1, 9),
+        source_key="erasmus_mundus", declared_status="Open")  # fmt: skip
+    out = ask("Which fully funded master's scholarships are open now?")
+    assert "degree programmes" in out["text"]
+    assert "Some Erasmus" not in out["text"] and "Stipendium" in out["text"]
+
+
+def test_document_facts_fill_and_outrank_the_typed_profile():
+    from app.genai.profiles import eligibility_profile, with_document_facts
+
+    typed = {"gpa": 3.9, "gpa_scale": 4, "nationality": "Egyptian"}
+    data = with_document_facts(typed, [("gpa", 3.1), ("gpa_scale", 4), ("ielts", 6.5)])
+    profile = eligibility_profile(data)
+    assert profile["gpa"] == 3.1 and profile["nationality"] == "EG"
+    assert profile["languages"] == {"ielts": 6.5}
+    # A grade without its scale cannot be compared, so the typed pair stays.
+    assert with_document_facts(typed, [("gpa", 85)])["gpa"] == 3.9

@@ -208,6 +208,49 @@ async function runRequest(req: GenerationRequest, adapter?: string): Promise<Cli
   };
 }
 
+/** Rewrites a finished answer on this device, piece by piece. Stops when the signal is aborted. */
+export async function writeOnDevice(
+  model: BrowserModel,
+  messages: { role: string; content: string }[],
+  onText: (text: string) => void,
+  signal: AbortSignal,
+): Promise<string> {
+  try {
+    const support = await onDeviceSupport();
+    if (!support.ok) throw new OnDeviceUnsupported(support.reason);
+    await ensureModel(model);
+    if (signal.aborted) return "";
+    setState({ phase: "generating", text: "Writing on your device…" });
+    const stop = () => void engine?.interruptGenerate();
+    signal.addEventListener("abort", stop, { once: true });
+    let text = "";
+    try {
+      const chunks = await engine!.chat.completions.create({
+        messages: messages as never,
+        temperature: 0,
+        max_tokens: 320,
+        stream: true,
+      });
+      for await (const chunk of chunks) {
+        text += chunk.choices[0]?.delta?.content || "";
+        onText(text);
+      }
+    } finally {
+      signal.removeEventListener("abort", stop);
+    }
+    return text;
+  } catch (cause) {
+    throw onDeviceError(cause);
+  } finally {
+    setState({ phase: "idle", text: "" });
+  }
+}
+/** Frees the model's memory; the downloaded files stay for next time. */
+export async function unloadModel() {
+  await engine?.unload().catch(() => undefined);
+  loaded = null;
+}
+
 function isRequired(body: unknown): body is GenerationRequired {
   return (
     typeof body === "object" &&

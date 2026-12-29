@@ -1,9 +1,10 @@
 import { Suspense } from "react";
-import { ComparePage } from "@/components/discover";
+import { CompareListings } from "@/components/scholarship-page";
+export const metadata = { title: "Compare scholarships" };
 export default function Page() {
   return (
     <Suspense>
-      <ComparePage />
+      <CompareListings />
     </Suspense>
   );
 }

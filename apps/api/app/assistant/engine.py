@@ -127,6 +127,7 @@ class Draft:
     options: list[str] = field(default_factory=list)
     kind: str = "facts"
     notes: dict = field(default_factory=dict)  # shown once, at the end
+    used_profile: bool = False
 
     def cite(self, **source) -> str:
         for known in self.sources:
@@ -387,14 +388,20 @@ def _quotes(d: Draft, record: dict, supports: str) -> bool:
     return True
 
 
-def _answer_profile(d: Draft, db, tgt: Target, q: Query, profile: dict, target_level: str | None):
+def _answer_profile(d: Draft, db, tgt: Target, q: Query, profile, target_level, today: date):
     level = q.level or (target_level if target_level in tgt.variant["levels"] else None)
     level = level or next((x for x in tgt.catalog["degree_levels"]), None)
     check = catalog_service.check_eligibility(db, tgt.row, profile, level)
+    d.used_profile = True
     lang, cycle = d.lang, tgt.catalog["cycle"]
     key = {"not_eligible": "verdict_not", "needs_information": "verdict_open"}.get(
         check["overall"], "verdict_met"
     )
+    failed = {r["kind"] for r in check["results"] if r["status"] == "not_met"}
+    end = as_date(tgt.catalog["application_deadline"])
+    if end and end < today and failed == {"graduation"}:
+        # Only the cut-off date of a call that is over: it says nothing about the next one.
+        key = "verdict_dates"
     name = (
         f"{tgt.name}, {pick(LEVEL, level, lang)}" if level and "(PhD)" not in tgt.name else tgt.name
     )
@@ -568,7 +575,7 @@ def _answer_target(d: Draft, db, tgt: Target, q: Query, profile, target_level, t
     topics = q.topics
     asks_me = q.about_me and ({"eligibility", "missing"} & set(topics) or not topics)
     if profile is not None and tgt.row and tgt.variant and (asks_me or "missing" in topics):
-        _answer_profile(d, db, tgt, q, profile, target_level)
+        _answer_profile(d, db, tgt, q, profile, target_level, today)
         _old_cycle_note(d, tgt, today)
         return True
     structured_topics = [x for x in topics if x in FUND_TOPICS or x in REQUIREMENT_TOPICS]
@@ -689,6 +696,7 @@ def _overview(d: Draft, tgt: Target, q: Query, today: date):
 # ------------------------------------------------------------------------------ searching
 def _answer_list(d: Draft, q: Query, records: dict, target_level: str | None, today: date):
     levels = q.levels or ([target_level] if target_level and q.about_me else [])
+    d.used_profile = bool(levels and not q.levels)
     found = []
     for r in records.values():
         s = status(r, today)
@@ -734,8 +742,12 @@ def _answer_list(d: Draft, q: Query, records: dict, target_level: str | None, to
              .get((q.full, q.open), "what_all"), d.lang)  # fmt: skip
     if len(levels) == 1:
         what += f" ({pick(LEVEL, levels[0], d.lang)})"
-    d.say("list_intro", count=len(found), what=what)
-    for _, r, s, end in found[:5]:
+    scholarships = [x for x in found if x[1]["source_key"] != "erasmus_mundus"]
+    programmes = len(found) - len(scholarships)
+    # Degree programmes are listed only when no scholarship matches; otherwise they get one line.
+    shown = scholarships or found
+    d.say("list_intro" if scholarships else "list_intro_programmes", count=len(shown), what=what)
+    for _, r, s, end in shown[:5]:
         source = _record_source(r, "deadline") if end else None
         cite = d.cite(**(source or _any_source(r)))
         opens = as_date(r.get("opens"))
@@ -752,6 +764,9 @@ def _answer_list(d: Draft, q: Query, records: dict, target_level: str | None, to
         row = t("list_row", d.lang, name=r["name"], place=place or t("all_countries", d.lang),
                 funding=pick(FUNDING, r["funding_type"], d.lang), when=when, cite=cite)  # fmt: skip
         d.lines.append(f"- {row}")
+    if scholarships and programmes:
+        d.lines.append("")
+        d.say("list_programmes", count=programmes)
     d.link("link_discover", "/discover" + (f"?{urlencode(params)}" if params else ""))
 
 
@@ -853,6 +868,7 @@ def compose(
         "sources": d.sources,
         "links": d.links[:4],
         "options": d.options,
+        "used_profile": d.used_profile,
         "context": {
             "families": q.families,
             "slugs": [s for s in q.slugs if s not in FAMILY_OF_SLUG],

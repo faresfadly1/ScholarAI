@@ -6,14 +6,14 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { GraduationCap, ShieldCheck, Sparkles, Check, LoaderCircle } from "lucide-react";
+import { LoaderCircle } from "lucide-react";
 import { api } from "@/lib/api";
 import type { Auth } from "@/types";
 import { Logo } from "./shell";
 import { Button } from "./ui/button";
 const schema = z.object({
   name: z.string().optional(),
-  email: z.string().email(),
+  email: z.string().email("Enter a valid email address."),
   password: z.string().min(12, "Use at least 12 characters."),
 });
 type Values = z.infer<typeof schema>;
@@ -99,209 +99,154 @@ export function AuthForm({
     };
   }, [mutation.isPending]);
   const titles = {
-    login: "Good to have you back.",
-    register: "Your next chapter starts here.",
-    "forgot-password": "Let’s get you back in.",
-    "reset-password": "Set a new password.",
-    "verify-email": "Verify your email.",
+    login: demoRequested ? "Try the demo" : "Sign in",
+    register: "Create your account",
+    "forgot-password": "Reset your password",
+    "reset-password": "Choose a new password",
+    "verify-email": "Confirm your email",
   };
-  return (
-    <div className="auth-layout">
-      <div className="auth-main">
-        <Link href="/">
-          <Logo />
-        </Link>
-        <div className="auth-box">
-          <div className="eyebrow">A LITTLE CLARITY GOES A LONG WAY</div>
-          <h1>{titles[mode]}</h1>
-          <p>
-            {mode === "register"
-              ? "Build a stronger scholarship application, backed by your evidence."
-              : mode === "login"
-                ? "Sign in to your personal application workspace."
-                : "Keep your ScholarAI account safe and accessible."}
-          </p>
-          {mutation.isSuccess && !authMode ? (
-            <div className="success-box">
-              <Check size={20} />
-              {mutation.data.message}
-              <Link href="/login">Back to sign in</Link>
-            </div>
-          ) : (
-            <form onSubmit={form.handleSubmit((v) => mutation.mutate(v))} className="form-stack">
-              <fieldset
-                className="form-stack"
-                disabled={!ready}
-                style={{ border: 0, padding: 0, margin: 0 }}
-              >
-                {mode === "register" && (
-                  <label>
-                    Full name
-                    <input
-                      autoComplete="name"
-                      placeholder="Alex Morgan"
-                      required
-                      {...form.register("name")}
-                    />
-                  </label>
-                )}
-                {["login", "register", "forgot-password"].includes(mode) && (
-                  <label>
-                    Email address
-                    <input
-                      type="email"
-                      autoComplete="email"
-                      placeholder="you@university.edu"
-                      required
-                      {...form.register("email")}
-                    />
-                    {form.formState.errors.email && (
-                      <span className="field-error">{form.formState.errors.email.message}</span>
-                    )}
-                  </label>
-                )}
-                {["login", "register", "reset-password"].includes(mode) && (
-                  <label>
-                    Password
-                    <input
-                      type="password"
-                      autoComplete={mode === "login" ? "current-password" : "new-password"}
-                      minLength={12}
-                      placeholder="At least 12 characters"
-                      required
-                      {...form.register("password")}
-                    />
-                    {form.formState.errors.password && (
-                      <span className="field-error">{form.formState.errors.password.message}</span>
-                    )}
-                  </label>
-                )}
-                {mode === "login" && (
-                  <Link className="text-link forgot-link" href="/forgot-password">
-                    Forgot password?
-                  </Link>
-                )}
-                {mutation.error && (
-                  <p className="error-message" role="alert">
-                    {mutation.error.message}
-                    {mode === "reset-password" && (
-                      <>
-                        {" "}
-                        <Link href="/forgot-password">Request a new reset link</Link>
-                      </>
-                    )}
-                    {mode === "verify-email" && (
-                      <>
-                        {" "}
-                        Sign in and use <Link href="/settings">Resend verification email</Link>.
-                      </>
-                    )}
-                  </p>
-                )}
-                {!authMode && mode !== "forgot-password" && ready && !token && (
-                  <p className="error-message" role="alert">
-                    This page needs the link from your email.{" "}
-                    {mode === "reset-password" ? (
-                      <Link href="/forgot-password">Request a new reset link</Link>
-                    ) : (
-                      <Link href="/settings">Resend verification email</Link>
-                    )}
-                  </p>
-                )}
-                <Button
-                  disabled={
-                    mutation.isPending || (!authMode && mode !== "forgot-password" && !token)
-                  }
-                  type="submit"
-                >
-                  {mutation.isPending ? <LoaderCircle size={17} className="spin" /> : null}
-                  {mode === "login"
-                    ? "Sign in"
-                    : mode === "register"
-                      ? "Create my account"
-                      : mode === "forgot-password"
-                        ? "Send reset link"
-                        : mode === "reset-password"
-                          ? "Update password"
-                          : "Verify email"}
-                </Button>
-                {mutation.isPending && (
-                  <p className="auth-privacy" role="status">
-                    {waitedSeconds < 5
-                      ? "Connecting to ScholarAI…"
-                      : `Waking up ScholarAI's free server… ${waitedSeconds} s. It sleeps after a quiet period. Please keep this page open; your request will continue automatically.`}
-                  </p>
-                )}
-                {demoRequested && (
-                  <div className="auth-privacy">
-                    <p>
-                      Open a shared, read-only workspace with synthetic sample documents and
-                      scholarship results.
-                    </p>
-                    <p>Do not upload personal documents or save private information in the demo.</p>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      disabled={mutation.isPending}
-                      onClick={() => mutation.mutate({ email: "", password: "" })}
-                    >
-                      {mutation.isPending ? <LoaderCircle size={17} className="spin" /> : null}
-                      Try the synthetic demo
-                    </Button>
-                  </div>
-                )}
-              </fieldset>
-            </form>
-          )}
-          {authMode && (
-            <p className="auth-alternative">
-              {mode === "login" ? "New to ScholarAI?" : "Already have an account?"}{" "}
-              <Link href={mode === "login" ? "/register" : "/login"}>
-                {mode === "login" ? "Create an account" : "Sign in"}
-              </Link>
-            </p>
-          )}
-          <div className="auth-privacy">
-            <ShieldCheck size={15} /> Your documents are yours. Always.
-          </div>
-        </div>
-        <small>© {new Date().getFullYear()} ScholarAI</small>
-      </div>
-      <div className="auth-aside">
-        <span className="auth-star">✳</span>
-        <div className="eyebrow">AMBITION, MEET DIRECTION.</div>
-        <h2>
-          You bring the ambition.
-          <br />
-          We bring the clarity.
-        </h2>
-        <p>
-          Understand the requirements. Find the gaps.
-          <br />
-          Make your next step count.
-        </p>
-        <div className="auth-evidence-card">
-          <span>
-            <GraduationCap size={24} />
-          </span>
-          <h3>A plan built around you.</h3>
-          <div>
-            <Check size={16} /> Transparent eligibility checks
-          </div>
-          <div>
-            <Check size={16} /> Every conclusion linked to evidence
-          </div>
-          <div>
-            <Check size={16} /> A personalized application roadmap
-          </div>
-          <footer>
-            <Sparkles size={15} /> Clearer applications. Informed decisions.
-          </footer>
-        </div>
-        <span className="auth-disclaimer">
-          We evaluate application fit. We never predict admission.
+  const field = (name: "email" | "password") => {
+    const message = form.formState.errors[name]?.message;
+    return {
+      input: {
+        "aria-invalid": message ? true : undefined,
+        "aria-describedby": message ? `${name}-error` : undefined,
+        ...form.register(name),
+      },
+      error: message && (
+        <span className="field-error" id={`${name}-error`}>
+          {message}
         </span>
-      </div>
-    </div>
+      ),
+    };
+  };
+  const email = field("email"),
+    password = field("password");
+  const waiting = mutation.isPending && (
+    <p className="hint" role="status">
+      {waitedSeconds < 5
+        ? "Connecting…"
+        : `Starting the server, ${waitedSeconds} s. It sleeps when nobody uses it and can need two minutes to wake. Keep this page open, it continues by itself.`}
+    </p>
+  );
+  const problem = mutation.error && (
+    <p className="error-message" role="alert">
+      {mutation.error.message}
+      {mode === "reset-password" && (
+        <>
+          {" "}
+          <Link href="/forgot-password">Request a new link</Link>
+        </>
+      )}
+      {mode === "verify-email" && (
+        <>
+          {" "}
+          Sign in and ask for a new link under <Link href="/settings">Account</Link>.
+        </>
+      )}
+    </p>
+  );
+  return (
+    <main className="auth">
+      <Link href="/" className="logo-link" aria-label="ScholarAI, front page">
+        <Logo />
+      </Link>
+      <h1>{titles[mode]}</h1>
+      {mutation.isSuccess && !authMode ? (
+        <>
+          <p className="notice is-good" role="status">
+            {mutation.data.message}
+          </p>
+          <Link href="/login">Go to sign in</Link>
+        </>
+      ) : demoRequested ? (
+        <>
+          <p>
+            A shared account with made-up documents and results. Do not add personal information
+            there.
+          </p>
+          {problem}
+          <Button
+            disabled={!ready || mutation.isPending}
+            onClick={() => mutation.mutate({ email: "", password: "" })}
+          >
+            {mutation.isPending && <LoaderCircle size={18} className="spin" aria-hidden />}
+            Open the demo
+          </Button>
+          {waiting}
+          <p>
+            <Link href="/register">Create your own account</Link> or{" "}
+            <Link href="/login">sign in</Link>.
+          </p>
+        </>
+      ) : (
+        <form onSubmit={form.handleSubmit((v) => mutation.mutate(v))} noValidate={authMode}>
+          <fieldset className="form-stack" disabled={!ready}>
+            {mode === "register" && (
+              <label>
+                Full name
+                <input autoComplete="name" required {...form.register("name")} />
+              </label>
+            )}
+            {["login", "register", "forgot-password"].includes(mode) && (
+              <label>
+                Email
+                <input type="email" autoComplete="email" required {...email.input} />
+                {email.error}
+              </label>
+            )}
+            {["login", "register", "reset-password"].includes(mode) && (
+              <label>
+                Password
+                <input
+                  type="password"
+                  autoComplete={mode === "login" ? "current-password" : "new-password"}
+                  minLength={12}
+                  required
+                  {...password.input}
+                />
+                {password.error ||
+                  (mode !== "login" && <span className="hint">At least 12 characters</span>)}
+              </label>
+            )}
+            {mode === "login" && <Link href="/forgot-password">Forgot your password?</Link>}
+            {problem}
+            {!authMode && mode !== "forgot-password" && ready && !token && (
+              <p className="error-message" role="alert">
+                Open this page from the link in your email.{" "}
+                {mode === "reset-password" ? (
+                  <Link href="/forgot-password">Request a new link</Link>
+                ) : (
+                  <Link href="/settings">Get a new link</Link>
+                )}
+              </p>
+            )}
+            <Button
+              disabled={mutation.isPending || (!authMode && mode !== "forgot-password" && !token)}
+              type="submit"
+            >
+              {mutation.isPending && <LoaderCircle size={18} className="spin" aria-hidden />}
+              {BUTTONS[mode]}
+            </Button>
+            {waiting}
+          </fieldset>
+        </form>
+      )}
+      {authMode && !demoRequested && (
+        <p>
+          {mode === "login" ? "New here? " : "Already have an account? "}
+          <Link href={mode === "login" ? "/register" : "/login"}>
+            {mode === "login" ? "Create an account" : "Sign in"}
+          </Link>
+        </p>
+      )}
+    </main>
   );
 }
+const BUTTONS = {
+  login: "Sign in",
+  register: "Create account",
+  "forgot-password": "Send the link",
+  "reset-password": "Save password",
+  "verify-email": "Confirm email",
+};

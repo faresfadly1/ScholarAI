@@ -1,4 +1,5 @@
-import { AnalysesList } from "@/components/dashboard";
+import { redirect } from "next/navigation";
+/** Kept for old bookmarks: everything saved is now in one list. */
 export default function Page() {
-  return <AnalysesList />;
+  redirect("/applications");
 }
