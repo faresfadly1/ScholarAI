@@ -85,6 +85,14 @@ class Settings(BaseSettings):
         "Qwen2-1.5B-Instruct-q4f16_1_cs1k-webgpu.wasm"
     )
     webllm_model_lib_sri: str = "sha256-FV73NZyFn31kb0xa3FSNd5R12j4xlnAcep1LgoJ1Wag="
+    # Optional hosted rewriting of assistant answers (3.0). Any OpenAI-compatible endpoint. Empty key
+    # = switched off: the assistant then answers from evidence only. Never used without the student's
+    # own consent, and at most hosted_llm_daily_limit times a day so a free quota cannot run over.
+    hosted_llm_base_url: str = ""
+    hosted_llm_api_key: str = ""
+    hosted_llm_model: str = ""
+    hosted_llm_provider_name: str = ""
+    hosted_llm_daily_limit: int = 300
     openalex_api_key: str = ""
     external_api_timeout_seconds: float = 10
     external_cache_hours: int = 24

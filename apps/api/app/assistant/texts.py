@@ -261,9 +261,9 @@ T: dict[str, tuple[str, str, str]] = {
         "**{name}** {funding} {cite}.",
     ),
     "official_words": (
-        "The official page says:",
-        "نص الصفحة الرسمية:",
-        "Resmî sayfada şöyle yazıyor:",
+        "The official page of **{name}** says:",
+        "نص الصفحة الرسمية لـ **{name}**:",
+        "**{name}** resmî sayfasında şöyle yazıyor:",
     ),
     "not_stated": (
         "I could not find this for **{name}** in the official sources I have. Please check the official page.",

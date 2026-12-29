@@ -15,7 +15,7 @@ ARABIC = re.compile(r"[\u0600-\u06ff]")
 TURKISH_LETTERS = re.compile(r"[ğışĞİŞ]")
 TURKISH_WORDS = re.compile(
     r"\b(ne|nedir|kac|icin|hangi|hangileri|burs\w*|nasil|nerede\w*|zaman|misin|miyim|midir|var mi|"
-    r"bana|ve|ile|yuksek lisans|basvur\w*|karsiliyor|gerekli)\b"
+    r"bana|bir|ver|bu|mi|mu|ve|ile|yuksek lisans|basvur\w*|karsiliyor|gerekli)\b"
 )
 
 
@@ -48,7 +48,7 @@ def detect_levels(folded: str) -> list[str]:
 
 # Checked in this order; the answer follows the same order.
 TOPICS = {
-    "deadline": r"\bdeadline|due date|last (day|date)|\bclos(e|es|ing)\b|until when|\bwhen\b|"
+    "deadline": r"\bdeadline|due date|last (day|date)|\bclos(e|es|ing)\b|until when|\bwhen (is|are|does|do|will|can|should|was)\b|^when\b|"
     r"\b(is|are|still)\b.*\bopen\b|son basvuru|ne zaman|\bacik mi\b|اخر موعد|موعد|متي|مفتوح",
     "stipend": r"\bstipends?\b|allowance|salary|per month|monthly|how much|\bmaas|\baylik|\bayda\b|"
     r"ne kadar|راتب|شهري|مبلغ",
@@ -78,7 +78,7 @@ CHANCES = re.compile(
     r"kesin.*kazan|garanti|فرصتي|فرص (القبول|قبول)|احتمال|ضمان|مضمون|يتم قبولي|ساقبل|هل ساحصل"
 )
 SEARCH = re.compile(
-    r"\bscholarships\b|\bfellowships\b|\b(find|search|show|list|recommend|suggest)\b|\bany\b.*\bscholarship|"
+    r"\bscholarships\b|\bfellowships\b|\b(find|search|show|list|recommend|suggest|any)\b.*\b(scholarship|funding|grant)|"
     r"\bburslar|\bburs(u|lari)? (var|bul|oner|ara)|hangi burs|(oner|listele|goster)\w*\b.*burs|"
     r"burs\w*.*(hangileri|oner|listele|var mi)|المنح\b|منح\b|\bمنحا\b|ابحث|اقترح|رشح لي"
 )

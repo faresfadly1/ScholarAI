@@ -380,7 +380,7 @@ def _quotes(d: Draft, record: dict, supports: str) -> bool:
         ][:2]
     if not items:
         return False
-    d.say("official_words")
+    d.say("official_words", name=record["name"])
     for text, url in items:
         base = _record_source(record, "none", text)
         d.lines.append(f"- “{text.strip()}” {d.cite(**{**base, 'url': url})}")
