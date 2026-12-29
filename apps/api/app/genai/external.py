@@ -200,7 +200,10 @@ def openalex_institution(db, name: str, ror_id: str | None = None) -> dict:
 
 
 # ------------------------------------------------------------------------------- Frankfurter
-SUPPORTED_FX = {"EUR", "USD", "GBP", "TRY", "KRW", "HUF", "JPY", "CNY", "INR", "PLN", "CZK"}
+SUPPORTED_FX = {
+    "EUR", "USD", "GBP", "TRY", "KRW", "HUF", "JPY", "CNY", "INR", "PLN", "CZK", "SEK", "CHF", "HKD",
+    "CAD", "AUD", "NOK", "DKK", "IDR", "MYR", "BRL", "MXN", "ZAR",
+}  # fmt: skip
 
 
 def fx_rates(db, base: str, symbols: list[str]) -> dict:
