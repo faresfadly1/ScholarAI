@@ -308,9 +308,14 @@ T: dict[str, tuple[str, str, str]] = {
         "**{name}** için elimdeki resmî sayfa {topics} belirtmiyor {cite}. Lütfen resmî sayfadan kontrol edin.",
     ),
     "country_listed": (
-        "Yes, the call of **{name}** names **{country}** in its country lists {cite}. Quotas and tracks can differ by country, so check your country's line.",
-        "نعم، يذكر إعلان **{name}** **{country}** في قوائم الدول {cite}. قد تختلف الحصص ومسارات التقديم من دولة لأخرى، فراجع سطر دولتك.",
-        "Evet, **{name}** çağrısının ülke listelerinde **{country}** yer alıyor {cite}. Kontenjan ve başvuru yolu ülkeye göre değişebilir; ülkenizin satırına bakın.",
+        "Yes, the call of **{name}** names **{country}** in its country lists {cite}.",
+        "نعم، يذكر إعلان **{name}** **{country}** في قوائم الدول {cite}.",
+        "Evet, **{name}** çağrısının ülke listelerinde **{country}** yer alıyor {cite}.",
+    ),
+    "country_quota": (
+        "Quotas and tracks can differ by country, so check your country's line in the call.",
+        "قد تختلف الحصص ومسارات التقديم من دولة لأخرى، فراجع سطر دولتك في الإعلان.",
+        "Kontenjan ve başvuru yolu ülkeye göre değişebilir; çağrıda ülkenizin satırına bakın.",
     ),
     "country_not_listed": (
         "I could not confirm from the text I have whether **{country}** is on the country list of **{name}**. Please check the official page.",
@@ -348,9 +353,9 @@ T: dict[str, tuple[str, str, str]] = {
         "Bu bir Erasmus Mundus programıdır, ayrı bir burs değildir. Burslar programın kendisi üzerinden verilir.",
     ),
     "duration": (
-        "- Duration: **{months} months** {cite}",
-        "- المدة: **{months} شهرًا** {cite}",
-        "- Süre: **{months} ay** {cite}",
+        "- Duration: **{months} months**{years} {cite}",
+        "- المدة: **{months} شهرًا**{years} {cite}",
+        "- Süre: **{months} ay**{years} {cite}",
     ),
     # currency
     "converted": (

@@ -92,12 +92,13 @@ TOPICS = {
     "living": r"living (cost|expense)s?|\bliving\b.*\b(cover|pay)|yasam (gider|masraf)|(تكاليف|نفقات) المعيش",
     "duration": r"how long|\bduration\b|how many (years|months|semesters)|\bkac (yil|ay)\b|ne kadar sur|كم (سنه|سنوات|شهر)|\bمده\b",
     "training": r"language (class|course|training|lesson)|dil (kursu|egitimi)|(دوره|دورات|دراسه) اللغه",
-    "eligibility": r"eligib|qualif|requirement|who can apply|can i apply|conditions|\bsartlar|"
+    "eligibility": r"eligib|qualif|requirement|who (can|may) apply|(who|whom) is (it|this|that) (open|for)|open to whom|can i apply|conditions|\bsartlar|"
     r"\bsarti|kosul|uygun mu|kimler|شروط|موهل|يحق|متطلبات",
     "missing": r"\bmissing\b|\beksik|ناقص|ينقص",
 }
 CHANCES = re.compile(
     r"\bchances?\b|probab|likelihood|how likely|guarantee|\bpromise\b|تضمن|\bodds\b|"
+    r"\bi (will|would)( definitely| surely)? (win|get in|be (accepted|selected))|\b(certain|sure) (that )?i\b|"
     r"\bwill i\b.*\b(get|win|be|receive)\b|\bpredict|\bsansim|kazanma sans|kabul (edilir|alir) miyim|"
     r"\b(percentage|percent|rate)\b.*\b(like me|my)\b|\b(like me|me)\b.*\bwin\b|kesin.*kabul|"
     r"kesin.*kazan|garanti|فرصتي|فرص (القبول|قبول)|احتمال|ضمان|مضمون|يتم قبولي|ساقبل|هل ساحصل"
@@ -138,13 +139,14 @@ ACCEPTS = re.compile(
 )
 #: Statistics are not rules: "how many people apply from Egypt?" is no nationality question.
 STATS = re.compile(
+    r"how many\b.*\b(went to|were (given|awarded)|got (it|in|accepted)|won|applied|last year)\b|"
     r"how many (people|students|applicants|applications|candidates|egyptians?|turks|winners)\b|"
     r"(acceptance|success|selection) rate|kac kisi|كم (شخص|طالب|متقدم)|نسبه القبول"
 )
 ABOUT = {
     "levels": r"(what|which) (degree|study) (level|programme)|(what|which) levels?\b|"
     r"^\W*(is|are)\b.*\bfor (an? )?(phd|doctoral|master|bachelor|undergraduate)|hangi (derece|duzey)|اي (درجه|مرحله)",
-    "provider": r"\bwho (offers|funds|runs|gives|provides|pays|organi[sz]es)|\bprovider\b|kim veriyor|من (يقدم|يمول)",
+    "provider": r"\b(who|which (university|organi[sz]ation|country|government|institution)) (offers|funds|runs|gives|provides|pays|organi[sz]es)|\bprovider\b|kim veriyor|من (يقدم|يمول)",
     "country": r"(which|what) country|^\W*where is\b|hangi ulke|(اي|اين) (بلد|دوله)",
 }
 RESULTS = re.compile(
@@ -182,8 +184,12 @@ ALIASES = {  # other scripts and spellings → words that appear in the record n
     "المنح التركيه": "turkiye burslari", "المنحه التركيه": "turkiye burslari",
     "turkey scholarships": "turkiye burslari", "turkish government scholarship": "turkiye burslari",
     "turkiye burs": "turkiye burslari", "رودس": "rhodes", "كومنولث": "commonwealth",
-    "politecnico di milano": "polimi", "padova": "padua", "japanese government": "mext",
-    "jjwbgsp": "world bank", "لايدن": "leiden", "ليدن": "leiden", "رادبود": "radboud", "رادباود": "radboud",
+    "polimi": "politecnico milano", "بوليتكنيكو": "politecnico milano", "padova": "padua", "japanese government": "mext",
+    "jjwbgsp": "world bank", "غيتس": "gates cambridge", "جيتس": "gates cambridge", "بريستول": "bristol", "bristol": "think big",
+    "هانوفر": "hannover", "سيسا": "sissa", "أوناسيس": "onassis", "اوناسيس": "onassis", "توينتي": "twente",
+    "بيرسون": "pearson", "داد ": "daad", "الداد": "daad", "ساكلاي": "paris-saclay", "ايساد": "esade",
+    "هونغ كونغ": "hong kong", "هونج كونج": "hong kong", "ايرلندا": "ireland", "سلوفاكيا": "slovak",
+    "لايدن": "leiden", "ليدن": "leiden", "رادبود": "radboud", "رادباود": "radboud",
     "ماستريخت": "maastricht", "هلسنكي": "helsinki", "لوند": "lund", "تشالمرز": "chalmers",
     "بادوفا": "padua", "وارويك": "warwick", "ميكست": "mext", "الحكومه اليابانيه": "mext",
     "الحكومه السويسريه": "swiss government", "البنك الدولي": "world bank",
@@ -340,7 +346,9 @@ EUROPEANS = {
 NOT_CITIZEN = re.compile(
     r"\b(swiss|swedish|hungarian|french|dutch|korean?|turkish|chinese|japanese|british) "
     r"(government|institute|excellence|language|universit\w+|scholarships?|bursu|(state )?exam)|"
-    r"\bin (the )?\w+|global korea"
+    r"\bin (the )?\w+|global korea|"
+    r"\w+ (liras?|pounds?|francs?|won|dollars?|kron\w+|dinars?|riyals?|dirhams?|forints?|yen|rupees?|yuan)\b|"
+    r"(ليره|جنيه|فرنك|وون|دينار|ريال|درهم|دولار)\w* \w+"
 )
 EU_WORDS = re.compile(
     r"\b(eu|eea|european)\b.{0,12}(citizen|national|student|applicant|passport)|avrupa birligi vatandas|"
@@ -511,9 +519,6 @@ def understand(question: str, records: list[dict], today: date | None = None) ->
     if ACCEPTS.search(f):
         q.topics = [t for t in q.topics if t not in ("deadline", "eligibility")] + ["nationality"]
         q.topics = list(dict.fromkeys(q.topics))
-    if ALLOWED.search(f) and "nationality" not in q.topics and _citizen(f):
-        kept = [x for x in q.topics if x not in ("deadline", "eligibility", "apply")]
-        q.topics = [*kept, "nationality"]
     q.stats = bool(STATS.search(f))
     if q.stats:
         q.topics = []
@@ -530,6 +535,8 @@ def understand(question: str, records: list[dict], today: date | None = None) ->
         q.topics = [t for t in q.topics if t != "funding" or re.search(r"\bcover|include", f)]
     if "training" in q.topics:
         q.topics = [t for t in q.topics if t not in ("language", "funding", "tuition")]
+    if re.search(r"\bagain\b|re-?apply|\btekrar\b|مره اخري|مجددا", f):
+        q.topics = [t for t in q.topics if t not in ("deadline", "apply")]  # a rule, not a date
     if RESULTS.search(f):
         q.topics = [t for t in q.topics if t != "deadline"]
     if not q.topics and re.search(
@@ -558,6 +565,11 @@ def understand(question: str, records: list[dict], today: date | None = None) ->
     strong = [k for k, p in FAMILIES.items() if re.search(p["strong"], f)]
     q.families = strong
     q.slugs = match_records(f, records)
+    if "nationality" not in q.topics and (citizen := _citizen(f)) and not q.stats:
+        kept = [x for x in q.topics if x not in ("deadline", "eligibility", "apply")]
+        named = (q.slugs or strong) and not q.compare
+        if ALLOWED.search(f) or (named and not kept):  # "I hold a British passport. Is X possible?"
+            q.topics, q.citizen = [*kept, "nationality"], citizen
     if not strong and not q.slugs and not q.search:
         q.families = [k for k, p in FAMILIES.items() if p["country"] and re.search(p["country"], f)]
     if "sh-dissertation" in q.families:

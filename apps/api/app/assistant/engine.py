@@ -414,6 +414,7 @@ def _answer_country(d: Draft, db, tgt: Target, q: Query) -> bool:
     if found:
         source = {k: v for k, v in found.items() if k != "score"}
         d.say("country_listed", name=tgt.name, country=country, cite=d.cite(**source))
+        d.notes[t("country_quota", d.lang)] = None
     else:
         d.say("country_not_listed", name=tgt.name, country=country)
     if rules := _requirement_rows(tgt, ["nationality"], q):
@@ -574,12 +575,23 @@ def passages(db, q: Query, keys: list[str], limit: int = 2) -> list[dict]:
     query = english_query(plain or q.folded, q.lang, topic_words)
     if not terms(query):
         return []
-    found = search(db, plain or query, query, keys)
-    good = [p for p in found if p["score"] >= THRESHOLD and not _other_level(p["quote"], q)]
-    if fee := re.search(r"(application|processing) fee", q.folded):
-        good = [p for p in good if fee[0] in fold(p["quote"])]
-    # A second sentence only when it is about as good as the first.
-    return [p for p in good if p["score"] >= good[0]["score"] - 0.08][:limit]
+    # Topic words help to find sentences, but blur the question the cross-encoder reads. Without them
+    # an Arabic or Turkish question is only a few glossary words, so the longer form is tried next.
+    wordings = [plain] if plain else [english_query(q.folded, q.lang), query]
+    good = []
+    for asked in dict.fromkeys(w for w in wordings if terms(w)):
+        found = search(db, asked, query, keys)
+        good = [p for p in found if not _other_level(p["quote"], q) and _enough(p)]
+        if fee := re.search(r"(application|processing) fee", q.folded):
+            good = [p for p in good if fee[0] in fold(p["quote"])]
+        if good:
+            break
+    return good[:limit]
+
+
+def _enough(p: dict) -> bool:
+    """The cross-encoder is sure, or it is not against it and the meaning is close."""
+    return p["score"] >= THRESHOLD or (p["score"] >= 0.1 and p.get("similarity", 0) >= 0.7)
 
 
 LEVEL_WORDS = {
@@ -771,6 +783,7 @@ EXCLUDED = (
     (r"outside the United Kingdom", {"GB"}),
     (r"not hold Italian citizenship", {"IT", "EU"}),
     (r"non-Canadian", {"CA"}),
+    (r"irrespective of (their|the) (country|nationality)|(all|any) nationalit", set()),
 )
 
 
@@ -821,8 +834,13 @@ def _answer_record(d: Draft, tgt: Target, q: Query, topics: list[str], today: da
         _not_stated(d, tgt, fund)
     if "duration" in topics:
         if r.get("duration_months"):
-            months = " / ".join(str(m) for m in r["duration_months"])
-            d.say("duration", months=months, cite=d.cite(**_any_source(r)))
+            spans = r["duration_months"]
+            months = " / ".join(str(m) for m in spans)
+            years = ""
+            if all(m % 12 == 0 for m in spans):
+                count = " / ".join(str(m // 12) for m in spans)
+                years = f" ({count} {pick(YEARS, spans != [12], d.lang)})"
+            d.say("duration", months=months, years=years, cite=d.cite(**_any_source(r)))
         else:
             _not_stated(d, tgt, ["duration"])
     if q.citizen and "nationality" in topics:
@@ -832,6 +850,9 @@ def _answer_record(d: Draft, tgt: Target, q: Query, topics: list[str], today: da
             d.say("country_not_listed", name=tgt.name, country=country_name(q.citizen))
     if set(topics) & (set(REQUIREMENT_TOPICS) | {"eligibility", "missing"}):
         _record_rules(d, tgt, topics)
+
+
+YEARS = {True: ("years", "سنوات", "yıl"), False: ("year", "سنة", "yıl")}
 
 
 def _year_note(d: Draft, tgt: Target, q: Query) -> bool:
@@ -925,7 +946,7 @@ def _answer_target(d: Draft, db, tgt: Target, q: Query, profile, target_level, t
         if "living" in topics and tgt.record and tgt.record.get("funding_summary"):
             found = _record_funding(d, tgt, ["living"])
         if detail and not {"apply"} & set(topics) and not found:
-            found = _answer_passages(d, db, tgt, q, 1 if funds or rules else 2)
+            found = _answer_passages(d, db, tgt, q)
         if (funds or rules) and not (found and len(funds) + len(rules) > 3):
             current = not rules and not _wants_catalog_cycle(q, tgt) and _still_valid(tgt, funds)
             _facts_intro(d, tgt, q, current)

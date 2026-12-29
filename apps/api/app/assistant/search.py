@@ -16,13 +16,15 @@ from dataclasses import dataclass, field
 
 from sqlalchemy import select
 
+from app.assistant import vectors
 from app.assistant.understand import fold
 from app.core.config import settings
 from app.models.knowledge import KbDocument, KbPage
 
-CANDIDATES = 12  # sentences read by the cross-encoder
+CANDIDATES = 8  # sentences read by the cross-encoder
 #: Calibrated on development questions only (eval/assistant_upgrade/dev_cases.py).
-SHARED_WORDS = 0.25  # weight of the word match next to the cross-encoder, set on the dev questions
+FUSION = 20  # reciprocal rank fusion of words, sentence meaning and chunk meaning
+CROSS = 0.3  # weight of the cross-encoder next to the fused rank
 THRESHOLD = 0.5
 MAX_CHARS = 380
 
@@ -53,6 +55,15 @@ SYNONYMS = {
     "paper": "hard copies", "size": "maximum file mb", "upload": "uploaded file documents",
     "again": "re-apply previously awarded", "reapply": "re-apply previously awarded",
     "postpone": "postponement deferral", "defer": "postponement", "taught": "teach classes",
+    "give up": "renounce withdraw", "refuse": "renounce withdraw", "flight": "airfare ticket travel expenses",
+    "plane": "airfare ticket travel expenses", "lives": "residing", "living in": "residing",
+    "biggest": "maximum size", "largest": "maximum size", "printed": "hard copies", "print": "hard copies",
+    "enough": "cover costs contribution", "live on": "living costs contribution",
+    "tell me": "inform informed notify", "notify": "inform informed", "announced": "informed results",
+    "chooses": "selection nomination decision", "decides": "selection nomination decision",
+    "priority": "given priority", "bonus": "additional points", "extra points": "additional points",
+    "notarized": "notary public notarized", "papers": "documents", "salary": "wage employment",
+    "off campus": "live on campus dormitory", "cancel": "cancellation terminated",
     "returned": "returned submitted documents", "visa": "visa residence permit",
 }  # fmt: skip
 PLAIN_WORDS = {
@@ -73,6 +84,9 @@ GLOSSARY = {
     r"\bbirak|ayril|انسحاب|اترك": "withdraw withdrawal return amount", r"\bsaglik|صحي|طبي": "medical health",
     r"\bdanisman|مشرف": "supervisor", r"\bertele|تاجيل": "postponement",
     r"\bdosya|ملفات|حجم": "file maximum mb upload", r"\bsonuc|نتايج|نتيجه": "results final announcement",
+    r"\byurt(ta|lar)?\b|سكن جامعي": "dormitory live on campus", r"ek puan|نقاط اضافيه": "additional points",
+    r"(degistir|degis).*universite|universite.*degis|تغيير الجامعه|(تغيير|تحويل).*جامع": "change transfer university",
+    r"\bucak|\bbilet|تذكره|طيران": "airfare flight ticket", r"yasayan|مقيم|يقيم": "residing",
     r"\bkez|tekrar|مره اخري|مجددا": "re-apply previously awarded",
 }  # fmt: skip
 
@@ -114,6 +128,11 @@ class Sentence:
     heading: str
     before: str = ""  # end of the sentence before, so "the course" or "it" has a meaning
     counts: Counter = field(repr=False, default_factory=Counter)
+
+    @property
+    def meaning(self) -> str:
+        """The sentence with what it refers to, as the encoders read it."""
+        return f"{self.heading or self.before} {self.text}".strip()[:600]
 
 
 @dataclass
@@ -369,38 +388,54 @@ def search(db, question: str, query: str, keys: list[str], limit: int = 5) -> li
         for sentence, score in zip(index.sentences, _bm25(index, weights), strict=True):
             pool.append([score, index, sentence])
     pool.sort(key=lambda x: -x[0])
-    lexical = [x for x in pool[:40] if x[0] > 0]
+    ranks: dict[int, list[float]] = {}
+    found = {id(s): (index, s) for _, index, s in pool}
+    for rank, (score, _, sentence) in enumerate(pool[:60]):
+        if score > 0:
+            ranks.setdefault(id(sentence), []).append(1 / (FUSION + rank))
+    meaning = vectors.similarity([s.meaning for _, _, s in pool], question)
+    close = sorted(
+        ((m, id(s)) for m, (_, _, s) in zip(meaning, pool, strict=True) if m is not None),
+        reverse=True,
+    )
+    near = {place: m for m, place in close}
+    for rank, (_, place) in enumerate(close[:60]):
+        ranks.setdefault(place, []).append(1 / (FUSION + rank))
     pages = {page: rank for rank, page in enumerate(_dense_pages(db, question, keys))}
-    fused = []
-    for rank, (_, index, s) in enumerate(lexical):
-        place = pages.get((index.document["source_key"], s.page))
-        fused.append((1 / (20 + rank) + (1 / (30 + place) if place is not None else 0), index, s))
-    fused.sort(key=lambda x: -x[0])
-    chosen = fused[:CANDIDATES]
-    for page in list(pages)[:2]:  # semantic hits without a shared word
-        if len(chosen) >= CANDIDATES + 2 or any(
-            (i.document["source_key"], s.page) == page for _, i, s in chosen
-        ):
-            continue
-        index = next((i for i in indexes if i.document["source_key"] == page[0]), None)
-        own_page = [s for s in index.sentences if s.page == page[1]] if index else []
-        chosen += [(0, index, s) for s in own_page[:2]]
+    for place in list(ranks):
+        index, sentence = found[place]
+        page = pages.get((index.document["source_key"], sentence.page))
+        if page is not None:
+            ranks[place].append(0.5 / (FUSION + page))
+    order = sorted(ranks, key=lambda x: -sum(ranks[x]))[:CANDIDATES]
+    chosen = [found[place] for place in order]
     if not chosen:
         return []
-    texts = [f"{s.heading or s.before} {s.text}" for _, _, s in chosen]
+    texts = [s.meaning for _, s in chosen]
     logits = get_reranker(None).score(question, texts)
-    # The cross-encoder likes long sentences that only touch the subject, so shared words count too.
-    best = chosen[0][0] or 1
-    ranked = sorted(
-        ((1 / (1 + math.exp(-logit)), found) for logit, found in zip(logits, chosen, strict=True)),
-        key=lambda x: -(x[0] + SHARED_WORDS * x[1][0] / best),
-    )
+    # Fused ranks order best; the cross-encoder is best at telling whether there is an answer at all.
+    # Measured on eval/assistant_upgrade/dev_search.py: right sentence in the first two 33/50 by
+    # fused ranks, 27/50 by the cross-encoder.
+    top = sum(ranks[order[0]])
+    ranked = []
+    for place, logit, found_there in zip(order, logits, chosen, strict=True):
+        probability = 1 / (1 + math.exp(-logit))
+        ranked.append(
+            (
+                probability,
+                sum(ranks[place]) / top + CROSS * probability,
+                near.get(place),
+                found_there,
+            )
+        )
+    ranked.sort(key=lambda x: -x[1])
     out, seen = [], set()
-    for probability, (_, index, s) in ranked:
+    for probability, _, close_to, (index, s) in ranked:
         same = re.sub(r"\W+", "", s.text.lower())[:120]
         if any(same in other for other in seen):  # also the answer of a question already shown
             continue
         seen.add(re.sub(r"\W+", "", s.text.lower()))
         quote = s.text if len(s.text) <= MAX_CHARS else s.text[:MAX_CHARS].rsplit(" ", 1)[0] + " …"
-        out.append(_source(index, s.page, quote, round(probability, 4)))
+        source = _source(index, s.page, quote, round(probability, 4))
+        out.append({**source, "similarity": round(close_to or 0, 3)})
     return out[:limit]

@@ -39,10 +39,11 @@ def given(db, answer: dict, fx) -> str:
     text = " ".join(parts)
     if fx:
         rate = rate_for(db, fx)
-        text += " " + " ".join(
-            f"{float(n) * rate:.0f} {float(n) * rate:.2f}" for n in numbers(text)
+        text += " ; " + " ; ".join(
+            f"{float(n) * rate:.0f} ; {float(n) * rate:.2f}" for n in numbers(text)
         )
-    return text
+    # "[48]" in a record is a list, not a citation, and "752 751" is not 752,751.
+    return text.replace("[", "( ").replace("]", " )")
 
 
 def visible(answer: dict, context: str) -> dict:
