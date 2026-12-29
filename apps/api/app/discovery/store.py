@@ -88,6 +88,7 @@ def public(record: dict, today: date | None = None) -> dict:
     return {
         **out,
         **status(record, today),
+        "kind": kind(record),
         "country_names": [COUNTRIES.get(c, c) for c in record.get("countries", [])],
         "field_names": [FIELDS[f] for f in record.get("fields", [])],
         "source": {
@@ -98,8 +99,15 @@ def public(record: dict, today: date | None = None) -> dict:
     }
 
 
+def kind(record: dict) -> str:
+    """An Erasmus Mundus entry is a study programme that may award scholarships; every other entry
+    is a named scholarship or a funded position."""
+    return "programme" if record["source_key"] == "erasmus_mundus" else "scholarship"
+
+
 #: facet name → values of a record
 FACETS = {
+    "kind": lambda r: [kind(r)],
     "country": lambda r: r.get("countries", []),
     "university": lambda r: r.get("universities", []),
     "field": lambda r: r.get("fields", []),
@@ -160,6 +168,8 @@ def search(
         "relevance": lambda r: (
             -sum(t in r["_name"] for t in terms),
             STATUS_ORDER[r["status"]],
+            # Within the same availability, funding confirmed by the official page comes first.
+            r.get("funding_type", "unknown") == "unknown",
             *deadline_key(r),
             r["_name"],
         ),
@@ -209,6 +219,8 @@ def label_of(facet: str, value: str) -> str:
             "partial": "Partially funded",
             "unknown": "Funding not stated",
         }.get(value, value)
+    if facet == "kind":
+        return {"scholarship": "Scholarships", "programme": "Study programmes"}.get(value, value)
     if facet == "source":
         return SOURCES[value]["name"] if value in SOURCES else value
     return value
@@ -223,6 +235,8 @@ def facet_order(facet: str, item: dict):
         return (int(item["value"]) if item["value"].isdigit() else 999, "")
     if facet == "funding":
         return (("full", "partial", "unknown").index(item["value"]), "")
+    if facet == "kind":
+        return (("scholarship", "programme").index(item["value"]), "")
     return (0, fold(item["label"]))
 
 

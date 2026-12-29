@@ -197,9 +197,13 @@ def update(
     db: Session = Depends(get_db),
 ):
     item = owned(db, Scholarship, scholarship_id, user.id)
-    for key, value in body.model_dump(exclude_none=True).items():
+    changes = body.model_dump(exclude_none=True)
+    if stage := changes.pop("stage", None):
+        item.data = {**item.data, "stage": stage}
+    for key, value in changes.items():
         setattr(item, key, value)
-    item.version += 1
+    if changes:
+        item.version += 1
     db.commit()
     return serialize(item)
 
@@ -259,9 +263,13 @@ def admin_deactivate(
     item = db.get(Scholarship, scholarship_id)
     if not item:
         raise HTTPException(404, "Scholarship not found")
-    for key, value in body.model_dump(exclude_none=True).items():
+    changes = body.model_dump(exclude_none=True)
+    if stage := changes.pop("stage", None):
+        item.data = {**item.data, "stage": stage}
+    for key, value in changes.items():
         setattr(item, key, value)
-    item.version += 1
+    if changes:
+        item.version += 1
     db.commit()
     return serialize(item)
 

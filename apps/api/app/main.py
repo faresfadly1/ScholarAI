@@ -8,7 +8,17 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 
-from app.api import analyses, assistant, auth, discovery, documents, genai, profile, scholarships
+from app.api import (
+    analyses,
+    applications,
+    assistant,
+    auth,
+    discovery,
+    documents,
+    genai,
+    profile,
+    scholarships,
+)
 from app.core.config import settings
 from app.db.session import engine
 from app.services.mail import provider as mail_provider
@@ -76,6 +86,7 @@ for router in [
     analyses.router,
     genai.router,
     assistant.router,
+    applications.router,
 ]:
     app.include_router(router)
 

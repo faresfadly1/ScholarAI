@@ -184,6 +184,11 @@ class ScholarshipUpdate(StrictModel):
     name: str | None = Field(default=None, min_length=3, max_length=250)
     active: bool | None = None
     weights: dict[str, float] | None = None
+    #: Application stage of an imported scholarship; catalogue entries keep theirs in the tracker.
+    stage: (
+        Literal["Interested", "Preparing", "Submitted", "Interview", "Result", "Not applying"]
+        | None
+    ) = None
 
     @model_validator(mode="after")
     def valid_weights(self):
