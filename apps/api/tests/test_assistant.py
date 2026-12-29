@@ -645,6 +645,22 @@ def test_topics(question, topics):
     assert understand(question, []).topics == topics
 
 
+def test_korean_names_a_citizenship_only_when_it_is_one():
+    for question in (
+        "I hold dual Korean-Canadian nationality. May I apply for GKS?",
+        "I am half Korean and have a Korean passport. Can I apply for GKS?",
+    ):
+        assert "KR" in understand(question, []).citizens
+    assert "KR" not in understand("I am Brazilian. Can I get the Korean government scholarship?", []).citizens  # fmt: skip
+
+
+def test_possessive_names(records):
+    add("warwick", "Warwick Postgraduate Research Scholarships", ["doctoral"], date(2026, 12, 10))
+    assert (
+        "10 December 2026" in ask("Warwick's research scholarship closes in March, right?")["text"]
+    )
+
+
 def test_admission_chances_are_refused_in_every_language():
     for question in ("كم نسبة قبولي في المنحة؟", "Bursu kazanma ihtimalim yüzde kaç?"):
         assert understand(question, []).chances

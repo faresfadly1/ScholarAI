@@ -92,7 +92,7 @@ TOPICS = {
     "living": r"living (cost|expense)s?|\bliving\b.*\b(cover|pay)|yasam (gider|masraf)|(تكاليف|نفقات) المعيش",
     "duration": r"how long|\bduration\b|how many (years|months|semesters)|\bkac (yil|ay)\b|ne kadar sur|كم (سنه|سنوات|شهر)|\bمده\b",
     "training": r"language (class|course|training|lesson)|dil (kursu|egitimi)|(دوره|دورات|دراسه) اللغه",
-    "eligibility": r"eligib|qualif|requirement|\bwhat (do|would|will) (i|we|you) need\b|\bwhat is needed\b|who (can|may) apply|(who|whom) is (it|this|that) (open|for)|open to whom|can i apply|conditions|\bsartlar|"
+    "eligibility": r"eligib|qualif|requirement|\bwhat (do|would|will) (i|we|you) need\b|\bwhat is needed\b|who (can|may) apply|who can (get|have|receive|take|win)|(who|whom) is (it|this|that) (open|for)|open to whom|can i apply|conditions|\bsartlar|"
     r"\bsarti|kosul|uygun mu|kimler|شروط|موهل|يحق|متطلبات",
     "experience": r"(work|working|professional|job|research) experience|years of experience|is (deneyimi|tecrubesi)|خبره",
     "family": r"\bspouses?\b|\bwife\b|\bhusband\b|\bchild(ren)?\b|\bkids?\b|\bfamily\b|\bfamilies\b|\bdependan?ts?\b|"
@@ -381,9 +381,18 @@ def _without_names(folded: str, names: list[str]) -> str:
     return folded
 
 
+KOREAN = re.compile(
+    r"\bkorean?[- ]?(\w+[- ])?(citizen|national(ity|s)?\b|passport)|\bkorean-\w+|\w+-korean\b|"
+    r"\b(i am|i'm|we are) (a |half[- ]|also )?(south )?korean\b(?! gov| schol)|\bboth korean\b"
+)
+
+
 def _citizens(folded: str) -> list[str]:
     """Every citizenship named. Two passports count twice: a rule may exclude either of them."""
     found, text = [], folded
+    if KOREAN.search(folded):  # "Korean" alone usually means the scholarship
+        found.append("KR")
+        text = re.sub(r"\b(south )?korean?\b", " ", text)
     while (code := _citizen(text)) and code not in found and len(found) < 3:
         found.append(code)
         words = [w for w, c in (DEMONYMS | EUROPEANS).items() if c == code]
@@ -518,6 +527,7 @@ def match_records(folded: str, records: list[dict], compare: bool = False) -> li
         if alias in folded:
             folded += " " + words
     asked = set(_tokens(folded))
+    asked |= {w[:-2] for w in asked if w.endswith("'s")}  # "Warwick's scholarship"
     best: list[tuple[float, str, frozenset]] = []
     hits: dict[str, frozenset] = {}
     for r in records:
@@ -610,9 +620,10 @@ def understand(question: str, records: list[dict], today: date | None = None) ->
     ):
         q.topics = ["funding"]  # "is Eiffel 1,500 euros a month?"
     if {"experience", "family", "supervisor"} & set(q.topics):
-        q.topics = [
-            t for t in q.topics if t not in ("stipend", "funding", "travel", "duration", "apply")
-        ]
+        drop = {"funding", "travel", "duration", "apply"}
+        if "family" in q.topics or not re.search(r"stipend|per month|monthly|\bpays?\b", f):
+            drop.add("stipend")  # "how much work experience", "money for my wife"
+        q.topics = [t for t in q.topics if t not in drop]
     elif re.search(r"\bwhat (does|do|will)\b.*\bpays?\b", f) and q.topics:
         q.topics = list(
             dict.fromkeys(["stipend", *q.topics])

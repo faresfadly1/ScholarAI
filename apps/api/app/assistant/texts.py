@@ -317,9 +317,9 @@ T: dict[str, tuple[str, str, str]] = {
         "**{name}** için elimdeki resmî sayfa {topics} belirtmiyor {cite}. Lütfen resmî sayfadan kontrol edin.",
     ),
     "country_listed": (
-        "Yes, the call of **{name}** names **{country}** in its country lists {cite}.",
-        "نعم، يذكر إعلان **{name}** **{country}** في قوائم الدول {cite}.",
-        "Evet, **{name}** çağrısının ülke listelerinde **{country}** yer alıyor {cite}.",
+        "The call of **{name}** names **{country}** in its country lists {cite}.",
+        "يذكر إعلان **{name}** **{country}** في قوائم الدول {cite}.",
+        "**{name}** çağrısının ülke listelerinde **{country}** yer alıyor {cite}.",
     ),
     "country_quota": (
         "Quotas and tracks can differ by country, so check your country's line in the call.",
