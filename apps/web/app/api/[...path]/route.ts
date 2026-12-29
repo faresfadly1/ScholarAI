@@ -17,6 +17,17 @@ const forwardedRequestHeaders = [
 ];
 const maxBodyBytes = 16 * 1024 * 1024;
 
+// A preview deployment always talks to the isolated staging server, whatever the project settings
+// say, so testing a branch can never read or change production data.
+const stagingApi = "https://scholarai-staging-api.onrender.com";
+
+function apiAddressFor(request: NextRequest) {
+  const preview = process.env.VERCEL_ENV
+    ? process.env.VERCEL_ENV === "preview"
+    : (request.headers.get("host") ?? "").startsWith("scholarai-git-");
+  return preview ? stagingApi : process.env.API_INTERNAL_URL;
+}
+
 async function readBody(request: NextRequest) {
   if (!request.body) return undefined;
   const reader = request.body.getReader();
@@ -36,7 +47,7 @@ async function readBody(request: NextRequest) {
 }
 
 async function proxy(request: NextRequest, context: { params: Promise<{ path: string[] }> }) {
-  const apiAddress = process.env.API_INTERNAL_URL;
+  const apiAddress = apiAddressFor(request);
   if (!apiAddress && process.env.NODE_ENV === "production") {
     console.error("[ScholarAI API proxy] API_INTERNAL_URL missing");
     return Response.json(
