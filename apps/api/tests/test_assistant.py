@@ -582,3 +582,12 @@ def test_an_added_yes_is_removed():
               "lang": "en", "sources": [{"n": 1, "quote": "Outside the EU/EEA."}]}  # fmt: skip
     text = writer.finish("Yes, Canada meets the nationality rule of Lund [1].", answer)
     assert text.startswith("Canada meets") and writer.problems(text, answer) == []
+
+
+def test_rewording_is_offered_only_for_plain_facts(records):
+    offered = lambda q: writer.may_reword(q, ask(q))  # noqa: E731
+    assert offered("When is the Stipendium Hungaricum master's deadline?")
+    assert not offered("Can I apply for the Stipendium Hungaricum master's?")
+    assert not offered("Who may apply for the Stipendium Hungaricum master's?")
+    assert not offered("Stipendium Hungaricum yüksek lisans son başvuru tarihi ne zaman?")
+    assert not offered("Compare the Stipendium Hungaricum and GKS deadlines")

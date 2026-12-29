@@ -129,6 +129,7 @@ const PRIVATE = () => [
   "/documents",
   "/profile",
   "/assistant",
+  "/lab/assistant",
   "/discover",
   "/tracker",
   "/settings",

@@ -6,13 +6,21 @@ test.describe.configure({ mode: "serial" });
 let session: Awaited<ReturnType<BrowserContext["storageState"]>>;
 test.beforeAll(async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL });
-  const made = await context.request.post("/api/auth/register", {
-    data: {
-      name: "Assistant Student",
-      email: `assistant-${crypto.randomUUID()}@example.com`,
-      password: "TestingScholarAI!2027",
-    },
-  });
+  const register = () =>
+    context.request.post("/api/auth/register", {
+      data: {
+        name: "Assistant Student",
+        email: `assistant-${crypto.randomUUID()}@example.com`,
+        password: "TestingScholarAI!2027",
+      },
+    });
+  let made = await register();
+  if (made.status() === 429) {
+    // Several browsers run one after the other: wait for the next minute of the sign-up limit.
+    test.setTimeout(120_000);
+    await new Promise((done) => setTimeout(done, 61_000));
+    made = await register();
+  }
   expect(made.status()).toBe(201);
   session = await context.storageState();
   await context.close();

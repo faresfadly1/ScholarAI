@@ -10,7 +10,16 @@ export default defineConfig({
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
   },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  projects: [
+    { name: "chromium", use: { ...devices["Desktop Chrome"] } },
+    // The Assistant must work in every browser and on phones.
+    ...[
+      { name: "firefox", use: { ...devices["Desktop Firefox"] } },
+      { name: "safari", use: { ...devices["Desktop Safari"] } },
+      { name: "iphone", use: { ...devices["iPhone 15"] } },
+      { name: "android", use: { ...devices["Pixel 7"] } },
+    ].map((project) => ({ ...project, testMatch: /assistant\.spec\.ts/ })),
+  ],
   reporter: [["list"], ["html", { open: "never" }]],
   timeout: 60000,
 });

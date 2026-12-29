@@ -814,6 +814,12 @@ function WritingPanel({
       {support.data && !usable && (
         <p className="field-hint">{support.data.reason} Your answers are complete without it.</p>
       )}
+      {usable && wanted !== "none" && (
+        <p className="field-hint">
+          The model rewords short facts in English, such as a deadline or an amount, and each draft
+          is checked against the sources. Personal answers, comparisons and quotes are not reworded.
+        </p>
+      )}
       {loading ? (
         <div className="ask-download">
           <progress max={100} value={device.progress || 0} aria-label="Download of the AI model" />

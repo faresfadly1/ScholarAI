@@ -44,7 +44,7 @@ jobs:
           version: '0.12.21'
           python-version: '3.12'
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium firefox webkit
         working-directory: apps/web
       - run: uv sync --frozen && uv run alembic upgrade head && DEMO_PASSWORD='ScholarDemo!2027' uv run python -m app.startup_data
         working-directory: apps/api

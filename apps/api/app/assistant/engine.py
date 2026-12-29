@@ -180,7 +180,8 @@ class Draft:
         return f"[{len(self.sources)}]"
 
     def say(self, key: str, **values):
-        self.lines.append(t(key, self.lang, **values))
+        line = t(key, self.lang, **values)
+        self.lines.append(line.replace(" (—)", ""))  # a record without an academic year
 
     def link(self, key: str, url: str, kind: str = "app", name: str = ""):
         if url and all(x["url"] != url for x in self.links):
