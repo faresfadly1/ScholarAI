@@ -565,8 +565,13 @@ T: dict[str, tuple[str, str, str]] = {
         "استيفاء الشروط لا يضمن القبول.",
         "Şartları karşılamak kabul garantisi vermez.",
     ),
+    "no_automatic_check": (
+        "ScholarAI cannot check {name} against your profile automatically. Compare these conditions with your own details.",
+        "لا يستطيع ScholarAI مقارنة شروط {name} ببياناتك تلقائيًا. راجع هذه الشروط بنفسك.",
+        "ScholarAI, {name} şartlarını profilinizle otomatik olarak karşılaştıramıyor. Bu şartları kendi bilgilerinizle karşılaştırın.",
+    ),
     "ask_profile": (
-        "Turn on “Use my profile” to check these rules against your own details.",
+        "Turn on “Use my profile and CV” to check these rules against your own details.",
         "فعّل «استخدام ملفي» لمقارنة هذه الشروط ببياناتك.",
         "Bu şartları kendi bilgilerinizle karşılaştırmak için “Profilimi kullan” seçeneğini açın.",
     ),
@@ -648,6 +653,24 @@ T: dict[str, tuple[str, str, str]] = {
     ),
     "what_full": ("fully funded scholarships", "منح ممولة بالكامل", "tam burslu program"),
     "all_countries": ("several countries", "عدة دول", "birden çok ülke"),
+    # suggested next questions
+    "next_deadline": (
+        "When is the deadline?",
+        "متى آخر موعد للتقديم؟",
+        "Son başvuru tarihi ne zaman?",
+    ),
+    "next_funding": ("What does it cover?", "ماذا تغطي؟", "Neleri kapsıyor?"),
+    "next_eligibility": ("What are the requirements?", "ما هي الشروط؟", "Şartları neler?"),
+    "next_documents": (
+        "Which documents do I need?",
+        "ما هي المستندات المطلوبة؟",
+        "Hangi belgeler gerekiyor?",
+    ),
+    "next_nationality": (
+        "Which nationalities can apply?",
+        "ما هي الجنسيات المؤهلة؟",
+        "Hangi ülke vatandaşları başvurabilir?",
+    ),
     # buttons
     "link_official": ("Official page", "الصفحة الرسمية", "Resmî sayfa"),
     "link_details": ("See details", "عرض التفاصيل", "Ayrıntılar"),

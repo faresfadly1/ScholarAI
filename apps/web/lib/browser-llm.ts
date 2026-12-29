@@ -36,10 +36,12 @@ export type BrowserLlmState = {
   phase: "idle" | "loading" | "generating" | "error";
   text: string;
   progress?: number;
+  /** Megabytes downloaded so far, while files are fetched. */
+  megabytes?: number;
 };
 
 const CONSENT_KEY = "scholarai-on-device-ai";
-const MODEL_BYTES = 880_062_168; // one q4f16_1 model (both variants have the same size)
+export const MODEL_BYTES = 880_062_168; // one q4f16_1 model (both variants have the same size)
 let state: BrowserLlmState = { phase: "idle", text: "" };
 const listeners = new Set<(s: BrowserLlmState) => void>();
 
@@ -147,16 +149,27 @@ function appConfig(): AppConfig {
   };
 }
 
+/** "Fetching param cache[3/30]: 123MB fetched. 14% completed" → 129 (WebLLM counts in MiB). */
+export function fetchedMegabytes(text: string): number | undefined {
+  const found = /Fetching param.*?(\d+)MB fetched/.exec(text);
+  return found ? Math.round(Number(found[1]) * 1.048576) : undefined;
+}
+
 async function ensureModel(model: BrowserModel) {
   const webllm = await import("@mlc-ai/web-llm");
   models.set(model.model_id, model);
   const config = appConfig();
   if (!engine) {
-    const worker = new Worker(new URL("./webllm.worker.ts", import.meta.url), { type: "module" });
+    worker = new Worker(new URL("./webllm.worker.ts", import.meta.url), { type: "module" });
     engine = new webllm.WebWorkerMLCEngine(worker, {
       appConfig: config,
       initProgressCallback: (p) =>
-        setState({ phase: "loading", text: p.text, progress: Math.round(p.progress * 100) }),
+        setState({
+          phase: "loading",
+          text: p.text,
+          progress: Math.round(p.progress * 100),
+          megabytes: fetchedMegabytes(p.text),
+        }),
     });
   } else {
     engine.setAppConfig(config);
@@ -206,6 +219,142 @@ async function runRequest(req: GenerationRequest, adapter?: string): Promise<Cli
       webgpu_adapter: adapter?.slice(0, 120),
     },
   };
+}
+
+// ---------------------------------------------------------------- the Assistant page
+// The Assistant answers without a model. These functions run only after the student has chosen a
+// model and pressed Download, so asking a question can never start a download.
+
+/** Everything a device needs to rewrite answers; `reason` is shown to the student as it is. */
+export async function writingSupport(): Promise<{ ok: boolean; reason?: string }> {
+  const memory = (navigator as NavigatorWithGpu).deviceMemory;
+  if (memory && memory < 4)
+    return { ok: false, reason: "This device does not have enough memory." };
+  const support = await onDeviceSupport();
+  return support.ok
+    ? { ok: true }
+    : { ok: false, reason: "This browser or graphics chip cannot run the AI model." };
+}
+
+export async function isDownloaded(model: BrowserModel): Promise<boolean> {
+  try {
+    const webllm = await import("@mlc-ai/web-llm");
+    models.set(model.model_id, model);
+    return await webllm.hasModelInCache(model.model_id, appConfig());
+  } catch {
+    return false;
+  }
+}
+
+/** Downloads and prepares a model. Aborting keeps the finished parts, so a retry continues. */
+export async function downloadModel(model: BrowserModel, signal: AbortSignal): Promise<void> {
+  let cancel = () => {};
+  const cancelled = new Promise<never>((_, reject) => {
+    cancel = () => {
+      stopWorker();
+      reject(new DOMException("Cancelled", "AbortError"));
+    };
+  });
+  signal.addEventListener("abort", cancel, { once: true });
+  try {
+    await Promise.race([ensureModel(model), cancelled]);
+  } catch (cause) {
+    if (signal.aborted) throw new DOMException("Cancelled", "AbortError");
+    throw onDeviceError(cause);
+  } finally {
+    signal.removeEventListener("abort", cancel);
+    setState({ phase: "idle", text: "" });
+  }
+}
+
+let worker: Worker | null = null;
+/** Ends a running download and frees the memory of a loaded model. */
+export function stopWorker() {
+  worker?.terminate();
+  worker = null;
+  engine = null;
+  loaded = null;
+}
+
+export async function removeModel(model: BrowserModel): Promise<void> {
+  if (loaded === model.model_id) stopWorker();
+  const webllm = await import("@mlc-ai/web-llm");
+  models.set(model.model_id, model);
+  await webllm.deleteModelAllInfoInCache(model.model_id, appConfig());
+}
+
+/** Where a text starts to repeat itself, or -1. Small models sometimes fall into a loop. */
+export function repetitionStart(text: string): number {
+  const seen = new Set<string>();
+  for (const part of text.matchAll(/[^.!?؟\n]+[.!?؟\n]+/g)) {
+    const key = part[0]
+      .replace(/\[\d+\]/g, "")
+      .replace(/[\s\p{P}]+/gu, " ")
+      .trim()
+      .toLowerCase();
+    if (key.length > 24 && seen.has(key)) return part.index;
+    seen.add(key);
+  }
+  // A loop without full stops: the same eight words for the third time.
+  const words = [...text.matchAll(/\S+/g)];
+  const places = new Map<string, number[]>();
+  for (let i = 0; i + 8 <= words.length; i += 1) {
+    const key = words
+      .slice(i, i + 8)
+      .map((w) => w[0].toLowerCase())
+      .join(" ");
+    const list = [...(places.get(key) || []), words[i].index];
+    if (list.length === 3) return list[1];
+    places.set(key, list);
+  }
+  return -1;
+}
+
+/** Streams a rewritten answer from a model that is already on this device. */
+export async function writeOnDevice(
+  model: BrowserModel,
+  messages: { role: string; content: string }[],
+  onText: (text: string) => void,
+  signal: AbortSignal,
+): Promise<string> {
+  try {
+    if (!(await isDownloaded(model)))
+      throw new OnDeviceUnsupported("The AI model is no longer on this device.");
+    if (signal.aborted) return "";
+    await ensureModel(model);
+    if (signal.aborted) return "";
+    setState({ phase: "generating", text: "" });
+    const stop = () => void engine?.interruptGenerate();
+    signal.addEventListener("abort", stop, { once: true });
+    let text = "";
+    try {
+      const chunks = await engine!.chat.completions.create({
+        messages: messages as never,
+        temperature: 0,
+        repetition_penalty: 1.05,
+        max_tokens: 320,
+        stream: true,
+      });
+      for await (const chunk of chunks) {
+        text += chunk.choices[0]?.delta?.content || "";
+        const loop = repetitionStart(text);
+        if (loop >= 0) {
+          text = text.slice(0, loop).trimEnd();
+          onText(text);
+          stop();
+          break;
+        }
+        onText(text);
+      }
+    } finally {
+      signal.removeEventListener("abort", stop);
+    }
+    return text;
+  } catch (cause) {
+    throw onDeviceError(cause);
+  } finally {
+    setState({ phase: "idle", text: "" });
+  }
 }
 
 function isRequired(body: unknown): body is GenerationRequired {

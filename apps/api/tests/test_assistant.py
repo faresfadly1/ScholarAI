@@ -8,6 +8,7 @@ import pytest
 from app.api import assistant as api
 from app.assistant import writer
 from app.assistant.engine import compose
+from app.assistant.texts import t
 from app.assistant.understand import detect_language, understand
 from app.db.session import SessionLocal
 from app.genai.external import ExternalApiError
@@ -498,3 +499,34 @@ def test_options_offer_both_models_and_no_external_service(signed_in, monkeypatc
     assert set(out) == {"device_models", "stored"}
     refused = signed_in.post("/api/assistant/chat", json={"question": "hi", "writer": "hosted"})
     assert refused.status_code == 422
+
+
+def test_followups_continue_the_same_scholarship(records):
+    first = ask("Stipendium Hungaricum master's deadline")
+    assert first["followups"] and "When is the deadline?" not in first["followups"]
+    after = ask(first["followups"][0], context=first["context"])
+    assert after["kind"] == "facts" and "Stipendium" in after["text"]
+    assert not ask("What is the capital of France?")["followups"]
+
+
+def test_try_again_replaces_the_message(signed_in, records):
+    def chat(**extra):
+        body = {"question": "Stipendium Hungaricum master's deadline", **extra}
+        text = signed_in.post("/api/assistant/chat", json=body).text
+        return json.loads(text.split("event: done\ndata: ")[1].split("\n")[0])
+
+    first = chat()
+    again = chat(conversation_id=first["conversation_id"], replaces=first["message_id"])
+    saved = signed_in.get(f"/api/assistant/conversations/{first['conversation_id']}").json()
+    assert [m["id"] for m in saved["messages"]] == [again["message_id"]]
+
+
+def test_eligibility_without_the_profile_lists_the_rules(gks):
+    add("kth", "KTH Scholarship", ["master"], date(2027, 1, 15),
+        eligibility=[{"text": "You must be a fee-paying student.", "url": "https://kth.se"}])  # fmt: skip
+    for question in ("Am I eligible for GKS?", "Do I qualify for GKS?", "GKS'ye uygun muyum?"):
+        answer = ask(question)
+        assert answer["kind"] == "facts" and "2.64" in answer["text"]
+        assert t("ask_profile", answer["lang"]) in answer["text"]
+    unchecked = ask("Am I eligible for the KTH scholarship?")["text"]
+    assert "fee-paying" in unchecked and "cannot check KTH Scholarship" in unchecked

@@ -103,6 +103,55 @@ export async function api<T>(path: string, options: RequestInit = {}): Promise<T
   if (body?.csrf_token) csrf = body.csrf_token;
   return body as T;
 }
+export type StreamEvent = { event: string; data: Record<string, unknown> };
+/** Splits a text/event-stream into events; keeps an unfinished event for the next chunk. */
+export function parseEvents(buffer: string): { events: StreamEvent[]; rest: string } {
+  const parts = buffer.split("\n\n");
+  const rest = parts.pop() || "";
+  const events = parts.flatMap((part) => {
+    const event = /^event: (.*)$/m.exec(part)?.[1];
+    const data = /^data: (.*)$/m.exec(part)?.[1];
+    return event && data ? [{ event, data: JSON.parse(data) }] : [];
+  });
+  return { events, rest };
+}
+/** POST whose answer arrives in pieces. Aborting the signal stops the server's work too. */
+export async function apiStream(
+  path: string,
+  body: object,
+  onEvent: (e: StreamEvent) => void,
+  signal: AbortSignal,
+) {
+  if (!csrf) csrf = (await api<Auth>("/auth/me")).csrf_token;
+  const response = await fetch(`/api${path}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-CSRF-Token": csrf },
+    body: JSON.stringify(body),
+    credentials: "same-origin",
+    signal,
+  });
+  if (!response.ok || !response.body) {
+    const problem = await response.json().catch(() => null);
+    throw new ApiError(
+      response.status,
+      [502, 503, 504].includes(response.status)
+        ? "The server is starting. Try again in a moment."
+        : typeof problem?.detail === "string"
+          ? problem.detail
+          : "The assistant could not be reached.",
+    );
+  }
+  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+  let buffer = "";
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    const parsed = parseEvents(buffer + value);
+    buffer = parsed.rest;
+    parsed.events.forEach(onEvent);
+  }
+}
+
 export function downloadJson(data: unknown, filename: string) {
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);

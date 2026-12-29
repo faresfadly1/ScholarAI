@@ -181,9 +181,12 @@ class Draft:
     def say(self, key: str, **values):
         self.lines.append(t(key, self.lang, **values))
 
-    def link(self, key: str, url: str, kind: str = "app"):
+    def link(self, key: str, url: str, kind: str = "app", name: str = ""):
         if url and all(x["url"] != url for x in self.links):
-            self.links.append({"label": t(key, self.lang), "url": url, "kind": kind})
+            label = t(key, self.lang)
+            self.links.append(
+                {"label": f"{label}: {name}" if name else label, "url": url, "kind": kind}
+            )
 
 
 # ------------------------------------------------------------------------------ sources
@@ -543,7 +546,7 @@ QUERY_WORDS = {
     "documents": "following documents compulsory submitted required application documents",
     "apply": "how to submit the online application",
     "funding": "provisions covered by the scholarship",
-    "eligibility": "eligibility criteria",
+    "eligibility": "eligibility eligible criteria qualify qualified am",
 }
 
 PROGRAMME_NAMES = re.compile(
@@ -954,11 +957,13 @@ def _answer_target(d: Draft, db, tgt: Target, q: Query, profile, target_level, t
             if not current:
                 _old_cycle_note(d, tgt, today)
             if show_all_rules and q.about_me and profile is None:
-                d.say("ask_profile")
+                d.notes[t("ask_profile", d.lang)] = True
         elif found and "living" not in topics:
             _old_cycle_note(d, tgt, today)
     elif tgt.record and not dates_only:
         _answer_record(d, tgt, q, topics, today)
+        if q.about_me and len(d.lines) > before:
+            d.say("no_automatic_check", name=tgt.name)
     if not topics and len(d.lines) == before and _asks_detail(q, tgt):
         return False
     if "apply" in topics or (not topics and len(d.lines) == before):
@@ -1319,13 +1324,14 @@ def _compose(db, question, rows, profile, target_level, context, lang, today) ->
         d.link("link_discover", "/discover")
     if d.notes:
         d.lines += ["", *d.notes]
-    for tgt in [x for x in targets if x not in unanswered or len(unanswered) == len(targets)][:2]:
+    shown = [x for x in targets if x not in unanswered or len(unanswered) == len(targets)][:3]
+    for tgt in shown:
         official = (tgt.record or {}).get("official_url") or (tgt.catalog or {}).get("official_url")
-        if official and urlsplit(official).scheme in {"http", "https"}:
-            d.link("link_official", official, "official")
+        if len(shown) == 1 and official and urlsplit(official).scheme in {"http", "https"}:
+            d.link("link_official", official, "official")  # several: the sources list them
         slug = (tgt.record or {}).get("slug")
         if slug:
-            d.link("link_details", f"/discover/{slug}")
+            d.link("link_details", f"/discover/{slug}", name=tgt.name if len(shown) > 1 else "")
     return {
         "text": re.sub(r"\n{3,}", "\n\n", "\n".join(d.lines)).strip(),
         "lang": d.lang,
@@ -1333,6 +1339,7 @@ def _compose(db, question, rows, profile, target_level, context, lang, today) ->
         "sources": d.sources,
         "links": d.links[:4],
         "options": d.options,
+        "followups": _followups(d, q, [x for x in targets if x not in unanswered]),
         "used_profile": d.used_profile,
         "overall": d.overall,
         "context": {
@@ -1343,6 +1350,27 @@ def _compose(db, question, rows, profile, target_level, context, lang, today) ->
         },
         "flags": ["rate_missing"] if t("rate_missing", d.lang) in d.lines else [],
     }
+
+
+def _followups(d: Draft, q: Query, targets: list[Target]) -> list[str]:
+    """Up to three next questions about the same scholarship, only where the records can answer."""
+    same = len(q.families) == 1 and not q.compare  # e.g. the master's and doctoral calls
+    if not targets or (len(targets) > 1 and not same) or d.kind not in ("facts", "passages"):
+        return []
+    r = next((x.record for x in targets if x.record), None) or {}
+    c = any(x.catalog for x in targets)
+    kinds = {rule["kind"] for x in targets if x.catalog for rule in x.catalog["requirements"]}
+    known = {
+        "deadline": bool(r.get("deadline") or c),
+        "funding": bool(c) or r.get("funding_type") not in (None, "unknown"),
+        "eligibility": bool(c or r.get("eligibility")),
+        "documents": "document" in kinds,
+        "nationality": "nationality" in kinds,
+    }
+    asked = set(q.topics) | (
+        {"funding"} if set(q.topics) & (set(FUND_TOPICS) | {"living"}) else set()
+    )
+    return [t(f"next_{k}", d.lang) for k, ok in known.items() if ok and k not in asked][:3]
 
 
 def _asks_scholarship(q: Query) -> bool:

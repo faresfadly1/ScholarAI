@@ -39,6 +39,7 @@ class ChatInput(StrictModel):
     question: str = Field(min_length=2, max_length=600)
     conversation_id: str | None = Field(None, max_length=36)
     context: dict | None = None
+    replaces: str | None = Field(None, max_length=36)  # "Try again": the message to answer anew
     use_profile: bool = False
     # "device": a model in the student's own browser rewrites the answer; /drafts checks it.
     # Nothing is ever sent to an external AI service.
@@ -49,6 +50,7 @@ class DraftInput(StrictModel):
     text: str = Field(min_length=1, max_length=4000)
     message_id: str | None = Field(None, max_length=36)
     answer: dict | None = None
+    model: Literal["base", "finetuned"] | None = None  # shown under the answer
 
 
 def _own(db, user, conversation_id: str) -> AssistantConversation:
@@ -84,7 +86,16 @@ def chat(
     limit(request, "assistant", 20, user.id)
     context = body.context if isinstance(body.context, dict) else None
     if body.conversation_id:
-        context = _own(db, user, body.conversation_id).context
+        context = context or _own(db, user, body.conversation_id).context
+        if body.replaces:
+            db.execute(
+                delete(AssistantMessage).where(
+                    AssistantMessage.id == body.replaces,
+                    AssistantMessage.user_id == user.id,
+                    AssistantMessage.conversation_id == body.conversation_id,
+                )
+            )
+            db.commit()
     profile, level = None, None
     if body.use_profile:
         row = db.scalar(select(Profile).where(Profile.user_id == user.id))
@@ -183,7 +194,7 @@ def check_draft(
     text = writer.finish(body.text, answer)
     if writer.problems(text, answer):
         return {"accepted": False}
-    answer.update(evidence_text=answer["text"], text=text, mode="device")
+    answer.update(evidence_text=answer["text"], text=text, mode="device", model=body.model)
     if message:
         message.answer = answer
         db.commit()

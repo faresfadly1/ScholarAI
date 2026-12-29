@@ -1,9 +1,9 @@
 import { Suspense } from "react";
-import { GroundedAssistant } from "@/components/grounded-assistant";
+import { AskPage } from "@/components/ask";
 export default function Page() {
   return (
     <Suspense>
-      <GroundedAssistant />
+      <AskPage />
     </Suspense>
   );
 }

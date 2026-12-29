@@ -18,7 +18,7 @@ ARABIC = re.compile(r"[\u0600-\u06ff]")
 TURKISH_LETTERS = re.compile(r"[ğışĞİŞ]")
 TURKISH_WORDS = re.compile(
     r"\b(ne|nedir|kac|icin|hangi|hangileri|burs\w*|nasil|nerede\w*|zaman|misin|miyim|midir|var mi|"
-    r"bana|bir|ver|bu|mi|mu|ve|ile|yuksek lisans|basvur\w*|karsiliyor|gerekli)\b"
+    r"bana|bir|ver|bu|mi|mu|ve|ile|yuksek lisans|basvur\w*|karsiliyor|gerek\w*|uygun|m[iu]y[iu]m|belge\w*|sart\w*|kaps\w*|ulke\w*|son)\b"
 )
 
 
@@ -123,7 +123,7 @@ SCHOLARSHIP_WORDS = re.compile(
 )
 PROFILE_WORDS = re.compile(
     r"\bmy (profile|cv|documents?|application)\b|\b(am|do|can|would) i\b|\bfor me\b|\bsuit me\b|"
-    r"profil|\bben(im)?\b|\bbana\b|\bmiyim\b|ملفي|سيرتي|\bلي\b|هل انا|هل يمكنني"
+    r"profil|\bben(im)?\b|\bbana\b|\bm[iu]y[iu]m\b|ملفي|سيرتي|\bلي\b|هل انا|هل يمكنني"
 )
 #: "Is it open to Syrians?", "does it accept Turkish students?"
 #: "Can Egyptians apply?", "I'm Nigerian, is it open to me?": only with a country next to it.
