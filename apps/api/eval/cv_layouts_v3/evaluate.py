@@ -58,6 +58,31 @@ def same(expected, got):
     return str(got).strip().lower() == str(expected).strip().lower()
 
 
+def third_party(folder):
+    """Real files made by others: python -m eval.cv_layouts_v3.evaluate third_party <folder>"""
+    data = json.loads((HERE / "third_party.json").read_text())
+    n = {"facts": 0, "facts_ok": 0, "absent": 0, "invented": 0}
+    problems = []
+    for cv in data["cvs"]:
+        content = (Path(folder) / f"{cv['id']}.pdf").read_bytes()
+        pages = parse_pages(content, "application/pdf", columns=True)
+        found = {}
+        for f in extract_facts(pages, "CV", today=date.fromisoformat(data["as_of"])).facts:
+            found.setdefault(f.key, []).append(f.value)
+        for key, expected in cv["facts"].items():
+            good = any(same(expected, v) for v in found.get(key, []))
+            n["facts"] += 1
+            n["facts_ok"] += good
+            if not good:
+                problems.append(f"{cv['id']} {key}: expected {expected!r}, got {found.get(key)}")
+        for key in cv["absent"]:
+            n["absent"] += 1
+            if key in found:
+                n["invented"] += 1
+                problems.append(f"{cv['id']} INVENTED {key}: {found[key]}")
+    return n, problems
+
+
 def run(which):
     data = json.loads((HERE / "cases.json").read_text())
     today = date.fromisoformat(data["as_of"])
@@ -105,6 +130,7 @@ def run(which):
 
 
 if __name__ == "__main__":
-    counts, wrong = run(sys.argv[1] if len(sys.argv) > 1 else "dev")
+    which = sys.argv[1] if len(sys.argv) > 1 else "dev"
+    counts, wrong = third_party(sys.argv[2]) if which == "third_party" else run(which)
     print("\n".join(wrong))
     print(json.dumps(counts))

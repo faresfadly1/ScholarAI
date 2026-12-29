@@ -1,0 +1,62 @@
+{
+ "_note": "Sample CVs published by others (fictional people). The PDFs are not stored here; pass the folder that holds them. Labels were written from the plain text before the parser was run on them.",
+ "as_of": "2026-12-29",
+ "cvs": [
+  {
+   "id": "dundee",
+   "url": "https://www.dundee.ac.uk/download/28536/media",
+   "facts": {
+    "name": "Olivia Rait",
+    "degree": "Master",
+    "degree_status": "completed",
+    "field_of_study": "Management and Marketing",
+    "institution": "University of Dundee",
+    "work_experience_months": 111
+   },
+   "absent": [
+    "gpa",
+    "ielts",
+    "toefl",
+    "nationality"
+   ]
+  },
+  {
+   "id": "europass",
+   "url": "https://ctan.org/pkg/europasscv",
+   "facts": {
+    "name": "Katie Smith",
+    "location_country": "Ireland",
+    "nationality": "Ireland",
+    "date_of_birth": "1975-03-01",
+    "degree": "Doctorate",
+    "degree_status": "completed",
+    "institution": "Trinity College Dublin",
+    "work_experience_months": 302,
+    "language_level:english": "NATIVE"
+   },
+   "absent": [
+    "gpa",
+    "ielts",
+    "toefl"
+   ]
+  },
+  {
+   "id": "aberdeen",
+   "url": "https://abdn.ac.uk/uploads/careers/resources/documents/4178.pdf",
+   "facts": {
+    "name": "Joanna Todd",
+    "degree": "Master",
+    "degree_status": "completed",
+    "field_of_study": "Film, Visual Culture and Arts Management",
+    "institution": "University of Aberdeen",
+    "work_experience_months": 71
+   },
+   "absent": [
+    "gpa",
+    "ielts",
+    "toefl",
+    "nationality"
+   ]
+  }
+ ]
+}

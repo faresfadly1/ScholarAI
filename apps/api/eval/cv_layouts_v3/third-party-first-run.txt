@@ -1,0 +1,17 @@
+warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+dundee degree_status: expected 'completed', got ['in_progress']
+dundee work_experience_months: expected 111, got None
+europass name: expected 'Katie Smith', got ['PERSONAL INFORMATION Katie Smith']
+europass location_country: expected 'Ireland', got None
+europass nationality: expected 'Ireland', got None
+europass degree_status: expected 'completed', got None
+europass institution: expected 'Trinity College Dublin', got None
+europass work_experience_months: expected 302, got [299]
+europass language_level:english: expected 'NATIVE', got None
+aberdeen name: expected 'Joanna Todd', got ['Employability Service.']
+aberdeen degree: expected 'Master', got None
+aberdeen degree_status: expected 'completed', got None
+aberdeen field_of_study: expected 'Film, Visual Culture and Arts Management', got None
+aberdeen institution: expected 'University of Aberdeen', got None
+aberdeen work_experience_months: expected 71, got None
+{"facts": 21, "facts_ok": 6, "absent": 11, "invented": 0}
