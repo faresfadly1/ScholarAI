@@ -82,6 +82,18 @@ def column_text(page):
                 rows.append([bbox[1], [text]])
         return "\n".join(" ".join(parts) for _, parts in rows)
 
+    # Europass and similar CVs keep the headings and dates in the narrow column, next to the text
+    # they belong to. There the page is read row by row.
+    from app.parsers.cv import heading, only_dates
+
+    def labels(group):
+        return sum(
+            only_dates(text) or heading(text) in {"education", "experience"} for _, text in group
+        )
+
+    if labels(sidebar) >= 3 and labels(sidebar) > 2 * labels(main):
+        rows = sorted(lines, key=lambda ln: (round(ln[0][1] / 4), ln[0][0]))
+        return "\n".join(text for _, text in rows)
     return ordered(main) + "\n" + ordered(sidebar)
 
 
